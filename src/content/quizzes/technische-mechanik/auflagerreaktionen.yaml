@@ -1,0 +1,45 @@
+kapitel: auflagerreaktionen
+bestehensgrenze: 0.7
+mischen: false
+fragen:
+  - typ: einfachauswahl
+    frage: Wie viele Gleichgewichtsbedingungen gibt es in der ebenen Statik?
+    antworten: ["2", "3", "6"]
+    richtig: 1
+    erklaerung: 'Es gibt drei: $\sum F_x = 0$, $\sum F_y = 0$ und $\sum M = 0$.'
+
+  - typ: zahl
+    frage: 'Ein Balken mit $l = 4\,\text{m}$ trägt eine Last $F = 10\,\text{kN}$ im Abstand $a = 1\,\text{m}$ vom Lager A. Wie groß ist $F_A$?'
+    richtig: 7.5
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: |
+      $\sum M_B = 0$ liefert $F_A = \dfrac{F \cdot (l - a)}{l} = \dfrac{10\,\text{kN} \cdot 3\,\text{m}}{4\,\text{m}} = 7{,}5\,\text{kN}$.
+
+      Die Last liegt näher bei A, daher trägt A mehr als die Hälfte.
+
+  - typ: wahrfalsch
+    frage: Ein Loslager kann eine Kraft in Richtung der Balkenachse (waagrecht) aufnehmen.
+    richtig: false
+    erklaerung: Ein Loslager kann nur eine Kraft senkrecht zur Auflagefläche aufnehmen. In Balkenrichtung kann es sich verschieben – genau dafür ist es da.
+
+  - typ: mehrfachauswahl
+    frage: Welche Aussagen über das Festlager sind richtig?
+    antworten:
+      - Es nimmt Kräfte in waagrechter und senkrechter Richtung auf.
+      - Es nimmt ein Moment auf.
+      - Es hat die Wertigkeit 2.
+      - Der Träger kann sich darin waagrecht verschieben.
+    richtig: [0, 2]
+    erklaerung: Das Festlager verhindert jede Verschiebung (2 Kräfte, Wertigkeit 2), lässt aber eine Verdrehung zu. Ein Moment nimmt nur die Einspannung auf.
+
+  - typ: zuordnung
+    frage: Ordne jedem Lager die Auflagerreaktionen zu, die es aufnehmen kann.
+    paare:
+      - links: Loslager
+        rechts: 1 Kraft
+      - links: Festlager
+        rechts: 2 Kräfte
+      - links: Einspannung
+        rechts: 2 Kräfte und 1 Moment
+    erklaerung: Die Anzahl der Auflagerreaktionen ist die Wertigkeit des Lagers – Loslager 1, Festlager 2, Einspannung 3.

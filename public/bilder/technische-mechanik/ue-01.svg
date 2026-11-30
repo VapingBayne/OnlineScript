@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" width="520" height="210" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Einfeldträger mit Einzellast F = 8 kN bei a = 2 m, Stützweite l = 5 m</title>
+  <defs>
+    <marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="mass" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M5,0 L5,10" stroke="#111" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Träger -->
+  <rect x="50" y="80" width="420" height="10" fill="#555"/>
+
+  <!-- Festlager A -->
+  <path d="M60,90 l-14,22 h28 z" fill="none" stroke="#111" stroke-width="2"/>
+  <line x1="40" y1="112" x2="80" y2="112" stroke="#111" stroke-width="2"/>
+  <g stroke="#111" stroke-width="1">
+    <line x1="44" y1="112" x2="38" y2="119"/><line x1="54" y1="112" x2="48" y2="119"/>
+    <line x1="64" y1="112" x2="58" y2="119"/><line x1="74" y1="112" x2="68" y2="119"/>
+  </g>
+  <text x="60" y="138" text-anchor="middle" font-weight="bold">A</text>
+
+  <!-- Loslager B -->
+  <path d="M460,90 l-14,19 h28 z" fill="none" stroke="#111" stroke-width="2"/>
+  <line x1="442" y1="112" x2="478" y2="112" stroke="#111" stroke-width="2"/>
+  <line x1="440" y1="117" x2="480" y2="117" stroke="#111" stroke-width="2"/>
+  <g stroke="#111" stroke-width="1">
+    <line x1="444" y1="117" x2="438" y2="124"/><line x1="454" y1="117" x2="448" y2="124"/>
+    <line x1="464" y1="117" x2="458" y2="124"/><line x1="474" y1="117" x2="468" y2="124"/>
+  </g>
+  <text x="460" y="143" text-anchor="middle" font-weight="bold">B</text>
+
+  <!-- Last F bei a = 2 m (Maßstab 80 px/m) -->
+  <line x1="220" y1="20" x2="220" y2="79" stroke="#111" stroke-width="3" marker-end="url(#spitze)"/>
+  <text x="230" y="35">F = 8 kN</text>
+
+  <!-- Bemaßung -->
+  <g stroke="#111" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="60" y1="148" x2="60" y2="200"/>
+    <line x1="220" y1="92" x2="220" y2="175"/>
+    <line x1="460" y1="150" x2="460" y2="200"/>
+  </g>
+  <line x1="60" y1="168" x2="220" y2="168" stroke="#111" stroke-width="1.2" marker-start="url(#mass)" marker-end="url(#mass)"/>
+  <text x="140" y="162" text-anchor="middle">a = 2 m</text>
+  <line x1="60" y1="194" x2="460" y2="194" stroke="#111" stroke-width="1.2" marker-start="url(#mass)" marker-end="url(#mass)"/>
+  <text x="260" y="188" text-anchor="middle">l = 5 m</text>
+</svg>

@@ -1,0 +1,116 @@
+kapitel: auflagerreaktionen
+beispiele:
+  - id: ue-01
+    titel: Einzellast außermittig
+    schwierigkeit: 1
+    angabe: |
+      Ein Balken der Länge $l = 5\,\text{m}$ trägt eine Last $F = 8\,\text{kN}$ im Abstand
+      $a = 2\,\text{m}$ vom Festlager A.
+
+      Berechne die Auflagerkräfte $F_A$ und $F_B$ und führe eine Kontrolle durch.
+    bild: /bilder/technische-mechanik/ue-01.svg
+    bild_alt: "Skizze: Einfeldträger mit Festlager A links und Loslager B rechts, Stützweite 5 m. Eine senkrechte Last F = 8 kN wirkt 2 m rechts von A."
+    ergebnis: '$F_A = 4{,}8\,\text{kN}$, $F_B = 3{,}2\,\text{kN}$ (beide nach oben)'
+    loesungsweg: |
+      Freimachen: Festlager A und Loslager B durch $F_A$ und $F_B$ (nach oben angenommen) ersetzen.
+
+      $$
+      \sum M_A = 0: \quad F_B \cdot l - F \cdot a = 0 \;\Rightarrow\; F_B = \frac{8\,\text{kN} \cdot 2\,\text{m}}{5\,\text{m}} = 3{,}2\,\text{kN}
+      $$
+
+      $$
+      \sum M_B = 0: \quad -F_A \cdot l + F \cdot (l - a) = 0 \;\Rightarrow\; F_A = \frac{8\,\text{kN} \cdot 3\,\text{m}}{5\,\text{m}} = 4{,}8\,\text{kN}
+      $$
+
+      Kontrolle: $\sum F_y = 4{,}8 + 3{,}2 - 8 = 0$ ✓
+
+  - id: ue-02
+    titel: Zwei Einzellasten
+    schwierigkeit: 2
+    angabe: |
+      Ein Einfeldträger mit der Stützweite $l = 6\,\text{m}$ wird durch zwei senkrechte Lasten
+      belastet: $F_1 = 10\,\text{kN}$ bei $a_1 = 1{,}5\,\text{m}$ und $F_2 = 6\,\text{kN}$ bei
+      $a_2 = 4\,\text{m}$ (Abstände jeweils vom Lager A).
+
+      Berechne die Auflagerkräfte.
+    ergebnis: '$F_A = 9{,}5\,\text{kN}$, $F_B = 6{,}5\,\text{kN}$'
+    loesungsweg: |
+      $$
+      \sum M_A = 0: \quad F_B \cdot l - F_1 \cdot a_1 - F_2 \cdot a_2 = 0
+      $$
+
+      $$
+      F_B = \frac{10\,\text{kN} \cdot 1{,}5\,\text{m} + 6\,\text{kN} \cdot 4\,\text{m}}{6\,\text{m}} = \frac{39\,\text{kNm}}{6\,\text{m}} = 6{,}5\,\text{kN}
+      $$
+
+      $$
+      \sum M_B = 0: \quad -F_A \cdot l + F_1 \cdot (l - a_1) + F_2 \cdot (l - a_2) = 0
+      $$
+
+      $$
+      F_A = \frac{10\,\text{kN} \cdot 4{,}5\,\text{m} + 6\,\text{kN} \cdot 2\,\text{m}}{6\,\text{m}} = \frac{57\,\text{kNm}}{6\,\text{m}} = 9{,}5\,\text{kN}
+      $$
+
+      Kontrolle: $\sum F_y = 9{,}5 + 6{,}5 - 10 - 6 = 0$ ✓
+
+  - id: ue-03
+    titel: Gleichmäßige Streckenlast
+    schwierigkeit: 2
+    angabe: |
+      Ein Träger mit $l = 5\,\text{m}$ ist über seine ganze Länge mit einer gleichmäßig
+      verteilten Streckenlast $q = 4\,\text{kN/m}$ belastet.
+
+      Ersetze die Streckenlast durch ihre Resultierende und berechne die Auflagerkräfte.
+    ergebnis: '$F_q = 20\,\text{kN}$, $F_A = F_B = 10\,\text{kN}$'
+    loesungsweg: |
+      Resultierende der Streckenlast, Angriffspunkt in der Mitte ($l/2 = 2{,}5\,\text{m}$):
+
+      $$
+      F_q = q \cdot l = 4\,\tfrac{\text{kN}}{\text{m}} \cdot 5\,\text{m} = 20\,\text{kN}
+      $$
+
+      $$
+      \sum M_A = 0: \quad F_B \cdot l - F_q \cdot \frac{l}{2} = 0 \;\Rightarrow\; F_B = \frac{20\,\text{kN} \cdot 2{,}5\,\text{m}}{5\,\text{m}} = 10\,\text{kN}
+      $$
+
+      Aus $\sum F_y = 0$: $F_A = F_q - F_B = 20\,\text{kN} - 10\,\text{kN} = 10\,\text{kN}$
+
+      Die Belastung ist symmetrisch, daher tragen beide Lager gleich viel.
+
+  - id: ue-04
+    titel: Schräge Einzellast
+    schwierigkeit: 3
+    angabe: |
+      Auf einen Träger mit $l = 4\,\text{m}$ wirkt im Abstand $a = 1\,\text{m}$ vom Festlager A
+      eine Kraft $F = 12\,\text{kN}$. Sie ist unter $\alpha = 60^\circ$ gegen die Waagrechte
+      geneigt und zeigt schräg nach unten in Richtung Lager B.
+
+      Berechne die Auflagerkräfte $F_{Ax}$, $F_{Ay}$ und $F_B$ sowie die resultierende
+      Lagerkraft $F_A$ im Festlager und ihren Winkel gegen die Waagrechte.
+    ergebnis: '$F_{Ax} = 6\,\text{kN}$ (nach links), $F_{Ay} \approx 7{,}79\,\text{kN}$, $F_B \approx 2{,}60\,\text{kN}$, $F_A \approx 9{,}84\,\text{kN}$ unter $\approx 52{,}4^\circ$'
+    loesungsweg: |
+      Kraft in Komponenten zerlegen:
+
+      $$
+      F_x = F \cdot \cos\alpha = 12\,\text{kN} \cdot 0{,}5 = 6\,\text{kN}, \qquad F_y = F \cdot \sin\alpha = 12\,\text{kN} \cdot 0{,}866 = 10{,}39\,\text{kN}
+      $$
+
+      Die waagrechte Komponente kann nur das Festlager aufnehmen:
+
+      $$
+      \sum F_x = 0: \quad F_{Ax} = F_x = 6\,\text{kN} \text{ (entgegen } F_x\text{, also nach links)}
+      $$
+
+      $$
+      \sum M_A = 0: \quad F_B \cdot l - F_y \cdot a = 0 \;\Rightarrow\; F_B = \frac{10{,}39\,\text{kN} \cdot 1\,\text{m}}{4\,\text{m}} = 2{,}60\,\text{kN}
+      $$
+
+      $$
+      \sum F_y = 0: \quad F_{Ay} = F_y - F_B = 10{,}39\,\text{kN} - 2{,}60\,\text{kN} = 7{,}79\,\text{kN}
+      $$
+
+      Resultierende Lagerkraft in A:
+
+      $$
+      F_A = \sqrt{F_{Ax}^2 + F_{Ay}^2} = \sqrt{6^2 + 7{,}79^2}\,\text{kN} = 9{,}84\,\text{kN}, \qquad \tan\varphi_A = \frac{F_{Ay}}{F_{Ax}} \Rightarrow \varphi_A = 52{,}4^\circ
+      $$
