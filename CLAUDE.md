@@ -277,7 +277,17 @@ Zugriffsrechte ausschließlich über **Row Level Security** in Postgres, nicht n
    testen. Vor Abschluss einer Aufgabe `npm run build` und `npm run test` ausführen.
 8. **Einheiten & Zahlen:** Anzeige im österreichischen Format (Dezimalkomma, `Intl.NumberFormat('de-AT')`),
    SI-Einheiten, Formelzeichen nach üblicher HTL-Notation (F_A, M_b, σ, τ ...).
-9. Bei Unklarheiten zu Inhalt oder Didaktik nachfragen statt raten.
+9. **Rechenwege (Theorie und Übungen):** Viele Schüler:innen tun sich mit der Mathematik schwer, deshalb
+   jeden Schritt sichtbar machen:
+   - Jede Umformung in eine eigene Zeile (`\begin{aligned} … \end{aligned}`, Gleichheitszeichen ausgerichtet),
+     rechts daneben der Rechenschritt: `&= 0 && \mid + F \cdot a \\`, `\mid : l`, `\mid F_2 \text{ herausheben}`,
+     `\mid \text{Klammer auflösen}`. Kein `\Rightarrow` mitten in einer Zeile.
+   - Erst allgemein umformen, dann Zahlen einsetzen; Zwischenergebnisse (Produkte, Summen, Nenner) zeigen,
+     Ergebnis in eigener Zeile.
+   - Nicht mehrere Gleichungen mit `\qquad` nebeneinander, wenn die Zeile dadurch breit wird (Handy).
+   - LaTeX in Inhaltsdateien nur mit dem Edit-/Write-Tool ändern, nicht mit `sed` oder Heredocs in der
+     Bash (Backslashes und `$` werden dort verfälscht).
+10. Bei Unklarheiten zu Inhalt oder Didaktik nachfragen statt raten.
 
 ---
 

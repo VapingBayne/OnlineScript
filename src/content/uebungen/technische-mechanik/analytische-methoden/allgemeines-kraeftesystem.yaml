@@ -17,23 +17,37 @@ beispiele:
     ergebnis: 'a) $F_r = 30{,}98\,\text{kN}$, b) $23{,}79°$ zur Senkrechten, c) $2{,}981\,\text{m}$ von B'
     loesungsweg: |
       $$
-      F_{rx} = F_s \cos 60° = 12{,}5\,\text{kN}
-      \qquad
-      F_{ry} = -30\,\text{kN} - 20\,\text{kN} + 25\,\text{kN} \cdot \sin 60° = -28{,}35\,\text{kN}
+      F_{rx} = F_s \cdot \cos 60° = 25\,\text{kN} \cdot 0{,}5 = 12{,}5\,\text{kN}
       $$
 
       $$
-      F_r = \sqrt{12{,}5^2 + 28{,}35^2}\,\text{kN} = 30{,}98\,\text{kN}
-      \qquad
-      \tan\beta = \frac{12{,}5}{28{,}35} \;\Rightarrow\; \beta = 23{,}79° \text{ zur Senkrechten}
+      \begin{aligned}
+      F_{ry} &= -F_1 - F_2 + F_s \cdot \sin 60° = -30\,\text{kN} - 20\,\text{kN} + 25\,\text{kN} \cdot 0{,}866 \\
+      &= -50\,\text{kN} + 21{,}65\,\text{kN} = -28{,}35\,\text{kN}
+      \end{aligned}
+      $$
+
+      $$
+      F_r = \sqrt{F_{rx}^2 + F_{ry}^2} = \sqrt{12{,}5^2 + 28{,}35^2}\,\text{kN} = 30{,}98\,\text{kN}
+      $$
+
+      Winkel zur Senkrechten – $F_{rx}$ ist jetzt die Gegenkathete:
+
+      $$
+      \tan\beta = \frac{\lvert F_{rx} \rvert}{\lvert F_{ry} \rvert} = \frac{12{,}5}{28{,}35} = 0{,}441
+      \quad\rightarrow\quad
+      \beta = \arctan 0{,}441 = 23{,}79°
       $$
 
       Momentensatz um B ($F_1$ ist 4,2 m, das Seil 2,2 m, $F_2$ 0,7 m links von B; linksdrehend positiv):
 
       $$
-      M_B = 30 \cdot 4{,}2 - 21{,}65 \cdot 2{,}2 + 20 \cdot 0{,}7 = 92{,}37\,\text{kNm}
-      \qquad
-      l_0 = \frac{M_B}{F_r} = \frac{92{,}37\,\text{kNm}}{30{,}98\,\text{kN}} = 2{,}981\,\text{m}
+      \begin{aligned}
+      F_r \cdot l_0 &= F_1 \cdot 4{,}2 - F_{sy} \cdot 2{,}2 + F_2 \cdot 0{,}7 \\
+      &= 30 \cdot 4{,}2 - 21{,}65 \cdot 2{,}2 + 20 \cdot 0{,}7 \\
+      &= 126 - 47{,}63 + 14 = 92{,}37\,\text{kNm} && \mid : F_r \\
+      l_0 &= \frac{92{,}37\,\text{kNm}}{30{,}98\,\text{kN}} = 2{,}981\,\text{m}
+      \end{aligned}
       $$
 
   - id: aek-80
@@ -56,23 +70,29 @@ beispiele:
       Kettenkraft: $F_{2x} = F_{2y} = 0{,}5\,\text{kN} \cdot \cos 45° = 0{,}354\,\text{kN}$ (nach rechts oben).
 
       $$
-      F_{rx} = 0{,}354\,\text{kN}
-      \qquad
-      F_{ry} = -2 - 1{,}5 + 0{,}354 = -3{,}146\,\text{kN}
+      F_{rx} = F_{2x} = 0{,}354\,\text{kN}
+      $$
+
+      $$
+      F_{ry} = -F_G - F_1 + F_{2y} = -2 - 1{,}5 + 0{,}354 = -3{,}146\,\text{kN}
       $$
 
       $$
       F_r = \sqrt{0{,}354^2 + 3{,}146^2}\,\text{kN} = 3{,}166\,\text{kN}
-      \qquad
-      \alpha_r = -\arctan\frac{3{,}146}{0{,}354} = -83{,}59°
+      $$
+
+      $$
+      \alpha_r = -\arctan\frac{\lvert F_{ry} \rvert}{F_{rx}} = -\arctan\frac{3{,}146}{0{,}354} = -\arctan 8{,}887 = -83{,}59°
       $$
 
       Momentensatz um O (Kette 1,7 m, $F_G$ 0,8 m links von O, $F_1$ 0,2 m rechts):
 
       $$
-      M_O = -0{,}354 \cdot 1{,}7 + 2 \cdot 0{,}8 - 1{,}5 \cdot 0{,}2 = 0{,}699\,\text{kNm}
-      \qquad
-      l_0 = \frac{0{,}699}{3{,}166}\,\text{m} = 0{,}2208\,\text{m}
+      \begin{aligned}
+      F_r \cdot l_0 &= -0{,}354 \cdot 1{,}7 + 2 \cdot 0{,}8 - 1{,}5 \cdot 0{,}2 \\
+      &= -0{,}601 + 1{,}6 - 0{,}3 = 0{,}699\,\text{kNm} && \mid : F_r \\
+      l_0 &= \frac{0{,}699\,\text{kNm}}{3{,}166\,\text{kN}} = 0{,}2208\,\text{m}
+      \end{aligned}
       $$
 
   - id: aek-81
@@ -94,23 +114,33 @@ beispiele:
       Die Stützkraft ist die Gegenkraft der Resultierenden aus $F_1$ bis $F_4$.
 
       $$
-      F_{rx} = -500\,\text{N} \cdot \cos 50° = -321{,}4\,\text{N}
-      \qquad
-      F_{ry} = -300 - 200 - 500 \cdot \sin 50° + 100 = -783{,}0\,\text{N}
+      F_{rx} = -F_3 \cdot \cos 50° = -500\,\text{N} \cdot 0{,}643 = -321{,}4\,\text{N}
+      $$
+
+      $$
+      \begin{aligned}
+      F_{ry} &= -F_1 - F_2 - F_3 \cdot \sin 50° + F_4 = -300 - 200 - 500 \cdot 0{,}766 + 100 \\
+      &= -300 - 200 - 383{,}0 + 100 = -783{,}0\,\text{N}
+      \end{aligned}
       $$
 
       $$
       F_A = \sqrt{321{,}4^2 + 783{,}0^2}\,\text{N} = 846{,}4\,\text{N}
-      \qquad
-      \alpha_A = \arctan\frac{783{,}0}{321{,}4} = 67{,}68°
       $$
 
-      Momentensatz um den Angriffspunkt von $F_1$ (die waagrechten Anteile haben keinen Hebelarm):
+      $$
+      \alpha_A = \arctan\frac{783{,}0}{321{,}4} = \arctan 2{,}436 = 67{,}68°
+      $$
+
+      Momentensatz um den Angriffspunkt von $F_1$ (die waagrechten Anteile haben keinen Hebelarm,
+      linksdrehend positiv):
 
       $$
-      F_{ry} \cdot l = -200 \cdot 2 - 383{,}0 \cdot 6 + 100 \cdot 9{,}5 = -1748\,\text{Nm}
-      \;\Rightarrow\;
-      l = \frac{1748\,\text{Nm}}{783{,}0\,\text{N}} = 2{,}233\,\text{m}
+      \begin{aligned}
+      F_{ry} \cdot l &= -200 \cdot 2 - 383{,}0 \cdot 6 + 100 \cdot 9{,}5 \\
+      -783{,}0 \cdot l &= -400 - 2298 + 950 = -1748 && \mid : (-783{,}0) \\
+      l &= \frac{-1748\,\text{Nm}}{-783{,}0\,\text{N}} = 2{,}233\,\text{m}
+      \end{aligned}
       $$
 
   - id: aek-82
@@ -140,15 +170,21 @@ beispiele:
       Lagerkraft $F_A$.
 
       $$
-      \sum F_y = 0: \quad F_p - F_G + F - F_A = 0 \;\Rightarrow\; F_A = 188{,}5 - 11 + 50 = 227{,}5\,\text{N}
+      \begin{aligned}
+      \sum F_y = 0: \quad F_p - F_G + F - F_A &= 0 && \mid + F_A \\
+      F_A &= F_p - F_G + F = 188{,}5 - 11 + 50 = 227{,}5\,\text{N}
+      \end{aligned}
       $$
 
-      Momente um die Öffnung:
+      Momente um die Öffnung (dort hat $F_p$ keinen Hebelarm):
 
       $$
-      -F_G \cdot l_1 + F \cdot l_2 - F_A \cdot l_0 = 0
-      \;\Rightarrow\;
-      l_0 = \frac{-11 \cdot 90 + 50 \cdot 225}{227{,}5}\,\text{mm} = 45{,}1\,\text{mm}
+      \begin{aligned}
+      -F_G \cdot l_1 + F \cdot l_2 - F_A \cdot l_0 &= 0 && \mid + F_A \cdot l_0 \\
+      F_A \cdot l_0 &= -F_G \cdot l_1 + F \cdot l_2 && \mid : F_A \\
+      l_0 &= \frac{-F_G \cdot l_1 + F \cdot l_2}{F_A} = \frac{-11 \cdot 90 + 50 \cdot 225}{227{,}5}\,\text{mm} \\
+      &= \frac{-990 + 11\,250}{227{,}5}\,\text{mm} = \frac{10\,260}{227{,}5}\,\text{mm} = 45{,}1\,\text{mm}
+      \end{aligned}
       $$
 
   - id: aek-83
@@ -170,17 +206,26 @@ beispiele:
       Drehpunkt.
 
       $$
-      \sum M_A = 0: \quad F \cdot l \sin 60° - F_1 \cdot l = 0
-      \;\Rightarrow\;
-      F = \frac{500\,\text{N}}{\sin 60°} = 577{,}4\,\text{N}
+      \begin{aligned}
+      \sum M_A = 0: \quad F \cdot l \cdot \sin 60° - F_1 \cdot l &= 0 && \mid : l \\
+      F \cdot \sin 60° - F_1 &= 0 && \mid + F_1 \\
+      F \cdot \sin 60° &= F_1 && \mid : \sin 60° \\
+      F &= \frac{F_1}{\sin 60°} = \frac{500\,\text{N}}{0{,}866} = 577{,}4\,\text{N}
+      \end{aligned}
+      $$
+
+      Die Armlänge $l$ kürzt sich heraus. Aus den Kräftesummen:
+
+      $$
+      F_{Ax} = F = 577{,}4\,\text{N} \qquad F_{Ay} = F_1 = 500\,\text{N}
       $$
 
       $$
-      F_{Ax} = 577{,}4\,\text{N} \qquad F_{Ay} = 500\,\text{N}
-      \qquad
       F_A = \sqrt{577{,}4^2 + 500^2}\,\text{N} = 763{,}8\,\text{N}
-      \qquad
-      \alpha = \arctan\frac{500}{577{,}4} = 40{,}89°
+      $$
+
+      $$
+      \alpha = \arctan\frac{F_{Ay}}{F_{Ax}} = \arctan\frac{500}{577{,}4} = \arctan 0{,}866 = 40{,}89°
       $$
 
   - id: aek-84
@@ -198,20 +243,32 @@ beispiele:
     bild_pruefen: true
     ergebnis: 'a) $F_B = 353{,}6\,\text{N}$, b) $F_A = 790{,}6\,\text{N}$, c) $26{,}57°$'
     loesungsweg: |
-      BC ist eine Pendelstütze – ihre Kraft wirkt senkrecht. $F_x = F_y = 707{,}1\,\text{N}$.
+      BC ist eine Pendelstütze – ihre Kraft wirkt senkrecht.
 
       $$
-      \sum M_A = 0: \quad F_B \cdot 3\,\text{m} - 707{,}1\,\text{N} \cdot 1{,}5\,\text{m} = 0 \;\Rightarrow\; F_B = 353{,}6\,\text{N}
+      F_x = F_y = F \cdot \cos 45° = 1000\,\text{N} \cdot 0{,}7071 = 707{,}1\,\text{N}
       $$
 
       $$
-      F_{Ax} = 707{,}1\,\text{N} \qquad F_{Ay} = 707{,}1 - 353{,}6 = 353{,}6\,\text{N}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot 3\,\text{m} - 707{,}1\,\text{N} \cdot 1{,}5\,\text{m} &= 0 && \mid + 707{,}1\,\text{N} \cdot 1{,}5\,\text{m} \\
+      F_B \cdot 3\,\text{m} &= 1060{,}7\,\text{Nm} && \mid : 3\,\text{m} \\
+      F_B &= 353{,}6\,\text{N}
+      \end{aligned}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      F_{Ax} = F_x = 707{,}1\,\text{N} \qquad F_{Ay} = F_y - F_B = 707{,}1 - 353{,}6 = 353{,}6\,\text{N}
       $$
 
       $$
       F_A = \sqrt{707{,}1^2 + 353{,}6^2}\,\text{N} = 790{,}6\,\text{N}
-      \qquad
-      \alpha_A = \arctan\frac{353{,}6}{707{,}1} = 26{,}57°
+      $$
+
+      $$
+      \alpha_A = \arctan\frac{353{,}6}{707{,}1} = \arctan 0{,}5 = 26{,}57°
       $$
 
   - id: aek-85
@@ -233,13 +290,21 @@ beispiele:
       Haken A nimmt nur waagrechte Kräfte auf → Wirklinie von $F_A$ waagrecht.
 
       $$
-      \sum M_B = 0: \quad F_A \cdot l_1 - F_G \cdot l_2 = 0 \;\Rightarrow\; F_A = \frac{800\,\text{N} \cdot 0{,}6\,\text{m}}{1\,\text{m}} = 480\,\text{N}
+      \begin{aligned}
+      \sum M_B = 0: \quad F_A \cdot l_1 - F_G \cdot l_2 &= 0 && \mid + F_G \cdot l_2 \\
+      F_A \cdot l_1 &= F_G \cdot l_2 && \mid : l_1 \\
+      F_A &= \frac{F_G \cdot l_2}{l_1} = \frac{800\,\text{N} \cdot 0{,}6\,\text{m}}{1\,\text{m}} = 480\,\text{N}
+      \end{aligned}
       $$
+
+      Aus den Kräftesummen:
 
       $$
       F_{Bx} = F_A = 480\,\text{N} \qquad F_{By} = F_G = 800\,\text{N}
-      \qquad
-      F_B = \sqrt{480^2 + 800^2}\,\text{N} = 933\,\text{N}
+      $$
+
+      $$
+      F_B = \sqrt{480^2 + 800^2}\,\text{N} = \sqrt{870\,400}\,\text{N} = 933\,\text{N}
       $$
 
   - id: aek-86
@@ -261,22 +326,34 @@ beispiele:
       $F_x = 2{,}2 \sin 60° = 1{,}905\,\text{kN}$ (nach rechts), $F_y = -2{,}2 \cos 60° = -1{,}1\,\text{kN}$.
       Seilrichtung: $\tan\gamma = \frac{1{,}1}{0{,}9}$ → $\cos\gamma = 0{,}633$, $\sin\gamma = 0{,}774$.
 
+      Momente um C: Nur die waagrechten Anteile von $F$ (Höhe 2 m) und Seilkraft (Höhe 1,1 m) haben einen
+      Hebelarm.
+
       $$
-      \sum M_C = 0: \quad -F_x \cdot 2\,\text{m} + F_B \cos\gamma \cdot 1{,}1\,\text{m} = 0
-      \;\Rightarrow\;
-      F_B = \frac{1{,}905 \cdot 2}{0{,}633 \cdot 1{,}1}\,\text{kN} = 5{,}47\,\text{kN}
+      \begin{aligned}
+      \sum M_C = 0: \quad -F_x \cdot 2\,\text{m} + F_B \cdot \cos\gamma \cdot 1{,}1\,\text{m} &= 0 && \mid + F_x \cdot 2\,\text{m} \\
+      F_B \cdot \cos\gamma \cdot 1{,}1\,\text{m} &= F_x \cdot 2\,\text{m} && \mid : (\cos\gamma \cdot 1{,}1\,\text{m}) \\
+      F_B &= \frac{F_x \cdot 2\,\text{m}}{\cos\gamma \cdot 1{,}1\,\text{m}} = \frac{1{,}905 \cdot 2}{0{,}633 \cdot 1{,}1}\,\text{kN} = \frac{3{,}81}{0{,}696}\,\text{kN} \\
+      &= 5{,}47\,\text{kN}
+      \end{aligned}
+      $$
+
+      Aus den Kräftesummen (Seil zieht nach links unten, $F_C$ positiv angenommen):
+
+      $$
+      F_{Cx} = -F_x + F_B \cos\gamma = -1{,}905 + 5{,}47 \cdot 0{,}633 = -1{,}905 + 3{,}464 = 1{,}559\,\text{kN}
       $$
 
       $$
-      F_{Cx} = -1{,}905 + 5{,}47 \cdot 0{,}633 = 1{,}559\,\text{kN}
-      \qquad
-      F_{Cy} = 1{,}1 + 5{,}47 \cdot 0{,}774 = 5{,}333\,\text{kN}
+      F_{Cy} = -F_y + F_B \sin\gamma = 1{,}1 + 5{,}47 \cdot 0{,}774 = 1{,}1 + 4{,}233 = 5{,}333\,\text{kN}
       $$
 
       $$
       F_C = \sqrt{1{,}559^2 + 5{,}333^2}\,\text{kN} = 5{,}557\,\text{kN}
-      \qquad
-      \alpha_C = \arctan\frac{5{,}333}{1{,}559} = 73{,}71°
+      $$
+
+      $$
+      \alpha_C = \arctan\frac{5{,}333}{1{,}559} = \arctan 3{,}421 = 73{,}71°
       $$
 
   - id: aek-87
@@ -296,18 +373,28 @@ beispiele:
     loesungsweg: |
       Kette: waagrecht 4 m, senkrecht 2 m, Länge $\sqrt{20}\,\text{m} = 4{,}472\,\text{m}$.
 
+      Senkrechter Anteil der Kettenkraft: $F_{ky} = F_k \cdot \frac{2}{4{,}472}$, sein Hebelarm um A ist 4 m.
+
       $$
-      \sum M_A = 0: \quad F_k \cdot \frac{2}{4{,}472} \cdot 4\,\text{m} - 8\,\text{kN} \cdot 3\,\text{m} = 0
-      \;\Rightarrow\;
-      F_k = 13{,}42\,\text{kN}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_k \cdot \frac{2}{4{,}472} \cdot 4\,\text{m} - 8\,\text{kN} \cdot 3\,\text{m} &= 0 && \mid + 24\,\text{kNm} \\
+      F_k \cdot 1{,}789\,\text{m} &= 24\,\text{kNm} && \mid : 1{,}789\,\text{m} \\
+      F_k &= 13{,}42\,\text{kN}
+      \end{aligned}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      F_{Ax} = F_k \cdot \frac{4}{4{,}472} = 13{,}42\,\text{kN} \cdot 0{,}894 = 12\,\text{kN}
       $$
 
       $$
-      F_{Ax} = F_k \cdot \frac{4}{4{,}472} = 12\,\text{kN}
-      \qquad
-      F_{Ay} = 8 - F_k \cdot \frac{2}{4{,}472} = 2\,\text{kN}
-      \qquad
-      F_A = \sqrt{12^2 + 2^2}\,\text{kN} = 12{,}17\,\text{kN}
+      F_{Ay} = F - F_k \cdot \frac{2}{4{,}472} = 8\,\text{kN} - 13{,}42\,\text{kN} \cdot 0{,}447 = 8\,\text{kN} - 6\,\text{kN} = 2\,\text{kN}
+      $$
+
+      $$
+      F_A = \sqrt{12^2 + 2^2}\,\text{kN} = \sqrt{148}\,\text{kN} = 12{,}17\,\text{kN}
       $$
 
   - id: aek-88
@@ -326,12 +413,21 @@ beispiele:
     ergebnis: 'a) $F_A = 18{,}46\,\text{kN}$, b) $F_B = 19{,}93\,\text{kN}$, c) $F_{Bx} = 18{,}46\,\text{kN}$, $F_{By} = 7{,}5\,\text{kN}$'
     loesungsweg: |
       $$
-      \sum M_B = 0: \quad F_A \cdot l_2 - F \cdot l_1 = 0 \;\Rightarrow\; F_A = \frac{7{,}5 \cdot 1{,}6}{0{,}65}\,\text{kN} = 18{,}46\,\text{kN}
+      \begin{aligned}
+      \sum M_B = 0: \quad F_A \cdot l_2 - F \cdot l_1 &= 0 && \mid + F \cdot l_1 \\
+      F_A \cdot l_2 &= F \cdot l_1 && \mid : l_2 \\
+      F_A &= \frac{F \cdot l_1}{l_2} = \frac{7{,}5\,\text{kN} \cdot 1{,}6\,\text{m}}{0{,}65\,\text{m}} = \frac{12\,\text{kNm}}{0{,}65\,\text{m}} \\
+      &= 18{,}46\,\text{kN}
+      \end{aligned}
       $$
+
+      Aus den Kräftesummen:
 
       $$
       F_{Bx} = F_A = 18{,}46\,\text{kN} \qquad F_{By} = F = 7{,}5\,\text{kN}
-      \qquad
+      $$
+
+      $$
       F_B = \sqrt{18{,}46^2 + 7{,}5^2}\,\text{kN} = 19{,}93\,\text{kN}
       $$
 
@@ -353,13 +449,22 @@ beispiele:
       Die Höhe der Konsole spielt für die Momente keine Rolle, nur der waagrechte Abstand $l_1$.
 
       $$
-      \sum M_B = 0: \quad F_A \cdot l_2 - F \cdot l_1 = 0 \;\Rightarrow\; F_A = \frac{6{,}3 \cdot 0{,}58}{2{,}75}\,\text{kN} = 1{,}329\,\text{kN}
+      \begin{aligned}
+      \sum M_B = 0: \quad F_A \cdot l_2 - F \cdot l_1 &= 0 && \mid + F \cdot l_1 \\
+      F_A \cdot l_2 &= F \cdot l_1 && \mid : l_2 \\
+      F_A &= \frac{F \cdot l_1}{l_2} = \frac{6{,}3\,\text{kN} \cdot 0{,}58\,\text{m}}{2{,}75\,\text{m}} = \frac{3{,}654\,\text{kNm}}{2{,}75\,\text{m}} \\
+      &= 1{,}329\,\text{kN}
+      \end{aligned}
       $$
+
+      Aus den Kräftesummen: $F_{Bx} = F_A = 1{,}329\,\text{kN}$, $F_{By} = F = 6{,}3\,\text{kN}$.
 
       $$
       F_B = \sqrt{1{,}329^2 + 6{,}3^2}\,\text{kN} = 6{,}439\,\text{kN}
-      \qquad
-      \alpha_B = \arctan\frac{6{,}3}{1{,}329} = 78{,}09°
+      $$
+
+      $$
+      \alpha_B = \arctan\frac{F_{By}}{F_{Bx}} = \arctan\frac{6{,}3}{1{,}329} = \arctan 4{,}740 = 78{,}09°
       $$
 
   - id: aek-91
@@ -380,22 +485,34 @@ beispiele:
       Zylinderrichtung: 500 mm waagrecht, 300 mm senkrecht → Einheitsvektor $(-0{,}857;\ 0{,}514)$.
       Angriffspunkt am Tisch: $x = -300\,\text{mm}$, $y = -100\,\text{mm}$ (bezogen auf S).
 
+      Der Hebelarm der Kolbenkraft um S setzt sich aus beiden Komponenten zusammen:
+      $F_{ky} = 0{,}514\,F_k$ wirkt mit 300 mm, $F_{kx} = 0{,}857\,F_k$ mit 100 mm.
+
       $$
-      \sum M_S = 0: \quad 12\,\text{kN} \cdot 500\,\text{mm} - F_k \,(300 \cdot 0{,}514 + 100 \cdot 0{,}857)\,\text{mm} = 0
-      \;\Rightarrow\;
-      F_k = \frac{6000}{240{,}1}\,\text{kN} = 24{,}99\,\text{kN}
+      \begin{aligned}
+      \sum M_S = 0: \quad 12\,\text{kN} \cdot 500\,\text{mm} - F_k \cdot (300 \cdot 0{,}514 + 100 \cdot 0{,}857)\,\text{mm} &= 0 && \mid + F_k \cdot (\ldots) \\
+      6000\,\text{kNmm} &= F_k \cdot (154{,}2 + 85{,}9)\,\text{mm} \\
+      6000\,\text{kNmm} &= F_k \cdot 240{,}1\,\text{mm} && \mid : 240{,}1\,\text{mm} \\
+      F_k &= 24{,}99\,\text{kN}
+      \end{aligned}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      F_{sx} = F_k \cdot 0{,}857 = 24{,}99 \cdot 0{,}857\,\text{kN} = 21{,}43\,\text{kN}
       $$
 
       $$
-      F_{sx} = 24{,}99 \cdot 0{,}857 = 21{,}43\,\text{kN}
-      \qquad
-      F_{sy} = 12 - 24{,}99 \cdot 0{,}514 = -0{,}86\,\text{kN}
+      F_{sy} = F - F_k \cdot 0{,}514 = 12 - 24{,}99 \cdot 0{,}514 = 12 - 12{,}86 = -0{,}86\,\text{kN}
       $$
 
       $$
       F_s = \sqrt{21{,}43^2 + 0{,}86^2}\,\text{kN} = 21{,}45\,\text{kN}
-      \qquad
-      \alpha = \arctan\frac{0{,}86}{21{,}43} = 2{,}29°
+      $$
+
+      $$
+      \alpha = \arctan\frac{0{,}86}{21{,}43} = \arctan 0{,}040 = 2{,}29°
       $$
 
   - id: aek-92
@@ -416,21 +533,30 @@ beispiele:
       Seil von B (1 m; 2,7 m) zur Wand (0; 3 m): Richtung $(-1;\ 0{,}3)/1{,}044 = (-0{,}958;\ 0{,}287)$.
 
       $$
-      \sum M_A = 0: \quad F_B\,(1 \cdot 0{,}287 + 2{,}7 \cdot 0{,}958)\,\text{m} - 600\,\text{N} \cdot 1{,}2\,\text{m} = 0
-      \;\Rightarrow\;
-      F_B = \frac{720}{2{,}873}\,\text{N} = 250{,}6\,\text{N}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot (1 \cdot 0{,}287 + 2{,}7 \cdot 0{,}958)\,\text{m} - 600\,\text{N} \cdot 1{,}2\,\text{m} &= 0 && \mid + 720\,\text{Nm} \\
+      F_B \cdot (0{,}287 + 2{,}587)\,\text{m} &= 720\,\text{Nm} \\
+      F_B \cdot 2{,}873\,\text{m} &= 720\,\text{Nm} && \mid : 2{,}873\,\text{m} \\
+      F_B &= 250{,}6\,\text{N}
+      \end{aligned}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      F_{Ax} = F_B \cdot 0{,}958 = 250{,}6\,\text{N} \cdot 0{,}958 = 240\,\text{N}
       $$
 
       $$
-      F_{Ax} = 250{,}6 \cdot 0{,}958 = 240\,\text{N}
-      \qquad
-      F_{Ay} = 600 - 250{,}6 \cdot 0{,}287 = 528\,\text{N}
+      F_{Ay} = F_G - F_B \cdot 0{,}287 = 600 - 250{,}6 \cdot 0{,}287 = 600 - 72 = 528\,\text{N}
       $$
 
       $$
       F_A = \sqrt{240^2 + 528^2}\,\text{N} = 580\,\text{N}
-      \qquad
-      \alpha_A = \arctan\frac{528}{240} = 65{,}56°
+      $$
+
+      $$
+      \alpha_A = \arctan\frac{528}{240} = \arctan 2{,}2 = 65{,}56°
       $$
 
   - id: aek-93
@@ -454,7 +580,11 @@ beispiele:
       (Wirkabstand $l_1$):
 
       $$
-      \sum M_A = 0: \quad F_B \cdot 200\,\text{mm} - 250\,\text{N} \cdot 194{,}1\,\text{mm} = 0 \;\Rightarrow\; F_B = 242{,}6\,\text{N}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot 200\,\text{mm} - 250\,\text{N} \cdot 194{,}1\,\text{mm} &= 0 && \mid + 250\,\text{N} \cdot 194{,}1\,\text{mm} \\
+      F_B \cdot 200\,\text{mm} &= 48\,525\,\text{Nmm} && \mid : 200\,\text{mm} \\
+      F_B &= 242{,}6\,\text{N}
+      \end{aligned}
       $$
 
       $F_A$ ist die Gegenkraft der Resultierenden aus $F$ und $F_B$ ($F_B$ zerlegt: $234{,}3\,\text{N}$ waagrecht,
@@ -484,7 +614,11 @@ beispiele:
       Wirkabstand der Gestängekraft: $l_2 \cdot \sin 75° = 43{,}47\,\text{mm}$.
 
       $$
-      \sum M_A = 0: \quad F_B \cdot 43{,}47\,\text{mm} - 110\,\text{N} \cdot 290\,\text{mm} = 0 \;\Rightarrow\; F_B = 733{,}9\,\text{N}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot 43{,}47\,\text{mm} - 110\,\text{N} \cdot 290\,\text{mm} &= 0 && \mid + 110\,\text{N} \cdot 290\,\text{mm} \\
+      F_B \cdot 43{,}47\,\text{mm} &= 31\,900\,\text{Nmm} && \mid : 43{,}47\,\text{mm} \\
+      F_B &= 733{,}9\,\text{N}
+      \end{aligned}
       $$
 
       Koordinaten entlang (x) und quer (y) zur Hebelachse: $F = (0;\ -110)\,\text{N}$,
@@ -513,12 +647,20 @@ beispiele:
       Die Radachse liegt $d/2 = 0{,}3\,\text{m}$ über dem Boden, der Griff also $1{,}3\,\text{m}$ über der Achse.
 
       $$
-      \sum M_A = 0: \quad F_h \cdot 1{,}3\,\text{m} - 1{,}25\,\text{kN} \cdot 0{,}21\,\text{m} = 0 \;\Rightarrow\; F_h = 0{,}2019\,\text{kN}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_h \cdot 1{,}3\,\text{m} - 1{,}25\,\text{kN} \cdot 0{,}21\,\text{m} &= 0 && \mid + 1{,}25\,\text{kN} \cdot 0{,}21\,\text{m} \\
+      F_h \cdot 1{,}3\,\text{m} &= 0{,}2625\,\text{kNm} && \mid : 1{,}3\,\text{m} \\
+      F_h &= 0{,}2019\,\text{kN}
+      \end{aligned}
       $$
+
+      Aus den Kräftesummen:
 
       $$
       F_{Ax} = F_h = 0{,}2019\,\text{kN} \qquad F_{Ay} = F_G = 1{,}25\,\text{kN}
-      \qquad
+      $$
+
+      $$
       F_A = \sqrt{0{,}2019^2 + 1{,}25^2}\,\text{kN} = 1{,}266\,\text{kN}
       $$
 
@@ -539,19 +681,33 @@ beispiele:
     loesungsweg: |
       Leiterlänge $L = \sqrt{4^2 + 1{,}5^2}\,\text{m} = 4{,}272\,\text{m}$. An der Kante A wirkt die Kraft rechtwinklig zur Leiter.
 
+      Der Mann steht auf halber Höhe, also waagrecht $1{,}5\,\text{m} / 2 = 0{,}75\,\text{m}$ von B entfernt.
+
       $$
-      \sum M_B = 0: \quad F_A \cdot 4{,}272\,\text{m} - 800\,\text{N} \cdot 0{,}75\,\text{m} = 0 \;\Rightarrow\; F_A = 140{,}4\,\text{N}
+      \begin{aligned}
+      \sum M_B = 0: \quad F_A \cdot 4{,}272\,\text{m} - 800\,\text{N} \cdot 0{,}75\,\text{m} &= 0 && \mid + 600\,\text{Nm} \\
+      F_A \cdot 4{,}272\,\text{m} &= 600\,\text{Nm} && \mid : 4{,}272\,\text{m} \\
+      F_A &= 140{,}4\,\text{N}
+      \end{aligned}
+      $$
+
+      Zerlegen (die Kraft steht rechtwinklig zur Leiter):
+
+      $$
+      F_{Ax} = F_A \cdot \frac{4}{4{,}272} = 140{,}4\,\text{N} \cdot 0{,}936 = 131{,}5\,\text{N}
       $$
 
       $$
-      F_{Ax} = 140{,}4 \cdot \frac{4}{4{,}272} = 131{,}5\,\text{N}
-      \qquad
-      F_{Ay} = 140{,}4 \cdot \frac{1{,}5}{4{,}272} = 49{,}3\,\text{N}
+      F_{Ay} = F_A \cdot \frac{1{,}5}{4{,}272} = 140{,}4\,\text{N} \cdot 0{,}351 = 49{,}3\,\text{N}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      F_{Bx} = F_{Ax} = 131{,}5\,\text{N} \qquad F_{By} = F_G - F_{Ay} = 800 - 49{,}3 = 750{,}7\,\text{N}
       $$
 
       $$
-      F_{Bx} = 131{,}5\,\text{N} \qquad F_{By} = 800 - 49{,}3 = 750{,}7\,\text{N}
-      \qquad
       F_B = \sqrt{131{,}5^2 + 750{,}7^2}\,\text{N} = 762{,}1\,\text{N}
       $$
 
@@ -573,19 +729,31 @@ beispiele:
       Stablänge bis A: $\sqrt{3^2 + 1^2}\,\text{m} = 3{,}162\,\text{m}$; $F_A$ steht rechtwinklig auf dem Stab.
 
       $$
-      \sum M_B = 0: \quad F_A \cdot 3{,}162\,\text{m} - 100\,\text{N} \cdot 2\,\text{m} = 0 \;\Rightarrow\; F_A = 63{,}25\,\text{N}
+      \begin{aligned}
+      \sum M_B = 0: \quad F_A \cdot 3{,}162\,\text{m} - 100\,\text{N} \cdot 2\,\text{m} &= 0 && \mid + 200\,\text{Nm} \\
+      F_A \cdot 3{,}162\,\text{m} &= 200\,\text{Nm} && \mid : 3{,}162\,\text{m} \\
+      F_A &= 63{,}25\,\text{N}
+      \end{aligned}
+      $$
+
+      Zerlegen:
+
+      $$
+      F_{Ax} = F_A \cdot \frac{1}{3{,}162} = 63{,}25\,\text{N} \cdot 0{,}316 = 20\,\text{N}
       $$
 
       $$
-      F_{Ax} = 63{,}25 \cdot \frac{1}{3{,}162} = 20\,\text{N}
-      \qquad
-      F_{Ay} = 63{,}25 \cdot \frac{3}{3{,}162} = 60\,\text{N}
+      F_{Ay} = F_A \cdot \frac{3}{3{,}162} = 63{,}25\,\text{N} \cdot 0{,}949 = 60\,\text{N}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      F_{Bx} = F_{Ax} = 20\,\text{N} \qquad F_{By} = F_G - F_{Ay} = 100 - 60 = 40\,\text{N}
       $$
 
       $$
-      F_{Bx} = 20\,\text{N} \qquad F_{By} = 100 - 60 = 40\,\text{N}
-      \qquad
-      F_B = \sqrt{20^2 + 40^2}\,\text{N} = 44{,}72\,\text{N}
+      F_B = \sqrt{20^2 + 40^2}\,\text{N} = \sqrt{2000}\,\text{N} = 44{,}72\,\text{N}
       $$
 
   - id: aek-104
@@ -606,28 +774,55 @@ beispiele:
 
       b) $F_A = 2{,}5\,\text{kN}$ unter $0°$, $F_B = 3{,}536\,\text{kN}$ unter $45°$
     loesungsweg: |
-      Wirkabstand von $F_G$ zu A: $1\,\text{m} \cdot \cos 45° = 0{,}707\,\text{m}$ → $M = 1{,}768\,\text{kNm}$.
+      Wirkabstand von $F_G$ zu A: $1\,\text{m} \cdot \cos 45° = 0{,}707\,\text{m}$, also
+
+      $$
+      M_G = F_G \cdot 0{,}707\,\text{m} = 2{,}5\,\text{kN} \cdot 0{,}707\,\text{m} = 1{,}768\,\text{kNm}
+      $$
+
+      $F_B$ steht rechtwinklig auf der Platte, ihr Hebelarm um A ist der Abstand der Rolle von A.
 
       **a)** Rolle 1,5 m von A:
 
       $$
-      F_B = \frac{1{,}768}{1{,}5}\,\text{kN} = 1{,}179\,\text{kN}
-      \qquad
-      F_{Ax} = 1{,}179 \cos 45° = 0{,}834\,\text{kN}, \quad F_{Ay} = 2{,}5 - 0{,}834 = 1{,}667\,\text{kN}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot 1{,}5\,\text{m} - 1{,}768\,\text{kNm} &= 0 && \mid + 1{,}768\,\text{kNm} \\
+      F_B \cdot 1{,}5\,\text{m} &= 1{,}768\,\text{kNm} && \mid : 1{,}5\,\text{m} \\
+      F_B &= 1{,}179\,\text{kN}
+      \end{aligned}
+      $$
+
+      $F_B$ ist um $45°$ geneigt:
+
+      $$
+      F_{Ax} = F_B \cdot \cos 45° = 1{,}179 \cdot 0{,}707\,\text{kN} = 0{,}834\,\text{kN}
+      $$
+
+      $$
+      F_{Ay} = F_G - F_B \cdot \sin 45° = 2{,}5 - 0{,}834 = 1{,}667\,\text{kN}
       $$
 
       $$
       F_A = \sqrt{0{,}834^2 + 1{,}667^2}\,\text{kN} = 1{,}863\,\text{kN}
-      \qquad
-      \alpha_A = \arctan\frac{1{,}667}{0{,}834} = 63{,}43°
+      $$
+
+      $$
+      \alpha_A = \arctan\frac{1{,}667}{0{,}834} = \arctan 2 = 63{,}43°
       $$
 
       **b)** Rolle 0,5 m von A:
 
       $$
-      F_B = \frac{1{,}768}{0{,}5}\,\text{kN} = 3{,}536\,\text{kN}
+      \begin{aligned}
+      F_B \cdot 0{,}5\,\text{m} &= 1{,}768\,\text{kNm} && \mid : 0{,}5\,\text{m} \\
+      F_B &= 3{,}536\,\text{kN}
+      \end{aligned}
+      $$
+
+      $$
+      F_{Ax} = 3{,}536 \cdot \cos 45° = 2{,}5\,\text{kN}
       \qquad
-      F_{Ax} = 3{,}536 \cos 45° = 2{,}5\,\text{kN}, \quad F_{Ay} = 2{,}5 - 2{,}5 = 0
+      F_{Ay} = 2{,}5 - 3{,}536 \cdot \sin 45° = 2{,}5 - 2{,}5 = 0
       $$
 
       $F_A = 2{,}5\,\text{kN}$, waagrecht ($\alpha_A = 0°$).
@@ -647,14 +842,26 @@ beispiele:
     bild_pruefen: true
     ergebnis: 'a) $F_A = 40{,}33\,\text{kN}$, b) $F_B = 49{,}1\,\text{kN}$ ($40{,}33\,\text{kN}$; $28\,\text{kN}$), c) $34{,}77°$'
     loesungsweg: |
+      Momente um B (Kräfte in kN, Längen in m):
+
       $$
-      \sum M_B = 0: \quad F_A \cdot 1{,}2 - 20 \cdot 2{,}2 - 8 \cdot 0{,}55 = 0 \;\Rightarrow\; F_A = \frac{48{,}4}{1{,}2}\,\text{kN} = 40{,}33\,\text{kN}
+      \begin{aligned}
+      \sum M_B = 0: \quad F_A \cdot 1{,}2 - 20 \cdot 2{,}2 - 8 \cdot 0{,}55 &= 0 && \mid + 20 \cdot 2{,}2 + 8 \cdot 0{,}55 \\
+      F_A \cdot 1{,}2 &= 44 + 4{,}4 = 48{,}4 && \mid : 1{,}2 \\
+      F_A &= 40{,}33\,\text{kN}
+      \end{aligned}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      F_{Bx} = F_A = 40{,}33\,\text{kN} \qquad F_{By} = F + F_G = 20 + 8 = 28\,\text{kN}
       $$
 
       $$
-      F_{Bx} = 40{,}33\,\text{kN} \qquad F_{By} = 20 + 8 = 28\,\text{kN}
-      \qquad
       F_B = \sqrt{40{,}33^2 + 28^2}\,\text{kN} = 49{,}1\,\text{kN}
-      \qquad
-      \alpha_B = \arctan\frac{28}{40{,}33} = 34{,}77°
+      $$
+
+      $$
+      \alpha_B = \arctan\frac{28}{40{,}33} = \arctan 0{,}694 = 34{,}77°
       $$

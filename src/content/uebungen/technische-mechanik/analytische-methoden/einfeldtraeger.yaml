@@ -15,11 +15,21 @@ beispiele:
       Freimachen: Festlager A und Loslager B durch $F_A$ und $F_B$ (nach oben angenommen) ersetzen.
 
       $$
-      \sum M_A = 0: \quad F_B \cdot l - F \cdot a = 0 \;\Rightarrow\; F_B = \frac{8\,\text{kN} \cdot 2\,\text{m}}{5\,\text{m}} = 3{,}2\,\text{kN}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot l - F \cdot a &= 0 && \mid + F \cdot a \\
+      F_B \cdot l &= F \cdot a && \mid : l \\
+      F_B &= \frac{F \cdot a}{l} = \frac{8\,\text{kN} \cdot 2\,\text{m}}{5\,\text{m}} = \frac{16\,\text{kNm}}{5\,\text{m}} \\
+      &= 3{,}2\,\text{kN}
+      \end{aligned}
       $$
 
       $$
-      \sum M_B = 0: \quad -F_A \cdot l + F \cdot (l - a) = 0 \;\Rightarrow\; F_A = \frac{8\,\text{kN} \cdot 3\,\text{m}}{5\,\text{m}} = 4{,}8\,\text{kN}
+      \begin{aligned}
+      \sum M_B = 0: \quad -F_A \cdot l + F \cdot (l - a) &= 0 && \mid + F_A \cdot l \\
+      F \cdot (l - a) &= F_A \cdot l && \mid : l \\
+      F_A &= \frac{F \cdot (l - a)}{l} = \frac{8\,\text{kN} \cdot (5\,\text{m} - 2\,\text{m})}{5\,\text{m}} = \frac{24\,\text{kNm}}{5\,\text{m}} \\
+      &= 4{,}8\,\text{kN}
+      \end{aligned}
       $$
 
       Kontrolle: $\sum F_y = 4{,}8 + 3{,}2 - 8 = 0$ ✓
@@ -36,19 +46,33 @@ beispiele:
     ergebnis: '$F_A = 9{,}5\,\text{kN}$, $F_B = 6{,}5\,\text{kN}$'
     loesungsweg: |
       $$
-      \sum M_A = 0: \quad F_B \cdot l - F_1 \cdot a_1 - F_2 \cdot a_2 = 0
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot l - F_1 \cdot a_1 - F_2 \cdot a_2 &= 0 && \mid + F_1 \cdot a_1 + F_2 \cdot a_2 \\
+      F_B \cdot l &= F_1 \cdot a_1 + F_2 \cdot a_2 && \mid : l \\
+      F_B &= \frac{F_1 \cdot a_1 + F_2 \cdot a_2}{l}
+      \end{aligned}
       $$
 
       $$
-      F_B = \frac{10\,\text{kN} \cdot 1{,}5\,\text{m} + 6\,\text{kN} \cdot 4\,\text{m}}{6\,\text{m}} = \frac{39\,\text{kNm}}{6\,\text{m}} = 6{,}5\,\text{kN}
+      \begin{aligned}
+      F_B &= \frac{10\,\text{kN} \cdot 1{,}5\,\text{m} + 6\,\text{kN} \cdot 4\,\text{m}}{6\,\text{m}} = \frac{15\,\text{kNm} + 24\,\text{kNm}}{6\,\text{m}} = \frac{39\,\text{kNm}}{6\,\text{m}} \\
+      &= 6{,}5\,\text{kN}
+      \end{aligned}
       $$
 
       $$
-      \sum M_B = 0: \quad -F_A \cdot l + F_1 \cdot (l - a_1) + F_2 \cdot (l - a_2) = 0
+      \begin{aligned}
+      \sum M_B = 0: \quad -F_A \cdot l + F_1 \cdot (l - a_1) + F_2 \cdot (l - a_2) &= 0 && \mid + F_A \cdot l \\
+      F_1 \cdot (l - a_1) + F_2 \cdot (l - a_2) &= F_A \cdot l && \mid : l \\
+      F_A &= \frac{F_1 \cdot (l - a_1) + F_2 \cdot (l - a_2)}{l}
+      \end{aligned}
       $$
 
       $$
-      F_A = \frac{10\,\text{kN} \cdot 4{,}5\,\text{m} + 6\,\text{kN} \cdot 2\,\text{m}}{6\,\text{m}} = \frac{57\,\text{kNm}}{6\,\text{m}} = 9{,}5\,\text{kN}
+      \begin{aligned}
+      F_A &= \frac{10\,\text{kN} \cdot 4{,}5\,\text{m} + 6\,\text{kN} \cdot 2\,\text{m}}{6\,\text{m}} = \frac{45\,\text{kNm} + 12\,\text{kNm}}{6\,\text{m}} = \frac{57\,\text{kNm}}{6\,\text{m}} \\
+      &= 9{,}5\,\text{kN}
+      \end{aligned}
       $$
 
       Kontrolle: $\sum F_y = 9{,}5 + 6{,}5 - 10 - 6 = 0$ ✓
@@ -70,10 +94,19 @@ beispiele:
       $$
 
       $$
-      \sum M_A = 0: \quad F_B \cdot l - F_q \cdot \frac{l}{2} = 0 \;\Rightarrow\; F_B = \frac{20\,\text{kN} \cdot 2{,}5\,\text{m}}{5\,\text{m}} = 10\,\text{kN}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot l - F_q \cdot \frac{l}{2} &= 0 && \mid + F_q \cdot \frac{l}{2} \\
+      F_B \cdot l &= F_q \cdot \frac{l}{2} && \mid : l \\
+      F_B &= \frac{F_q}{2} = \frac{20\,\text{kN}}{2} = 10\,\text{kN}
+      \end{aligned}
       $$
 
-      Aus $\sum F_y = 0$: $F_A = F_q - F_B = 20\,\text{kN} - 10\,\text{kN} = 10\,\text{kN}$
+      $$
+      \begin{aligned}
+      \sum F_y = 0: \quad F_A + F_B - F_q &= 0 && \mid - F_B + F_q \\
+      F_A &= F_q - F_B = 20\,\text{kN} - 10\,\text{kN} = 10\,\text{kN}
+      \end{aligned}
+      $$
 
       Die Belastung ist symmetrisch, daher tragen beide Lager gleich viel.
 
@@ -92,25 +125,45 @@ beispiele:
       Kraft in Komponenten zerlegen:
 
       $$
-      F_x = F \cdot \cos\alpha = 12\,\text{kN} \cdot 0{,}5 = 6\,\text{kN}, \qquad F_y = F \cdot \sin\alpha = 12\,\text{kN} \cdot 0{,}866 = 10{,}39\,\text{kN}
-      $$
-
-      Die waagrechte Komponente kann nur das Festlager aufnehmen:
-
-      $$
-      \sum F_x = 0: \quad F_{Ax} = F_x = 6\,\text{kN} \text{ (entgegen } F_x\text{, also nach links)}
+      F_x = F \cdot \cos\alpha = 12\,\text{kN} \cdot \cos 60° = 12\,\text{kN} \cdot 0{,}5 = 6\,\text{kN}
       $$
 
       $$
-      \sum M_A = 0: \quad F_B \cdot l - F_y \cdot a = 0 \;\Rightarrow\; F_B = \frac{10{,}39\,\text{kN} \cdot 1\,\text{m}}{4\,\text{m}} = 2{,}60\,\text{kN}
+      F_y = F \cdot \sin\alpha = 12\,\text{kN} \cdot \sin 60° = 12\,\text{kN} \cdot 0{,}866 = 10{,}39\,\text{kN}
+      $$
+
+      Die waagrechte Komponente kann nur das Festlager aufnehmen ($F_{Ax}$ nach links angenommen):
+
+      $$
+      \begin{aligned}
+      \sum F_x = 0: \quad F_x - F_{Ax} &= 0 && \mid + F_{Ax} \\
+      F_{Ax} &= F_x = 6\,\text{kN}
+      \end{aligned}
       $$
 
       $$
-      \sum F_y = 0: \quad F_{Ay} = F_y - F_B = 10{,}39\,\text{kN} - 2{,}60\,\text{kN} = 7{,}79\,\text{kN}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot l - F_y \cdot a &= 0 && \mid + F_y \cdot a \\
+      F_B \cdot l &= F_y \cdot a && \mid : l \\
+      F_B &= \frac{F_y \cdot a}{l} = \frac{10{,}39\,\text{kN} \cdot 1\,\text{m}}{4\,\text{m}} = 2{,}60\,\text{kN}
+      \end{aligned}
+      $$
+
+      $$
+      \begin{aligned}
+      \sum F_y = 0: \quad F_{Ay} + F_B - F_y &= 0 && \mid - F_B + F_y \\
+      F_{Ay} &= F_y - F_B = 10{,}39\,\text{kN} - 2{,}60\,\text{kN} = 7{,}79\,\text{kN}
+      \end{aligned}
       $$
 
       Resultierende Lagerkraft in A:
 
       $$
-      F_A = \sqrt{F_{Ax}^2 + F_{Ay}^2} = \sqrt{6^2 + 7{,}79^2}\,\text{kN} = 9{,}84\,\text{kN}, \qquad \tan\varphi_A = \frac{F_{Ay}}{F_{Ax}} \Rightarrow \varphi_A = 52{,}4^\circ
+      F_A = \sqrt{F_{Ax}^2 + F_{Ay}^2} = \sqrt{6^2 + 7{,}79^2}\,\text{kN} = \sqrt{36 + 60{,}68}\,\text{kN} = 9{,}84\,\text{kN}
+      $$
+
+      $$
+      \tan\varphi_A = \frac{F_{Ay}}{F_{Ax}} = \frac{7{,}79}{6} = 1{,}298
+      \quad\rightarrow\quad
+      \varphi_A = \arctan 1{,}298 = 52{,}4°
       $$

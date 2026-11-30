@@ -16,13 +16,19 @@ beispiele:
       Bezugsachse: Oberkante; $x_0 = 0$ (Symmetrie).
 
       $$
-      A_1 = 50 \cdot 18 = 900\,\text{mm}^2,\; y_1 = 9\,\text{mm}
-      \qquad
-      A_2 = 15 \cdot 47 = 705\,\text{mm}^2,\; y_2 = 18 + 23{,}5 = 41{,}5\,\text{mm}
+      A_1 = 50 \cdot 18 = 900\,\text{mm}^2, \qquad y_1 = 9\,\text{mm}
       $$
 
       $$
-      y_0 = \frac{A_1 y_1 + A_2 y_2}{A_1 + A_2} = \frac{900 \cdot 9 + 705 \cdot 41{,}5}{1605}\,\text{mm} = 23{,}3\,\text{mm}
+      A_2 = 15 \cdot 47 = 705\,\text{mm}^2, \qquad y_2 = 18 + 23{,}5 = 41{,}5\,\text{mm}
+      $$
+
+      $$
+      \begin{aligned}
+      y_0 &= \frac{A_1 y_1 + A_2 y_2}{A_1 + A_2} = \frac{900 \cdot 9 + 705 \cdot 41{,}5}{900 + 705}\,\text{mm} \\
+      &= \frac{8100 + 29\,257{,}5}{1605}\,\text{mm} = \frac{37\,357{,}5}{1605}\,\text{mm} \\
+      &= 23{,}3\,\text{mm}
+      \end{aligned}
       $$
 
   - id: fl-02
@@ -78,7 +84,9 @@ beispiele:
 
       $$
       x_0 = \frac{\sum A_i x_i}{A} = \frac{1083{,}6}{125{,}25}\,\text{mm} = 8{,}65\,\text{mm}
-      \qquad
+      $$
+
+      $$
       y_0 = \frac{\sum A_i y_i}{A} = \frac{1905{,}9}{125{,}25}\,\text{mm} = 15{,}22\,\text{mm}
       $$
 
@@ -100,13 +108,19 @@ beispiele:
       Ausgesparte Flächen werden **abgezogen** (negative Fläche).
 
       $$
-      A_1 = 200 \cdot 360 = 72\,000\,\text{mm}^2,\; y_1 = 180\,\text{mm}
-      \qquad
-      A_2 = -140 \cdot 240 = -33\,600\,\text{mm}^2,\; y_2 = 30 + 120 = 150\,\text{mm}
+      A_1 = 200 \cdot 360 = 72\,000\,\text{mm}^2, \qquad y_1 = 180\,\text{mm}
       $$
 
       $$
-      y_0 = \frac{72\,000 \cdot 180 - 33\,600 \cdot 150}{72\,000 - 33\,600}\,\text{mm} = \frac{7\,920\,000}{38\,400}\,\text{mm} = 206{,}3\,\text{mm}
+      A_2 = -140 \cdot 240 = -33\,600\,\text{mm}^2, \qquad y_2 = 30 + 120 = 150\,\text{mm}
+      $$
+
+      $$
+      \begin{aligned}
+      y_0 &= \frac{A_1 y_1 + A_2 y_2}{A_1 + A_2} = \frac{72\,000 \cdot 180 - 33\,600 \cdot 150}{72\,000 - 33\,600}\,\text{mm} \\
+      &= \frac{12\,960\,000 - 5\,040\,000}{38\,400}\,\text{mm} = \frac{7\,920\,000}{38\,400}\,\text{mm} \\
+      &= 206{,}3\,\text{mm}
+      \end{aligned}
       $$
 
   - id: fl-05
@@ -126,13 +140,18 @@ beispiele:
       Bezugspunkt: Stangenmittelpunkt. Der Bohrungsmittelpunkt liegt $d/2 = 11\,\text{mm}$ daneben.
 
       $$
-      A_1 = \frac{\pi}{4} \cdot 55^2 = 2375{,}8\,\text{mm}^2,\; x_1 = 0
-      \qquad
-      A_2 = -\frac{\pi}{4} \cdot 22^2 = -380{,}1\,\text{mm}^2,\; x_2 = 11\,\text{mm}
+      A_1 = \frac{\pi}{4} \cdot 55^2 = 2375{,}8\,\text{mm}^2, \qquad x_1 = 0
       $$
 
       $$
-      x_0 = \frac{0 - 380{,}1 \cdot 11}{2375{,}8 - 380{,}1}\,\text{mm} = -2{,}1\,\text{mm}
+      A_2 = -\frac{\pi}{4} \cdot 22^2 = -380{,}1\,\text{mm}^2, \qquad x_2 = 11\,\text{mm}
+      $$
+
+      $$
+      \begin{aligned}
+      x_0 &= \frac{A_1 x_1 + A_2 x_2}{A_1 + A_2} = \frac{2375{,}8 \cdot 0 - 380{,}1 \cdot 11}{2375{,}8 - 380{,}1}\,\text{mm} \\
+      &= \frac{-4181{,}1}{1995{,}7}\,\text{mm} = -2{,}1\,\text{mm}
+      \end{aligned}
       $$
 
       Das Minus bedeutet: Der Schwerpunkt liegt auf der Seite gegenüber der Bohrung.
@@ -152,13 +171,18 @@ beispiele:
     ergebnis: '$y_0 = 13{,}6\,\text{mm}$'
     loesungsweg: |
       $$
-      A_1 = 40 \cdot 10 = 400\,\text{mm}^2,\; y_1 = 5\,\text{mm}
-      \qquad
-      A_2 = 10 \cdot 30 = 300\,\text{mm}^2,\; y_2 = 25\,\text{mm}
+      A_1 = 40 \cdot 10 = 400\,\text{mm}^2, \qquad y_1 = 5\,\text{mm}
       $$
 
       $$
-      y_0 = \frac{400 \cdot 5 + 300 \cdot 25}{700}\,\text{mm} = 13{,}6\,\text{mm}
+      A_2 = 10 \cdot 30 = 300\,\text{mm}^2, \qquad y_2 = 10 + 15 = 25\,\text{mm}
+      $$
+
+      $$
+      \begin{aligned}
+      y_0 &= \frac{A_1 y_1 + A_2 y_2}{A_1 + A_2} = \frac{400 \cdot 5 + 300 \cdot 25}{400 + 300}\,\text{mm} \\
+      &= \frac{2000 + 7500}{700}\,\text{mm} = \frac{9500}{700}\,\text{mm} = 13{,}6\,\text{mm}
+      \end{aligned}
       $$
 
   - id: fl-07
@@ -185,9 +209,17 @@ beispiele:
       | $\Sigma$ | | 4300 | | |
 
       $$
-      x_0 = \frac{2000 \cdot 10 + 1800 \cdot 50 + 500 \cdot 45}{4300}\,\text{mm} = 30{,}8\,\text{mm}
-      \qquad
-      y_0 = \frac{2000 \cdot 50 + 1800 \cdot 85 + 500 \cdot 5}{4300}\,\text{mm} = 59{,}4\,\text{mm}
+      \begin{aligned}
+      x_0 &= \frac{\sum A_i x_i}{A} = \frac{2000 \cdot 10 + 1800 \cdot 50 + 500 \cdot 45}{4300}\,\text{mm} \\
+      &= \frac{20\,000 + 90\,000 + 22\,500}{4300}\,\text{mm} = \frac{132\,500}{4300}\,\text{mm} = 30{,}8\,\text{mm}
+      \end{aligned}
+      $$
+
+      $$
+      \begin{aligned}
+      y_0 &= \frac{\sum A_i y_i}{A} = \frac{2000 \cdot 50 + 1800 \cdot 85 + 500 \cdot 5}{4300}\,\text{mm} \\
+      &= \frac{100\,000 + 153\,000 + 2500}{4300}\,\text{mm} = \frac{255\,500}{4300}\,\text{mm} = 59{,}4\,\text{mm}
+      \end{aligned}
       $$
 
   - id: fl-08
@@ -206,13 +238,18 @@ beispiele:
       Schenkel: je $(80 - 50)/2 = 15\,\text{mm}$ breit und $56 - 22 = 34\,\text{mm}$ hoch.
 
       $$
-      A_1 = 80 \cdot 22 = 1760\,\text{mm}^2,\; y_1 = 11\,\text{mm}
-      \qquad
-      A_2 = 2 \cdot 15 \cdot 34 = 1020\,\text{mm}^2,\; y_2 = 22 + 17 = 39\,\text{mm}
+      A_1 = 80 \cdot 22 = 1760\,\text{mm}^2, \qquad y_1 = 11\,\text{mm}
       $$
 
       $$
-      y_0 = \frac{1760 \cdot 11 + 1020 \cdot 39}{2780}\,\text{mm} = 21{,}3\,\text{mm}
+      A_2 = 2 \cdot 15 \cdot 34 = 1020\,\text{mm}^2, \qquad y_2 = 22 + 17 = 39\,\text{mm}
+      $$
+
+      $$
+      \begin{aligned}
+      y_0 &= \frac{A_1 y_1 + A_2 y_2}{A_1 + A_2} = \frac{1760 \cdot 11 + 1020 \cdot 39}{1760 + 1020}\,\text{mm} \\
+      &= \frac{19\,360 + 39\,780}{2780}\,\text{mm} = \frac{59\,140}{2780}\,\text{mm} = 21{,}3\,\text{mm}
+      \end{aligned}
       $$
 
   - id: fl-09
@@ -243,5 +280,9 @@ beispiele:
       | $\Sigma$ | 56 549 | |
 
       $$
-      y_0 = \frac{16\,755 \cdot 12{,}5 + 25\,133 \cdot 30 + 14\,661 \cdot 47{,}86}{56\,549}\,\text{mm} = 29{,}4\,\text{mm}
+      \begin{aligned}
+      y_0 &= \frac{\sum V_i y_i}{V} = \frac{16\,755 \cdot 12{,}5 + 25\,133 \cdot 30 + 14\,661 \cdot 47{,}86}{56\,549}\,\text{mm} \\
+      &= \frac{209\,438 + 753\,990 + 701\,675}{56\,549}\,\text{mm} = \frac{1\,665\,103}{56\,549}\,\text{mm} \\
+      &= 29{,}4\,\text{mm}
+      \end{aligned}
       $$

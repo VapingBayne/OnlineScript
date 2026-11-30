@@ -22,9 +22,11 @@ beispiele:
       Führungen verteilt, spielt keine Rolle:
 
       $$
-      F_N = F_{G1} + F_v = 15 + 22 = 37\,\text{kN}
-      \qquad
-      F_R = \mu F_N = 0{,}1 \cdot 37\,\text{kN} = 3{,}7\,\text{kN}
+      F_N = F_{G1} + F_v = 15\,\text{kN} + 22\,\text{kN} = 37\,\text{kN}
+      $$
+
+      $$
+      F_R = \mu \cdot F_N = 0{,}1 \cdot 37\,\text{kN} = 3{,}7\,\text{kN}
       $$
 
       **2.**
@@ -42,18 +44,27 @@ beispiele:
       **4.** Mit $v = 50\,\text{m/min} = 0{,}833\,\text{m/s}$:
 
       $$
-      P_{Tisch} = F_{ges} \cdot v = 21\,700 \cdot 0{,}833\,\text{W} = 18{,}08\,\text{kW}
-      \qquad
-      P_{Motor} = \frac{18{,}08}{0{,}8}\,\text{kW} = 22{,}6\,\text{kW}
+      P_{Tisch} = F_{ges} \cdot v = 21\,700\,\text{N} \cdot 0{,}833\,\tfrac{\text{m}}{\text{s}} = 18\,080\,\text{W} = 18{,}08\,\text{kW}
+      $$
+
+      Der Motor muss wegen der Getriebeverluste mehr leisten:
+
+      $$
+      \begin{aligned}
+      \eta &= \frac{P_{Tisch}}{P_{Motor}} && \mid \cdot P_{Motor} \;\mid : \eta \\
+      P_{Motor} &= \frac{P_{Tisch}}{\eta} = \frac{18{,}08\,\text{kW}}{0{,}8} = 22{,}6\,\text{kW}
+      \end{aligned}
       $$
 
       **5.** Beim Rückhub entfallen Schnitt- und Passivkraft, es wirken nur die Gewichtskräfte von Tisch und
       Werkstück. Mit $v_r = 61\,\text{m/min} = 1{,}017\,\text{m/s}$:
 
       $$
-      F_{R,r} = 0{,}1 \cdot (15 + 16)\,\text{kN} = 3{,}1\,\text{kN}
-      \qquad
-      P_{Motor,r} = \frac{3100 \cdot 1{,}017}{0{,}8}\,\text{W} = 3{,}94\,\text{kW}
+      F_{R,r} = \mu \cdot (F_{G1} + F_{G2}) = 0{,}1 \cdot (15 + 16)\,\text{kN} = 3{,}1\,\text{kN}
+      $$
+
+      $$
+      P_{Motor,r} = \frac{F_{R,r} \cdot v_r}{\eta} = \frac{3100\,\text{N} \cdot 1{,}017\,\tfrac{\text{m}}{\text{s}}}{0{,}8} = \frac{3153\,\text{W}}{0{,}8} = 3{,}94\,\text{kW}
       $$
 
   - id: fu-02
@@ -88,8 +99,16 @@ beispiele:
       $$
 
       $$
-      \sum F_y = 0: \quad F_{R0A} + F_{R0B} = F + F_G \quad\text{mit}\quad F_{R0} = \mu_0 F_N
-      \;\Rightarrow\; 2\mu_0 F_N = F + F_G
+      \sum F_y = 0: \quad F_{R0A} + F_{R0B} - F - F_G = 0
+      $$
+
+      Mit $F_{R0A} = F_{R0B} = \mu_0 \cdot F_N$:
+
+      $$
+      \begin{aligned}
+      \mu_0 F_N + \mu_0 F_N - F - F_G &= 0 && \mid + F + F_G \\
+      2\mu_0 \cdot F_N &= F + F_G
+      \end{aligned}
       $$
 
       Momente um die Buchsenmitte auf der Säulenachse: Die beiden Normalkräfte bilden ein Kräftepaar mit dem
@@ -101,12 +120,23 @@ beispiele:
 
       **Maximale Buchsenlänge:**
 
-      $$
-      F_N = \frac{F + F_G}{2\mu_0} = \frac{350 + 400}{2 \cdot 0{,}15}\,\text{N} = 2500\,\text{N}
-      $$
+      Kräftegleichung nach $F_N$ umformen:
 
       $$
-      l_3 = \frac{F \, l_2 + F_G \, l_1}{F_N} = \frac{350 \cdot 400 + 400 \cdot 250}{2500}\,\text{mm} = 96\,\text{mm}
+      \begin{aligned}
+      2\mu_0 \cdot F_N &= F + F_G && \mid : 2\mu_0 \\
+      F_N &= \frac{F + F_G}{2\mu_0} = \frac{350\,\text{N} + 400\,\text{N}}{2 \cdot 0{,}15} = \frac{750\,\text{N}}{0{,}3} = 2500\,\text{N}
+      \end{aligned}
+      $$
+
+      Momentengleichung nach $l_3$ umformen:
+
+      $$
+      \begin{aligned}
+      F_N \cdot l_3 &= F \cdot l_2 + F_G \cdot l_1 && \mid : F_N \\
+      l_3 &= \frac{F \cdot l_2 + F_G \cdot l_1}{F_N} = \frac{350\,\text{N} \cdot 400\,\text{mm} + 400\,\text{N} \cdot 250\,\text{mm}}{2500\,\text{N}} \\
+      &= \frac{140\,000 + 100\,000}{2500}\,\text{mm} = \frac{240\,000}{2500}\,\text{mm} = 96\,\text{mm}
+      \end{aligned}
       $$
 
       Je kürzer die Buchse, desto größer werden die Kantenkräfte und damit die Reibung. Bis

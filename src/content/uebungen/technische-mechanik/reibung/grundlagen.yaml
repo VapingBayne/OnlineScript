@@ -21,15 +21,29 @@ beispiele:
       Beim Losreißen ist die Zugkraft gleich der größten Haftreibungskraft, beim gleichförmigen Gleiten gleich
       der Gleitreibungskraft:
 
+      Reibungsgesetz nach der Reibungszahl umformen:
+
       $$
-      \mu_0 = \frac{F_{R0}}{F_N} = \frac{26}{196{,}2} = 0{,}133
-      \qquad
-      \mu = \frac{F_R}{F_N} = \frac{21}{196{,}2} = 0{,}107
+      \begin{aligned}
+      F_{R0} &= \mu_0 \cdot F_N && \mid : F_N \\
+      \mu_0 &= \frac{F_{R0}}{F_N} = \frac{26\,\text{N}}{196{,}2\,\text{N}} = 0{,}133
+      \end{aligned}
       $$
 
       $$
-      \rho_0 = \arctan \mu_0 = \arctan 0{,}133 = 7{,}55°
-      \qquad
+      \mu = \frac{F_R}{F_N} = \frac{21\,\text{N}}{196{,}2\,\text{N}} = 0{,}107
+      $$
+
+      Reibungswinkel aus $\tan\rho_0 = \mu_0$:
+
+      $$
+      \begin{aligned}
+      \tan\rho_0 &= \mu_0 = 0{,}133 && \mid \arctan \\
+      \rho_0 &= \arctan 0{,}133 = 7{,}55°
+      \end{aligned}
+      $$
+
+      $$
       \rho = \arctan \mu = \arctan 0{,}107 = 6{,}11°
       $$
 
@@ -56,7 +70,10 @@ beispiele:
       $$
 
       $$
-      \mu_0 = \frac{F_{R0}}{F_N} = \frac{36}{294{,}3} = 0{,}122 \approx 0{,}12
+      \begin{aligned}
+      F_{R0} &= \mu_0 \cdot F_N && \mid : F_N \\
+      \mu_0 &= \frac{F_{R0}}{F_N} = \frac{36\,\text{N}}{294{,}3\,\text{N}} = 0{,}122 \approx 0{,}12
+      \end{aligned}
       $$
 
       Beim gleichförmigen Gleiten herrscht Gleichgewicht, die Zugkraft ist gleich der Gleitreibungskraft:
@@ -88,11 +105,15 @@ beispiele:
       Bei gleichförmiger Bewegung ist die Zugkraft gleich der Gleitreibungskraft, also $\mu = F / F_N$:
 
       $$
-      \mu_1 = \frac{9{,}85}{98{,}1} = 0{,}100
-      \qquad
-      \mu_2 = \frac{11{,}2}{98{,}1} = 0{,}114
-      \qquad
-      \mu_3 = \frac{15{,}7}{98{,}1} = 0{,}160
+      \mu_1 = \frac{9{,}85\,\text{N}}{98{,}1\,\text{N}} = 0{,}100
+      $$
+
+      $$
+      \mu_2 = \frac{11{,}2\,\text{N}}{98{,}1\,\text{N}} = 0{,}114
+      $$
+
+      $$
+      \mu_3 = \frac{15{,}7\,\text{N}}{98{,}1\,\text{N}} = 0{,}160
       $$
 
   - id: rg-04
@@ -113,7 +134,9 @@ beispiele:
 
       $$
       \mu_0 = \frac{F_{R0}}{F_N} = \frac{34}{180} = 0{,}189
-      \qquad
+      $$
+
+      $$
       \mu = \frac{F_R}{F_N} = \frac{32}{180} = 0{,}178
       $$
 
@@ -131,7 +154,9 @@ beispiele:
     loesungsweg: |
       $$
       \mu_0 = \frac{F_{R0}}{F_N} = \frac{250}{500} = 0{,}5
-      \qquad
+      $$
+
+      $$
       \mu = \frac{F_R}{F_N} = \frac{150}{500} = 0{,}3
       $$
 
@@ -155,43 +180,67 @@ beispiele:
       Abstand $x_1$ von B. Im Grenzfall rutscht die Leiter an beiden Stellen gleichzeitig:
       $F_{RB} = \mu F_{NB}$, $F_{RW} = \mu F_{NW}$.
 
-      $$
-      \sum F_x = 0: \quad F_{RB} - F_{NW} = 0 \;\Rightarrow\; F_{NW} = \mu \, F_{NB}
-      $$
+      **$\sum F_x = 0$:**
 
       $$
-      \sum F_y = 0: \quad F_{NB} + \mu F_{NW} - F_G = 0 \;\Rightarrow\; F_{NB}\,(1 + \mu^2) = F_G
-      \;\Rightarrow\; F_{NW} = \frac{\mu}{1 + \mu^2}\,F_G
+      \begin{aligned}
+      F_{RB} - F_{NW} &= 0 && \mid + F_{NW} \\
+      F_{NW} &= F_{RB} = \mu \cdot F_{NB}
+      \end{aligned}
       $$
 
-      Momente um B (mit $x_A = L \cos\alpha$, $y_A = L \sin\alpha$):
+      **$\sum F_y = 0$:** Mit $F_{RW} = \mu \cdot F_{NW} = \mu \cdot \mu \cdot F_{NB} = \mu^2 \cdot F_{NB}$:
 
       $$
-      \sum M_B = 0: \quad F_G \, x_1 - F_{RW}\, L\cos\alpha - F_{NW}\, L \sin\alpha = 0
+      \begin{aligned}
+      F_{NB} + F_{RW} - F_G &= 0 && \mid F_{RW} = \mu^2 F_{NB} \text{ einsetzen} \\
+      F_{NB} + \mu^2 \cdot F_{NB} - F_G &= 0 && \mid + F_G \\
+      F_{NB} \cdot (1 + \mu^2) &= F_G && \mid : (1 + \mu^2) \\
+      F_{NB} &= \frac{F_G}{1 + \mu^2}
+      \end{aligned}
       $$
 
+      Damit ist $F_{NW} = \mu \cdot F_{NB} = \dfrac{\mu}{1 + \mu^2} \cdot F_G$.
+
+      **$\sum M_B = 0$** (Kopfpunkt A: $x_A = L \cos\alpha$, $y_A = L \sin\alpha$):
+
       $$
-      F_G \, x_1 = F_{NW}\, L\,(\sin\alpha + \mu \cos\alpha)
-      \;\Rightarrow\;
-      x_1 = \frac{\mu}{1 + \mu^2}\, L\,(\sin\alpha + \mu\cos\alpha)
+      \begin{aligned}
+      F_G \cdot x_1 - F_{RW} \cdot L\cos\alpha - F_{NW} \cdot L \sin\alpha &= 0 && \mid + F_{RW} \cdot L\cos\alpha + F_{NW} \cdot L \sin\alpha \\
+      F_G \cdot x_1 &= \mu F_{NW} \cdot L\cos\alpha + F_{NW} \cdot L \sin\alpha && \mid F_{NW} \cdot L \text{ herausheben} \\
+      F_G \cdot x_1 &= F_{NW} \cdot L \cdot (\sin\alpha + \mu \cos\alpha) && \mid F_{NW} \text{ einsetzen} \\
+      F_G \cdot x_1 &= \frac{\mu}{1 + \mu^2} \cdot F_G \cdot L \cdot (\sin\alpha + \mu \cos\alpha) && \mid : F_G \\
+      x_1 &= \frac{\mu}{1 + \mu^2} \cdot L \cdot (\sin\alpha + \mu\cos\alpha)
+      \end{aligned}
       $$
 
-      Die Gewichtskraft kürzt sich heraus, $h_{max} = x_1 \tan\alpha$.
+      Die Gewichtskraft kürzt sich heraus. Die Höhe folgt aus $\tan\alpha = h_{max} / x_1$, also
+      $h_{max} = x_1 \cdot \tan\alpha$. Vorfaktor: $\dfrac{\mu}{1 + \mu^2} \cdot L = \dfrac{0{,}25}{1{,}0625} \cdot 3\,\text{m} = 0{,}706\,\text{m}$.
 
       **$\alpha_1 = 60°$:**
 
       $$
-      x_1 = \frac{0{,}25}{1{,}0625} \cdot 3 \cdot (0{,}866 + 0{,}25 \cdot 0{,}5)\,\text{m} = 0{,}70\,\text{m}
-      \qquad
-      h_{max} = 0{,}70 \cdot \tan 60°\,\text{m} = 1{,}21\,\text{m}
+      \begin{aligned}
+      x_1 &= 0{,}706\,\text{m} \cdot (\sin 60° + 0{,}25 \cdot \cos 60°) = 0{,}706\,\text{m} \cdot (0{,}866 + 0{,}125) \\
+      &= 0{,}706\,\text{m} \cdot 0{,}991 = 0{,}70\,\text{m}
+      \end{aligned}
+      $$
+
+      $$
+      h_{max} = x_1 \cdot \tan 60° = 0{,}70\,\text{m} \cdot 1{,}732 = 1{,}21\,\text{m}
       $$
 
       **$\alpha_2 = 75°$:**
 
       $$
-      x_1 = \frac{0{,}25}{1{,}0625} \cdot 3 \cdot (0{,}966 + 0{,}25 \cdot 0{,}259)\,\text{m} = 0{,}73\,\text{m}
-      \qquad
-      h_{max} = 0{,}73 \cdot \tan 75°\,\text{m} = 2{,}72\,\text{m}
+      \begin{aligned}
+      x_1 &= 0{,}706\,\text{m} \cdot (\sin 75° + 0{,}25 \cdot \cos 75°) = 0{,}706\,\text{m} \cdot (0{,}966 + 0{,}065) \\
+      &= 0{,}706\,\text{m} \cdot 1{,}031 = 0{,}73\,\text{m}
+      \end{aligned}
+      $$
+
+      $$
+      h_{max} = x_1 \cdot \tan 75° = 0{,}73\,\text{m} \cdot 3{,}732 = 2{,}72\,\text{m}
       $$
 
       Je steiler die Leiter steht, desto höher kann man gefahrlos steigen.
@@ -241,22 +290,41 @@ beispiele:
       **Schieben (von oben):** Der senkrechte Anteil drückt den Körper zusätzlich auf die Ebene.
 
       $$
-      \sum F_y = 0: \quad F_N = F_G + F\sin\alpha
-      \qquad
-      \sum F_x = 0: \quad F\cos\alpha = \mu_0\,(F_G + F\sin\alpha)
+      \begin{aligned}
+      \sum F_y = 0: \quad F_N - F_G - F\sin\alpha &= 0 && \mid + F_G + F\sin\alpha \\
+      F_N &= F_G + F\sin\alpha
+      \end{aligned}
+      $$
+
+      $\sum F_x = 0$ mit $F_{R0} = \mu_0 \cdot F_N$, nach $F$ umformen:
+
+      $$
+      \begin{aligned}
+      F\cos\alpha - \mu_0 \cdot (F_G + F\sin\alpha) &= 0 && \mid \text{Klammer auflösen} \\
+      F\cos\alpha - \mu_0 F_G - \mu_0 F\sin\alpha &= 0 && \mid + \mu_0 F_G \\
+      F\cos\alpha - \mu_0 F\sin\alpha &= \mu_0 F_G && \mid F \text{ herausheben} \\
+      F \cdot (\cos\alpha - \mu_0\sin\alpha) &= \mu_0 F_G && \mid : (\cos\alpha - \mu_0\sin\alpha) \\
+      F &= \frac{\mu_0 F_G}{\cos\alpha - \mu_0\sin\alpha}
+      \end{aligned}
       $$
 
       $$
-      F = \frac{\mu_0 F_G}{\cos\alpha - \mu_0\sin\alpha} = \frac{0{,}35 \cdot 80}{0{,}866 - 0{,}175}\,\text{N}
-      = \frac{28}{0{,}691}\,\text{N} \approx 40{,}5\,\text{N}
+      \begin{aligned}
+      F &= \frac{0{,}35 \cdot 80\,\text{N}}{\cos 30° - 0{,}35 \cdot \sin 30°} = \frac{28\,\text{N}}{0{,}866 - 0{,}175} \\
+      &= \frac{28\,\text{N}}{0{,}691} \approx 40{,}5\,\text{N}
+      \end{aligned}
       $$
 
-      **Ziehen (nach oben):** Der senkrechte Anteil entlastet den Körper.
+      **Ziehen (nach oben):** Der senkrechte Anteil entlastet den Körper, $F_N = F_G - F\sin\alpha$.
+      Gleicher Rechenweg, nur mit umgekehrtem Vorzeichen:
 
       $$
-      F_N = F_G - F\sin\alpha
-      \;\Rightarrow\;
-      F = \frac{\mu_0 F_G}{\cos\alpha + \mu_0\sin\alpha} = \frac{28}{0{,}866 + 0{,}175}\,\text{N} \approx 26{,}9\,\text{N}
+      \begin{aligned}
+      F\cos\alpha - \mu_0 \cdot (F_G - F\sin\alpha) &= 0 && \mid \text{Klammer auflösen} \\
+      F\cos\alpha - \mu_0 F_G + \mu_0 F\sin\alpha &= 0 && \mid + \mu_0 F_G \\
+      F \cdot (\cos\alpha + \mu_0\sin\alpha) &= \mu_0 F_G && \mid : (\cos\alpha + \mu_0\sin\alpha) \\
+      F &= \frac{\mu_0 F_G}{\cos\alpha + \mu_0\sin\alpha} = \frac{28\,\text{N}}{0{,}866 + 0{,}175} = \frac{28\,\text{N}}{1{,}041} \approx 26{,}9\,\text{N}
+      \end{aligned}
       $$
 
       Ziehen braucht rund ein Drittel weniger Kraft als Schieben.
@@ -284,30 +352,38 @@ beispiele:
       Grenzfall des Kippens greift $F_N$ genau in A an.
 
       $$
-      \sum F_y = 0: \quad F_N = F_G = 1000\,\text{N}
-      \qquad
-      \sum F_x = 0: \quad F = F_R
+      \sum F_y = 0: \quad F_N - F_G = 0 \quad\rightarrow\quad F_N = F_G = 1000\,\text{N}
       $$
 
       $$
-      F_{an} = \mu_0 F_N = 0{,}3 \cdot 1000\,\text{N} = 300\,\text{N}
-      \qquad
-      F_{weiter} = \mu F_N = 0{,}26 \cdot 1000\,\text{N} = 260\,\text{N}
+      \sum F_x = 0: \quad F_R - F = 0 \quad\rightarrow\quad F = F_R
+      $$
+
+      $$
+      F_{an} = \mu_0 \cdot F_N = 0{,}3 \cdot 1000\,\text{N} = 300\,\text{N}
+      $$
+
+      $$
+      F_{weiter} = \mu \cdot F_N = 0{,}26 \cdot 1000\,\text{N} = 260\,\text{N}
       $$
 
       **Kippen um A:** $F_N$ und $F_R$ greifen in A an und haben kein Moment. Kippmoment von $F$ und Standmoment
       von $F_G$ halten sich gerade das Gleichgewicht:
 
       $$
-      \sum M_A = 0: \quad F \cdot h_{max} = F_G \cdot \frac{a}{2}
-      \;\Rightarrow\;
-      h_{max} = \frac{F_G \, a}{2F}
+      \begin{aligned}
+      \sum M_A = 0: \quad F_G \cdot \frac{a}{2} - F \cdot h_{max} &= 0 && \mid + F \cdot h_{max} \\
+      F \cdot h_{max} &= F_G \cdot \frac{a}{2} && \mid : F \\
+      h_{max} &= \frac{F_G \cdot a}{2 \cdot F}
+      \end{aligned}
       $$
 
       $$
-      h_{max,an} = \frac{1000 \cdot 1}{2 \cdot 300}\,\text{m} = 1{,}67\,\text{m}
-      \qquad
-      h_{max,weiter} = \frac{1000 \cdot 1}{2 \cdot 260}\,\text{m} = 1{,}92\,\text{m}
+      h_{max,an} = \frac{1000\,\text{N} \cdot 1\,\text{m}}{2 \cdot 300\,\text{N}} = \frac{1000}{600}\,\text{m} = 1{,}67\,\text{m}
+      $$
+
+      $$
+      h_{max,weiter} = \frac{1000\,\text{N} \cdot 1\,\text{m}}{2 \cdot 260\,\text{N}} = \frac{1000}{520}\,\text{m} = 1{,}92\,\text{m}
       $$
 
       Maßgebend ist das Anschieben: $F$ darf höchstens $1{,}67\,\text{m}$ über dem Boden angreifen. Allgemein
@@ -332,7 +408,9 @@ beispiele:
 
       $$
       F_R = \mu \cdot F_N = 0{,}06 \cdot 100\,\text{N} = 6\,\text{N}
-      \qquad
+      $$
+
+      $$
       F = 8 \cdot F_R = 8 \cdot 6\,\text{N} = 48\,\text{N}
       $$
 

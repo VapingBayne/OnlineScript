@@ -63,13 +63,21 @@ Eine Last $F$ greift im Abstand $a$ vom Lager A an.
 **1. Momentengleichung um A** – $F_A$ fällt heraus:
 
 $$
-\sum M_A = 0: \quad F_B \cdot l - F \cdot a = 0 \quad\Rightarrow\quad F_B = \frac{F \cdot a}{l}
+\begin{aligned}
+\sum M_A = 0: \quad F_B \cdot l - F \cdot a &= 0 && \mid +F \cdot a \\
+F_B \cdot l &= F \cdot a && \mid : l \\
+F_B &= \frac{F \cdot a}{l}
+\end{aligned}
 $$
 
 **2. Momentengleichung um B** – $F_B$ fällt heraus:
 
 $$
-\sum M_B = 0: \quad -F_A \cdot l + F \cdot (l - a) = 0 \quad\Rightarrow\quad F_A = \frac{F \cdot (l - a)}{l}
+\begin{aligned}
+\sum M_B = 0: \quad -F_A \cdot l + F \cdot (l - a) &= 0 && \mid +F_A \cdot l \\
+F \cdot (l - a) &= F_A \cdot l && \mid : l \\
+F_A &= \frac{F \cdot (l - a)}{l}
+\end{aligned}
 $$
 
 **3. Kontrolle mit der Kräftesumme:**
@@ -99,11 +107,19 @@ Ein Balken mit $l = 5\,\text{m}$ trägt eine Last $F = 8\,\text{kN}$ im Abstand
 $a = 2\,\text{m}$ vom Lager A.
 
 $$
-F_B = \frac{F \cdot a}{l} = \frac{8\,\text{kN} \cdot 2\,\text{m}}{5\,\text{m}} = 3{,}2\,\text{kN}
+\begin{aligned}
+F_B &= \frac{F \cdot a}{l} \\
+&= \frac{8\,\text{kN} \cdot 2\,\text{m}}{5\,\text{m}} \\
+&= 3{,}2\,\text{kN}
+\end{aligned}
 $$
 
 $$
-F_A = \frac{F \cdot (l - a)}{l} = \frac{8\,\text{kN} \cdot 3\,\text{m}}{5\,\text{m}} = 4{,}8\,\text{kN}
+\begin{aligned}
+F_A &= \frac{F \cdot (l - a)}{l} \\
+&= \frac{8\,\text{kN} \cdot (5\,\text{m} - 2\,\text{m})}{5\,\text{m}} = \frac{8\,\text{kN} \cdot 3\,\text{m}}{5\,\text{m}} \\
+&= 4{,}8\,\text{kN}
+\end{aligned}
 $$
 
 Kontrolle: $4{,}8\,\text{kN} + 3{,}2\,\text{kN} - 8\,\text{kN} = 0$ ✓

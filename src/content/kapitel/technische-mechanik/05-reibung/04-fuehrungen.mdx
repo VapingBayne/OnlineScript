@@ -20,16 +20,24 @@ $$
 ## Prismenführung (Keilnut)
 
 Bei einer symmetrischen **Prismen- oder Keilnutführung** mit dem Keilwinkel $2\alpha$ wirkt auf
-jeder Seite eine Normalkraft senkrecht zur Flanke:
+jeder Seite eine Normalkraft senkrecht zur Flanke. Ihre senkrechten Anteile $F_N \sin\alpha$
+tragen zusammen die Kraft $F$:
 
 $$
-F_N = \frac{0{,}5 \cdot F}{\sin\alpha}
+\begin{aligned}
+2 \cdot F_N \cdot \sin\alpha &= F && \mid : (2 \sin\alpha) \\
+F_N &= \frac{F}{2 \cdot \sin\alpha} = \frac{0{,}5 \cdot F}{\sin\alpha}
+\end{aligned}
 $$
 
-Damit ergibt sich in der Nut die Reibungskraft
+Damit ergibt sich in der Nut (zwei Flanken) die Reibungskraft
 
 $$
-F_R = 2 \cdot \mu \cdot F_N = \frac{2 \cdot \mu \cdot 0{,}5 \cdot F}{\sin\alpha} = \frac{\mu}{\sin\alpha} \cdot F = \mu_k \cdot F
+\begin{aligned}
+F_R &= 2 \cdot \mu \cdot F_N \\
+&= 2 \cdot \mu \cdot \frac{0{,}5 \cdot F}{\sin\alpha} \\
+&= \frac{\mu}{\sin\alpha} \cdot F = \mu_k \cdot F
+\end{aligned}
 $$
 
 <Merksatz titel="Keilreibungszahl">
@@ -61,7 +69,7 @@ Stahl auf Gusseisen, gefettet, $\mu = 0{,}05$; Prismenführung mit $2\alpha = 90
 ($\alpha = 45°$):
 
 $$
-\mu_k = \frac{0{,}05}{\sin 45°} = 0{,}071
+\mu_k = \frac{\mu}{\sin\alpha} = \frac{0{,}05}{\sin 45°} = \frac{0{,}05}{0{,}707} = 0{,}071
 $$
 
 Die Reibung ist um rund 41 % größer als bei einer Flachführung.
@@ -93,18 +101,40 @@ A und B an.
 Gleichgewicht ist vorhanden, wenn die Wirklinie von $F$ durch den Schnittpunkt C der beiden
 Resultierenden aus Normal- und Reibungskraft geht bzw. $F = F_{RA} + F_{RB}$ ist.
 
+**(1)** $\sum F_y = 0$:
+
 $$
 \begin{aligned}
-&\text{(1)}\;\textstyle\sum F_y = 0: && F_{NA} - F_{NB} = 0 \;\Rightarrow\; F_{NA} = F_{NB},\; F_{RA} = F_{RB}\\
-&\text{(2)}\;\textstyle\sum F_x = 0: && F_{RA} + F_{RB} - F = 0 \;\Rightarrow\; F = 2 F_{RA}\\
-&\text{(3)}\;\textstyle\sum M_B = 0: && F \cdot \left(h + \tfrac{d}{2}\right) - F_{RA} \cdot d - F_{NA} \cdot l = 0
+F_{NA} - F_{NB} &= 0 && \mid + F_{NB} \\
+F_{NA} &= F_{NB} \quad\text{und damit auch}\quad F_{RA} = F_{RB}
 \end{aligned}
 $$
 
-Mit $F = 2 F_{RA}$:
+**(2)** $\sum F_x = 0$:
 
 $$
-2 F_{RA} h + F_{RA} d - F_{RA} d - F_{NA} l = 0 \;\Rightarrow\; l = 2h \cdot \frac{F_{RA}}{F_{NA}}
+\begin{aligned}
+F_{RA} + F_{RB} - F &= 0 && \mid + F, \;\; F_{RB} = F_{RA} \\
+F &= 2 \cdot F_{RA}
+\end{aligned}
+$$
+
+**(3)** $\sum M_B = 0$:
+
+$$
+F \cdot \left(h + \tfrac{d}{2}\right) - F_{RA} \cdot d - F_{NA} \cdot l = 0
+$$
+
+$F = 2 F_{RA}$ aus (2) in (3) einsetzen und nach $l$ umformen:
+
+$$
+\begin{aligned}
+2 F_{RA} \cdot \left(h + \tfrac{d}{2}\right) - F_{RA} \cdot d - F_{NA} \cdot l &= 0 && \mid \text{Klammer auflösen} \\
+2 F_{RA} \cdot h + F_{RA} \cdot d - F_{RA} \cdot d - F_{NA} \cdot l &= 0 && \mid F_{RA} \cdot d \text{ hebt sich weg} \\
+2 F_{RA} \cdot h - F_{NA} \cdot l &= 0 && \mid + F_{NA} \cdot l \\
+2 F_{RA} \cdot h &= F_{NA} \cdot l && \mid : F_{NA} \\
+l &= 2h \cdot \frac{F_{RA}}{F_{NA}}
+\end{aligned}
 $$
 
 Im Grenzfall ist $F_{RA} = \mu \cdot F_{NA}$, also $\frac{F_{RA}}{F_{NA}} = \tan\rho = \mu$:

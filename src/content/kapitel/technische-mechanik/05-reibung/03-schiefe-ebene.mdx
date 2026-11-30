@@ -38,10 +38,16 @@ $$
 \end{aligned}
 $$
 
-Daraus: $F_{R0} = F_G \sin\alpha$, $F_N = F_G \cos\alpha$ und
+Aus (1) folgt $F_{R0} = F_G \sin\alpha$, aus (2) folgt $F_N = F_G \cos\alpha$. Beides in (3)
+einsetzen:
 
 $$
-\mu_0 = \frac{F_{R0}}{F_N} = \tan\alpha \quad\Rightarrow\quad \alpha = \rho_0
+\begin{aligned}
+F_G \sin\alpha &= \mu_0 \cdot F_G \cos\alpha && \mid : (F_G \cos\alpha) \\
+\frac{\sin\alpha}{\cos\alpha} &= \mu_0 \\
+\tan\alpha &= \mu_0 = \tan\rho_0 \\
+\alpha &= \rho_0
+\end{aligned}
 $$
 
 <Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/03-schiefe-ebene-01.png" beschreibung="Körper auf schiefer Ebene mit Neigung α, Bewegungstendenz hangabwärts; Gewichtskraft F_G mit Komponenten F_Gx und F_Gy, Normalkraft F_N, Haftreibungskraft F_R0 hangaufwärts, Resultierende F_E senkrecht nach oben; Krafteck aus F_G, F_N und F_R0 mit Winkel ρ₀ = α." pruefen />
@@ -58,7 +64,17 @@ $$
 \end{aligned}
 $$
 
-$F_N$ aus (2) und $F_R$ aus (3) in (1) eingesetzt:
+Aus (2) folgt $F_N = F_G \cos\alpha - F_S \sin\beta$, mit (3) also
+$F_R = \mu \cdot (F_G \cos\alpha - F_S \sin\beta)$. Das in (1) einsetzen und nach $F_S$ umformen:
+
+$$
+\begin{aligned}
+F_S \cos\beta - \mu \, (F_G \cos\alpha - F_S \sin\beta) - F_G \sin\alpha &= 0 && \mid \text{Klammer auflösen} \\
+F_S \cos\beta - \mu F_G \cos\alpha + \mu F_S \sin\beta - F_G \sin\alpha &= 0 && \mid + F_G \sin\alpha + \mu F_G \cos\alpha \\
+F_S \cos\beta + \mu F_S \sin\beta &= F_G \sin\alpha + \mu F_G \cos\alpha && \mid F_S \text{ bzw. } F_G \text{ herausheben} \\
+F_S \, (\cos\beta + \mu \sin\beta) &= F_G \, (\sin\alpha + \mu \cos\alpha) && \mid : (\cos\beta + \mu \sin\beta)
+\end{aligned}
+$$
 
 <Merksatz titel="Zugkraft bei Bewegung nach oben">
 
@@ -89,8 +105,16 @@ $$
 \end{aligned}
 $$
 
+Aus (2) folgt $F_N = F_G \cos\alpha + F_S \sin\beta$. Mit (3) in (1) einsetzen:
+
 $$
-F_S = F_G \cdot \frac{-\sin\alpha + \mu\cos\alpha}{\cos\beta - \mu\sin\beta}
+\begin{aligned}
+-F_S \cos\beta + \mu \, (F_G \cos\alpha + F_S \sin\beta) - F_G \sin\alpha &= 0 && \mid \text{Klammer auflösen} \\
+-F_S \cos\beta + \mu F_G \cos\alpha + \mu F_S \sin\beta - F_G \sin\alpha &= 0 && \mid + F_S \cos\beta - \mu F_S \sin\beta \\
+\mu F_G \cos\alpha - F_G \sin\alpha &= F_S \cos\beta - \mu F_S \sin\beta && \mid \text{herausheben} \\
+F_G \, (-\sin\alpha + \mu \cos\alpha) &= F_S \, (\cos\beta - \mu \sin\beta) && \mid : (\cos\beta - \mu \sin\beta) \\
+F_S &= F_G \cdot \frac{-\sin\alpha + \mu\cos\alpha}{\cos\beta - \mu\sin\beta}
+\end{aligned}
 $$
 
 ## Fall 4: Bewegung nach unten bei steiler Ebene (α > ρ)
@@ -107,8 +131,16 @@ $$
 \end{aligned}
 $$
 
+Aus (2) folgt $F_N = F_G \cos\alpha - F_S \sin\beta$. Mit (3) in (1) einsetzen:
+
 $$
-F_S = F_G \cdot \frac{\sin\alpha - \mu\cos\alpha}{\cos\beta - \mu\sin\beta}
+\begin{aligned}
+F_S \cos\beta + \mu \, (F_G \cos\alpha - F_S \sin\beta) - F_G \sin\alpha &= 0 && \mid \text{Klammer auflösen} \\
+F_S \cos\beta + \mu F_G \cos\alpha - \mu F_S \sin\beta - F_G \sin\alpha &= 0 && \mid - \mu F_G \cos\alpha + F_G \sin\alpha \\
+F_S \cos\beta - \mu F_S \sin\beta &= F_G \sin\alpha - \mu F_G \cos\alpha && \mid \text{herausheben} \\
+F_S \, (\cos\beta - \mu \sin\beta) &= F_G \, (\sin\alpha - \mu \cos\alpha) && \mid : (\cos\beta - \mu \sin\beta) \\
+F_S &= F_G \cdot \frac{\sin\alpha - \mu\cos\alpha}{\cos\beta - \mu\sin\beta}
+\end{aligned}
 $$
 
 <Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/03-schiefe-ebene-04.png" beschreibung="Fall 3: Körper auf flacher Ebene, Schubkraft F_S unter β hangabwärts, F_R hangaufwärts, mit Krafteck. Fall 4: Körper auf steiler Ebene, Haltekraft F_S unter β hangaufwärts, F_R hangaufwärts, mit Krafteck." pruefen />
@@ -121,8 +153,13 @@ Eine Kiste ($F_G = 500\,\text{N}$) wird auf einer Rampe mit $\alpha = 20°$ para
 ($\beta = 0°$) gleichförmig hinaufgezogen, $\mu = 0{,}3$.
 
 $$
-F_S = 500\,\text{N} \cdot \frac{\sin 20° + 0{,}3 \cdot \cos 20°}{\cos 0° + 0{,}3 \cdot \sin 0°}
-= 500\,\text{N} \cdot (0{,}342 + 0{,}282) = 312\,\text{N}
+\begin{aligned}
+F_S &= F_G \cdot \frac{\sin\alpha + \mu\cos\alpha}{\cos\beta + \mu\sin\beta} \\
+&= 500\,\text{N} \cdot \frac{\sin 20° + 0{,}3 \cdot \cos 20°}{\cos 0° + 0{,}3 \cdot \sin 0°} \\
+&= 500\,\text{N} \cdot \frac{0{,}342 + 0{,}3 \cdot 0{,}940}{1 + 0{,}3 \cdot 0} \\
+&= 500\,\text{N} \cdot (0{,}342 + 0{,}282) = 500\,\text{N} \cdot 0{,}624 \\
+&= 312\,\text{N}
+\end{aligned}
 $$
 
 Würde man sie loslassen, bliebe sie liegen? Mit $\mu_0 \ge 0{,}364 = \tan 20°$ ja – sonst

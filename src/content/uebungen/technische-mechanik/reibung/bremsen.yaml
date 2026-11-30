@@ -19,16 +19,20 @@ beispiele:
       **1.** Jede der beiden Backen überträgt die Reibungskraft $F_R$ am Hebelarm $r = d/2 = 0{,}055\,\text{m}$:
 
       $$
-      M = 2 \cdot F_R \cdot r
-      \;\Rightarrow\;
-      F_R = \frac{M}{2r} = \frac{10}{2 \cdot 0{,}055}\,\text{N} \approx 90{,}9\,\text{N}
+      \begin{aligned}
+      M &= 2 \cdot F_R \cdot r && \mid : (2 \cdot r) \\
+      F_R &= \frac{M}{2 \cdot r} = \frac{10\,\text{Nm}}{2 \cdot 0{,}055\,\text{m}} = \frac{10\,\text{Nm}}{0{,}11\,\text{m}} \approx 90{,}9\,\text{N}
+      \end{aligned}
       $$
 
       **2.** Die Feder drückt jede Backe radial gegen die Hülse, die Federkraft ist also gleich der Normalkraft an
-      einer Backe:
+      einer Backe. Reibungsgesetz nach $F_N$ umformen:
 
       $$
-      F_F = F_N = \frac{F_R}{\mu} = \frac{90{,}9}{0{,}15}\,\text{N} \approx 606\,\text{N}
+      \begin{aligned}
+      F_R &= \mu \cdot F_N && \mid : \mu \\
+      F_F = F_N &= \frac{F_R}{\mu} = \frac{90{,}9\,\text{N}}{0{,}15} \approx 606\,\text{N}
+      \end{aligned}
       $$
 
       Die Feder sitzt zwischen den Backen und drückt mit derselben Kraft nach beiden Seiten – deshalb nicht

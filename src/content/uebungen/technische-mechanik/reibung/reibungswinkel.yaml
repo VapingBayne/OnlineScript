@@ -19,32 +19,60 @@ beispiele:
       Bewegungsrichtung.
 
       $$
-      \sum F_x = 0: \quad F\cos\alpha - F_{R0} = 0
-      \qquad
-      \sum F_y = 0: \quad F\sin\alpha - F_G + F_N = 0
-      $$
-
-      Mit $F_{R0} = \mu_0 F_N = \mu_0\,(F_G - F\sin\alpha)$:
-
-      $$
-      F\cos\alpha = \mu_0 F_G - \mu_0 F\sin\alpha
-      \;\Rightarrow\;
-      F = \frac{\mu_0 F_G}{\cos\alpha + \mu_0\sin\alpha}
-      = \frac{0{,}2 \cdot 100}{0{,}866 + 0{,}2 \cdot 0{,}5}\,\text{N} \approx 20{,}7\,\text{N}
-      $$
-
-      **Günstigster Winkel:** $F$ ist am kleinsten, wenn der Nenner am größten ist. Ableiten und null setzen:
-
-      $$
-      -\sin\alpha + \mu_0\cos\alpha = 0
-      \;\Rightarrow\;
-      \tan\alpha = \mu_0
-      \;\Rightarrow\;
-      \alpha = \arctan 0{,}2 = 11{,}31° = \rho_0
+      \text{(1)}\quad \sum F_x = 0: \quad F\cos\alpha - F_{R0} = 0
       $$
 
       $$
-      F_{min} = \frac{\mu_0 F_G}{\sqrt{1 + \mu_0^2}} = F_G \sin\rho_0 = 100 \cdot \sin 11{,}31°\,\text{N} \approx 19{,}6\,\text{N}
+      \text{(2)}\quad \sum F_y = 0: \quad F\sin\alpha - F_G + F_N = 0
+      $$
+
+      (2) nach $F_N$ umformen:
+
+      $$
+      \begin{aligned}
+      F\sin\alpha - F_G + F_N &= 0 && \mid - F\sin\alpha + F_G \\
+      F_N &= F_G - F\sin\alpha
+      \end{aligned}
+      $$
+
+      Mit $F_{R0} = \mu_0 \cdot F_N = \mu_0 \cdot (F_G - F\sin\alpha)$ in (1) einsetzen und nach $F$ umformen:
+
+      $$
+      \begin{aligned}
+      F\cos\alpha - \mu_0 \cdot (F_G - F\sin\alpha) &= 0 && \mid \text{Klammer auflösen} \\
+      F\cos\alpha - \mu_0 F_G + \mu_0 F\sin\alpha &= 0 && \mid + \mu_0 F_G \\
+      F\cos\alpha + \mu_0 F\sin\alpha &= \mu_0 F_G && \mid F \text{ herausheben} \\
+      F \cdot (\cos\alpha + \mu_0\sin\alpha) &= \mu_0 F_G && \mid : (\cos\alpha + \mu_0\sin\alpha) \\
+      F &= \frac{\mu_0 F_G}{\cos\alpha + \mu_0\sin\alpha}
+      \end{aligned}
+      $$
+
+      $$
+      \begin{aligned}
+      F &= \frac{0{,}2 \cdot 100\,\text{N}}{\cos 30° + 0{,}2 \cdot \sin 30°} = \frac{20\,\text{N}}{0{,}866 + 0{,}2 \cdot 0{,}5} \\
+      &= \frac{20\,\text{N}}{0{,}966} \approx 20{,}7\,\text{N}
+      \end{aligned}
+      $$
+
+      **Günstigster Winkel:** $F$ ist am kleinsten, wenn der Nenner $\cos\alpha + \mu_0\sin\alpha$ am größten
+      ist. Ableiten und null setzen:
+
+      $$
+      \begin{aligned}
+      -\sin\alpha + \mu_0\cos\alpha &= 0 && \mid + \sin\alpha \\
+      \mu_0\cos\alpha &= \sin\alpha && \mid : \cos\alpha \\
+      \mu_0 &= \frac{\sin\alpha}{\cos\alpha} = \tan\alpha && \mid \arctan \\
+      \alpha &= \arctan 0{,}2 = 11{,}31° = \rho_0
+      \end{aligned}
+      $$
+
+      Eingesetzt:
+
+      $$
+      \begin{aligned}
+      F_{min} &= \frac{0{,}2 \cdot 100\,\text{N}}{\cos 11{,}31° + 0{,}2 \cdot \sin 11{,}31°} = \frac{20\,\text{N}}{0{,}9806 + 0{,}0392} \\
+      &= \frac{20\,\text{N}}{1{,}0198} \approx 19{,}6\,\text{N}
+      \end{aligned}
       $$
 
       Am günstigsten zieht man also unter dem Reibungswinkel: Dann steht $F$ senkrecht auf der Ersatzkraft aus
@@ -75,7 +103,10 @@ beispiele:
       **Kette (Ring):** Zwei Strangkräfte $F_K$ unter $\alpha = 60°$ zur Senkrechten halten $F$ das Gleichgewicht.
 
       $$
-      2 F_K \sin\alpha = F \;\Rightarrow\; F_K = \frac{300}{2 \cdot \sin 60°}\,\text{N} = 173{,}2\,\text{N}
+      \begin{aligned}
+      2 \cdot F_K \cdot \sin\alpha &= F && \mid : (2 \cdot \sin\alpha) \\
+      F_K &= \frac{F}{2 \cdot \sin\alpha} = \frac{300\,\text{N}}{2 \cdot \sin 60°} = \frac{300\,\text{N}}{1{,}732} = 173{,}2\,\text{N}
+      \end{aligned}
       $$
 
       Am Armende: waagrecht $F_K \sin\alpha = 150\,\text{N}$ (nach links), senkrecht $F_K\cos\alpha = 86{,}6\,\text{N}$
@@ -91,14 +122,23 @@ beispiele:
 
       Aus Symmetrie überträgt jede Backe die halbe Zugkraft: $F_{R1} = F/2 = 150\,\text{N}$.
 
-      $$
-      \sum M_C = 0: \quad -150 \cdot 50 - 86{,}6 \cdot 75 - 150 \cdot 20 + F_N \cdot 75 = 0
-      $$
+      Momente um C (Kräfte in N, Längen in mm):
 
       $$
-      F_N = \frac{7500 + 6495 + 3000}{75}\,\text{N} = 226{,}6\,\text{N}
-      \qquad
-      \mu_{01} = \frac{F_{R1}}{F_N} = \frac{150}{226{,}6} = 0{,}66
+      \begin{aligned}
+      \sum M_C = 0: \quad -150 \cdot 50 - 86{,}6 \cdot 75 - 150 \cdot 20 + F_N \cdot 75 &= 0 && \mid + 7500 + 6495 + 3000 \\
+      F_N \cdot 75 &= 7500 + 6495 + 3000 = 16\,995 && \mid : 75 \\
+      F_N &= 226{,}6\,\text{N}
+      \end{aligned}
+      $$
+
+      Reibungsgesetz nach der Reibungszahl umformen:
+
+      $$
+      \begin{aligned}
+      F_{R1} &= \mu_{01} \cdot F_N && \mid : F_N \\
+      \mu_{01} &= \frac{F_{R1}}{F_N} = \frac{150\,\text{N}}{226{,}6\,\text{N}} = 0{,}66
+      \end{aligned}
       $$
 
       Die Gelenkkraft folgt aus den Kraftgleichgewichten: $C_x = 0$, $C_y = 86{,}6 + 226{,}6 = 313{,}2\,\text{N}$.
@@ -107,7 +147,10 @@ beispiele:
       nur die Gewichtskraft:
 
       $$
-      F = \mu_{02} \, m \, g \;\Rightarrow\; m_{max} = \frac{300}{0{,}4 \cdot 9{,}81}\,\text{kg} \approx 76{,}5\,\text{kg}
+      \begin{aligned}
+      F &= \mu_{02} \cdot m \cdot g && \mid : (\mu_{02} \cdot g) \\
+      m_{max} &= \frac{F}{\mu_{02} \cdot g} = \frac{300\,\text{N}}{0{,}4 \cdot 9{,}81\,\text{m/s}^2} = \frac{300}{3{,}924}\,\text{kg} \approx 76{,}5\,\text{kg}
+      \end{aligned}
       $$
 
   - id: rw-03
@@ -142,18 +185,28 @@ beispiele:
       **2. Normalkraft:**
 
       $$
-      F_N = \frac{F_{R0}}{\mu_0} = \frac{8{,}75}{0{,}22}\,\text{N} = 39{,}8\,\text{N}
+      \begin{aligned}
+      F_{R0} &= \mu_0 \cdot F_N && \mid : \mu_0 \\
+      F_N &= \frac{F_{R0}}{\mu_0} = \frac{8{,}75\,\text{N}}{0{,}22} = 39{,}8\,\text{N}
+      \end{aligned}
       $$
 
       **3. Federkraft** – Momente um B am oberen Hebel. $F_N$ wirkt im Abstand $l_3$, die Reibungskraft
-      (nach rechts) im Abstand $d/2$ über der Achse; beide drehen in dieselbe Richtung:
+      (nach rechts) im Abstand $d/2$ über der Achse; beide drehen in dieselbe Richtung, die Federkraft dagegen:
 
       $$
-      \sum M_B = 0: \quad F_F \cdot l_2 = F_N \cdot l_3 + F_{R0} \cdot \frac{d}{2}
+      \begin{aligned}
+      \sum M_B = 0: \quad F_F \cdot l_2 - F_N \cdot l_3 - F_{R0} \cdot \frac{d}{2} &= 0 && \mid + F_N \cdot l_3 + F_{R0} \cdot \frac{d}{2} \\
+      F_F \cdot l_2 &= F_N \cdot l_3 + F_{R0} \cdot \frac{d}{2} && \mid : l_2 \\
+      F_F &= \frac{F_N \cdot l_3 + F_{R0} \cdot \frac{d}{2}}{l_2}
+      \end{aligned}
       $$
 
       $$
-      F_F = \frac{39{,}77 \cdot 12 + 8{,}75 \cdot 6}{28}\,\text{N} = \frac{477{,}3 + 52{,}5}{28}\,\text{N} = 18{,}9\,\text{N}
+      \begin{aligned}
+      F_F &= \frac{39{,}77\,\text{N} \cdot 12\,\text{mm} + 8{,}75\,\text{N} \cdot 6\,\text{mm}}{28\,\text{mm}} \\
+      &= \frac{477{,}3 + 52{,}5}{28}\,\text{N} = \frac{529{,}8}{28}\,\text{N} = 18{,}9\,\text{N}
+      \end{aligned}
       $$
 
       Damit die Backen rechts von B nach außen drücken, müssen die Hebelenden links von B zueinander gezogen
@@ -162,9 +215,11 @@ beispiele:
       **4. Lagerkraft in B:**
 
       $$
-      F_{Bx} = F_{R0} = 8{,}75\,\text{N}
-      \qquad
-      F_{By} = F_F + F_N = 18{,}92 + 39{,}77 = 58{,}69\,\text{N}
+      \sum F_x = 0: \quad F_{R0} - F_{Bx} = 0 \quad\rightarrow\quad F_{Bx} = F_{R0} = 8{,}75\,\text{N}
+      $$
+
+      $$
+      \sum F_y = 0: \quad F_{By} - F_F - F_N = 0 \quad\rightarrow\quad F_{By} = F_F + F_N = 18{,}92 + 39{,}77 = 58{,}69\,\text{N}
       $$
 
       $$
@@ -203,16 +258,28 @@ beispiele:
       **2. Kettenspreizen:** Die senkrechten Anteile tragen zusammen $F_G$.
 
       $$
-      2 F_K \sin\alpha = F_G \;\Rightarrow\; F_K = \frac{12}{2 \cdot \sin 15°}\,\text{kN} = 23{,}2\,\text{kN}
+      \begin{aligned}
+      2 \cdot F_K \cdot \sin\alpha &= F_G && \mid : (2 \cdot \sin\alpha) \\
+      F_K &= \frac{F_G}{2 \cdot \sin\alpha} = \frac{12\,\text{kN}}{2 \cdot \sin 15°} = \frac{12\,\text{kN}}{0{,}5176} = 23{,}2\,\text{kN}
+      \end{aligned}
       $$
 
       **3. Normalkraft:** Jede Backe überträgt $F_R = F_G/2 = 6\,\text{kN}$ (wirkt am Hebel nach unten).
       Momente um B an einem Hebel:
 
       $$
-      \sum M_B = 0: \quad F_K \cdot l_1 + F_R \cdot \frac{l_3}{2} = F_N \cdot l_2
-      \;\Rightarrow\;
-      F_N = \frac{23{,}18 \cdot 1 + 6 \cdot 0{,}15}{0{,}3}\,\text{kN} = 80{,}3\,\text{kN}
+      \begin{aligned}
+      \sum M_B = 0: \quad F_K \cdot l_1 + F_R \cdot \frac{l_3}{2} - F_N \cdot l_2 &= 0 && \mid + F_N \cdot l_2 \\
+      F_N \cdot l_2 &= F_K \cdot l_1 + F_R \cdot \frac{l_3}{2} && \mid : l_2 \\
+      F_N &= \frac{F_K \cdot l_1 + F_R \cdot \frac{l_3}{2}}{l_2}
+      \end{aligned}
+      $$
+
+      $$
+      \begin{aligned}
+      F_N &= \frac{23{,}18\,\text{kN} \cdot 1\,\text{m} + 6\,\text{kN} \cdot 0{,}15\,\text{m}}{0{,}3\,\text{m}} \\
+      &= \frac{23{,}18 + 0{,}9}{0{,}3}\,\text{kN} = \frac{24{,}08}{0{,}3}\,\text{kN} = 80{,}3\,\text{kN}
+      \end{aligned}
       $$
 
       **4.**
@@ -243,8 +310,13 @@ beispiele:
 
       **8.**
 
+      Grenzfall: Die übertragbare Reibungskraft ist gerade so groß wie die nötige.
+
       $$
-      \mu_{0,min} = \frac{F_R}{F_N} = \frac{6}{80{,}27} = 0{,}075
+      \begin{aligned}
+      \mu_{0,min} \cdot F_N &= F_R && \mid : F_N \\
+      \mu_{0,min} &= \frac{F_R}{F_N} = \frac{6\,\text{kN}}{80{,}27\,\text{kN}} = 0{,}075
+      \end{aligned}
       $$
 
       Probe: $0{,}25 / 0{,}075 \approx 3{,}3$ – das ist die Tragsicherheit aus 5.

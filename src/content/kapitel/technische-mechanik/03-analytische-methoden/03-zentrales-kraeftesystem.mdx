@@ -96,11 +96,21 @@ Bei mehreren Kräften ist eine **Tabelle** übersichtlich:
 Aus den Gleichgewichtsbedingungen:
 
 $$
-F_{1x} + F_{2x} + F_{GGx} = 0 \;\Rightarrow\; F_{GGx} = -21{,}3\,\text{N} - (-31{,}9\,\text{N}) = 10{,}6\,\text{N}
+\begin{aligned}
+F_{1x} + F_{2x} + F_{GGx} &= 0 && \mid -F_{1x} - F_{2x} \\
+F_{GGx} &= -F_{1x} - F_{2x} \\
+&= -21{,}3\,\text{N} - (-31{,}9\,\text{N}) \\
+&= 10{,}6\,\text{N}
+\end{aligned}
 $$
 
 $$
-F_{1y} + F_{2y} + F_{GGy} = 0 \;\Rightarrow\; F_{GGy} = -14{,}9\,\text{N} - 20{,}7\,\text{N} = -35{,}6\,\text{N}
+\begin{aligned}
+F_{1y} + F_{2y} + F_{GGy} &= 0 && \mid -F_{1y} - F_{2y} \\
+F_{GGy} &= -F_{1y} - F_{2y} \\
+&= -14{,}9\,\text{N} - 20{,}7\,\text{N} \\
+&= -35{,}6\,\text{N}
+\end{aligned}
 $$
 
 $$
@@ -130,25 +140,54 @@ Seilkräfte $F_1$ und $F_2$.
 
 <Abbildung src="/bilder-pruefen/technische-mechanik/03-analytische-methoden/03-zentrales-kraeftesystem-02.png" beschreibung="Körper an zwei Seilen, Seil 1 nach links oben unter α = 30°, Seil 2 nach rechts oben unter β = 45° zur Waagrechten; freigemacht mit F₁, F₂ und F_G im Achsenkreuz." pruefen />
 
-$$
-\text{(1)}\;\sum F_x = 0: \quad -F_1 \cos\alpha + F_2 \cos\beta = 0 \;\Rightarrow\; F_1 = F_2 \cdot \frac{\cos\beta}{\cos\alpha}
-$$
+**(1)** $\sum F_x = 0$ – nach $F_1$ umformen:
 
 $$
-\text{(2)}\;\sum F_y = 0: \quad F_1 \sin\alpha + F_2 \sin\beta - F_G = 0
+\begin{aligned}
+-F_1 \cos\alpha + F_2 \cos\beta &= 0 && \mid +F_1 \cos\alpha \\
+F_2 \cos\beta &= F_1 \cos\alpha && \mid : \cos\alpha \\
+F_1 &= F_2 \cdot \frac{\cos\beta}{\cos\alpha}
+\end{aligned}
 $$
 
-$F_1$ aus (1) in (2) einsetzen:
+**(2)** $\sum F_y = 0$:
 
 $$
-F_2 \cdot \frac{\cos\beta}{\cos\alpha} \cdot \sin\alpha + F_2 \sin\beta = F_G
-\;\Rightarrow\;
-F_2 = \frac{F_G}{\dfrac{\cos\beta}{\cos\alpha}\sin\alpha + \sin\beta}
-= \frac{20\,\text{N}}{\dfrac{\cos 45°}{\cos 30°}\sin 30° + \sin 45°} = 17{,}93\,\text{N}
+F_1 \sin\alpha + F_2 \sin\beta - F_G = 0
 $$
 
+$F_1$ aus (1) in (2) einsetzen und nach $F_2$ umformen:
+
 $$
-F_1 = F_2 \cdot \frac{\cos\beta}{\cos\alpha} = 17{,}93\,\text{N} \cdot \frac{\cos 45°}{\cos 30°} = 14{,}64\,\text{N}
+\begin{aligned}
+F_2 \cdot \frac{\cos\beta}{\cos\alpha} \cdot \sin\alpha + F_2 \sin\beta - F_G &= 0 && \mid +F_G \\
+F_2 \cdot \frac{\cos\beta}{\cos\alpha} \cdot \sin\alpha + F_2 \sin\beta &= F_G && \mid F_2 \text{ herausheben} \\
+F_2 \cdot \left( \frac{\cos\beta}{\cos\alpha} \cdot \sin\alpha + \sin\beta \right) &= F_G && \mid : \text{Klammer} \\
+F_2 &= \frac{F_G}{\dfrac{\cos\beta}{\cos\alpha} \cdot \sin\alpha + \sin\beta}
+\end{aligned}
+$$
+
+Zahlen einsetzen:
+
+$$
+\begin{aligned}
+F_2 &= \frac{20\,\text{N}}{\dfrac{\cos 45°}{\cos 30°} \cdot \sin 30° + \sin 45°} \\
+&= \frac{20\,\text{N}}{\dfrac{0{,}7071}{0{,}8660} \cdot 0{,}5 + 0{,}7071} \\
+&= \frac{20\,\text{N}}{0{,}4082 + 0{,}7071} \\
+&= \frac{20\,\text{N}}{1{,}1153} \\
+&= 17{,}93\,\text{N}
+\end{aligned}
+$$
+
+$F_2$ in (1) einsetzen:
+
+$$
+\begin{aligned}
+F_1 &= F_2 \cdot \frac{\cos\beta}{\cos\alpha} \\
+&= 17{,}93\,\text{N} \cdot \frac{\cos 45°}{\cos 30°} \\
+&= 17{,}93\,\text{N} \cdot 0{,}8165 \\
+&= 14{,}64\,\text{N}
+\end{aligned}
 $$
 
 </Beispiel>

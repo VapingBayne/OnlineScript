@@ -45,26 +45,54 @@ beispiele:
 
       b) $z = 164{,}1\,\text{cm}$, $\alpha = 24{,}3°$, $\beta = 65{,}7°$
     loesungsweg: |
-      **a)**
+      **a)** $x$ ist die Gegenkathete von $\alpha$, $y$ die Hypotenuse:
 
       $$
-      y = \frac{x}{\sin\alpha} = \frac{50\,\text{cm}}{\sin 48°} = 67{,}3\,\text{cm}
-      \qquad
-      z = \frac{x}{\tan\alpha} = \frac{50\,\text{cm}}{\tan 48°} = 45{,}0\,\text{cm}
-      \qquad
-      \beta = 90° - 48° = 42°
+      \begin{aligned}
+      \sin\alpha &= \frac{x}{y} && \mid \cdot y \\
+      y \cdot \sin\alpha &= x && \mid : \sin\alpha \\
+      y &= \frac{x}{\sin\alpha} = \frac{50\,\text{cm}}{\sin 48°} = \frac{50\,\text{cm}}{0{,}743} \\
+      &= 67{,}3\,\text{cm}
+      \end{aligned}
       $$
 
-      **b)** Einheiten angleichen: $y = 180\,\text{cm}$.
+      $z$ ist die Ankathete von $\alpha$:
 
       $$
-      z = \sqrt{y^2 - x^2} = \sqrt{180^2 - 74^2}\,\text{cm} = 164{,}1\,\text{cm}
+      \begin{aligned}
+      \tan\alpha &= \frac{x}{z} && \mid \cdot z \\
+      z \cdot \tan\alpha &= x && \mid : \tan\alpha \\
+      z &= \frac{x}{\tan\alpha} = \frac{50\,\text{cm}}{\tan 48°} = \frac{50\,\text{cm}}{1{,}111} \\
+      &= 45{,}0\,\text{cm}
+      \end{aligned}
+      $$
+
+      Winkelsumme im Dreieck:
+
+      $$
+      \beta = 180° - 90° - \alpha = 90° - 48° = 42°
+      $$
+
+      **b)** Einheiten angleichen: $y = 1{,}8\,\text{m} = 180\,\text{cm}$. Pythagoras nach $z$ umformen:
+
+      $$
+      \begin{aligned}
+      x^2 + z^2 &= y^2 && \mid - x^2 \\
+      z^2 &= y^2 - x^2 && \mid \sqrt{\phantom{x}} \\
+      z &= \sqrt{y^2 - x^2} = \sqrt{180^2 - 74^2}\,\text{cm} = \sqrt{32\,400 - 5476}\,\text{cm} \\
+      &= \sqrt{26\,924}\,\text{cm} = 164{,}1\,\text{cm}
+      \end{aligned}
       $$
 
       $$
-      \alpha = \arcsin\frac{x}{y} = \arcsin\frac{74}{180} = 24{,}3°
-      \qquad
-      \beta = 90° - 24{,}3° = 65{,}7°
+      \begin{aligned}
+      \sin\alpha &= \frac{x}{y} = \frac{74}{180} = 0{,}411 && \mid \arcsin \\
+      \alpha &= \arcsin 0{,}411 = 24{,}3°
+      \end{aligned}
+      $$
+
+      $$
+      \beta = 90° - \alpha = 90° - 24{,}3° = 65{,}7°
       $$
 
   - id: trig-03
@@ -81,17 +109,33 @@ beispiele:
     ergebnis: '$c = 8{,}06\,\text{cm}$, $\alpha = 60{,}26°$, $\beta = 29{,}74°$, $h_c = 3{,}47\,\text{cm}$, $A = 14\,\text{cm}^2$'
     loesungsweg: |
       $$
-      c = \sqrt{a^2 + b^2} = \sqrt{7^2 + 4^2}\,\text{cm} = 8{,}06\,\text{cm}
+      \begin{aligned}
+      c &= \sqrt{a^2 + b^2} = \sqrt{7^2 + 4^2}\,\text{cm} = \sqrt{49 + 16}\,\text{cm} = \sqrt{65}\,\text{cm} \\
+      &= 8{,}06\,\text{cm}
+      \end{aligned}
+      $$
+
+      $a$ liegt dem Winkel $\alpha$ gegenüber, $c$ ist die Hypotenuse:
+
+      $$
+      \begin{aligned}
+      \sin\alpha &= \frac{a}{c} = \frac{7}{8{,}06} = 0{,}868 && \mid \arcsin \\
+      \alpha &= \arcsin 0{,}868 = 60{,}26°
+      \end{aligned}
       $$
 
       $$
-      \alpha = \arcsin\frac{a}{c} = \arcsin\frac{7}{8{,}06} = 60{,}26°
-      \qquad
-      \beta = 180° - 90° - \alpha = 29{,}74°
+      \beta = 180° - 90° - \alpha = 180° - 90° - 60{,}26° = 29{,}74°
       $$
 
+      Im linken Teildreieck ist $b$ die Hypotenuse und $h_c$ die Gegenkathete von $\alpha$:
+
       $$
-      \sin\alpha = \frac{h_c}{b} \;\Rightarrow\; h_c = b \cdot \sin\alpha = 4\,\text{cm} \cdot \sin 60{,}26° = 3{,}47\,\text{cm}
+      \begin{aligned}
+      \sin\alpha &= \frac{h_c}{b} && \mid \cdot b \\
+      h_c &= b \cdot \sin\alpha = 4\,\text{cm} \cdot \sin 60{,}26° = 4\,\text{cm} \cdot 0{,}868 \\
+      &= 3{,}47\,\text{cm}
+      \end{aligned}
       $$
 
       $$

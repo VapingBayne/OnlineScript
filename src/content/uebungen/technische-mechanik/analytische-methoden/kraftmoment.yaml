@@ -15,14 +15,21 @@ beispiele:
     loesungsweg: |
       $$
       F_1 = m_1 \cdot g = 37\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 363{,}0\,\text{N}
-      \qquad
-      F_2 = m_2 \cdot g = 28\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 274{,}7\,\text{N}
       $$
 
       $$
-      \sum M = 0: \quad F_1 \cdot l_1 - F_2 \cdot l_2 = 0
-      \;\Rightarrow\;
-      l_1 = \frac{F_2 \cdot l_2}{F_1} = \frac{274{,}7\,\text{N} \cdot 2{,}5\,\text{m}}{363{,}0\,\text{N}} = 1{,}9\,\text{m}
+      F_2 = m_2 \cdot g = 28\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 274{,}7\,\text{N}
+      $$
+
+      Momentengleichgewicht um den Drehpunkt, nach $l_1$ umformen:
+
+      $$
+      \begin{aligned}
+      \sum M = 0: \quad F_1 \cdot l_1 - F_2 \cdot l_2 &= 0 && \mid + F_2 \cdot l_2 \\
+      F_1 \cdot l_1 &= F_2 \cdot l_2 && \mid : F_1 \\
+      l_1 &= \frac{F_2 \cdot l_2}{F_1} = \frac{274{,}7\,\text{N} \cdot 2{,}5\,\text{m}}{363{,}0\,\text{N}} = \frac{686{,}8\,\text{Nm}}{363{,}0\,\text{N}} \\
+      &= 1{,}9\,\text{m}
+      \end{aligned}
       $$
 
   - id: moment-02
@@ -40,20 +47,35 @@ beispiele:
     loesungsweg: |
       $$
       F_2 = 30\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 294{,}3\,\text{N}
-      \qquad
+      $$
+
+      $$
       F_3 = 25\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 245{,}3\,\text{N}
       $$
 
+      Momentengleichgewicht, nach $F_1$ umformen:
+
       $$
-      \sum M = 0: \quad F_1 \cdot l_1 - F_2 \cdot l_2 - F_3 \cdot (l_2 + l_3) = 0
+      \begin{aligned}
+      \sum M = 0: \quad F_1 \cdot l_1 - F_2 \cdot l_2 - F_3 \cdot (l_2 + l_3) &= 0 && \mid + F_2 \cdot l_2 + F_3 \cdot (l_2 + l_3) \\
+      F_1 \cdot l_1 &= F_2 \cdot l_2 + F_3 \cdot (l_2 + l_3) && \mid : l_1 \\
+      F_1 &= \frac{F_2 \cdot l_2 + F_3 \cdot (l_2 + l_3)}{l_1}
+      \end{aligned}
       $$
 
       $$
-      F_1 = \frac{F_2 \cdot l_2 + F_3 \cdot (l_2 + l_3)}{l_1} = \frac{294{,}3\,\text{N} \cdot 1{,}7\,\text{m} + 245{,}3\,\text{N} \cdot 2{,}2\,\text{m}}{2\,\text{m}} = 519{,}9\,\text{N}
+      \begin{aligned}
+      F_1 &= \frac{294{,}3\,\text{N} \cdot 1{,}7\,\text{m} + 245{,}3\,\text{N} \cdot 2{,}2\,\text{m}}{2\,\text{m}} \\
+      &= \frac{500{,}3\,\text{Nm} + 539{,}7\,\text{Nm}}{2\,\text{m}} = \frac{1040{,}0\,\text{Nm}}{2\,\text{m}} \\
+      &= 519{,}9\,\text{N}
+      \end{aligned}
       $$
 
       $$
-      m_1 = \frac{F_1}{g} = \frac{519{,}9\,\text{N}}{9{,}81\,\text{m/s}^2} = 53{,}0\,\text{kg}
+      \begin{aligned}
+      F_1 &= m_1 \cdot g && \mid : g \\
+      m_1 &= \frac{F_1}{g} = \frac{519{,}9\,\text{N}}{9{,}81\,\text{m/s}^2} = 53{,}0\,\text{kg}
+      \end{aligned}
       $$
 
   - id: moment-03
@@ -81,8 +103,13 @@ beispiele:
       **Stellung 1:** Der Wirkabstand der Gewichtskraft zum Aufhängepunkt ist der waagrechte Abstand.
 
       $$
-      l_1 = l \cdot \sin\alpha_1 = 2{,}5\,\text{m} \cdot \sin 30° = 1{,}25\,\text{m}
-      \qquad
+      \begin{aligned}
+      \sin\alpha_1 &= \frac{l_1}{l} && \mid \cdot l \\
+      l_1 &= l \cdot \sin\alpha_1 = 2{,}5\,\text{m} \cdot \sin 30° = 2{,}5\,\text{m} \cdot 0{,}5 = 1{,}25\,\text{m}
+      \end{aligned}
+      $$
+
+      $$
       M_1 = F_G \cdot l_1 = 441{,}5\,\text{N} \cdot 1{,}25\,\text{m} = 551{,}8\,\text{Nm}
       $$
 
@@ -97,9 +124,11 @@ beispiele:
       **Stellung 2:**
 
       $$
-      l_2 = 2{,}5\,\text{m} \cdot \sin 60° = 2{,}165\,\text{m}
-      \qquad
-      M_2 = 441{,}5\,\text{N} \cdot 2{,}165\,\text{m} = 955{,}8\,\text{Nm}
+      l_2 = l \cdot \sin\alpha_2 = 2{,}5\,\text{m} \cdot \sin 60° = 2{,}5\,\text{m} \cdot 0{,}866 = 2{,}165\,\text{m}
+      $$
+
+      $$
+      M_2 = F_G \cdot l_2 = 441{,}5\,\text{N} \cdot 2{,}165\,\text{m} = 955{,}8\,\text{Nm}
       $$
 
       $$
@@ -130,9 +159,12 @@ beispiele:
       $$
 
       $$
-      \sum M_D = 0: \quad -F_1 \cdot (l_1 + l_2) + F_2 \cdot l_1 = 0
-      \;\Rightarrow\;
-      F_2 = \frac{F_1 \cdot (l_1 + l_2)}{l_1} = \frac{294{,}3\,\text{N} \cdot 0{,}36\,\text{m}}{0{,}04\,\text{m}} = 2648{,}7\,\text{N}
+      \begin{aligned}
+      \sum M_D = 0: \quad -F_1 \cdot (l_1 + l_2) + F_2 \cdot l_1 &= 0 && \mid + F_1 \cdot (l_1 + l_2) \\
+      F_2 \cdot l_1 &= F_1 \cdot (l_1 + l_2) && \mid : l_1 \\
+      F_2 &= \frac{F_1 \cdot (l_1 + l_2)}{l_1} = \frac{294{,}3\,\text{N} \cdot (0{,}04\,\text{m} + 0{,}32\,\text{m})}{0{,}04\,\text{m}} \\
+      &= \frac{294{,}3\,\text{N} \cdot 0{,}36\,\text{m}}{0{,}04\,\text{m}} = 2648{,}7\,\text{N}
+      \end{aligned}
       $$
 
       $$
@@ -159,9 +191,12 @@ beispiele:
       $$
 
       $$
-      \sum M_D = 0: \quad -F_1 \cdot l_1 + F_2 \cdot (l_1 + l_2) = 0
-      \;\Rightarrow\;
-      F_2 = \frac{784{,}8\,\text{N} \cdot 0{,}5\,\text{m}}{1{,}7\,\text{m}} = 230{,}8\,\text{N}
+      \begin{aligned}
+      \sum M_D = 0: \quad -F_1 \cdot l_1 + F_2 \cdot (l_1 + l_2) &= 0 && \mid + F_1 \cdot l_1 \\
+      F_2 \cdot (l_1 + l_2) &= F_1 \cdot l_1 && \mid : (l_1 + l_2) \\
+      F_2 &= \frac{F_1 \cdot l_1}{l_1 + l_2} = \frac{784{,}8\,\text{N} \cdot 0{,}5\,\text{m}}{0{,}5\,\text{m} + 1{,}2\,\text{m}} = \frac{392{,}4\,\text{Nm}}{1{,}7\,\text{m}} \\
+      &= 230{,}8\,\text{N}
+      \end{aligned}
       $$
 
       $$
@@ -189,13 +224,23 @@ beispiele:
       $$
 
       $$
-      \sum M_D = 0: \quad -F_1 \cdot l_1 - F_3 \cdot l_3 + F_2 \cdot l_2 = 0
+      \begin{aligned}
+      \sum M_D = 0: \quad -F_1 \cdot l_1 - F_3 \cdot l_3 + F_2 \cdot l_2 &= 0 && \mid + F_1 \cdot l_1 + F_3 \cdot l_3 \\
+      F_2 \cdot l_2 &= F_1 \cdot l_1 + F_3 \cdot l_3 && \mid : l_2 \\
+      F_2 &= \frac{F_1 \cdot l_1 + F_3 \cdot l_3}{l_2}
+      \end{aligned}
       $$
 
       $$
-      F_2 = \frac{686{,}7\,\text{N} \cdot 0{,}4\,\text{m} + 147{,}2\,\text{N} \cdot 0{,}5\,\text{m}}{1{,}115\,\text{m}} = 312{,}3\,\text{N}
-      \qquad
-      m_2 = \frac{312{,}3\,\text{N}}{9{,}81\,\text{m/s}^2} = 31{,}8\,\text{kg}
+      \begin{aligned}
+      F_2 &= \frac{686{,}7\,\text{N} \cdot 0{,}4\,\text{m} + 147{,}2\,\text{N} \cdot 0{,}5\,\text{m}}{1{,}115\,\text{m}} \\
+      &= \frac{274{,}7\,\text{Nm} + 73{,}6\,\text{Nm}}{1{,}115\,\text{m}} = \frac{348{,}3\,\text{Nm}}{1{,}115\,\text{m}} \\
+      &= 312{,}3\,\text{N}
+      \end{aligned}
+      $$
+
+      $$
+      m_2 = \frac{F_2}{g} = \frac{312{,}3\,\text{N}}{9{,}81\,\text{m/s}^2} = 31{,}8\,\text{kg}
       $$
 
   - id: moment-07
@@ -241,9 +286,12 @@ beispiele:
     ergebnis: '$F_1 = 282{,}0\,\text{N}$, $m_1 = 28{,}7\,\text{kg}$'
     loesungsweg: |
       $$
-      \sum M_D = 0: \quad F_2 \cdot l_1 - F_1 \cdot (l_1 + l_2) = 0
-      \;\Rightarrow\;
-      F_1 = \frac{F_2 \cdot l_1}{l_1 + l_2} = \frac{17\,200\,\text{N} \cdot 0{,}005\,\text{m}}{0{,}305\,\text{m}} = 282{,}0\,\text{N}
+      \begin{aligned}
+      \sum M_D = 0: \quad F_2 \cdot l_1 - F_1 \cdot (l_1 + l_2) &= 0 && \mid + F_1 \cdot (l_1 + l_2) \\
+      F_2 \cdot l_1 &= F_1 \cdot (l_1 + l_2) && \mid : (l_1 + l_2) \\
+      F_1 &= \frac{F_2 \cdot l_1}{l_1 + l_2} = \frac{17\,200\,\text{N} \cdot 0{,}005\,\text{m}}{0{,}005\,\text{m} + 0{,}3\,\text{m}} = \frac{86\,\text{Nm}}{0{,}305\,\text{m}} \\
+      &= 282{,}0\,\text{N}
+      \end{aligned}
       $$
 
       $$

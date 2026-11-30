@@ -32,11 +32,19 @@ Die beiden Bremsbacken werden je nach **Drehrichtung** ungleich beansprucht: Bei
 ### Linker Bremshebel (selbstverstärkend)
 
 $$
-\textstyle\sum M_A = 0: \quad -F \cdot (a + b) + F_{N1} \cdot b - F_{R1} \cdot c = 0 \qquad \text{mit } F_{N1} = \dfrac{F_{R1}}{\mu}
+\textstyle\sum M_A = 0: \quad -F \cdot (a + b) + F_{N1} \cdot b - F_{R1} \cdot c = 0
 $$
 
+Mit $F_{R1} = \mu \cdot F_{N1}$, also $F_{N1} = \dfrac{F_{R1}}{\mu}$, einsetzen und nach $F_{R1}$ umformen:
+
 $$
-F_{R1} = \frac{\mu \cdot F \cdot (a + b)}{b - \mu \cdot c}
+\begin{aligned}
+-F \cdot (a + b) + \frac{F_{R1}}{\mu} \cdot b - F_{R1} \cdot c &= 0 && \mid \cdot \mu \\
+-\mu \cdot F \cdot (a + b) + F_{R1} \cdot b - \mu \cdot F_{R1} \cdot c &= 0 && \mid + \mu \cdot F \cdot (a + b) \\
+F_{R1} \cdot b - \mu \cdot F_{R1} \cdot c &= \mu \cdot F \cdot (a + b) && \mid F_{R1} \text{ herausheben} \\
+F_{R1} \cdot (b - \mu \cdot c) &= \mu \cdot F \cdot (a + b) && \mid : (b - \mu \cdot c) \\
+F_{R1} &= \frac{\mu \cdot F \cdot (a + b)}{b - \mu \cdot c}
+\end{aligned}
 $$
 
 Wird der Nenner $b - \mu c = 0$, wird $F_{R1}$ unendlich groß: Die Bremse **blockiert**
@@ -46,18 +54,35 @@ $F_{R1}$ genau durch den Drehpunkt A.
 ### Rechter Bremshebel
 
 $$
-\textstyle\sum M_B = 0: \quad F \cdot (a + b) - F_{N2} \cdot b - F_{R2} \cdot c = 0 \qquad \text{mit } F_{N2} = \dfrac{F_{R2}}{\mu}
+\textstyle\sum M_B = 0: \quad F \cdot (a + b) - F_{N2} \cdot b - F_{R2} \cdot c = 0
 $$
 
+Mit $F_{N2} = \dfrac{F_{R2}}{\mu}$ einsetzen und nach $F_{R2}$ umformen:
+
 $$
-F_{R2} = \frac{\mu \cdot F \cdot (a + b)}{b + \mu \cdot c}
+\begin{aligned}
+F \cdot (a + b) - \frac{F_{R2}}{\mu} \cdot b - F_{R2} \cdot c &= 0 && \mid \cdot \mu \\
+\mu \cdot F \cdot (a + b) - F_{R2} \cdot b - \mu \cdot F_{R2} \cdot c &= 0 && \mid + F_{R2} \cdot b + \mu \cdot F_{R2} \cdot c \\
+\mu \cdot F \cdot (a + b) &= F_{R2} \cdot (b + \mu \cdot c) && \mid : (b + \mu \cdot c) \\
+F_{R2} &= \frac{\mu \cdot F \cdot (a + b)}{b + \mu \cdot c}
+\end{aligned}
 $$
 
 ### Bremsmoment
 
 $$
-M_{Br} = M_{Br1} + M_{Br2} = r \cdot (F_{R1} + F_{R2})
-= r \cdot \mu \cdot F \cdot (a + b) \cdot \left(\frac{1}{b - \mu c} + \frac{1}{b + \mu c}\right)
+\begin{aligned}
+M_{Br} &= M_{Br1} + M_{Br2} = r \cdot (F_{R1} + F_{R2}) \\
+&= r \cdot \mu \cdot F \cdot (a + b) \cdot \left(\frac{1}{b - \mu c} + \frac{1}{b + \mu c}\right)
+\end{aligned}
+$$
+
+Die beiden Brüche auf gemeinsamen Nenner bringen:
+
+$$
+\frac{1}{b - \mu c} + \frac{1}{b + \mu c}
+= \frac{(b + \mu c) + (b - \mu c)}{(b - \mu c)(b + \mu c)}
+= \frac{2 b}{b^2 - \mu^2 c^2}
 $$
 
 $$

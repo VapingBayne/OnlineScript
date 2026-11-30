@@ -53,7 +53,11 @@ direkt in D an. Gesucht ist die Resultierende nach Betrag, Lage und Richtungssin
 ist dann null. Da alle Wirklinien parallel sind, genügt die algebraische Summe:
 
 $$
-F_r = \sum F_y = -F_1 - F_2 + F_3 - F_4 = -15\,\text{N} - 40\,\text{N} + 10\,\text{N} - 20\,\text{N} = -65\,\text{N}
+\begin{aligned}
+F_r &= \sum F_y = -F_1 - F_2 + F_3 - F_4 \\
+&= -15\,\text{N} - 40\,\text{N} + 10\,\text{N} - 20\,\text{N} \\
+&= -65\,\text{N}
+\end{aligned}
 $$
 
 Das Minuszeichen bedeutet: $F_r$ wirkt **nach unten**.
@@ -61,13 +65,21 @@ Das Minuszeichen bedeutet: $F_r$ wirkt **nach unten**.
 Momentensatz um D (Lage von $F_r$ links von D angenommen):
 
 $$
-+F_r \cdot l_0 = +F_1 \cdot l_1 + F_2 \cdot l_2 - F_3 \cdot l_3 \pm 0
+\begin{aligned}
+F_r \cdot l_0 &= F_1 \cdot l_1 + F_2 \cdot l_2 - F_3 \cdot l_3 \pm 0 && \mid : F_r \\
+l_0 &= \frac{F_1 \cdot l_1 + F_2 \cdot l_2 - F_3 \cdot l_3}{F_r}
+\end{aligned}
 $$
 
+Zahlen einsetzen (für $F_r$ den Betrag, die Richtung steckt schon in der angenommenen Lage):
+
 $$
-l_0 = \frac{F_1 l_1 + F_2 l_2 - F_3 l_3}{F_r}
-= \frac{15\,\text{N} \cdot 0{,}5\,\text{m} + 40\,\text{N} \cdot 0{,}3\,\text{m} - 10\,\text{N} \cdot 0{,}2\,\text{m}}{65\,\text{N}}
-= 0{,}269\,\text{m}
+\begin{aligned}
+l_0 &= \frac{15\,\text{N} \cdot 0{,}5\,\text{m} + 40\,\text{N} \cdot 0{,}3\,\text{m} - 10\,\text{N} \cdot 0{,}2\,\text{m}}{65\,\text{N}} \\
+&= \frac{7{,}5\,\text{Nm} + 12\,\text{Nm} - 2\,\text{Nm}}{65\,\text{N}} \\
+&= \frac{17{,}5\,\text{Nm}}{65\,\text{N}} \\
+&= 0{,}269\,\text{m}
+\end{aligned}
 $$
 
 </Beispiel>

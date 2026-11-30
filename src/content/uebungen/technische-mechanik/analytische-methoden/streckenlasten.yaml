@@ -18,16 +18,28 @@ beispiele:
 
       $$
       F_{Gs} = m' \cdot l_s \cdot g = 300 \cdot 3 \cdot 9{,}81\,\text{N} = 8829\,\text{N} \;\text{ (bei } 1{,}5\,\text{m)}
-      \qquad
-      F_G = 600 \cdot 9{,}81\,\text{N} = 5886\,\text{N} \;\text{ (bei } 4{,}5\,\text{m)}
       $$
 
       $$
-      \sum M_A = 0: \quad F_B \cdot 3 - 8829 \cdot 1{,}5 - 5886 \cdot 4{,}5 = 0 \;\Rightarrow\; F_B = 13\,244\,\text{N} = 13{,}24\,\text{kN}
+      F_G = m \cdot g = 600 \cdot 9{,}81\,\text{N} = 5886\,\text{N} \;\text{ (bei } 1{,}5 + 3 = 4{,}5\,\text{m)}
+      $$
+
+      Momente um A (Längen in m, Kräfte in N):
+
+      $$
+      \begin{aligned}
+      \sum M_A = 0: \quad F_B \cdot 3 - 8829 \cdot 1{,}5 - 5886 \cdot 4{,}5 &= 0 && \mid + 8829 \cdot 1{,}5 + 5886 \cdot 4{,}5 \\
+      F_B \cdot 3 &= 13\,243{,}5 + 26\,487 = 39\,730{,}5 && \mid : 3 \\
+      F_B &= 13\,244\,\text{N} = 13{,}24\,\text{kN}
+      \end{aligned}
       $$
 
       $$
-      \sum F_y = 0: \quad F_A = 8829 + 5886 - 13\,244 = 1471\,\text{N} = 1{,}47\,\text{kN}
+      \begin{aligned}
+      \sum F_y = 0: \quad F_A + F_B - F_{Gs} - F_G &= 0 && \mid - F_B + F_{Gs} + F_G \\
+      F_A &= F_{Gs} + F_G - F_B = 8829 + 5886 - 13\,244 \\
+      &= 1471\,\text{N} = 1{,}47\,\text{kN}
+      \end{aligned}
       $$
 
   - id: str-02
@@ -47,31 +59,56 @@ beispiele:
     ergebnis: '$F_A = 3065\,\text{N}$, $F_B = 6472\,\text{N}$, $\beta = 53{,}54°$'
     loesungsweg: |
       $$
-      F_{Gs} = 200 \cdot 2{,}6 \cdot 9{,}81\,\text{N} = 5101\,\text{N} \;\text{ (bei } 3{,}9\,\text{m von A)}
-      \qquad
-      F_x = 3600 \sin 40° = 2314\,\text{N}, \quad F_y = 3600 \cos 40° = 2758\,\text{N}
+      F_{Gs} = 200 \cdot 2{,}6 \cdot 9{,}81\,\text{N} = 5101\,\text{N} \;\text{ (bei } 3{,}9\,\text{m von A, also } 1{,}3\,\text{m von B)}
       $$
 
       $$
-      \sum M_B = 0: \quad F_{Ay} \cdot 5{,}2 - 2758 \cdot 2{,}6 - 5101 \cdot 1{,}3 = 0 \;\Rightarrow\; F_{Ay} = 2654\,\text{N}
+      F_x = F \cdot \sin 40° = 3600\,\text{N} \cdot 0{,}643 = 2314\,\text{N}
+      \qquad
+      F_y = F \cdot \cos 40° = 3600\,\text{N} \cdot 0{,}766 = 2758\,\text{N}
+      $$
+
+      Momente um B (dort fallen $F_{Bx}$ und $F_{By}$ heraus; $F_{Ax}$ und $F_x$ liegen auf der Trägerachse):
+
+      $$
+      \begin{aligned}
+      \sum M_B = 0: \quad F_{Ay} \cdot 5{,}2 - 2758 \cdot 2{,}6 - 5101 \cdot 1{,}3 &= 0 && \mid + 2758 \cdot 2{,}6 + 5101 \cdot 1{,}3 \\
+      F_{Ay} \cdot 5{,}2 &= 7170{,}8 + 6631{,}3 = 13\,802{,}1 && \mid : 5{,}2 \\
+      F_{Ay} &= 2654\,\text{N}
+      \end{aligned}
+      $$
+
+      Die Lagerkraft in A steht $30°$ gegen die Senkrechte, $F_{Ay}$ ist ihre Ankathete:
+
+      $$
+      \begin{aligned}
+      \cos 30° &= \frac{F_{Ay}}{F_A} && \mid \cdot F_A \;\mid : \cos 30° \\
+      F_A &= \frac{F_{Ay}}{\cos 30°} = \frac{2654\,\text{N}}{0{,}866} = 3065\,\text{N}
+      \end{aligned}
       $$
 
       $$
-      F_A = \frac{F_{Ay}}{\cos 30°} = 3065\,\text{N}
-      \qquad
-      F_{Ax} = F_{Ay} \cdot \tan 30° = 1532\,\text{N}
+      F_{Ax} = F_{Ay} \cdot \tan 30° = 2654\,\text{N} \cdot 0{,}577 = 1532\,\text{N}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      F_{Bx} = F_x + F_{Ax} = 2314 + 1532 = 3846\,\text{N}
       $$
 
       $$
-      F_{Bx} = 2314 + 1532 = 3846\,\text{N}
-      \qquad
-      F_{By} = 2758 + 5101 - 2654 = 5205\,\text{N}
+      F_{By} = F_y + F_{Gs} - F_{Ay} = 2758 + 5101 - 2654 = 5205\,\text{N}
       $$
 
       $$
-      F_B = \sqrt{3846^2 + 5205^2}\,\text{N} = 6472\,\text{N}
-      \qquad
-      \beta = \arctan\frac{5205}{3846} = 53{,}54°
+      F_B = \sqrt{F_{Bx}^2 + F_{By}^2} = \sqrt{3846^2 + 5205^2}\,\text{N} = 6472\,\text{N}
+      $$
+
+      $$
+      \tan\beta = \frac{F_{By}}{F_{Bx}} = \frac{5205}{3846} = 1{,}353
+      \quad\rightarrow\quad
+      \beta = \arctan 1{,}353 = 53{,}54°
       $$
 
   - id: str-03
@@ -93,22 +130,51 @@ beispiele:
       Ersatzkraft der Streckenlast: $F_q = 1\,\tfrac{\text{kN}}{\text{m}} \cdot 1{,}2\,\text{m} = 1{,}2\,\text{kN}$ in der Mitte –
       zusammen mit $F$: $F_\text{res} = 16{,}2\,\text{kN}$ bei $0{,}6\,\text{m}$.
 
-      Neigung der Strebe: $\tan\alpha = \frac{0{,}7}{1{,}2 - 0{,}35} \Rightarrow \alpha = 39{,}47°$
+      Neigung der Strebe:
 
       $$
-      \sum M_A = 0: \quad F_{By} \cdot 1{,}2 - 16{,}2 \cdot 0{,}6 = 0 \;\Rightarrow\; F_{By} = 8{,}1\,\text{kN}
+      \tan\alpha = \frac{0{,}7}{1{,}2 - 0{,}35} = \frac{0{,}7}{0{,}85} = 0{,}8235
+      \quad\rightarrow\quad
+      \alpha = \arctan 0{,}8235 = 39{,}47°
+      $$
+
+      Momente um A (Kräfte in kN, Längen in m):
+
+      $$
+      \begin{aligned}
+      \sum M_A = 0: \quad F_{By} \cdot 1{,}2 - 16{,}2 \cdot 0{,}6 &= 0 && \mid + 16{,}2 \cdot 0{,}6 \\
+      F_{By} \cdot 1{,}2 &= 9{,}72 && \mid : 1{,}2 \\
+      F_{By} &= 8{,}1\,\text{kN}
+      \end{aligned}
+      $$
+
+      Die Strebenkraft wirkt in Strebenrichtung:
+
+      $$
+      \begin{aligned}
+      \tan\alpha &= \frac{F_{By}}{F_{Bx}} && \mid \cdot F_{Bx} \;\mid : \tan\alpha \\
+      F_{Bx} &= \frac{F_{By}}{\tan\alpha} = \frac{8{,}1}{0{,}8235}\,\text{kN} = 9{,}84\,\text{kN}
+      \end{aligned}
       $$
 
       $$
-      F_{Bx} = \frac{F_{By}}{\tan\alpha} = \frac{8{,}1}{0{,}8235}\,\text{kN} = 9{,}84\,\text{kN}
+      F_B = \sqrt{F_{Bx}^2 + F_{By}^2} = \sqrt{9{,}84^2 + 8{,}1^2}\,\text{kN} = 12{,}74\,\text{kN}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      F_{Ax} = -F_{Bx} = -9{,}84\,\text{kN}
       \qquad
-      F_B = \sqrt{9{,}84^2 + 8{,}1^2}\,\text{kN} = 12{,}74\,\text{kN}
+      F_{Ay} = 16{,}2 - F_{By} = 16{,}2 - 8{,}1 = 8{,}1\,\text{kN}
       $$
 
       $$
-      F_{Ax} = -9{,}84\,\text{kN}, \quad F_{Ay} = 16{,}2 - 8{,}1 = 8{,}1\,\text{kN}
-      \qquad
-      F_A = 12{,}74\,\text{kN}, \quad \alpha_A = \arctan\frac{8{,}1}{9{,}84} = 39{,}47°
+      F_A = \sqrt{9{,}84^2 + 8{,}1^2}\,\text{kN} = 12{,}74\,\text{kN}
+      $$
+
+      $$
+      \alpha_A = \arctan\frac{F_{Ay}}{\lvert F_{Ax} \rvert} = \arctan\frac{8{,}1}{9{,}84} = 39{,}47°
       $$
 
   - id: str-04
@@ -131,22 +197,39 @@ beispiele:
 
       Die Pendelstützenkraft wirkt in Stützenrichtung ($75°$):
 
+      Momente um B (Kräfte in kN, Längen in m):
+
       $$
-      \sum M_B = 0: \quad F_A \sin 75° \cdot 1{,}8 - 9 \cdot 0{,}4 - 3{,}6 \cdot 1{,}0 - 6{,}5 \cdot 1{,}8 = 0
-      \;\Rightarrow\;
-      F_A = \frac{18{,}9}{1{,}8 \cdot 0{,}9659}\,\text{kN} = 10{,}87\,\text{kN}
+      \begin{aligned}
+      \sum M_B = 0: \quad F_A \cdot \sin 75° \cdot 1{,}8 - 9 \cdot 0{,}4 - 3{,}6 \cdot 1{,}0 - 6{,}5 \cdot 1{,}8 &= 0 && \mid + 9 \cdot 0{,}4 + 3{,}6 \cdot 1{,}0 + 6{,}5 \cdot 1{,}8 \\
+      F_A \cdot \sin 75° \cdot 1{,}8 &= 3{,}6 + 3{,}6 + 11{,}7 = 18{,}9 && \mid : (\sin 75° \cdot 1{,}8) \\
+      F_A &= \frac{18{,}9}{0{,}9659 \cdot 1{,}8} = \frac{18{,}9}{1{,}739} \\
+      &= 10{,}87\,\text{kN}
+      \end{aligned}
+      $$
+
+      Aus den Kräftesummen:
+
+      $$
+      \begin{aligned}
+      \sum F_x = 0: \quad F_{Bx} + F_A \cos 75° &= 0 && \mid - F_A \cos 75° \\
+      F_{Bx} &= -F_A \cos 75° = -10{,}87 \cdot 0{,}2588 = -2{,}81\,\text{kN}
+      \end{aligned}
       $$
 
       $$
-      F_{Bx} = -F_A \cos 75° = -2{,}81\,\text{kN}
-      \qquad
-      F_{By} = 9 + 3{,}6 + 6{,}5 - F_A \sin 75° = 8{,}60\,\text{kN}
+      \begin{aligned}
+      \sum F_y = 0: \quad F_{By} + F_A \sin 75° - 9 - 3{,}6 - 6{,}5 &= 0 && \mid - F_A \sin 75° + 19{,}1 \\
+      F_{By} &= 19{,}1 - 10{,}87 \cdot 0{,}9659 = 19{,}1 - 10{,}50 = 8{,}60\,\text{kN}
+      \end{aligned}
       $$
 
       $$
       F_B = \sqrt{2{,}81^2 + 8{,}60^2}\,\text{kN} = 9{,}05\,\text{kN}
-      \qquad
-      \alpha_B = \arctan\frac{8{,}60}{2{,}81} = 71{,}9°
+      $$
+
+      $$
+      \alpha_B = \arctan\frac{8{,}60}{2{,}81} = \arctan 3{,}060 = 71{,}9°
       $$
 
   - id: str-05
@@ -175,9 +258,13 @@ beispiele:
       **b), c) Ersatzkräfte**
 
       $$
-      F_{q1} = q_1 \cdot a = 18 \cdot 4\,\text{kN} = 72\,\text{kN}, \quad x_1 = \tfrac{a}{2} = 2\,\text{m}
-      \qquad
-      F_{q2} = \tfrac{q_2}{2} \cdot a = 24\,\text{kN}, \quad x_2 = 2a + \tfrac{2a}{3} = 10{,}67\,\text{m}
+      F_{q1} = q_1 \cdot a = 18\,\tfrac{\text{kN}}{\text{m}} \cdot 4\,\text{m} = 72\,\text{kN},
+      \qquad x_1 = \frac{a}{2} = 2\,\text{m}
+      $$
+
+      $$
+      F_{q2} = \frac{q_2}{2} \cdot a = \frac{12}{2}\,\tfrac{\text{kN}}{\text{m}} \cdot 4\,\text{m} = 24\,\text{kN},
+      \qquad x_2 = 2a + \frac{2a}{3} = 8\,\text{m} + 2{,}67\,\text{m} = 10{,}67\,\text{m}
       $$
 
       $F_1$ zerlegt: $F_{1x} = -30 \cos 60° = -15\,\text{kN}$, $F_{1y} = -30 \sin 60° = -25{,}98\,\text{kN}$ (bei 4 m).
@@ -194,12 +281,29 @@ beispiele:
 
       **e) Auflagerreaktionen**
 
+      $\sum M_A$ nach $F_B$ umformen:
+
       $$
-      F_B = \frac{144 + 103{,}9 + 80 + 256}{8}\,\text{kN} = 73{,}0\,\text{kN}
-      \qquad
-      F_{Ax} = 15{,}0\,\text{kN}
-      \qquad
-      F_{Ay} = 131{,}98 - 73{,}0 = 59{,}0\,\text{kN}
+      \begin{aligned}
+      F_B \cdot 8 - 72 \cdot 2 - 25{,}98 \cdot 4 - 10 \cdot 8 - 24 \cdot 10{,}67 &= 0 && \mid + 144 + 103{,}9 + 80 + 256 \\
+      F_B \cdot 8 &= 144 + 103{,}9 + 80 + 256 = 583{,}9 && \mid : 8 \\
+      F_B &= 73{,}0\,\text{kN}
+      \end{aligned}
+      $$
+
+      $\sum F_x$ nach $F_{Ax}$ umformen:
+
+      $$
+      F_{Ax} - 15 = 0 \quad \mid + 15 \qquad\rightarrow\qquad F_{Ax} = 15{,}0\,\text{kN}
+      $$
+
+      $\sum F_y$ nach $F_{Ay}$ umformen:
+
+      $$
+      \begin{aligned}
+      F_{Ay} + F_B - 131{,}98 &= 0 && \mid - F_B + 131{,}98 \\
+      F_{Ay} &= 131{,}98 - 73{,}0 = 59{,}0\,\text{kN}
+      \end{aligned}
       $$
 
       $$
@@ -227,9 +331,13 @@ beispiele:
       **b), c) Ersatzkräfte**
 
       $$
-      F_{q1} = 15 \cdot 3\,\text{kN} = 45\,\text{kN}, \quad x_1 = 1{,}5\,\text{m}
-      \qquad
-      F_{q2} = \tfrac{20}{2} \cdot 3\,\text{kN} = 30\,\text{kN}, \quad x_2 = 6 + 2 = 8\,\text{m}
+      F_{q1} = q_1 \cdot a = 15\,\tfrac{\text{kN}}{\text{m}} \cdot 3\,\text{m} = 45\,\text{kN},
+      \qquad x_1 = \frac{a}{2} = 1{,}5\,\text{m}
+      $$
+
+      $$
+      F_{q2} = \frac{q_2}{2} \cdot a = \frac{20}{2}\,\tfrac{\text{kN}}{\text{m}} \cdot 3\,\text{m} = 30\,\text{kN},
+      \qquad x_2 = 2a + \frac{2a}{3} = 6\,\text{m} + 2\,\text{m} = 8\,\text{m}
       $$
 
       $F_{1x} = -25 \cos 50° = -16{,}07\,\text{kN}$, $F_{1y} = -25 \sin 50° = -19{,}15\,\text{kN}$ (bei 3 m).
@@ -246,12 +354,29 @@ beispiele:
 
       **e) Auflagerreaktionen**
 
+      $\sum M_A$ nach $F_B$ umformen:
+
       $$
-      F_B = \frac{67{,}5 + 57{,}45 + 72 + 240}{6}\,\text{kN} = 72{,}8\,\text{kN}
-      \qquad
-      F_{Ax} = 16{,}1\,\text{kN}
-      \qquad
-      F_{Ay} = 106{,}15 - 72{,}8 = 33{,}3\,\text{kN}
+      \begin{aligned}
+      F_B \cdot 6 - 45 \cdot 1{,}5 - 19{,}15 \cdot 3 - 12 \cdot 6 - 30 \cdot 8 &= 0 && \mid + 67{,}5 + 57{,}45 + 72 + 240 \\
+      F_B \cdot 6 &= 436{,}95 && \mid : 6 \\
+      F_B &= 72{,}8\,\text{kN}
+      \end{aligned}
+      $$
+
+      $\sum F_x$ nach $F_{Ax}$ umformen:
+
+      $$
+      F_{Ax} - 16{,}07 = 0 \quad \mid + 16{,}07 \qquad\rightarrow\qquad F_{Ax} = 16{,}1\,\text{kN}
+      $$
+
+      $\sum F_y$ nach $F_{Ay}$ umformen:
+
+      $$
+      \begin{aligned}
+      F_{Ay} + F_B - 106{,}15 &= 0 && \mid - F_B + 106{,}15 \\
+      F_{Ay} &= 106{,}15 - 72{,}8 = 33{,}3\,\text{kN}
+      \end{aligned}
       $$
 
       $$

@@ -14,10 +14,14 @@ beispiele:
       $F_N = F_G \cos\alpha$. Im Grenzfall ist der Hangabtrieb gleich der Reibungskraft:
 
       $$
-      F_G \sin\rho_0 = \mu_0 \, F_G \cos\rho_0 \;\Rightarrow\; \mu_0 = \tan\rho_0 = \tan 16{,}7° = 0{,}30
+      \begin{aligned}
+      F_G \sin\rho_0 &= \mu_0 \cdot F_G \cos\rho_0 && \mid : (F_G \cos\rho_0) \\
+      \frac{\sin\rho_0}{\cos\rho_0} &= \mu_0 \\
+      \mu_0 &= \tan\rho_0 = \tan 16{,}7° = 0{,}30
+      \end{aligned}
       $$
 
-      Bei gleichbleibender Geschwindigkeit herrscht ebenfalls Gleichgewicht:
+      Bei gleichbleibender Geschwindigkeit herrscht ebenfalls Gleichgewicht, derselbe Rechenweg ergibt:
 
       $$
       \mu = \tan\rho = \tan 8{,}7° = 0{,}153
@@ -38,11 +42,20 @@ beispiele:
       Ermittle die Haftreibungszahl $\mu_0$ und die Gleitreibungszahl $\mu$.
     ergebnis: '$\mu_0 = 0{,}344$, $\mu = 0{,}231$'
     loesungsweg: |
-      Im Grenzfall gilt $F_G \sin\alpha = \mu F_G \cos\alpha$, also $\mu = \tan\alpha$:
+      Im Grenzfall ist der Hangabtrieb gleich der Reibungskraft:
+
+      $$
+      \begin{aligned}
+      F_G \sin\alpha &= \mu \cdot F_G \cos\alpha && \mid : (F_G \cos\alpha) \\
+      \mu &= \frac{\sin\alpha}{\cos\alpha} = \tan\alpha
+      \end{aligned}
+      $$
 
       $$
       \mu_0 = \tan 19° = 0{,}344
-      \qquad
+      $$
+
+      $$
       \mu = \tan 13° = 0{,}231
       $$
 
@@ -63,7 +76,10 @@ beispiele:
       Bei gleichförmiger Bewegung herrscht Gleichgewicht, der Hangabtrieb ist gleich der Reibungskraft:
 
       $$
-      F_G \sin\alpha = \mu F_G \cos\alpha \;\Rightarrow\; \mu = \tan 25° = 0{,}466
+      \begin{aligned}
+      F_G \sin\alpha &= \mu \cdot F_G \cos\alpha && \mid : (F_G \cos\alpha) \\
+      \mu &= \tan\alpha = \tan 25° = 0{,}466
+      \end{aligned}
       $$
 
       Es ist die **Gleitreibungszahl** $\mu$, weil sich die Kisten bereits bewegen. Die Haftreibungszahl
@@ -90,11 +106,13 @@ beispiele:
     ergebnis: '$F_1 \approx 274{,}6\,\text{N}$, $F_2 \approx 474{,}0\,\text{N}$, $F_3 \approx 305{,}8\,\text{N}$'
     loesungsweg: |
       $$
-      F_G = 60 \cdot 9{,}81\,\text{N} = 588{,}6\,\text{N}
+      F_G = m \cdot g = 60 \cdot 9{,}81\,\text{N} = 588{,}6\,\text{N}
+      $$
+
+      $$
+      F_G \sin 38° = 588{,}6\,\text{N} \cdot 0{,}616 = 362{,}4\,\text{N}
       \qquad
-      F_G \sin 38° = 362{,}4\,\text{N}
-      \qquad
-      F_G \cos 38° = 463{,}8\,\text{N}
+      F_G \cos 38° = 588{,}6\,\text{N} \cdot 0{,}788 = 463{,}8\,\text{N}
       $$
 
       Der Querteil $F \sin\beta$ drückt den Körper gegen die Ebene und vergrößert die Normalkraft:
@@ -104,33 +122,49 @@ beispiele:
       $$
 
       **1. Haltekraft $F_1$:** Der Körper will abrutschen, die Haftreibung wirkt hangaufwärts.
+      Kräfte parallel zur Ebene, nach $F_1$ umformen:
 
       $$
-      F_1 \cos\beta + \mu_0\,(F_G\cos\alpha + F_1 \sin\beta) = F_G \sin\alpha
+      \begin{aligned}
+      F_1 \cos\beta + \mu_0 \cdot (F_G\cos\alpha + F_1 \sin\beta) &= F_G \sin\alpha && \mid \text{Klammer auflösen} \\
+      F_1 \cos\beta + \mu_0 F_G\cos\alpha + \mu_0 F_1 \sin\beta &= F_G \sin\alpha && \mid - \mu_0 F_G\cos\alpha \\
+      F_1 \cos\beta + \mu_0 F_1 \sin\beta &= F_G \sin\alpha - \mu_0 F_G\cos\alpha && \mid \text{herausheben} \\
+      F_1 \cdot (\cos\beta + \mu_0 \sin\beta) &= F_G \cdot (\sin\alpha - \mu_0\cos\alpha) && \mid : (\cos\beta + \mu_0 \sin\beta) \\
+      F_1 &= \frac{F_G \cdot (\sin\alpha - \mu_0\cos\alpha)}{\cos\beta + \mu_0 \sin\beta}
+      \end{aligned}
       $$
 
       $$
-      F_1 = \frac{F_G\,(\sin\alpha - \mu_0\cos\alpha)}{\cos\beta + \mu_0 \sin\beta}
-      = \frac{362{,}4 - 83{,}5}{0{,}9781 + 0{,}0374}\,\text{N} \approx 274{,}6\,\text{N}
+      \begin{aligned}
+      F_1 &= \frac{362{,}4 - 0{,}18 \cdot 463{,}8}{\cos 12° + 0{,}18 \cdot \sin 12°}\,\text{N} = \frac{362{,}4 - 83{,}5}{0{,}9781 + 0{,}0374}\,\text{N} \\
+      &= \frac{278{,}9}{1{,}0155}\,\text{N} \approx 274{,}6\,\text{N}
+      \end{aligned}
       $$
 
       **2. Kraft $F_2$ zum Aufwärtsschieben:** Losreißen aus der Ruhe, die Haftreibung wirkt hangabwärts.
 
       $$
-      F_2 \cos\beta = F_G \sin\alpha + \mu_0\,(F_G\cos\alpha + F_2 \sin\beta)
+      \begin{aligned}
+      F_2 \cos\beta &= F_G \sin\alpha + \mu_0 \cdot (F_G\cos\alpha + F_2 \sin\beta) && \mid \text{Klammer auflösen} \\
+      F_2 \cos\beta &= F_G \sin\alpha + \mu_0 F_G\cos\alpha + \mu_0 F_2 \sin\beta && \mid - \mu_0 F_2 \sin\beta \\
+      F_2 \cdot (\cos\beta - \mu_0 \sin\beta) &= F_G \cdot (\sin\alpha + \mu_0\cos\alpha) && \mid : (\cos\beta - \mu_0 \sin\beta) \\
+      F_2 &= \frac{F_G \cdot (\sin\alpha + \mu_0\cos\alpha)}{\cos\beta - \mu_0 \sin\beta}
+      \end{aligned}
       $$
 
       $$
-      F_2 = \frac{F_G\,(\sin\alpha + \mu_0\cos\alpha)}{\cos\beta - \mu_0 \sin\beta}
-      = \frac{362{,}4 + 83{,}5}{0{,}9781 - 0{,}0374}\,\text{N} \approx 474{,}0\,\text{N}
+      F_2 = \frac{362{,}4 + 83{,}5}{0{,}9781 - 0{,}0374}\,\text{N} = \frac{445{,}9}{0{,}9407}\,\text{N} \approx 474{,}0\,\text{N}
       $$
 
       **3. Kraft $F_3$ für gleichförmiges Abwärtsgleiten:** Der Körper gleitet, die Gleitreibung wirkt
-      hangaufwärts.
+      hangaufwärts. Gleicher Rechenweg wie bei 1., nur mit $\mu$ statt $\mu_0$:
 
       $$
-      F_3 = \frac{F_G\,(\sin\alpha - \mu\cos\alpha)}{\cos\beta + \mu \sin\beta}
-      = \frac{362{,}4 - 55{,}7}{0{,}9781 + 0{,}0249}\,\text{N} \approx 305{,}8\,\text{N}
+      \begin{aligned}
+      F_3 &= \frac{F_G \cdot (\sin\alpha - \mu\cos\alpha)}{\cos\beta + \mu \sin\beta}
+      = \frac{362{,}4 - 0{,}12 \cdot 463{,}8}{0{,}9781 + 0{,}12 \cdot 0{,}2079}\,\text{N} \\
+      &= \frac{362{,}4 - 55{,}7}{0{,}9781 + 0{,}0249}\,\text{N} = \frac{306{,}7}{1{,}0030}\,\text{N} \approx 305{,}8\,\text{N}
+      \end{aligned}
       $$
 
       $F_3$ ist größer als $F_1$, weil die kleinere Gleitreibung weniger mitbremst.

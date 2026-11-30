@@ -23,9 +23,11 @@ $$
 Momentensatz (Linksdrehsinn positiv):
 
 $$
-F_G \cdot x_0 = F_{G1} \cdot x_1 + F_{G2} \cdot x_2
-\;\Rightarrow\;
-A s \varrho g \cdot x_0 = A_1 s \varrho g \cdot x_1 + A_2 s \varrho g \cdot x_2
+\begin{aligned}
+F_G \cdot x_0 &= F_{G1} \cdot x_1 + F_{G2} \cdot x_2 && \mid \text{Gewichtskräfte einsetzen} \\
+A s \varrho g \cdot x_0 &= A_1 s \varrho g \cdot x_1 + A_2 s \varrho g \cdot x_2 && \mid : (s \varrho g) \\
+A \cdot x_0 &= A_1 \cdot x_1 + A_2 \cdot x_2
+\end{aligned}
 $$
 
 $s$, $\varrho$ und $g$ kürzen sich heraus:
@@ -33,9 +35,10 @@ $s$, $\varrho$ und $g$ kürzen sich heraus:
 <Merksatz titel="Momentensatz für Flächen">
 
 $$
-A \cdot x_0 = A_1 x_1 + A_2 x_2 + \ldots + A_n x_n = \sum A_n x_n
-\qquad
-x_0 = \frac{\sum A_n x_n}{A}
+\begin{aligned}
+A \cdot x_0 &= A_1 x_1 + A_2 x_2 + \ldots + A_n x_n = \sum A_n x_n && \mid : A \\
+x_0 &= \frac{\sum A_n x_n}{A}
+\end{aligned}
 $$
 
 Die Schwerpunktslage lässt sich allein mit den **Teilflächen** und der **Gesamtfläche**
@@ -106,11 +109,21 @@ A &= A_1 + A_2 = 6400\,\text{mm}^2
 $$
 
 $$
-x_0 = \frac{A_1 x_1 + A_2 x_2}{A} = \frac{4800 \cdot 30 + 1600 \cdot 80}{6400}\,\text{mm} = 42{,}5\,\text{mm}
+\begin{aligned}
+x_0 &= \frac{A_1 x_1 + A_2 x_2}{A} \\
+&= \frac{4800 \cdot 30 + 1600 \cdot 80}{6400}\,\text{mm} \\
+&= \frac{144\,000 + 128\,000}{6400}\,\text{mm} \\
+&= 42{,}5\,\text{mm}
+\end{aligned}
 $$
 
 $$
-y_0 = \frac{A_1 y_1 + A_2 y_2}{A} = \frac{4800 \cdot 40 + 1600 \cdot 20}{6400}\,\text{mm} = 35\,\text{mm}
+\begin{aligned}
+y_0 &= \frac{A_1 y_1 + A_2 y_2}{A} \\
+&= \frac{4800 \cdot 40 + 1600 \cdot 20}{6400}\,\text{mm} \\
+&= \frac{192\,000 + 32\,000}{6400}\,\text{mm} \\
+&= 35\,\text{mm}
+\end{aligned}
 $$
 
 Die senkrechte Schwerlinie hat den Abstand 42,5 mm von der y-Achse, die waagrechte Schwerlinie

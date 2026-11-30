@@ -25,9 +25,13 @@ beispiele:
       $$
 
       $$
-      F_r = \sqrt{72{,}5^2 + 64{,}95^2}\,\text{N} = 97{,}3\,\text{N}
-      \qquad
-      \alpha_r = \arctan\frac{64{,}95}{72{,}5} = 41{,}9°
+      F_r = \sqrt{F_{rx}^2 + F_{ry}^2} = \sqrt{72{,}5^2 + 64{,}95^2}\,\text{N} = 97{,}3\,\text{N}
+      $$
+
+      $$
+      \tan\alpha_r = \frac{F_{ry}}{F_{rx}} = \frac{64{,}95}{72{,}5} = 0{,}896
+      \quad\rightarrow\quad
+      \alpha_r = \arctan 0{,}896 = 41{,}9°
       $$
 
       Zeichnerisch: $F_1$ = 5,5 cm, $F_2$ = 3,75 cm aneinanderreihen, gemessen $F_r \approx 4{,}85\,\text{cm} \approx 97\,\text{N}$.
@@ -109,9 +113,11 @@ beispiele:
       | $\Sigma$ | | | **22,42** | **−21,66** |
 
       $$
-      F_r = \sqrt{22{,}42^2 + 21{,}66^2}\,\text{N} = 31{,}2\,\text{N}
-      \qquad
-      \alpha_r = \arctan\frac{21{,}66}{22{,}42} = 44{,}0°
+      F_r = \sqrt{22{,}42^2 + (-21{,}66)^2}\,\text{N} = 31{,}2\,\text{N}
+      $$
+
+      $$
+      \alpha_r = \arctan\left\lvert\frac{F_{ry}}{F_{rx}}\right\rvert = \arctan\frac{21{,}66}{22{,}42} = 44{,}0°
       $$
 
       $F_{rx} > 0$, $F_{ry} \lt 0$ → IV. Quadrant (Richtungswinkel $360° - 44° = 316°$).
@@ -140,9 +146,12 @@ beispiele:
       auf, die senkrechten tragen die Last:
 
       $$
-      \sum F_y = 0: \quad 2 \cdot F_K \cdot \cos 50° - F_G = 0
-      \;\Rightarrow\;
-      F_K = \frac{49{,}05\,\text{kN}}{2 \cdot \cos 50°} = 38{,}2\,\text{kN}
+      \begin{aligned}
+      \sum F_y = 0: \quad 2 \cdot F_K \cdot \cos 50° - F_G &= 0 && \mid + F_G \\
+      2 \cdot F_K \cdot \cos 50° &= F_G && \mid : (2 \cdot \cos 50°) \\
+      F_K &= \frac{F_G}{2 \cdot \cos 50°} = \frac{49{,}05\,\text{kN}}{2 \cdot 0{,}643} = \frac{49{,}05\,\text{kN}}{1{,}286} \\
+      &= 38{,}2\,\text{kN}
+      \end{aligned}
       $$
 
   - id: zek-06
@@ -170,8 +179,10 @@ beispiele:
 
       $$
       F_R = \sqrt{895{,}8^2 + 1204{,}5^2}\,\text{N} = 1501\,\text{N}
-      \qquad
-      \alpha_R = \arctan\frac{1204{,}5}{895{,}8} = 53{,}4°
+      $$
+
+      $$
+      \alpha_R = \arctan\frac{F_{Ry}}{F_{Rx}} = \arctan\frac{1204{,}5}{895{,}8} = 53{,}4°
       $$
 
       Im Kräfteplan: $F_1$ = 3,25 cm, $F_2$ = 6 cm, $F_3$ = 4,5 cm; $F_R$ misst rund 7,5 cm.
