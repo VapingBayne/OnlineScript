@@ -1,0 +1,127 @@
+---
+titel: Reibung auf der schiefen Ebene
+nummer: 3
+lernziele:
+  - die Kräfte an einem Körper auf der schiefen Ebene mit Reibung freimachen
+  - die Fälle „Bewegung nach oben“ und „Bewegung nach unten“ unterscheiden
+  - die erforderliche Zug- bzw. Haltekraft für alle Fälle berechnen
+status: entwurf
+---
+
+Ein Körper befindet sich auf einer rauen, schiefen Ebene mit dem Neigungswinkel $\alpha$.
+Zwischen Körper und Unterlage herrscht trockene Reibung mit der Reibungszahl $\mu$ bzw. $\mu_0$
+(Reibungswinkel $\rho$ bzw. $\rho_0$). Eine Kraft $F_S$ greift unter dem Winkel $\beta$ zur
+Ebene an.
+
+Das Koordinatensystem legt man zweckmäßig **parallel (x) und senkrecht (y) zur Ebene**. Dann wird
+nur die Gewichtskraft zerlegt: $F_{Gx} = F_G \sin\alpha$, $F_{Gy} = F_G \cos\alpha$.
+
+<Merksatz>
+
+Die Reibungskraft wirkt immer **entgegen der Bewegung bzw. Bewegungstendenz** – bei Bewegung
+nach oben also hangabwärts, bei Bewegung nach unten hangaufwärts.
+
+</Merksatz>
+
+## Fall 0: Körper sich selbst überlassen (α = ρ₀)
+
+Auf einer waagrechten Ebene ($\alpha = 0$) bleibt ein Körper ohne weitere Kräfte in Ruhe. Wird
+die Ebene steiler, bleibt er noch eine Weile liegen und beginnt bei einem bestimmten Winkel
+plötzlich zu gleiten. Diesen **Grenzfall** betrachten wir zuerst. $F_E$ liegt am Rand des
+Reibungsfächers.
+
+$$
+\begin{aligned}
+&\text{(1)}\;\textstyle\sum F_x = 0: && F_{R0} - F_G \sin\alpha = 0\\
+&\text{(2)}\;\textstyle\sum F_y = 0: && F_N - F_G \cos\alpha = 0\\
+&\text{(3)}\; && F_{R0} = \mu_0 \cdot F_N
+\end{aligned}
+$$
+
+Daraus: $F_{R0} = F_G \sin\alpha$, $F_N = F_G \cos\alpha$ und
+
+$$
+\mu_0 = \frac{F_{R0}}{F_N} = \tan\alpha \quad\Rightarrow\quad \alpha = \rho_0
+$$
+
+<Abbildung beschreibung="Körper auf schiefer Ebene mit Neigung α, Bewegungstendenz hangabwärts; Gewichtskraft F_G mit Komponenten F_Gx und F_Gy, Normalkraft F_N, Haftreibungskraft F_R0 hangaufwärts, Resultierende F_E senkrecht nach oben; Krafteck aus F_G, F_N und F_R0 mit Winkel ρ₀ = α." />
+
+## Fall 1 und 2: Bewegung nach oben
+
+Der Körper wird mit $F_S$ **hinaufgezogen**. Es gilt Gleitreibung, $F_R$ wirkt hangabwärts.
+
+$$
+\begin{aligned}
+&\text{(1)}\;\textstyle\sum F_x = 0: && F_S \cos\beta - F_R - F_G \sin\alpha = 0\\
+&\text{(2)}\;\textstyle\sum F_y = 0: && F_S \sin\beta + F_N - F_G \cos\alpha = 0\\
+&\text{(3)}\; && F_R = \mu \cdot F_N
+\end{aligned}
+$$
+
+$F_N$ aus (2) und $F_R$ aus (3) in (1) eingesetzt:
+
+<Merksatz titel="Zugkraft bei Bewegung nach oben">
+
+$$
+F_S = F_G \cdot \frac{\sin\alpha + \mu\cos\alpha}{\cos\beta + \mu\sin\beta}
+$$
+
+</Merksatz>
+
+Die Formel gilt für **beide** Fälle: flache Ebene ($\alpha \lt \rho$, Fall 1) und steile Ebene
+($\alpha > \rho$, Fall 2). Unterschiedlich ist nur das Krafteck – bei der steilen Ebene ist die
+Reibungskraft im Verhältnis zur Hangabtriebskraft kleiner.
+
+<Abbildung beschreibung="Körper auf schiefer Ebene, Zugkraft F_S unter β zur Ebene nach oben; Kräfte F_G (zerlegt), F_N, F_R hangabwärts, Resultierende F_E; Kraftecke für α kleiner ρ und α größer ρ." />
+
+## Fall 3: Bewegung nach unten bei flacher Ebene (α < ρ)
+
+Bei $\alpha \lt \rho$ bliebe der Körper ohne $F_S$ liegen ($F_E$ innerhalb des Reibungsfächers).
+Für eine Bewegung nach unten muss $F_S$ den Körper **hinunterschieben**. $F_R$ wirkt hangaufwärts.
+
+$$
+\begin{aligned}
+&\text{(1)}\;\textstyle\sum F_x = 0: && -F_S \cos\beta + F_R - F_G \sin\alpha = 0\\
+&\text{(2)}\;\textstyle\sum F_y = 0: && -F_S \sin\beta + F_N - F_G \cos\alpha = 0\\
+&\text{(3)}\; && F_R = \mu \cdot F_N
+\end{aligned}
+$$
+
+$$
+F_S = F_G \cdot \frac{-\sin\alpha + \mu\cos\alpha}{\cos\beta - \mu\sin\beta}
+$$
+
+## Fall 4: Bewegung nach unten bei steiler Ebene (α > ρ)
+
+Bei $\alpha > \rho$ kann sich der Körper ohne $F_S$ nicht halten ($F_E$ läge außerhalb des
+Reibungsfächers). Obwohl die Bewegung nach unten geht, ist eine **hangaufwärts gerichtete
+Haltekraft** $F_S$ nötig, damit er gleichförmig gleitet.
+
+$$
+\begin{aligned}
+&\text{(1)}\;\textstyle\sum F_x = 0: && F_S \cos\beta + F_R - F_G \sin\alpha = 0\\
+&\text{(2)}\;\textstyle\sum F_y = 0: && F_S \sin\beta + F_N - F_G \cos\alpha = 0\\
+&\text{(3)}\; && F_R = \mu \cdot F_N
+\end{aligned}
+$$
+
+$$
+F_S = F_G \cdot \frac{\sin\alpha - \mu\cos\alpha}{\cos\beta - \mu\sin\beta}
+$$
+
+<Abbildung beschreibung="Fall 3: Körper auf flacher Ebene, Schubkraft F_S unter β hangabwärts, F_R hangaufwärts, mit Krafteck. Fall 4: Körper auf steiler Ebene, Haltekraft F_S unter β hangaufwärts, F_R hangaufwärts, mit Krafteck." />
+
+<Beispiel titel="Kiste hinaufziehen">
+
+Eine Kiste ($F_G = 500\,\text{N}$) wird auf einer Rampe mit $\alpha = 20°$ parallel zur Rampe
+($\beta = 0°$) gleichförmig hinaufgezogen, $\mu = 0{,}3$.
+
+$$
+F_S = 500\,\text{N} \cdot \frac{\sin 20° + 0{,}3 \cdot \cos 20°}{\cos 0° + 0{,}3 \cdot \sin 0°}
+= 500\,\text{N} \cdot (0{,}342 + 0{,}282) = 312\,\text{N}
+$$
+
+Würde man sie loslassen, bliebe sie liegen? Mit $\mu_0 \ge 0{,}364 = \tan 20°$ ja – sonst
+rutscht sie ab.
+
+</Beispiel>

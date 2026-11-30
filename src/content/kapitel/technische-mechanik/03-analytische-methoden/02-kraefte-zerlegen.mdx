@@ -1,0 +1,87 @@
+---
+titel: Kräfte zerlegen
+nummer: 2
+lernziele:
+  - die Winkelfunktionen im rechtwinkligen Dreieck anwenden
+  - eine Kraft in ihre x- und y-Komponenten zerlegen
+  - aus den Komponenten Betrag und Richtungswinkel einer Kraft in allen vier Quadranten berechnen
+status: entwurf
+---
+
+## Winkelfunktionen im rechtwinkligen Dreieck
+
+Im rechtwinkligen Dreieck ABC mit dem rechten Winkel bei C und dem Winkel $\alpha$ bei A gilt:
+
+- $a$ … **Gegenkathete** (liegt dem Winkel $\alpha$ gegenüber)
+- $b$ … **Ankathete** (liegt am Winkel $\alpha$ an)
+- $c$ … **Hypotenuse** (liegt dem rechten Winkel gegenüber, längste Seite)
+
+$$
+\sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{a}{c}
+\qquad
+\cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{b}{c}
+$$
+
+$$
+\tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{a}{b} = \frac{\sin\alpha}{\cos\alpha}
+\qquad
+\cot\alpha = \frac{\text{Ankathete}}{\text{Gegenkathete}} = \frac{b}{a} = \frac{\cos\alpha}{\sin\alpha}
+$$
+
+<Merksatz>
+
+Alle Winkel zusammen ergeben in einem Dreieck immer **180°**.
+
+</Merksatz>
+
+<Abbildung beschreibung="Rechtwinkliges Dreieck ABC mit rechtem Winkel bei C, Winkel α bei A; Gegenkathete a (rot) von B nach C, Ankathete b (grün) von A nach C, Hypotenuse c (blau) von A nach B." />
+
+## Komponenten einer Kraft
+
+Legt man eine Kraft $F$ unter dem **Richtungswinkel** $\alpha$ – gemessen von der **positiven
+x-Achse gegen den Uhrzeigersinn** – in ein rechtwinkliges Achsenkreuz, so gilt:
+
+$$
+F_x = F \cdot \cos\alpha \qquad F_y = F \cdot \sin\alpha
+$$
+
+Umgekehrt erhält man aus den Komponenten den Betrag:
+
+$$
+F = \sqrt{F_x^2 + F_y^2}
+$$
+
+<Merksatz>
+
+Werden die Winkel **von der positiven x-Achse aus** eingesetzt, liefern Sinus und Kosinus das
+Vorzeichen (den Richtungssinn) automatisch richtig. Ein negatives $F_x$ bzw. $F_y$ zeigt in
+Richtung der negativen x- bzw. y-Achse.
+
+</Merksatz>
+
+## Richtungswinkel in den vier Quadranten
+
+Der Taschenrechner liefert mit $\arctan$ nur Winkel zwischen −90° und +90°. Man rechnet daher mit
+dem Betrag und ordnet den Winkel über die Vorzeichen von $F_x$ und $F_y$ dem richtigen
+Quadranten zu:
+
+| Quadrant | Vorzeichen | Richtungswinkel |
+|---|---|---|
+| I | $F_x > 0$, $F_y > 0$ | $\alpha = \arctan\left\lvert \dfrac{F_y}{F_x} \right\rvert$ |
+| II | $F_x \lt 0$, $F_y > 0$ | $\alpha = 180° - \arctan\left\lvert \dfrac{F_y}{F_x} \right\rvert$ |
+| III | $F_x \lt 0$, $F_y \lt 0$ | $\alpha = 180° + \arctan\left\lvert \dfrac{F_y}{F_x} \right\rvert$ |
+| IV | $F_x > 0$, $F_y \lt 0$ | $\alpha = 360° - \arctan\left\lvert \dfrac{F_y}{F_x} \right\rvert$ |
+
+<Abbildung beschreibung="Vier Achsenkreuze, je eine Kraft F im I., II., III. und IV. Quadranten mit ihren Komponenten F_x und F_y und dem von der positiven x-Achse gemessenen Richtungswinkel α." />
+
+<Beispiel>
+
+Eine Kraft hat die Komponenten $F_x = -30\,\text{N}$ und $F_y = 40\,\text{N}$ (II. Quadrant).
+
+$$
+F = \sqrt{(-30)^2 + 40^2}\,\text{N} = 50\,\text{N}
+\qquad
+\alpha = 180° - \arctan\frac{40}{30} = 180° - 53{,}1° = 126{,}9°
+$$
+
+</Beispiel>

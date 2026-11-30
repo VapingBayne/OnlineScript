@@ -1,0 +1,95 @@
+---
+titel: Resultierende im allgemeinen Kräftesystem
+nummer: 4
+lernziele:
+  - erklären, warum im allgemeinen Kräftesystem die Lage der Resultierenden gesucht ist
+  - die Resultierende durch wiederholte Parallelogrammkonstruktion ermitteln
+  - das Seileckverfahren nach Arbeitsplan anwenden
+status: entwurf
+---
+
+Ein allgemeines Kräftesystem soll **reduziert** werden: Seine Resultierende $F_r$ ist nach
+**Betrag, Lage und Richtungssinn** zu bestimmen.
+
+Da die Wirklinien keinen gemeinsamen Schnittpunkt haben, kann man nicht vorhersagen, wo die
+Wirklinie der Resultierenden liegt – das ist neu gegenüber dem zentralen Kräftesystem.
+
+Es gibt zwei zeichnerische Lösungsmöglichkeiten:
+
+- wiederholte Parallelogrammkonstruktion,
+- Seileckverfahren.
+
+## Wiederholte Parallelogrammkonstruktion
+
+Man fasst zwei Kräfte maßstäblich zu einer **Zwischenresultierenden** zusammen, diese mit einer
+günstig liegenden dritten Kraft zur nächsten Zwischenresultierenden und so fort, bis alle Kräfte
+erfasst sind. Am Ende erhält man Betrag, Richtungssinn **und Lage** der Gesamtresultierenden
+$F_r$. Die Reihenfolge spielt keine Rolle.
+
+<Merksatz titel="Grenzen">
+
+Das Verfahren ist umständlich und **versagt**, wenn sich Kräfte nicht auf dem Zeichenblatt zum
+Schnitt bringen lassen – z. B. bei **parallelen Kräften**.
+
+</Merksatz>
+
+<Abbildung beschreibung="Körper mit fünf Kräften F₁ bis F₅; schrittweise werden F₁ und F₂ zu F_r1,2, dann mit F₃ zu F_r1,2,3, mit F₄ zu F_r1,2,3,4 und schließlich mit F₅ zur Gesamtresultierenden F_r zusammengefasst; Wirklinie von F_r eingezeichnet." />
+
+## Seileckverfahren
+
+<Beispiel titel="Drei Kräfte">
+
+Für drei Kräfte $F_1 = 55\,\text{N}$, $F_2 = 25\,\text{N}$, $F_3 = 40\,\text{N}$ (im Lageplan
+maßstäblich gezeichnet) ist die Resultierende nach Betrag, Lage und Richtungssinn gesucht.
+
+**Betrag und Richtung – Kräfteplan:** Die Kräfte werden in beliebiger Reihenfolge maßstäblich
+aneinandergereiht ($M_K = 25\,\text{N/cm}$). $F_r$ ist die Verbindungslinie vom Anfangspunkt der
+ersten zum Endpunkt der letzten Kraft. Gemessen: $F_r = 4{,}5\,\text{cm}$, also
+$F_r = 112{,}5\,\text{N}$ nach unten.
+
+**Lage – der Kunstgriff:** Im Kräfteplan wird jede Kraft in zwei Komponenten zerlegt, und zwar
+so, dass sich alle Komponenten in einem beliebig gewählten **Pol P** treffen:
+
+- $F_1$ → $S_0$ und $S_1$,
+- $F_2$ → $-S_1$ und $S_2$,
+- $F_3$ → $-S_2$ und $S_3$.
+
+$S_1$ und $-S_1$, $S_2$ und $-S_2$ heben sich auf. Übrig bleiben $S_0$ und $S_3$ – die
+Komponenten der Resultierenden.
+
+Im **Lageplan** zerlegt man genauso: $F_1$ in $S_0$, $S_1$ auf WL 1; $F_2$ in $-S_1$, $S_2$ auf
+WL 2 usw., und zwar so, dass die Wirklinien von $S_1$ und $-S_1$ (bzw. $S_2$ und $-S_2$)
+**zusammenfallen**. Der Schnittpunkt S der Wirklinien von $S_0$ und $S_3$ ist ein Punkt der
+Wirklinie von $F_r$.
+
+**Ergebnis:** Die Resultierende wirkt mit 112,5 N auf der gefundenen Wirklinie nach unten.
+
+<Abbildung beschreibung="Lageplan mit drei schräg nach unten wirkenden Kräften F₁ = 55 N, F₂ = 25 N, F₃ = 40 N; Kräfteplan mit Pol P und Polstrahlen S₀ bis S₃; Lageplan mit parallel verschobenen Seilstrahlen 0 bis 3, Schnittpunkten I, II, III und Schnittpunkt S der äußeren Seilstrahlen, durch den die Wirklinie von F_r geht." />
+
+</Beispiel>
+
+Im Kräfteplan heißen $S_0, S_1, \ldots$ **Polstrahlen**, im Lageplan **Seilstrahlen**. Man
+zeichnet sie praktisch nur als Geraden ohne Pfeile und nummeriert sie mit 0, 1, 2, …
+
+Der Linienzug durch die Schnittpunkte I, II, III … heißt **Seileck**: Ein zwischen den Kräften
+ausgespanntes Seil wäre in dieser Form im Gleichgewicht, in den Seilabschnitten treten die
+Seilkräfte $S_0, S_1, \ldots$ auf.
+
+<Merksatz titel="Hinweis">
+
+Zu jedem Seilstrahlen-Schnittpunkt im Lageplan gehört ein Polstrahlendreieck im Kräfteplan.
+Immer die **richtigen Seilstrahlen auf der richtigen Wirklinie** zum Schnitt bringen: $S_0$ und
+$S_1$ auf WL 1, $-S_1$ und $S_2$ auf WL 2 usw.
+
+</Merksatz>
+
+## Arbeitsplan zum Seileckverfahren
+
+1. **Lageplan** des freigemachten Bauteils zeichnen.
+2. **Einzelkräfte** durch Krafteckzeichnung zu $F_r$ vereinigen.
+3. **Pol P** beliebig wählen und **Polstrahlen** im Kräfteplan zeichnen.
+4. **Seilstrahlen** im Lageplan zeichnen (Parallelverschiebung der Polstrahlen); Anfangspunkt I
+   beliebig.
+5. **Anfangs- und Endseilstrahl** zum Schnitt bringen.
+6. Der **Schnittpunkt S** ergibt die Lage der Wirklinie von $F_r$ im Lageplan. Betrag und
+   Richtungssinn zeigt der Kräfteplan.

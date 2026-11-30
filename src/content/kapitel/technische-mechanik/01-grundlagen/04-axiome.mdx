@@ -1,0 +1,151 @@
+---
+titel: Axiome der Statik
+nummer: 4
+lernziele:
+  - die sechs Axiome der Statik nennen und an Beispielen erklären
+  - Kräfte entlang ihrer Wirklinie verschieben
+  - zwei Kräfte mit dem Kräfteparallelogramm zusammensetzen und eine Kraft in Komponenten zerlegen
+  - das Wechselwirkungsprinzip (actio = reactio) anwenden
+status: entwurf
+---
+
+**Axiome** sind Grundaussagen, die nicht bewiesen werden, sondern sich aus der Erfahrung ergeben.
+Auf ihnen baut die gesamte Statik auf.
+
+## 1. Verschiebungsaxiom
+
+<Merksatz>
+
+Die Wirkung einer Kraft auf einen **starren Körper** bleibt unverändert, wenn man sie **entlang
+ihrer Wirklinie** verschiebt.
+
+</Merksatz>
+
+Der Kraftvektor darf also längs seiner Wirklinie verschoben werden – Kräfte sind
+**linienflüchtig**.
+
+- Die Wirkung auf ein Auto ist dieselbe, ob man es mit einer Kraft $F$ **schiebt** oder an
+  einem Seil mit gleich großer Kraft **zieht**.
+- Ob eine Masse $m$ oben auf einem Biegebalken liegt, unten daran hängt oder an einem langen
+  Seil darunter hängt – die Wirkung $F_G = m \cdot g$ auf den Balken ist immer dieselbe.
+
+<Abbildung beschreibung="Links: Körper mit Kraft F, die entlang ihrer Wirklinie (WL) verschoben wird. Rechts: Balken auf zwei Lagern A und B, an dem eine Masse m einmal oben aufliegt, einmal direkt unten hängt und einmal an einem langen Seil hängt – jeweils mit gleicher Gewichtskraft F_G." />
+
+## 2. Gleichgewichtsaxiom
+
+<Merksatz>
+
+An einem starren Körper halten sich **zwei** gleich große, entgegengesetzt gerichtete Kräfte auf
+**derselben Wirklinie** das Gleichgewicht. Der Körper bleibt in Ruhe.
+
+</Merksatz>
+
+Bedingungen für das Gleichgewicht zweier Kräfte:
+
+- die Beträge sind gleich groß: $\lvert\vec{F}_A\rvert = \lvert\vec{F}_B\rvert$,
+- der Richtungssinn ist entgegengesetzt (Vorzeichen einmal positiv, einmal negativ):
+  $\vec{F}_A = -\vec{F}_B$,
+- die Kräfte haben dieselbe Wirklinie.
+
+$$
+\vec{F}_A + \vec{F}_B = 0
+$$
+
+Beispiele: Ziehen beim **Seilziehen** beide Gruppen gleich stark, bewegt sich das Seil nicht.
+Ziehen zwei Personen gleich stark an einem Ring, bleibt der Ring in Ruhe.
+
+## 3. Parallelogrammaxiom
+
+Das Kräfteparallelogramm ist die wichtigste Grundoperation der Statik für das
+**Zusammensetzen** und **Zerlegen** von Kräften.
+
+<Merksatz>
+
+Greifen an einem Punkt zwei Kräfte $\vec{F}_1$ und $\vec{F}_2$ an, so können sie durch eine
+**Resultierende** $\vec{F}_R$ gleichwertig ersetzt werden. $\vec{F}_R$ ist die **Diagonale** des
+Kräfteparallelogramms (vektorielle Addition):
+
+$$
+\vec{F}_R = \vec{F}_1 + \vec{F}_2 = \vec{F}_2 + \vec{F}_1
+$$
+
+</Merksatz>
+
+- Die Wirkung von $F_1$ und $F_2$ zusammen ist dieselbe wie die von $F_R$.
+- Die **Reihenfolge** beim Zusammensetzen hat keinen Einfluss auf das Ergebnis.
+- Im **Kräfteplan** (Kräftedreieck) ist $F_R$ die Verbindungslinie vom **Anfangspunkt** der
+  zuerst gezeichneten zum **Endpunkt** der zuletzt gezeichneten Kraft.
+
+<Abbildung beschreibung="Lageplan: zwei Kräfte F₁ und F₂ greifen im Punkt A an, F_R ist die Diagonale des Parallelogramms. Kräfteplan: dieselben Kräfte als Kräftedreieck in beiden Reihenfolgen (F₁ dann F₂ bzw. F₂ dann F₁) mit gleicher Resultierender." />
+
+**Beispiel:** Ein Schiff wird von zwei Hafenschleppern mit je 180 kN gezogen, die unter ±15° zur
+Fahrtrichtung angreifen. Die Resultierende wirkt genau in Fahrtrichtung.
+
+### Mehrere Kräfte in einem Punkt
+
+Greifen mehrere Kräfte in einem Punkt an, erhält man die Resultierende durch **mehrfaches
+Anwenden** des Parallelogrammaxioms – im Kräfteplan einfach durch Aneinanderreihen aller Kräfte:
+
+$$
+\vec{F}_R = \vec{F}_1 + \vec{F}_2 + \vec{F}_3 + \vec{F}_4
+$$
+
+### Zerlegen einer Kraft
+
+Umgekehrt lässt sich eine gegebene Kraft $F$ in zwei Kräfte $F_1$, $F_2$ mit **vorgegebenen
+Wirklinien** WL₁ und WL₂ zerlegen: Man verschiebt die Wirklinien parallel in Anfangs- und
+Endpunkt der maßstäblich gezeichneten Kraft $F$ – es entsteht das Kräfteparallelogramm.
+
+Besonders häufig zerlegt man eine Kraft in ihre **rechtwinkligen Komponenten** $F_x$ und $F_y$.
+Liegt $F$ unter dem Richtungswinkel $\alpha$ zur x-Achse, gilt:
+
+$$
+F_x = F \cdot \cos\alpha, \qquad F_y = F \cdot \sin\alpha
+$$
+
+(ausführlich in 3.2)
+
+## 4. Wechselwirkungsprinzip
+
+<Merksatz>
+
+Wirkt ein Körper A auf einen Körper B mit einer Kraft, so wirkt B auf A mit einer **gleich
+großen, entgegengesetzt gerichteten** Gegenkraft (*actio = reactio*).
+
+</Merksatz>
+
+In der Natur treten Kräfte daher immer **paarweise** auf. Beispiel: Zwei Personen auf
+Rollschuhen ziehen an einem Seil – beide rollen aufeinander zu, egal wer zieht.
+
+## 5. Erweiterungsprinzip
+
+<Merksatz>
+
+Befindet sich ein starrer Körper im Gleichgewicht, so ändert sich nichts, wenn man eine
+**Gleichgewichtsgruppe** von Kräften hinzufügt oder entfernt.
+
+</Merksatz>
+
+Eine Gleichgewichtsgruppe sind z. B. zwei gleich große, entgegengesetzte Kräfte auf derselben
+Wirklinie (2. Axiom).
+
+## 6. Befreiungsaxiom
+
+<Merksatz>
+
+Ein Körper, der **Bindungen** (Lager, Auflagen, Seile …) unterliegt, kann von diesen Bindungen
+**befreit** werden, wenn an ihrer Stelle die **Reaktionskräfte** angebracht werden.
+
+</Merksatz>
+
+Dieses Axiom ist die Grundlage des **Freimachens** (siehe 1.5).
+
+### Ideale und reale Bindungen
+
+- **Ideale Bindung:** Ist die Oberfläche absolut glatt (reibungsfrei), können die Kräfte nur
+  **senkrecht zur Berührungsfläche** im Berührungspunkt wirken.
+- **Reale Bindung:** Durch die Rauheit der Oberflächen tritt immer auch eine **Tangentialkraft
+  (Reibung)** auf. Ihre Größe hängt von der Normalkraft und der Rauheit ab. In Wirklichkeit gibt
+  es nur reale Bindungen (siehe Kapitel 5, Reibung).
+
+<Abbildung beschreibung="Beispiele idealer Bindungen: an Wand und Boden lehnender Stab, Körper auf Rollen, auf Halbzylinder aufliegender Stab, Platte auf zwei Stützen, Kugel in Keilnut, Körper in einer Ecke – jeweils Aktions- und Reaktionskräfte senkrecht zu den Berührungsflächen. Darunter: dieselben Fälle als reale Bindungen mit schräg wirkenden Reaktionskräften." />

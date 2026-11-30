@@ -1,0 +1,81 @@
+---
+titel: Gleichgewichtslagen und Standsicherheit
+nummer: 4
+lernziele:
+  - stabiles, labiles und indifferentes Gleichgewicht unterscheiden
+  - Kippmoment und Standmoment berechnen
+  - die Standsicherheit eines Körpers berechnen und beurteilen
+status: entwurf
+---
+
+## Gleichgewichtslagen
+
+Die Lage des Schwerpunkts bezogen auf die Standfläche bzw. den Drehpunkt bestimmt, wie sich ein
+Körper nach einer kleinen Auslenkung verhält.
+
+| Gleichgewicht | Schwerpunkt bei kleiner Lageänderung | Folge |
+|---|---|---|
+| **stabil** | wird **gehoben** | rückstellendes Kraftmoment – der Körper kehrt in die Ausgangslage zurück |
+| **labil** | wird **gesenkt** | ablenkendes Kraftmoment – der Körper entfernt sich immer weiter aus der Ausgangslage |
+| **indifferent** | wird **weder gehoben noch gesenkt** | weder rückstellendes noch ablenkendes Moment – der Körper bleibt in jeder Lage |
+
+Beispiele:
+
+- **stabil:** Quader auf ebener Fläche, unter dem Aufhängepunkt hängender Körper, Kugel in einer
+  Mulde,
+- **labil:** über dem Drehpunkt balancierter Stab, Kugel auf einer Kuppe,
+- **indifferent:** im Schwerpunkt gelagerter Körper, Kugel auf ebener Fläche.
+
+<Abbildung beschreibung="Skizzen der drei Gleichgewichtslagen mit Schwerpunkt S, Drehpunkt D, Gewichtskraft F_G und Schwerpunktsweg: stabil (Quader kippt um Kante D, hängender Körper, Kugel in Mulde), labil (Körper über Drehpunkt, Kugel auf Kuppe), indifferent (im Schwerpunkt gelagert, Kugel auf Ebene)." />
+
+## Standsicherheit
+
+Ein Körper steht frei auf einer rauen, waagrechten Standfläche. Eine waagrechte Kraft $F$ greift
+in der Höhe $a$ an – so hoch, dass der Körper nicht wegrutscht. Bei genügend großer Kraft dreht
+sich der Körper um die **Kippkante K**: Er **kippt**.
+
+Im Augenblick des Ankippens wirken um die Kippkante:
+
+$$
+M_k = F \cdot a \qquad \text{Kippmoment (rechtsdrehend)}
+$$
+
+$$
+M_s = F_G \cdot b \qquad \text{Standmoment (linksdrehend, hält den Körper)}
+$$
+
+mit $b$ … waagrechter Abstand der Wirklinie von $F_G$ zur Kippkante.
+
+<Abbildung beschreibung="Trapezförmiger Körper auf Standfläche, waagrechte Kraft F in Höhe a, Gewichtskraft F_G im Schwerpunkt S mit Abstand b zur Kippkante K; Wirklinie der Resultierenden aus F und F_G trifft die Standfläche im Punkt B (Abstand f von A)." />
+
+<Merksatz titel="Standsicherheit">
+
+$$
+S = \frac{M_s}{M_k} = \frac{F_G \cdot b}{F \cdot a}
+$$
+
+- $S > 1$: sicherer Stand
+- $S = 1$: Kippgrenze
+- $S \lt 1$: der Körper kippt
+
+</Merksatz>
+
+Bei $S = 1$ geht die Resultierende aus $F$ und $F_G$ genau durch die Kippkante. Je näher ihr
+Durchstoßpunkt B an der Wirklinie von $F_G$ (Punkt A) liegt, umso größer ist die Standsicherheit.
+Wandert B über die Kippkante hinaus, kippt der Körper.
+
+Geometrisch verhalten sich die Abstände $f$ (von A nach B) und $a$ wie die Kräfte $F$ und
+$F_G$: $\frac{f}{a} = \frac{F}{F_G}$. Eingesetzt ergibt sich
+
+$$
+S = \frac{F_G \cdot b}{F \cdot a} = \frac{b}{f}
+$$
+
+<Merksatz titel="Hinweis">
+
+Beim Berechnen von $M_s$ und $M_k$ addiert man die Kraftmomente jeweils mit **positivem**
+Vorzeichen – im Gegensatz zur sonst üblichen Vorzeichenregel. Die Standsicherheit $S$ ist immer
+positiv. Bei beladenen Fahrzeugen oder Kränen kann es nötig sein, **mehrere Kippkanten** zu
+untersuchen.
+
+</Merksatz>

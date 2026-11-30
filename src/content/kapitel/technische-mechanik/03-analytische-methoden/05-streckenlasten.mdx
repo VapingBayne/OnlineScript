@@ -1,0 +1,88 @@
+---
+titel: Streckenlasten
+nummer: 5
+lernziele:
+  - Beispiele für Streckenlasten nennen
+  - Streckenlasten durch ihre Ersatzkraft im Schwerpunkt ersetzen
+  - Ersatzkraft und Lage für Rechteck-, Dreieck- und Trapezlast berechnen
+status: entwurf
+---
+
+## Was ist eine Streckenlast?
+
+In der Realität wirken Kräfte oft nicht punktförmig, sondern sind auf Strecken oder Flächen
+**verteilt**. Beispiele:
+
+- das Eigengewicht eines Bauteils,
+- Gewichtslasten (Schnee, Schüttungen …),
+- Luftwiderstand bzw. Winddruck auf einen Körper.
+
+Diese kontinuierlich verteilten Lasten $q$ sind ein **paralleles Kräftesystem**. Die Einheit der
+Streckenlast ist **N/m** (bzw. kN/m).
+
+<Abbildung beschreibung="Beispiele für Streckenlasten: Schüttkegel mit Dreieckslast, abgesetzte Welle mit unterschiedlichen Lasten q₁ und q₂, Hausdach mit Schneelasten auf beiden Dachflächen, Wand mit ungleichmäßiger Windlast; daneben jeweils die gleichwertigen Ersatzkräfte F_G1, F_G2 bzw. F_W." />
+
+<Merksatz>
+
+Die äußere Wirkung einer Streckenlast ist gleichwertig mit ihrer **Ersatzkraft** $F_G$, die im
+**Schwerpunkt** S der Lastfläche angreift. Mit dieser Ersatzkraft rechnet man Auflagerkräfte oder
+Resultierende. Der **erste Schritt** bei Streckenlasten ist daher immer die Berechnung der
+Ersatzkraft.
+
+</Merksatz>
+
+<Abbildung beschreibung="Träger auf Lagern A und B mit einer schrägen Einzelkraft F und einer Streckenlast q über die Länge l; daneben derselbe Träger, bei dem die Streckenlast durch die Ersatzkraft F_G in der Mitte (l/2) ersetzt ist." />
+
+## Ersatzkraft je nach Lastform
+
+$l$ ist jeweils die Strecke, auf der die Streckenlast wirkt; $x_S$ ist der Abstand des
+Angriffspunkts vom **linken** Rand der Last.
+
+### Konstante Last (Rechtecklast)
+
+$q$ ist über den ganzen Bereich gleich groß.
+
+$$
+F_G = q \cdot l \qquad x_S = \frac{l}{2}
+$$
+
+### Dreieckslast
+
+Die Last beginnt mit 0 und steigt linear bis zum Wert $q$.
+
+$$
+F_G = \frac{q}{2} \cdot l \qquad x_S = \frac{2 \cdot l}{3} \;\text{ (vom Nullpunkt der Last aus)}
+$$
+
+### Trapezlast
+
+Die Last steigt linear von $q_1$ auf $q_2$. Man teilt sie in eine **Rechtecklast** $q_1$ und eine
+**Dreieckslast** $q_2 - q_1$ auf und erhält zwei Ersatzkräfte:
+
+$$
+F_{G1} = q_1 \cdot l \qquad x_{S1} = \frac{l}{2}
+$$
+
+$$
+F_{G2} = \frac{q_2 - q_1}{2} \cdot l \qquad x_{S2} = \frac{2 \cdot l}{3}
+$$
+
+<Abbildung beschreibung="Drei Lastbilder mit Schwerpunkt S und Abstand x_S: Rechtecklast q, Dreieckslast von 0 auf q, Trapezlast von q₁ auf q₂ zerlegt in Rechtecklast q₁ und Dreieckslast q₂ − q₁." />
+
+<Beispiel titel="Trapezlast">
+
+Auf einen Träger wirkt über $l = 3\,\text{m}$ eine Trapezlast von $q_1 = 2\,\text{kN/m}$ auf
+$q_2 = 5\,\text{kN/m}$.
+
+$$
+F_{G1} = 2\,\tfrac{\text{kN}}{\text{m}} \cdot 3\,\text{m} = 6\,\text{kN} \text{ bei } x_{S1} = 1{,}5\,\text{m}
+$$
+
+$$
+F_{G2} = \frac{5 - 2}{2}\,\tfrac{\text{kN}}{\text{m}} \cdot 3\,\text{m} = 4{,}5\,\text{kN} \text{ bei } x_{S2} = 2\,\text{m}
+$$
+
+Gesamte Ersatzkraft $F_G = 10{,}5\,\text{kN}$; ihre Lage folgt aus dem Momentensatz:
+$x_S = (6 \cdot 1{,}5 + 4{,}5 \cdot 2)/10{,}5\,\text{m} = 1{,}71\,\text{m}$.
+
+</Beispiel>

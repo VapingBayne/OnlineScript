@@ -1,0 +1,95 @@
+---
+titel: Kraftmoment und Drehmoment
+nummer: 1
+lernziele:
+  - das Kraftmoment als Produkt aus Kraft und Wirkabstand berechnen
+  - ein Kräftepaar erkennen und sein Moment berechnen
+  - Drehmoment, Biegemoment und Torsionsmoment unterscheiden
+  - den Drehsinn eines Moments mit Vorzeichen bzw. Rechte-Hand-Regel angeben
+status: entwurf
+---
+
+## Das Kraftmoment
+
+<Merksatz>
+
+Das Produkt aus einer Kraft $F$ (in N) und ihrem **Wirkabstand** $l$ (in m) von einem beliebigen
+Bezugspunkt D heißt **Kraftmoment** $M$ (in Nm):
+
+$$
+M = F \cdot l
+$$
+
+</Merksatz>
+
+- Die Bezeichnungen **Kraftmoment** und **Drehmoment** sind statisch gleichwertig.
+- Der Wirkabstand $l$ ist der **rechtwinklig zur Wirklinie** gemessene Abstand vom Bezugspunkt.
+- Der **Drehsinn** wird durch das Vorzeichen angegeben: **linksdrehend (gegen den
+  Uhrzeigersinn) positiv**, rechtsdrehend negativ.
+
+<Abbildung beschreibung="Körper mit Bezugspunkt D und Kraft F; der Wirkabstand l steht rechtwinklig auf der Wirklinie von F; Drehsinn als Pfeil (hier negativ, im Uhrzeigersinn)." />
+
+## Das Kräftepaar
+
+Zwei **gleich große, gegensinnige** Kräfte auf **parallelen Wirklinien** mit dem Abstand $l$
+bilden ein **Kräftepaar**. Es erzeugt das Moment
+
+$$
+M = F \cdot l \qquad [\text{N} \cdot \text{m}]
+$$
+
+mit $F$ … Betrag einer der beiden Kräfte, $l$ … senkrechter Abstand der Wirklinien.
+
+Die Resultierende eines Kräftepaars ist **null**. Ist der Körper frei beweglich, dreht ihn das
+Kräftepaar auf der Stelle, ohne ihn zu verschieben (Welle, Tretkurbel, Handkurbel …).
+
+## Dreh-, Biege- und Torsionsmoment
+
+Je nach Wirkung auf das Bauteil gibt man dem Moment verschiedene Namen:
+
+| Bezeichnung | Formelzeichen | Wirkung | Beispiel |
+|---|---|---|---|
+| **Drehmoment** | $M_d$ | Drehung eines drehbaren Bauteils | Zahnrad, Kurbel, Motorwelle, Tretkurbel am Fahrrad |
+| **Biegemoment** | $M_b$ | Biegung | Balken auf zwei Lagern mit Last |
+| **Torsionsmoment** | $M_t$ (oder $T$) | Verdrehung (Torsion) | Schraubenschlüssel, eingespannte Welle mit Hebel |
+
+<Abbildung beschreibung="Drei Beispiele: Tretkurbel am Fahrrad mit F = 150 N in drei Stellungen (Wirkabstände a₁ = 200 mm, a₂ = 82 mm, a₃ = 0); durchgebogener Balken mit Momentenverlauf; eingespannte Welle mit Hebel der Länge l und Kraft F_T." />
+
+<Beispiel titel="Tretkurbel">
+
+Auf eine Tretkurbel wirkt die Fußkraft $F = 150\,\text{N}$ senkrecht nach unten. Der Wirkabstand
+zur Tretlagerachse hängt von der Stellung der Kurbel ab:
+
+- Kurbel waagrecht: $a_1 = 200\,\text{mm}$ → $M = 150\,\text{N} \cdot 0{,}2\,\text{m} = 30\,\text{Nm}$
+- Kurbel schräg: $a_2 = 82\,\text{mm}$ → $M = 150\,\text{N} \cdot 0{,}082\,\text{m} = 12{,}3\,\text{Nm}$
+- Kurbel senkrecht: $a_3 = 0$ → $M = 0$ („Totpunkt“)
+
+</Beispiel>
+
+## Rechte-Hand-Regel
+
+Räumlich betrachtet ist das Moment ein **Vektor**, der senkrecht auf der Ebene von Kraft und
+Wirkabstand steht. Seine Richtung bestimmt die **Rechte-Hand-Regel**: Krümmt man die Finger der
+rechten Hand in Drehrichtung, zeigt der Daumen in Richtung des Momentvektors. Zeigt der Daumen
+aus der Zeichenebene heraus (nach oben), ist das Moment **positiv** – das entspricht in der Ebene
+dem **Linksdrehsinn**.
+
+Auch eine einzelne Kraft bewirkt bezüglich eines Punktes ein Moment: $M = F \cdot d$, mit $d$
+dem senkrechten Abstand des Punktes von der Wirklinie.
+
+## Moment zweier Kräfte (Momentensatz)
+
+<Merksatz>
+
+Die Summe der Momente zweier in einem Punkt C angreifenden Kräfte bezüglich eines Punktes 0 ist
+gleich dem Moment ihrer **Resultierenden** bezüglich desselben Punktes:
+
+$$
+M_0 = F_A \cdot a + F_B \cdot b = F_R \cdot h
+$$
+
+</Merksatz>
+
+Dabei sind $a$, $b$ und $h$ die senkrechten Abstände von 0 zu den Wirklinien von $F_A$, $F_B$
+und $F_R$. Diese Aussage – der **Momentensatz** – wird in 3.4 für beliebig viele Kräfte
+verallgemeinert.

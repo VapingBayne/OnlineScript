@@ -1,0 +1,150 @@
+---
+titel: Zentrales Kräftesystem rechnerisch
+nummer: 3
+lernziele:
+  - die Resultierende eines zentralen Kräftesystems über die Komponenten berechnen
+  - die Gleichgewichtsbedingungen des zentralen Kräftesystems aufstellen
+  - die Gleichgewichtskraft berechnen
+  - unbekannte Seilkräfte mit zwei Gleichungen bestimmen
+status: entwurf
+---
+
+## Resultierende rechnerisch
+
+Statt die Kräfte zu zeichnen, zerlegt man jede Kraft in ihre Komponenten und **addiert die
+Komponenten**:
+
+$$
+F_{Rx} = \sum F_{ix} = F_1 \cos\alpha_1 + F_2 \cos\alpha_2 + \ldots
+\qquad
+F_{Ry} = \sum F_{iy} = F_1 \sin\alpha_1 + F_2 \sin\alpha_2 + \ldots
+$$
+
+$$
+F_R = \sqrt{F_{Rx}^2 + F_{Ry}^2}
+\qquad
+\tan\alpha_R = \frac{F_{Ry}}{F_{Rx}}
+$$
+
+<Merksatz>
+
+Die Summe aller x- bzw. y-Komponenten der angreifenden Kräfte ergibt die x- bzw. y-Komponente
+der Resultierenden: $\sum F_{ix} = F_{Rx}$, $\sum F_{iy} = F_{Ry}$.
+
+</Merksatz>
+
+<Beispiel titel="Zwei Kräfte">
+
+Gegeben: $F_1 = 58\,\text{N}$, $\alpha_1 = 20°$; $F_2 = 50\,\text{N}$, $\alpha_2 = 65°$.
+Gesucht: $F_{Rx}$, $F_{Ry}$, $F_R$ und $\alpha_R$.
+
+$$
+\begin{aligned}
+F_{1x} &= 58\,\text{N} \cdot \cos 20° = 54{,}5\,\text{N} & F_{1y} &= 58\,\text{N} \cdot \sin 20° = 19{,}8\,\text{N}\\
+F_{2x} &= 50\,\text{N} \cdot \cos 65° = 21{,}1\,\text{N} & F_{2y} &= 50\,\text{N} \cdot \sin 65° = 45{,}3\,\text{N}\\
+F_{Rx} &= 54{,}5\,\text{N} + 21{,}1\,\text{N} = 75{,}6\,\text{N} & F_{Ry} &= 19{,}8\,\text{N} + 45{,}3\,\text{N} = 65{,}1\,\text{N}
+\end{aligned}
+$$
+
+$$
+F_R = \sqrt{75{,}6^2 + 65{,}1^2}\,\text{N} = 99{,}8\,\text{N}
+$$
+
+$$
+\alpha_R = \arctan\frac{65{,}1}{75{,}6} = 40{,}7°
+\quad\left(\text{ebenso } \arcsin\tfrac{65{,}1}{99{,}8} = \arccos\tfrac{75{,}6}{99{,}8} = 40{,}7°\right)
+$$
+
+</Beispiel>
+
+<Abbildung beschreibung="Achsenkreuz mit F₁ (grün, 20°) und F₂ (rot, 65°), Resultierende F_R (gelb) als Parallelogrammdiagonale; Komponenten F₁x, F₂x, F_Rx auf der x-Achse und F₁y, F₂y, F_Ry auf der y-Achse bemaßt." />
+
+## Gleichgewicht im zentralen Kräftesystem
+
+<Merksatz>
+
+Ein zentrales Kräftesystem ist im **Gleichgewicht**, wenn die Summe aller x- und aller
+y-Komponenten null ist:
+
+$$
+\text{GGB 1: } \sum F_{ix} = 0 \qquad \text{GGB 2: } \sum F_{iy} = 0
+$$
+
+</Merksatz>
+
+Zeichnerisch entspricht das einem **geschlossenen Kräfteplan**. Die **Gleichgewichtskraft**
+$F_{GG}$ ist jene Kraft, die ein System ins Gleichgewicht bringt – sie ist gleich groß wie die
+Resultierende, aber **entgegengesetzt** gerichtet.
+
+<Beispiel titel="Gleichgewichtskraft">
+
+Gegeben: $F_1 = 26\,\text{N}$, $\alpha_1 = 35°$; $F_2 = 38\,\text{N}$, $\alpha_2 = 147°$.
+Gesucht: $F_{GG}$ und $\alpha_{GG}$.
+
+Bei mehreren Kräften ist eine **Tabelle** übersichtlich:
+
+| $i$ | $F_i$ [N] | $\alpha_i$ [°] | $F_{ix} = F_i \cos\alpha_i$ [N] | $F_{iy} = F_i \sin\alpha_i$ [N] |
+|---|---|---|---|---|
+| 1 | 26 | 35 | 21,3 | 14,9 |
+| 2 | 38 | 147 | −31,9 | 20,7 |
+| $\Sigma$ (Resultierende) | | | **−10,6** | **35,6** |
+
+Aus den Gleichgewichtsbedingungen:
+
+$$
+F_{1x} + F_{2x} + F_{GGx} = 0 \;\Rightarrow\; F_{GGx} = -21{,}3\,\text{N} - (-31{,}9\,\text{N}) = 10{,}6\,\text{N}
+$$
+
+$$
+F_{1y} + F_{2y} + F_{GGy} = 0 \;\Rightarrow\; F_{GGy} = -14{,}9\,\text{N} - 20{,}7\,\text{N} = -35{,}6\,\text{N}
+$$
+
+$$
+F_{GG} = \sqrt{10{,}6^2 + (-35{,}6)^2}\,\text{N} = 37{,}1\,\text{N}
+$$
+
+$F_{GGx} > 0$, $F_{GGy} \lt 0$ → IV. Quadrant:
+
+$$
+\alpha_{GG} = 360° - \arctan\left\lvert\frac{-35{,}6}{10{,}6}\right\rvert = 286{,}6°
+$$
+
+Kontrolle: $F_{GG} = F_{GGx} / \cos\alpha_{GG} = 10{,}6\,\text{N} / \cos 286{,}6° = 37{,}1\,\text{N}$ ✓
+
+</Beispiel>
+
+## Unbekannte Kräfte berechnen
+
+Mit den zwei Gleichgewichtsbedingungen lassen sich im zentralen Kräftesystem **zwei
+Unbekannte** berechnen.
+
+<Beispiel titel="Last an zwei Seilen">
+
+Eine Masse mit der Gewichtskraft $F_G = 20\,\text{N}$ hängt an zwei Seilen. Seil 1 ist unter
+$\alpha = 30°$, Seil 2 unter $\beta = 45°$ gegen die Waagrechte geneigt. Gesucht sind die
+Seilkräfte $F_1$ und $F_2$.
+
+<Abbildung beschreibung="Körper an zwei Seilen, Seil 1 nach links oben unter α = 30°, Seil 2 nach rechts oben unter β = 45° zur Waagrechten; freigemacht mit F₁, F₂ und F_G im Achsenkreuz." />
+
+$$
+\text{(1)}\;\sum F_x = 0: \quad -F_1 \cos\alpha + F_2 \cos\beta = 0 \;\Rightarrow\; F_1 = F_2 \cdot \frac{\cos\beta}{\cos\alpha}
+$$
+
+$$
+\text{(2)}\;\sum F_y = 0: \quad F_1 \sin\alpha + F_2 \sin\beta - F_G = 0
+$$
+
+$F_1$ aus (1) in (2) einsetzen:
+
+$$
+F_2 \cdot \frac{\cos\beta}{\cos\alpha} \cdot \sin\alpha + F_2 \sin\beta = F_G
+\;\Rightarrow\;
+F_2 = \frac{F_G}{\dfrac{\cos\beta}{\cos\alpha}\sin\alpha + \sin\beta}
+= \frac{20\,\text{N}}{\dfrac{\cos 45°}{\cos 30°}\sin 30° + \sin 45°} = 17{,}93\,\text{N}
+$$
+
+$$
+F_1 = F_2 \cdot \frac{\cos\beta}{\cos\alpha} = 17{,}93\,\text{N} \cdot \frac{\cos 45°}{\cos 30°} = 14{,}64\,\text{N}
+$$
+
+</Beispiel>

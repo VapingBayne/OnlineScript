@@ -1,0 +1,93 @@
+---
+titel: Reibungswinkel und Selbsthemmung
+nummer: 2
+lernziele:
+  - den Reibungswinkel aus der Reibungszahl berechnen
+  - die Selbsthemmungsbedingung angeben und anwenden
+  - die Haftsicherheit berechnen
+  - Reibungsfächer und Reibungskegel erklären
+  - die Lage von Reibungs- und Normalkraft mit dem Drei-Kräfte-Satz bestimmen
+status: entwurf
+---
+
+## Reibungswinkel
+
+Oft ist es zweckmäßig, aus Reibungskraft und Normalkraft die **Resultierende** $F_E$ zu bilden.
+Den Winkel zwischen dieser Resultierenden und der Normalkraft nennt man **Reibungswinkel**.
+
+$$
+\text{Haftreibungswinkel:}\quad \tan\rho_0 = \frac{F_{R0}}{F_N} = \mu_0
+\qquad\qquad
+\text{Gleitreibungswinkel:}\quad \tan\rho = \frac{F_R}{F_N} = \mu
+$$
+
+<Abbildung beschreibung="Zwei Kräftedreiecke: Normalkraft F_N (senkrecht), Reibungskraft F_R0 bzw. F_R (waagrecht) und Resultierende F_r0 bzw. F_r; der Winkel zwischen F_N und der Resultierenden ist der Reibungswinkel ρ₀ bzw. ρ." />
+
+## Experimentelle Bestimmung und Selbsthemmung
+
+Der Haftreibungswinkel lässt sich auf einer **schiefen Ebene** bestimmen: Man neigt die Ebene
+langsam, bis der Prüfkörper gerade zu rutschen beginnt. Im **Grenzzustand der Ruhe** gilt:
+
+$$
+\tan\alpha_0 = \tan\rho_0 = \mu_0
+$$
+
+<Merksatz titel="Selbsthemmung">
+
+Ein ruhender Körper rutscht auf einer geneigten Ebene nicht ab, solange der Neigungswinkel nicht
+größer ist als der Haftreibungswinkel:
+
+$$
+\tan\alpha \le \tan\rho_0 = \mu_0 \qquad \text{bzw.} \qquad \alpha \le \rho_0
+$$
+
+</Merksatz>
+
+<Abbildung beschreibung="Schiefe Ebene mit einstellbarem Neigungswinkel α und Prüfkörper; freigemachter Prüfkörper mit F_G, Komponenten F_G·sin ρ und F_G·cos ρ, Normalkraft F_N und Reibungskraft F_R; zugehöriges Krafteck." />
+
+## Haftsicherheit
+
+Soll ein Körper sicher haften, muss die mögliche Haftreibungskraft immer größer sein als die
+Kraft $F$, die parallel zur Gleitfläche auf ihn wirkt. Das Verhältnis heißt **Haftsicherheit**:
+
+$$
+S_H = \frac{F_{R0,\max}}{F} = \frac{\mu_0 \cdot F_N}{F} > 1
+$$
+
+## Reibungsfächer und Reibungskegel
+
+In ebenen Systemen liegt die Resultierende $F_E$ aus Normal- und Reibungskraft immer innerhalb
+eines Dreiecks, das durch den **doppelten Reibungswinkel** $2\rho_0$ aufgespannt wird – dem
+**Reibungsfächer**. Räumlich wird daraus der **Reibungskegel**.
+
+<Merksatz>
+
+$F_E$ kann **nie außerhalb** des Reibungsfächers liegen. Bei **Gleitreibung** liegt $F_E$ genau
+**auf den Randlinien** des Fächers.
+
+</Merksatz>
+
+Ein Körper liegt auf einer rauen Unterlage ($\mu_0$, $\rho_0$):
+
+1. Eine kleine Kraft $F$ bewirkt eine Reibungskraft $F_{R0} \lt \mu_0 F_N$ – $F_E$ liegt
+   **innerhalb** des Fächers.
+2. $F$ wird größer, bis die Haftgrenze erreicht ist: $F_{R0} = \mu_0 F_N$ – $F_E$ liegt am
+   **Rand** des Fächers.
+3. Ändert $F$ den Richtungssinn, liegt $F_E$ in der **anderen Hälfte** des Fächers.
+4. Hat die Bewegung eingesetzt, gilt Gleitreibung $F_R = \mu F_N$ – $F_E$ liegt auf der
+   Randlinie des (etwas schmäleren) Gleitreibungsfächers mit $\rho \lt \rho_0$.
+
+<Abbildung beschreibung="Körper auf rauer Unterlage mit Reibungsfächer (Öffnungswinkel 2ρ₀) unter der Berührungsfläche; Resultierende F_E innerhalb bzw. am Rand des Fächers für verschiedene Zugkräfte F; räumlicher Reibungskegel." />
+
+## Lage von Reibungs- und Normalkraft
+
+Bei großen Berührungsflächen sind Normal- und Reibungskräfte über die ganze Fläche **verteilt**.
+Wo ihre Resultierende angreift, ist nicht von vornherein klar.
+
+- Wirken **drei Kräfte** (z. B. $F_G$, $F$ und die Resultierende aus $F_N$ und $F_R$), muss die
+  Wirklinie der Resultierenden durch den **Schnittpunkt der beiden anderen** Wirklinien gehen
+  (Drei-Kräfte-Satz).
+- Wirken nur **zwei Kräfte** (z. B. Körper ruht auf schiefer Ebene: $F_G$ und Auflagerkraft),
+  liegen beide auf **derselben Wirklinie** (Zwei-Kräfte-Gleichgewicht).
+
+<Abbildung beschreibung="Oben: Körper mit F_G und waagrechter Zugkraft F, darunter verteilte Normal- und Reibungskräfte und deren Resultierende durch den Schnittpunkt von F_G und F. Unten: Körper auf schiefer Ebene mit Neigung α, verteilte Auflagerkräfte und deren Resultierende auf der Wirklinie von F_G." />

@@ -1,0 +1,115 @@
+---
+titel: Flächenschwerpunkt
+nummer: 2
+lernziele:
+  - den Momentensatz für Flächen herleiten und anwenden
+  - die Schwerpunktslage einfacher Flächen angeben
+  - den Schwerpunkt zusammengesetzter Flächen berechnen
+status: entwurf
+---
+
+## Momentensatz für Flächen
+
+Wir denken uns eine dünne, symmetrische Blechscheibe der Dicke $s$ aus zwei Teilflächen $A_1$
+und $A_2$ zusammengesetzt. Der Schwerpunkt muss auf der Symmetrieachse x liegen.
+
+Für die Gewichtskräfte gilt mit der Dichte $\varrho$:
+
+$$
+F_{G1} = m_1 g = V_1 \varrho g = A_1 s \varrho g \qquad F_{G2} = A_2 s \varrho g
+\qquad F_G = F_{G1} + F_{G2} = (A_1 + A_2)\, s \varrho g = A s \varrho g
+$$
+
+Momentensatz (Linksdrehsinn positiv):
+
+$$
+F_G \cdot x_0 = F_{G1} \cdot x_1 + F_{G2} \cdot x_2
+\;\Rightarrow\;
+A s \varrho g \cdot x_0 = A_1 s \varrho g \cdot x_1 + A_2 s \varrho g \cdot x_2
+$$
+
+$s$, $\varrho$ und $g$ kürzen sich heraus:
+
+<Merksatz titel="Momentensatz für Flächen">
+
+$$
+A \cdot x_0 = A_1 x_1 + A_2 x_2 + \ldots + A_n x_n = \sum A_n x_n
+\qquad
+x_0 = \frac{\sum A_n x_n}{A}
+$$
+
+Die Schwerpunktslage lässt sich allein mit den **Teilflächen** und der **Gesamtfläche**
+ermitteln. Auch Flächen haben somit einen Schwerpunkt.
+
+</Merksatz>
+
+Der Flächenschwerpunkt wird z. B. in der Festigkeitslehre für die Berechnung der
+Flächenmomente 2. Grades benötigt.
+
+<Abbildung beschreibung="Symmetrische Blechscheibe aus Teilfläche A₁ (rechts) und A₂ (links) mit den Teilschwerpunkten S₁, S₂, dem Gesamtschwerpunkt S, den Gewichtskräften F_G1, F_G2, F_G und den Abständen x₁, x₂, x₀ vom Bezugspunkt 0." />
+
+## Schwerpunkte einfacher Flächen
+
+$y_0$ ist jeweils der Abstand des Schwerpunkts von der Grundlinie (bzw. vom Mittelpunkt).
+
+| Fläche | Schwerpunktsabstand | Hinweis |
+|---|---|---|
+| Rechteck | $y_0 = \dfrac{b}{2}$ | Schnittpunkt der Diagonalen |
+| Dreieck | $y_0 = \dfrac{h}{3}$ | Schnittpunkt der Seitenhalbierenden |
+| rechtwinkliges Dreieck | $x_0 = \dfrac{a}{3},\; y_0 = \dfrac{b}{3}$ | von der rechtwinkligen Ecke; $A = \dfrac{a \cdot b}{2}$ |
+| Parallelogramm | $y_0 = \dfrac{h}{2}$ | Schnittpunkt der Diagonalen |
+| Kreis | $y_0 = r$ | Mittelpunkt |
+| Halbkreis | $y_0 = \dfrac{4 r}{3\pi} = 0{,}4244\, r$ | vom Mittelpunkt |
+| Viertelkreis | $y_0 = \dfrac{4\sqrt{2}\, r}{3\pi} = 0{,}6002\, r$ | vom Mittelpunkt, auf der Symmetrieachse |
+| Sechstelkreis | $y_0 = \dfrac{2 r}{\pi} = 0{,}6366\, r$ | vom Mittelpunkt, auf der Symmetrieachse |
+| Trapez | $y_0 = \dfrac{h}{3} \cdot \dfrac{a + 2b}{a + b}$ | von der Grundseite $a$ |
+| Kreisausschnitt | $y_0 = \dfrac{2}{3} \cdot \dfrac{R \cdot s}{b}$ | $b = 2R\alpha°/57{,}3°$ (Bogen), $s = 2R\sin\alpha$ (Sehne) |
+| Kreisringstück | $y_0 = 38{,}197 \cdot \dfrac{(R^3 - r^3)\sin\alpha}{(R^2 - r^2)\,\alpha}$ | $\alpha$ in Grad einsetzen |
+| Kreisabschnitt | $y_0 = \dfrac{s^3}{12 A}$ | $A = \dfrac{R(b - s) + s h}{2}$, $h = 2R\sin^2(\alpha/2)$ |
+| Fläche unter quadr. Parabel | $x_S = \dfrac{3}{5} a,\; y_S = \dfrac{3}{8} b$ | $A = \dfrac{2}{3} a b$ |
+
+Beim **Trapez** findet man den Schwerpunkt auch zeichnerisch: Man trägt an die Seite $a$ die
+Seite $b$ an und umgekehrt und verbindet die Endpunkte. Die Verbindungslinie der Seitenmitten von
+$a$ und $b$ schneidet diese Strecke im Schwerpunkt.
+
+<Abbildung beschreibung="Skizzen der Grundflächen mit eingezeichnetem Schwerpunkt S und Abstand y₀: Rechteck, Dreieck mit Seitenhalbierenden, Kreis, Halbkreis, Parallelogramm mit Diagonalen, Trapez mit zeichnerischer Konstruktion, Kreisausschnitt, Kreisringstück, Kreisabschnitt, Parabelfläche." />
+
+## Zusammengesetzte Flächen
+
+1. Fläche in **Teilflächen** mit bekannter Schwerpunktslage zerlegen; Teilschwerpunkte
+   $S_1, S_2, \ldots$ einzeichnen.
+2. **Momentenbezugspunkt 0** festlegen – möglichst so, dass alle Flächenmomente den gleichen
+   Drehsinn bekommen.
+3. Gesamtschwerpunkt S an beliebiger Stelle annehmen, Abstände $x_0$ und $y_0$ eintragen.
+4. Momentensatz für beide Achsen aufstellen und nach $x_0$ bzw. $y_0$ auflösen.
+
+Die Flächeninhalte werden dabei wie **Gewichtskräfte** behandelt – einmal senkrecht nach unten
+(für $x_0$), einmal waagrecht (für $y_0$).
+
+<Beispiel titel="L-förmige Fläche">
+
+Eine Fläche besteht aus einem Rechteck $A_1$ (60 mm breit, 80 mm hoch) und einem links
+anschließenden Quadrat $A_2$ (40 mm × 40 mm). Der Bezugspunkt 0 liegt rechts unten.
+
+<Abbildung beschreibung="L-förmige Fläche: rechts Rechteck A₁ (60 × 80 mm), links unten angesetzt Quadrat A₂ (40 × 40 mm), Gesamtbreite 100 mm; Koordinatenursprung 0 rechts unten; Teilschwerpunkte S₁ und S₂ mit den Abständen x₁, x₂, y₁, y₂." />
+
+$$
+\begin{aligned}
+A_1 &= 80\,\text{mm} \cdot 60\,\text{mm} = 4800\,\text{mm}^2 & x_1 &= 30\,\text{mm} & y_1 &= 40\,\text{mm}\\
+A_2 &= 40\,\text{mm} \cdot 40\,\text{mm} = 1600\,\text{mm}^2 & x_2 &= 80\,\text{mm} & y_2 &= 20\,\text{mm}\\
+A &= A_1 + A_2 = 6400\,\text{mm}^2
+\end{aligned}
+$$
+
+$$
+x_0 = \frac{A_1 x_1 + A_2 x_2}{A} = \frac{4800 \cdot 30 + 1600 \cdot 80}{6400}\,\text{mm} = 42{,}5\,\text{mm}
+$$
+
+$$
+y_0 = \frac{A_1 y_1 + A_2 y_2}{A} = \frac{4800 \cdot 40 + 1600 \cdot 20}{6400}\,\text{mm} = 35\,\text{mm}
+$$
+
+Die senkrechte Schwerlinie hat den Abstand 42,5 mm von der y-Achse, die waagrechte Schwerlinie
+den Abstand 35 mm von der x-Achse.
+
+</Beispiel>

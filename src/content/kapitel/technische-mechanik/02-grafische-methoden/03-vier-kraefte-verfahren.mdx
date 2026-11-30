@@ -1,0 +1,73 @@
+---
+titel: Vier-Kräfte-Verfahren
+nummer: 3
+lernziele:
+  - die Gleichgewichtsbedingung für vier Kräfte angeben
+  - die Culmann'sche Gerade konstruieren
+  - unbekannte Kräfte mit dem Vier-Kräfte-Verfahren zeichnerisch ermitteln
+status: entwurf
+---
+
+## Vier Kräfte im Gleichgewicht
+
+<Merksatz>
+
+Vier nicht parallele Kräfte sind im Gleichgewicht, wenn die **Resultierenden je zweier Kräfte
+eine gemeinsame Wirklinie** haben (**Culmann'sche Gerade**) und das **Krafteck geschlossen** ist.
+
+</Merksatz>
+
+Voraussetzung: Alle **vier Wirklinien sind bekannt**. Das Verfahren ist **nicht anwendbar bei
+mehr als zwei parallelen Kräften** – dann bleibt nur die rechnerische Lösung.
+
+## Idee
+
+Man fasst gedanklich je zwei Kräfte zu einer Resultierenden zusammen, z. B. $F_1$ und $F_A$ zu
+$F_{r1,A}$ sowie $F_2$ und $F_B$ zu $F_{r2,B}$. Damit bleiben nur noch **zwei** Kräfte. Diese
+können nur im Gleichgewicht sein, wenn sie auf **derselben Wirklinie** liegen – der
+Verbindungsgeraden der beiden Schnittpunkte I (WL $F_1$ ∩ WL $F_A$) und II (WL $F_2$ ∩ WL
+$F_B$). Das ist die **Culmann'sche Gerade**.
+
+Welche Kräfte man paarweise zusammenfasst, ist gleichgültig. Die Lage der Culmann'schen Geraden
+ändert sich dann zwar, das Ergebnis aber nicht.
+
+<Beispiel titel="Rollstab mit Zugfeder">
+
+Ein gerader Stab hat an beiden Enden frei drehbare Rollen A und B, die sich an einer
+senkrechten und einer um 15° geneigten Fläche **reibungsfrei** abstützen. Die Kraft
+$F_1 = 50\,\text{N}$ würde den Stab nach unten schieben, wenn ihn nicht eine **waagrecht
+gespannte Zugfeder** hielte. Gesucht sind die Federkraft $F_2$ und die Stützkräfte $F_A$, $F_B$.
+
+<Abbildung beschreibung="Schräger Stab (0,4 m breit, 0,6 m hoch) mit Rolle A oben an senkrechter Wand und Rolle B unten auf einer um 15° geneigten Fläche; Kraft F₁ = 50 N senkrecht nach unten 0,2 m unter A, waagrechte Zugfeder 0,4 m unter A. Lageplan mit den Wirklinien, Schnittpunkten I und II und der Culmann'schen Geraden; Krafteck aus F₁, F_A, F₂ und F_B." />
+
+**Vorüberlegung** (Lageplan des freigemachten Stabs):
+
+- $F_1$: Betrag, Wirklinie und Richtungssinn bekannt.
+- $F_2$ (Federkraft): Betrag unbekannt; Wirklinie und Richtungssinn bekannt (eine Zugfeder
+  überträgt nur Zug in Spannrichtung).
+- $F_A$, $F_B$ (Rollen): Betrag unbekannt; Wirklinie und Richtungssinn bekannt (senkrecht zur
+  Auflagefläche).
+
+**Lösung:**
+
+1. Lageplan maßstäblich ($M_L = 0{,}2\,\text{m/cm}$) mit allen vier Wirklinien zeichnen.
+2. WL $F_1$ und WL $F_A$ schneiden → Punkt I; WL $F_2$ und WL $F_B$ schneiden → Punkt II.
+3. Gerade durch I und II = **Culmann'sche Gerade**.
+4. Kräfteplan ($M_K = 20\,\text{N/cm}$): $F_1$ zeichnen; Culmann'sche Gerade parallel durch
+   Anfangs- bzw. Endpunkt von $F_1$ legen und mit $F_A$ zum Teildreieck schließen.
+5. Mit der gegengleichen Teilresultierenden $F_{r2,B}$ das zweite Teildreieck aus $F_2$ und
+   $F_B$ bilden – der Kräftezug $F_1, F_2, F_B, F_A$ ist geschlossen.
+6. Richtungssinn nach dem **„Einbahnverkehr“** im geschlossenen Krafteck bestimmen.
+
+Gemessen:
+
+$$
+F_2 = 2{,}65\,\text{cm} \cdot 20\,\tfrac{\text{N}}{\text{cm}} = 53\,\text{N}, \quad
+F_A = 1{,}95\,\text{cm} \cdot 20\,\tfrac{\text{N}}{\text{cm}} = 39\,\text{N}, \quad
+F_B = 2{,}6\,\text{cm} \cdot 20\,\tfrac{\text{N}}{\text{cm}} = 52\,\text{N}
+$$
+
+**Ergebnis:** Die Feder muss mit 53 N nach links ziehen. An Rolle A wirkt die Stützkraft 39 N
+nach rechts, an Rolle B 52 N nach rechts oben.
+
+</Beispiel>

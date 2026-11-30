@@ -1,0 +1,115 @@
+---
+titel: Allgemeines Kräftesystem rechnerisch
+nummer: 4
+lernziele:
+  - Betrag, Richtung und Lage der Resultierenden eines allgemeinen Kräftesystems berechnen
+  - den Momentensatz anwenden
+  - die drei Gleichgewichtsbedingungen des allgemeinen ebenen Kräftesystems aufstellen
+status: entwurf
+---
+
+## Resultierende: Betrag und Richtung
+
+Betrag und Richtungswinkel der Resultierenden werden genauso berechnet wie im zentralen
+Kräftesystem:
+
+$$
+F_{rx} = \sum F_{nx} \qquad F_{ry} = \sum F_{ny} \qquad
+F_r = \sqrt{F_{rx}^2 + F_{ry}^2} \qquad
+\beta_r = \arctan\frac{\lvert F_{ry}\rvert}{\lvert F_{rx}\rvert}
+$$
+
+Neu ist: Die **Lage** der Resultierenden ist nicht von vornherein bekannt.
+
+## Lage der Resultierenden: der Momentensatz
+
+Die Drehwirkung der Resultierenden muss gleich der Drehwirkung des gesamten Kräftesystems sein.
+
+<Merksatz titel="Momentensatz">
+
+Das Kraftmoment $M_r$ der Resultierenden, bezogen auf einen beliebigen Drehpunkt D, ist gleich
+der **Summe der Kraftmomente der Einzelkräfte** in Bezug auf denselben Punkt:
+
+$$
+M_r = M_1 + M_2 + \ldots + M_n
+\qquad
+F_r \cdot l_0 = F_1 \cdot l_1 + F_2 \cdot l_2 + \ldots + F_n \cdot l_n
+$$
+
+Vorzeichen entsprechend dem Drehsinn: links +, rechts −.
+
+</Merksatz>
+
+<Beispiel titel="Vier parallele Kräfte">
+
+An einem Körper wirken $F_1 = 15\,\text{N}$, $F_2 = 40\,\text{N}$ und $F_4 = 20\,\text{N}$ nach
+unten sowie $F_3 = 10\,\text{N}$ nach oben. Die Abstände vom Bezugspunkt D sind
+$l_1 = 0{,}5\,\text{m}$, $l_2 = 0{,}3\,\text{m}$, $l_3 = 0{,}2\,\text{m}$; $F_4$ greift
+direkt in D an. Gesucht ist die Resultierende nach Betrag, Lage und Richtungssinn.
+
+<Abbildung beschreibung="Körper mit vier senkrechten Kräften: F₁ = 15 N, F₂ = 40 N, F₄ = 20 N nach unten, F₃ = 10 N nach oben; Abstände l₁ = 0,5 m, l₂ = 0,3 m, l₃ = 0,2 m vom Bezugspunkt D auf der Wirklinie von F₄; angenommene Lage der Resultierenden F_r im Abstand l₀." />
+
+**Lösung:** Den Bezugspunkt D legt man zweckmäßig auf die Wirklinie einer Kraft – deren Moment
+ist dann null. Da alle Wirklinien parallel sind, genügt die algebraische Summe:
+
+$$
+F_r = \sum F_y = -F_1 - F_2 + F_3 - F_4 = -15\,\text{N} - 40\,\text{N} + 10\,\text{N} - 20\,\text{N} = -65\,\text{N}
+$$
+
+Das Minuszeichen bedeutet: $F_r$ wirkt **nach unten**.
+
+Momentensatz um D (Lage von $F_r$ links von D angenommen):
+
+$$
++F_r \cdot l_0 = +F_1 \cdot l_1 + F_2 \cdot l_2 - F_3 \cdot l_3 \pm 0
+$$
+
+$$
+l_0 = \frac{F_1 l_1 + F_2 l_2 - F_3 l_3}{F_r}
+= \frac{15\,\text{N} \cdot 0{,}5\,\text{m} + 40\,\text{N} \cdot 0{,}3\,\text{m} - 10\,\text{N} \cdot 0{,}2\,\text{m}}{65\,\text{N}}
+= 0{,}269\,\text{m}
+$$
+
+</Beispiel>
+
+<Merksatz titel="Achtung">
+
+Die Lage der Wirklinie von $F_r$ wird zunächst **willkürlich angenommen**. Ergibt sich $l_0$
+**positiv**, war die Annahme richtig. Ist $l_0$ **negativ**, liegt die Wirklinie im errechneten
+Abstand auf der **anderen Seite** des Drehpunkts D.
+
+</Merksatz>
+
+**Arbeitsplan zum Momentensatz:**
+
+1. Lageskizze mit den gegebenen Kräften zeichnen.
+2. Resultierende und gegebenenfalls ihren Neigungswinkel berechnen.
+3. Resultierende in die Lageskizze einzeichnen (Lage der Wirklinie annehmen).
+4. Momentensatz aufstellen und nach $l_0$ auflösen.
+
+## Gleichgewichtsbedingungen
+
+<Merksatz>
+
+Ein Körper in einem allgemeinen ebenen Kräftesystem ist im **Gleichgewicht**, wenn gilt:
+
+$$
+\begin{aligned}
+&\text{GGB 1 (Summe aller x-Komponenten ist null):} && \textstyle\sum F_x = 0\\
+&\text{GGB 2 (Summe aller y-Komponenten ist null):} && \textstyle\sum F_y = 0\\
+&\text{GGB 3 (Summe aller Momente um einen beliebigen Punkt D ist null):} && \textstyle\sum M_D = 0
+\end{aligned}
+$$
+
+</Merksatz>
+
+Mit diesen drei Gleichungen lassen sich **drei Unbekannte** berechnen – zum Beispiel die drei
+Auflagerreaktionen eines Einfeldträgers (siehe 3.6).
+
+**Arbeitsplan zur rechnerischen Ermittlung unbekannter Kräfte:**
+
+1. Lageskizze des freigemachten Bauteils mit allen Kräften zeichnen; Richtungssinn der
+   unbekannten Kräfte **annehmen**.
+2. Gleichgewichtsbedingungen aufstellen und auswerten.
+3. Falls ein Ergebnis negativ ist, den Richtungssinn dieser Kraft in der Lageskizze
+   **korrigieren**.

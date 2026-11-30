@@ -1,0 +1,94 @@
+---
+titel: Linienschwerpunkt
+nummer: 3
+lernziele:
+  - den Momentensatz für Linien herleiten und anwenden
+  - die Schwerpunktslage einfacher Linien angeben
+  - den Schwerpunkt von Linienzügen nach Arbeitsplan berechnen
+status: entwurf
+---
+
+## Momentensatz für Linien
+
+Wir betrachten einen zweifach abgekanteten Stab mit **konstantem Querschnitt** $A$. Für die
+Teilgewichtskräfte gilt:
+
+$$
+F_{G1} = A l_1 \varrho g, \quad F_{G2} = A l_2 \varrho g, \quad F_{G3} = A l_3 \varrho g,
+\qquad F_G = (l_1 + l_2 + l_3)\, A \varrho g = A l \varrho g
+$$
+
+Aus dem Momentensatz $F_G x_0 = F_{G1} x_1 + F_{G2} x_2 + F_{G3} x_3$ kürzen sich $A$, $\varrho$
+und $g$ heraus:
+
+<Merksatz titel="Momentensatz für Linien">
+
+$$
+l \cdot x_0 = l_1 x_1 + l_2 x_2 + \ldots + l_n x_n = \sum l_n x_n
+\qquad
+x_0 = \frac{\sum l_n x_n}{l}
+$$
+
+Vorzeichen entsprechend dem Drehsinn einsetzen (links +, rechts −). Auch **Linien** haben
+also einen Schwerpunkt.
+
+</Merksatz>
+
+<Abbildung beschreibung="Zweifach abgekanteter Stab (U-Form) aus den Teillängen l₁, l₂, l₃ mit Querschnittsfläche A, Teilschwerpunkten S₁, S₂, S₃, Gesamtschwerpunkt S und den Abständen x₁ = x₃, x₂, x₀ vom Bezugspunkt 0." />
+
+## Schwerpunkte einfacher Linien
+
+| Linie | Schwerpunktsabstand | Hinweis |
+|---|---|---|
+| Strecke | $y_0 = \dfrac{l}{2}$ | Mitte der Strecke |
+| Dreiecksumfang | $y_0 = \dfrac{h}{2} \cdot \dfrac{a + b}{a + b + c}$ | Mittelpunkt des Inkreises des Seitenmitten-Dreiecks; von der Seite $c$ |
+| Parallelogrammumfang | $y_0 = \dfrac{h}{2}$ | Schnittpunkt der Diagonalen (auch Quadrat, Rechteck, Rhombus) |
+| Kreisbogen | $y_0 = \dfrac{R \cdot s}{b}$ | vom Mittelpunkt; $b = 2R\alpha°/57{,}3°$, $s = 2R\sin\alpha$ |
+| Halbkreisbogen | $y_0 = \dfrac{2R}{\pi} = 0{,}6366\, R$ | |
+| Viertelkreisbogen | $y_0 = \dfrac{2\sqrt{2}\, R}{\pi} = 0{,}9003\, R$ | auf der Symmetrieachse |
+| Sechstelkreisbogen | $y_0 = \dfrac{3R}{\pi} = 0{,}9549\, R$ | auf der Symmetrieachse |
+
+<Merksatz titel="Achtung">
+
+Halbkreis**fläche** ($0{,}4244\,R$) und Halbkreis**bogen** ($0{,}6366\,R$) haben unterschiedliche
+Schwerpunktslagen – nicht verwechseln!
+
+</Merksatz>
+
+## Linienzüge
+
+Für **Linienzüge** bestimmt man den Schwerpunkt mit dem Momentensatz für Linien. Bei
+unsymmetrischen Linienzügen braucht man zwei Schwerlinien (für $x_0$ und $y_0$).
+
+**Arbeitsplan:**
+
+1. Linienzug in Teillinien mit bekanntem Schwerpunkt zerlegen.
+2. Momentenbezugspunkt 0 festlegen.
+3. Gesamtschwerpunkt S mit angenommener Lage und den Abständen $x_0$, $y_0$ einzeichnen.
+4. Teillängen, Gesamtlänge und Teilschwerpunktsabstände berechnen.
+5. Momentensatz für zwei zueinander rechtwinklige Achsen aufstellen – Drehsinn beachten.
+6. Nach $x_0$ und $y_0$ auflösen.
+
+<Beispiel titel="Bügel aus zwei Geraden und einem Halbkreisbogen">
+
+Ein Bügel besteht aus zwei geraden Stücken $l_1 = l_3 = 50\,\text{mm}$ und einem
+Halbkreisbogen mit $R = 20\,\text{mm}$. Die waagrechte Symmetrielinie ist eine Schwerlinie; gesucht
+ist $x_0$ vom rechten Ende (Bezugspunkt 0).
+
+<Abbildung beschreibung="U-förmiger Bügel: zwei waagrechte Geraden l₁ = l₃ = 50 mm, links verbunden durch einen Halbkreisbogen R = 20 mm; Symmetrielinie als Schwerlinie; Teilschwerpunkte S₁, S₂, S₃ und Gesamtschwerpunkt S mit den Abständen x₁ = x₃, x₂ und x₀ vom rechten Ende 0." />
+
+$$
+\begin{aligned}
+l_1 = l_3 &= 50\,\text{mm} & x_1 = x_3 &= 25\,\text{mm}\\
+l_2 &= \pi R = \pi \cdot 20\,\text{mm} = 62{,}8\,\text{mm} & x_2 &= l_1 + 0{,}6366\,R = 50\,\text{mm} + 12{,}7\,\text{mm} = 62{,}7\,\text{mm}\\
+l &= l_1 + l_2 + l_3 = 162{,}8\,\text{mm}
+\end{aligned}
+$$
+
+$$
+x_0 = \frac{l_1 x_1 + l_2 x_2 + l_3 x_3}{l}
+= \frac{1250\,\text{mm}^2 + 3938\,\text{mm}^2 + 1250\,\text{mm}^2}{162{,}8\,\text{mm}}
+= 39{,}5\,\text{mm}
+$$
+
+</Beispiel>

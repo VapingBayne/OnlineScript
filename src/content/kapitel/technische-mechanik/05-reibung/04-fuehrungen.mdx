@@ -1,0 +1,128 @@
+---
+titel: Gleitführungen
+nummer: 4
+lernziele:
+  - die Reibungskraft in Flach- und Prismenführungen berechnen
+  - die Keilreibungszahl erklären und berechnen
+  - die Klemmbedingung einer Zylinderführung herleiten und anwenden
+status: entwurf
+---
+
+## Flachführung
+
+Bei einer **Flachführung** drückt die Kraft $F$ senkrecht auf die Führungsfläche. Der
+Reibungswiderstand folgt direkt aus dem Reibungsgesetz:
+
+$$
+F_N = F \qquad F_R = \mu \cdot F_N = \mu \cdot F
+$$
+
+## Prismenführung (Keilnut)
+
+Bei einer symmetrischen **Prismen- oder Keilnutführung** mit dem Keilwinkel $2\alpha$ wirkt auf
+jeder Seite eine Normalkraft senkrecht zur Flanke:
+
+$$
+F_N = \frac{0{,}5 \cdot F}{\sin\alpha}
+$$
+
+Damit ergibt sich in der Nut die Reibungskraft
+
+$$
+F_R = 2 \cdot \mu \cdot F_N = \frac{2 \cdot \mu \cdot 0{,}5 \cdot F}{\sin\alpha} = \frac{\mu}{\sin\alpha} \cdot F = \mu_k \cdot F
+$$
+
+<Merksatz titel="Keilreibungszahl">
+
+$$
+\mu_k = \frac{\mu}{\sin\alpha}
+$$
+
+In einer Prismenführung vergrößert sich die Reibungszahl um den Faktor $\frac{1}{\sin\alpha}$.
+$\mu$ ist der Anteil der **Werkstoffpaarung**, $\frac{1}{\sin\alpha}$ der **geometrische** Anteil.
+
+</Merksatz>
+
+- **Großer** Winkel ($\alpha \to 80°\ldots 90°$): $\mu_k \to \mu$ – kleine Reibungskräfte, aber
+  schlechtere Führungseigenschaften.
+- **Kleiner** Winkel ($\alpha \to 30°\ldots 20°$): $\mu_k \gg \mu$ – große Reibungskräfte, aber
+  gute Führungseigenschaften.
+
+Diese Ergebnisse gelten für **symmetrische** Prismenführungen; unsymmetrische müssen genauer
+betrachtet werden.
+
+<Abbildung beschreibung="Links: Flachführung mit Kraft F und zwei Normalkräften F_N. Rechts: symmetrische Prismenführung mit Keilwinkel 2α, Kraft F, Normalkräfte F_N senkrecht auf die Flanken und deren senkrechte Anteile F/2." />
+
+<Beispiel>
+
+Stahl auf Gusseisen, gefettet, $\mu = 0{,}05$; Prismenführung mit $2\alpha = 90°$
+($\alpha = 45°$):
+
+$$
+\mu_k = \frac{0{,}05}{\sin 45°} = 0{,}071
+$$
+
+Die Reibung ist um rund 41 % größer als bei einer Flachführung.
+
+</Beispiel>
+
+## Zylinderführung
+
+Zylinderführungen sind häufige Maschinenelemente, z. B. in **Schraubzwingen**,
+**Ständerbohrmaschinen**, Schwalbenschwanzführungen oder bei **Steigeisen**. Typisch für alle
+Zylinderführungen ist, dass sie unter bestimmten Abmessungen oder Reibungsverhältnissen zur
+**Selbsthemmung** neigen.
+
+<Merksatz titel="Selbsthemmung">
+
+**Selbsthemmung** bedeutet: Die prinzipiell mögliche Bewegung wird durch die Reibungskräfte
+blockiert – auch wenn die äußere Kraft (theoretisch) unendlich groß würde.
+
+</Merksatz>
+
+Eine Nabe der Länge $l$ sitzt auf einer Achse mit dem Durchmesser $d$. Eine Kraft $F$ wirkt
+parallel zur Achse im Abstand $h$ von der Achsmitte. Die Nabe verkantet und liegt in den Punkten
+A und B an.
+
+<Abbildung beschreibung="Nabe der Länge l auf einer Achse mit Durchmesser d; Kraft F parallel zur Achse im Abstand h; Kontaktpunkte A (oben links) und B (unten rechts) mit Normalkräften F_NA, F_NB und Reibungskräften F_RA, F_RB; Reibungswinkel ρ und Schnittpunkt C der Resultierenden." />
+
+Gleichgewicht ist vorhanden, wenn die Wirklinie von $F$ durch den Schnittpunkt C der beiden
+Resultierenden aus Normal- und Reibungskraft geht bzw. $F = F_{RA} + F_{RB}$ ist.
+
+$$
+\begin{aligned}
+&\text{(1)}\;\textstyle\sum F_y = 0: && F_{NA} - F_{NB} = 0 \;\Rightarrow\; F_{NA} = F_{NB},\; F_{RA} = F_{RB}\\
+&\text{(2)}\;\textstyle\sum F_x = 0: && F_{RA} + F_{RB} - F = 0 \;\Rightarrow\; F = 2 F_{RA}\\
+&\text{(3)}\;\textstyle\sum M_B = 0: && F \cdot \left(h + \tfrac{d}{2}\right) - F_{RA} \cdot d - F_{NA} \cdot l = 0
+\end{aligned}
+$$
+
+Mit $F = 2 F_{RA}$:
+
+$$
+2 F_{RA} h + F_{RA} d - F_{RA} d - F_{NA} l = 0 \;\Rightarrow\; l = 2h \cdot \frac{F_{RA}}{F_{NA}}
+$$
+
+Im Grenzfall ist $F_{RA} = \mu \cdot F_{NA}$, also $\frac{F_{RA}}{F_{NA}} = \tan\rho = \mu$:
+
+<Merksatz titel="Grenzbedingung Zylinderführung">
+
+$$
+l = 2 h \cdot \tan\rho = 2 h \cdot \mu
+$$
+
+| Anwendung | Forderung | Führungslänge |
+|---|---|---|
+| **Führung** (z. B. Schlitten) | Festklemmen ausgeschlossen | $l > 2 h \mu$ |
+| **Klemmung** (z. B. Schraubzwinge, Steigeisen) | Festklemmen erforderlich | $l \lt 2 h \mu$ |
+
+Haftsicherheit: $S_H = \dfrac{2 \cdot h \cdot \mu}{l}$
+
+</Merksatz>
+
+Typische Fragestellungen bei Zylinderführungen:
+
+- Wie groß darf bzw. muss der **Abstand** $h$ der Kraft sein, damit die Führung (nicht)
+  blockiert?
+- Wie groß muss die **Reibungszahl** $\mu$ sein, damit die Führung bei gegebener Geometrie
+  (nicht) blockiert?

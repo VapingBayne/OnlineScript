@@ -1,0 +1,95 @@
+---
+titel: Freimachen von Bauteilen
+nummer: 5
+lernziele:
+  - die Vorgehensweise beim Freimachen anwenden
+  - ein-, zwei- und dreiwertige Lager unterscheiden und richtig freimachen
+  - Kräfte an Flächen, Rollkörpern, Seilen, Seilrollen und Pendelstützen richtig einzeichnen
+  - einfache Bauteile (Träger, Leiter, Hebebühne) freimachen
+status: entwurf
+---
+
+Beim **Freimachen** wird ein Bauteil gedanklich aus seiner Umgebung herausgelöst. Alle
+Berührungsstellen (Lager, Auflagen, Seile …) werden durch die **Kräfte** ersetzt, die dort auf das
+Bauteil wirken (Befreiungsaxiom). Das Ergebnis ist die **Lageskizze des freigemachten Bauteils**
+(Freikörperbild). Sie ist der Ausgangspunkt jeder Berechnung in der Statik.
+
+## Vorgehensweise beim Freimachen
+
+1. **Lageskizze** des freizumachenden Bauteils erstellen.
+2. **Bauteile identifizieren:** Wie viele Bauteile gibt es und welche müssen freigemacht werden?
+3. **Einwertige Lager** bestimmen (Loslager, Seile, Pendelstützen): Wirklinie der Lagerkraft
+   einzeichnen.
+4. **Zweiwertige Lager** bestimmen (z. B. Festlager, Gelenke): Lagerkräfte $F_x$ und $F_y$
+   anbringen.
+5. **Dreiwertige Lager** bestimmen (z. B. Einspannungen): Lagerkräfte $F_x$, $F_y$ und das
+   Moment $M$ anbringen.
+
+<Merksatz>
+
+Die **Wertigkeit** eines Lagers gibt an, wie viele Lagerreaktionen (Kräfte bzw. Momente) es
+aufnehmen kann.
+
+</Merksatz>
+
+## Regeln zum Freimachen
+
+| Form des Bauteils | nimmt auf | Eigenschaften |
+|---|---|---|
+| **ebene Flächen** | Druckkräfte | Kräfte wirken immer **senkrecht** auf die Fläche |
+| **gewölbte Flächen, Rollkörper** | Druckkräfte | Kräfte wirken senkrecht auf die Fläche im Berührungspunkt (durch den Krümmungsmittelpunkt) |
+| **Seile, Ketten, Riemen** | nur Zugkräfte | Kräfte wirken immer **vom Bauteil weg** (in Seilrichtung) |
+| **Seilrollen** (reibungsfrei) | – | Seilkräfte $S_1$ und $S_2$ sind gleich groß, nur ihre Richtung ändert sich je nach Umschlingungswinkel |
+| **Loslager** (einwertig) | 1 Kraft | nur Kräfte **senkrecht zur Lagerbahn** (Normalkräfte), keine Momente |
+| **Festlager** (zweiwertig) | 2 Kräfte | beliebig gerichtete Kräfte, keine Momente; man ersetzt die unbekannte Lagerkraft durch die Komponenten $F_x$ und $F_y$ |
+| **feste Einspannung** (dreiwertig) | 2 Kräfte + 1 Moment | beliebig gerichtete Kräfte und das **Einspannmoment**; kein Freiheitsgrad |
+| **Zweigelenkstab, Pendelstütze** | Zug- oder Druckkraft | die Wirklinie geht durch **beide Gelenke** |
+
+<Abbildung beschreibung="Tabelle mit Skizzen: zwei aufeinanderliegende Platten mit Druckkraft senkrecht zur Fläche; Körper in V-Auflage mit F₁ und F₂ senkrecht auf die Schrägen; Kugel in Schale mit F' durch den Mittelpunkt; Kette mit Zugkraft F; freigemachte Seilrolle mit S₁, S₂ und Lagerkraft; Loslager-Symbole mit Kraftrichtung senkrecht zur Bahn; Festlager mit Fx und Fy; Kragträger in Mauerwerk mit Einspannmoment M = F_y · l; Pendelstütze mit Zug/Druck entlang der Gelenkverbindung." />
+
+## Beispiele zum Freimachen
+
+### Einfeldträger
+
+Ein Biegeträger liegt in A auf einem **Festlager** und in B auf einem **Loslager**.
+
+- Im **Festlager A** kann die Lagerkraft in jede Richtung zeigen – man setzt $F_{Ax}$ und
+  $F_{Ay}$ an.
+- Im **Loslager B** ist nur eine Kraftrichtung möglich – senkrecht zur Lagerbahn.
+
+(Berechnung siehe 3.6)
+
+### Schubkarre, Wanddrehkran, Leiter
+
+<Abbildung beschreibung="Freimachen einer Schubkarre an einer Mauerecke (Kräfte F_A, F_B, F_C, F_G), des Schwenkarms eines Wanddrehkrans (Halslager A mit F_A waagrecht, Spurlager B mit F_Bx und F_By, Last F_G) und einer an der Wand lehnenden Leiter (F_A senkrecht zur Wand, F_Bx und F_By am Boden, F_G)." />
+
+### Hydraulische Hebebühne
+
+Von einer Hebebühne sollen die **Bühne**, das **Gelenk der Pendelstangen** und der
+**Hydraulikzylinder** freigemacht werden:
+
+- **Bühne:** Gewichtskraft $F_G$, Kraft $F_P$ aus der Pendelstange (entlang der Stange),
+  waagrechte Führungskraft.
+- **Gelenk der Pendelstange:** Pendelstangenkräfte $F_P$ (entlang der Stangen) und Kraft $F_H$
+  des Hydraulikzylinders.
+- **Hydraulikzylinder:** Zweigelenkstab – zwei gleich große, entgegengesetzte Kräfte $F_H$ in
+  Zylinderachse.
+
+<Abbildung beschreibung="Hydraulische Hebebühne mit waagrechtem Hydraulikzylinder, zwei Pendelstangen (je 300 mm hoch, 200 mm seitlicher Versatz) und Last F_G; darunter die freigemachten Teile Bühne, Gelenk der Pendelstange und Hydraulikzylinder." />
+
+### Schräg gelagerter Balken
+
+Ein Balken mit der Masse $m$ ist in A mit einem **Festlager** und in B an einer glatten Wand
+(**Loslager**, Wirklinie waagrecht) abgestützt.
+
+- Kräfte: Gewichtskraft $F_G$, Lagerkraft $F_B$ (waagrecht), Lagerkraft $F_A$ bzw. ihre
+  Komponenten $F_{Ax}$, $F_{Ay}$.
+- Fasst man $F_{Ax}$ und $F_{Ay}$ gedanklich zu **einer** Kraft $F_A$ zusammen, bleibt ein
+  System aus **drei Kräften**.
+- Drei Kräfte sind im Gleichgewicht, wenn sich ihre **Wirklinien in einem Punkt schneiden**
+  (siehe 2.2).
+- $F_G$ ist bekannt, die Richtungen von $F_A$ und $F_B$ ebenfalls – damit kann das Krafteck
+  gezeichnet und die Beträge von $F_A$ und $F_B$ ermittelt werden.
+- $F_A$ lässt sich anschließend mit dem Parallelogrammsatz in $F_{Ax}$ und $F_{Ay}$ zerlegen.
+
+<Abbildung beschreibung="Schräger Balken, unten links im Festlager A, oben rechts an einer senkrechten Wand B anliegend; freigemacht mit F_Ax, F_Ay, F_G in Balkenmitte und waagrechtem F_B; Wirklinie von F_B eingezeichnet." />

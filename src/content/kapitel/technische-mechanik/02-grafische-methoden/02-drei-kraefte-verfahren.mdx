@@ -1,0 +1,98 @@
+---
+titel: Drei-Kräfte-Verfahren
+nummer: 2
+lernziele:
+  - die Gleichgewichtsbedingung für drei Kräfte angeben
+  - Lageplan und Kräfteplan unterscheiden und maßstäblich zeichnen
+  - unbekannte Lagerkräfte mit dem Drei-Kräfte-Verfahren zeichnerisch ermitteln
+  - den Richtungssinn der Kräfte mit der „Einbahnverkehrs“-Regel bestimmen
+status: entwurf
+---
+
+## Drei Kräfte im Gleichgewicht
+
+<Merksatz>
+
+Drei nicht parallele Kräfte am starren Körper sind im Gleichgewicht, wenn sich ihre
+**Wirklinien in einem Punkt schneiden** und das **Krafteck geschlossen** ist.
+
+</Merksatz>
+
+Das Kräftedreieck ist die vektorielle Summe aller angreifenden Kräfte. Der Fall lässt sich auf
+„zwei Kräfte am starren Körper“ zurückführen, indem man zwei der drei Kräfte zu ihrer
+Resultierenden zusammenfasst.
+
+## Lageplan und Kräfteplan
+
+| Darstellung | Inhalt |
+|---|---|
+| **Lageplan** | Körper mit den wirkenden Kräften (muss nicht maßstäblich sein) |
+| **Lageplan (freigemacht)** | maßstäbliche Darstellung des Körpers mit maßstäblich eingezeichneten Kräften |
+| **Kräfteplan** | maßstäblich gezeichnete Kräfte, aneinandergereiht |
+
+<Abbildung beschreibung="Körper an zwei Seilen aufgehängt (Seil 1 links, Seil 2 rechts) mit Gewichtskraft F_G; freigemacht mit den Seilkräften F_S1, F_S2 und F_G; Kräfteplan als geschlossenes Dreieck aus F_G, F_S2 und F_S1." />
+
+- **Geschlossener Kräfteplan:** Die Summe aller Kräfte ist null – der Körper ist im
+  **Gleichgewicht**.
+- **Offener Kräfteplan:** Die Summe der Kräfte ergibt eine **Resultierende** – der Körper ist
+  **nicht** im Gleichgewicht.
+
+## Das Verfahren
+
+Das Drei-Kräfte-Verfahren dient zur **zeichnerischen Ermittlung unbekannter Kräfte**. Dazu
+werden ein Lageplan und ein Kräfteplan maßstäblich gezeichnet.
+
+<Merksatz titel="Achtung">
+
+Das Drei-Kräfte-Verfahren ist **nicht anwendbar bei parallelen Wirklinien**. Dann bleibt nur die
+rechnerische Lösung (Kapitel 3).
+
+</Merksatz>
+
+<Beispiel titel="Wanddrehkran">
+
+Ein Wanddrehkran wird an seinem Lastseil mit $F = 30\,\text{kN}$ belastet. Er hat oben ein
+**einwertiges Halslager A** und unten ein **zweiwertiges Spurlager B**
+($l_1 = 3{,}6\,\text{m}$ Abstand der Lager, $l_2 = 3\,\text{m}$ Ausladung). Gesucht sind die
+Lagerkräfte $F_A$ und $F_B$.
+
+<Abbildung beschreibung="Wanddrehkran: senkrechte Säule mit Halslager A oben und Spurlager B unten (Abstand l₁ = 3,6 m), Ausleger mit Last F = 30 kN in l₂ = 3 m Abstand; Lageplan mit WL von F_A (waagrecht), WL von F; Schnittpunkt S; Verbindungslinie B–S als WL von F_B; Krafteck aus F, F_A und F_B." />
+
+**Vorüberlegung:**
+
+- Belastung $F$: Betrag, Wirklinie und Richtungssinn **bekannt**.
+- Halslagerkraft $F_A$: Betrag unbekannt, **Wirklinie bekannt** (einwertiges Lager, waagrecht),
+  Richtungssinn angenommen.
+- Spurlagerkraft $F_B$: Betrag, Wirklinie und Richtungssinn **unbekannt** (zweiwertiges Lager).
+
+Ohne die Wirklinie von $F_B$ lässt sich kein Kräfteplan zeichnen. Fasst man gedanklich $F_A$ und
+$F$ zur Resultierenden $F_r$ zusammen, greift diese im **Schnittpunkt S** der Wirklinien von
+$F_A$ und $F$ an. $F_r$ kann mit $F_B$ nur im Gleichgewicht sein, wenn beide auf **derselben
+Wirklinie** liegen – die Wirklinie von $F_B$ geht also durch **B und S**.
+
+**Lösung:**
+
+1. Lageplan maßstäblich zeichnen ($M_L = 1{,}5\,\text{m/cm}$), Wirklinien von $F$ und $F_A$
+   zum Schnitt bringen → Punkt S.
+2. Gerade durch B und S ist die Wirklinie von $F_B$.
+3. Kräfteplan ($M_K = 15\,\text{kN/cm}$): zuerst die bekannte Kraft $F$ zeichnen, dann das
+   Krafteck mit Parallelen zu den Wirklinien von $F_A$ und $F_B$ schließen.
+4. Richtungssinn nach der **„Einbahnverkehrs“-Regel**: Die Pfeile laufen im geschlossenen
+   Krafteck alle im gleichen Umlaufsinn.
+5. Richtungssinn in den Lageplan übertragen.
+
+Gemessen:
+
+$$
+F_A = 1{,}7\,\text{cm} \cdot 15\,\tfrac{\text{kN}}{\text{cm}} = 25{,}5\,\text{kN}, \qquad
+F_B = 2{,}6\,\text{cm} \cdot 15\,\tfrac{\text{kN}}{\text{cm}} = 39\,\text{kN}
+$$
+
+**Ergebnis:** Im Halslager wirkt eine Kraft von etwa 25,5 kN waagrecht nach links, im Spurlager
+etwa 39 kN schräg nach rechts oben.
+
+Zum Vergleich die rechnerische Lösung (Kapitel 3): $F_A = 30\,\text{kN} \cdot 3\,\text{m} / 3{,}6\,\text{m} = 25\,\text{kN}$,
+$F_B = \sqrt{25^2 + 30^2}\,\text{kN} \approx 39{,}1\,\text{kN}$ – die Abweichung kommt von der
+Zeichen- und Ablesegenauigkeit.
+
+</Beispiel>
