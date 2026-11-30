@@ -1,0 +1,226 @@
+beispiele:
+  - id: li-01
+    titel: Umrisslinie einer T-Fläche
+    schwierigkeit: 1
+    quelle: Kabus 4.30
+    angabe: |
+      Eine umgedrehte T-Fläche besteht aus einem Rechteck $40\,\text{mm} \times 10\,\text{mm}$ und einem mittigen,
+      $10\,\text{mm}$ breiten Steg; Gesamthöhe $40\,\text{mm}$.
+
+      Berechne den Schwerpunktsabstand $y_0$ der **Umrisslinie** von der Unterkante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-430.png
+    bild_alt: "Umgedrehte T-Fläche: Basis 40 × 10, Steg 10 breit, Gesamthöhe 40; Schwerpunkt S0 der Umrisslinie."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 14{,}4\,\text{mm}$'
+    loesungsweg: |
+      | Linie | $l_i$ [mm] | $y_i$ [mm] | $l_i y_i$ [mm²] |
+      |---|---|---|---|
+      | Unterkante | 40 | 0 | 0 |
+      | Seiten der Basis | 2 · 10 | 5 | 100 |
+      | Schultern | 2 · 15 | 10 | 300 |
+      | Stegseiten | 2 · 30 | 25 | 1500 |
+      | Oberkante Steg | 10 | 40 | 400 |
+      | $\Sigma$ | 160 | | 2300 |
+
+      $$
+      y_0 = \frac{\sum l_i y_i}{l} = \frac{2300}{160}\,\text{mm} = 14{,}4\,\text{mm}
+      $$
+
+  - id: li-02
+    titel: Umrisslinie eines I-Profils
+    schwierigkeit: 2
+    quelle: Kabus 4.31
+    angabe: |
+      Ein symmetrisches Profil ist $50\,\text{mm}$ hoch. Der obere Flansch ist $40\,\text{mm}$ breit und $8\,\text{mm}$ dick,
+      der untere Flansch $20\,\text{mm}$ breit und $5\,\text{mm}$ dick, der Steg $6\,\text{mm}$ dick.
+
+      Berechne den Schwerpunktsabstand $y_0$ der Umrisslinie von der Unterkante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-431.png
+    bild_alt: "Symmetrisches Profil: oben Flansch 40 × 8, unten Flansch 20 × 5, Steg 6 mm, Höhe 50 mm."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 28{,}8\,\text{mm}$'
+    loesungsweg: |
+      Wegen der Symmetrie genügt eine Hälfte der Umrisslinie:
+
+      | Nr. | Linie | $l_i$ [mm] | $y_i$ [mm] | $l_i y_i$ [mm²] |
+      |---|---|---|---|---|
+      | 1 | Oberkante | 20 | 50 | 1000 |
+      | 2 | Flanschseite oben | 8 | 46 | 368 |
+      | 3 | Flanschunterseite | 17 | 42 | 714 |
+      | 4 | Stegseite | 37 | 23,5 | 864,5 |
+      | 5 | Flanschoberseite unten | 7 | 5 | 35 |
+      | 6 | Flanschseite unten | 5 | 2,5 | 12,5 |
+      | 7 | Unterkante | 10 | 0 | 0 |
+      | | $\Sigma$ | 104 | | 2994 |
+
+      $$
+      y_0 = \frac{2994}{104}\,\text{mm} = 28{,}8\,\text{mm}
+      $$
+
+  - id: li-03
+    titel: U-förmige Fläche mit Halbkreis
+    schwierigkeit: 2
+    quelle: Kabus 4.32
+    angabe: |
+      Eine Fläche ($25\,\text{mm}$ breit, $32\,\text{mm}$ hoch) hat von oben einen $12\,\text{mm}$ breiten Schlitz, der
+      $25\,\text{mm}$ tief ist und unten halbkreisförmig endet.
+
+      Berechne den Schwerpunktsabstand $y_0$ der Umrisslinie von der Unterkante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-432.png
+    bild_alt: "U-förmige Fläche 25 × 32 mm mit Schlitz 12 mm breit und 25 mm tief, unten halbkreisförmig."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 15{,}5\,\text{mm}$'
+    loesungsweg: |
+      Halbkreismittelpunkt: $32 - 25 + 6 = 13\,\text{mm}$ über der Unterkante. Für eine Hälfte:
+
+      | Nr. | Linie | $l_i$ [mm] | $y_i$ [mm] | $l_i y_i$ [mm²] |
+      |---|---|---|---|---|
+      | 1 | Viertelkreisbogen $\tfrac{\pi \cdot 6}{2}$ | 9,42 | $13 - \tfrac{2 \cdot 6}{\pi} = 9{,}18$ | 86,5 |
+      | 2 | Schlitzseite (13 … 32 mm) | 19 | 22,5 | 427,5 |
+      | 3 | Oberkante | 6,5 | 32 | 208 |
+      | 4 | Außenseite | 32 | 16 | 512 |
+      | 5 | Unterkante | 12,5 | 0 | 0 |
+      | | $\Sigma$ | 79,42 | | 1234 |
+
+      $$
+      y_0 = \frac{1234}{79{,}42}\,\text{mm} = 15{,}5\,\text{mm}
+      $$
+
+  - id: li-04
+    titel: U-Fläche mit gerundeten Ecken
+    schwierigkeit: 3
+    quelle: Kabus 4.33
+    angabe: |
+      Eine U-förmige Fläche ist $200\,\text{mm}$ breit und $100\,\text{mm}$ hoch; die unteren Ecken sind mit $R = 40\,\text{mm}$
+      gerundet. Von oben ist eine $120\,\text{mm}$ breite und $60\,\text{mm}$ tiefe Aussparung herausgeschnitten.
+
+      Berechne den Schwerpunktsabstand $y_0$ der Umrisslinie von der Unterkante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-433.png
+    bild_alt: "U-förmige Fläche 200 × 100 mm mit gerundeten unteren Ecken und einer Aussparung 120 × 60 mm von oben."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 45{,}8\,\text{mm}$'
+    loesungsweg: |
+      | Linie | $l_i$ [mm] | $y_i$ [mm] | $l_i y_i$ [mm²] |
+      |---|---|---|---|
+      | Boden der Aussparung | 120 | 40 | 4800 |
+      | Seiten der Aussparung | 2 · 60 | 70 | 8400 |
+      | Oberkanten | 2 · 40 | 100 | 8000 |
+      | gerade Außenseiten | 2 · 60 | 70 | 8400 |
+      | gerade Unterkante | 120 | 0 | 0 |
+      | 2 Viertelkreisbögen $\pi R$ | 125,7 | $40 - \tfrac{2 \cdot 40}{\pi} = 14{,}5$ | 1827 |
+      | $\Sigma$ | 685,7 | | 31 427 |
+
+      $$
+      y_0 = \frac{31\,427}{685{,}7}\,\text{mm} = 45{,}8\,\text{mm}
+      $$
+
+  - id: li-05
+    titel: Rechteck mit zwei Aussparungen
+    schwierigkeit: 3
+    quelle: Kabus 4.34
+    angabe: |
+      Ein Rechteck ($40\,\text{mm} \times 20\,\text{mm}$) hat links eine halbkreisförmige Aussparung ($R = 6\,\text{mm}$) und
+      rechts eine rechteckige Aussparung ($12\,\text{mm}$ hoch, $12\,\text{mm}$ tief), beide mittig.
+
+      Berechne den Schwerpunktsabstand $x_0$ der Begrenzungslinie von der linken Kante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-434.png
+    bild_alt: "Rechteck 40 × 20 mm, links halbkreisförmige Aussparung R 6, rechts rechteckige Aussparung 12 × 12 mm."
+    bild_pruefen: true
+    ergebnis: '$x_0 = 20{,}8\,\text{mm}$'
+    loesungsweg: |
+      | Linie | $l_i$ [mm] | $x_i$ [mm] | $l_i x_i$ [mm²] |
+      |---|---|---|---|
+      | linke Kante (2 Stücke) | 2 · 4 | 0 | 0 |
+      | Halbkreisbogen $\pi R$ | 18,85 | $\tfrac{2R}{\pi} = 3{,}82$ | 72,0 |
+      | Ober- und Unterkante | 2 · 40 | 20 | 1600 |
+      | rechte Kante (2 Stücke) | 2 · 4 | 40 | 320 |
+      | Aussparung waagrecht | 2 · 12 | 34 | 816 |
+      | Aussparung senkrecht | 12 | 28 | 336 |
+      | $\Sigma$ | 150,85 | | 3144 |
+
+      $$
+      x_0 = \frac{3144}{150{,}85}\,\text{mm} = 20{,}8\,\text{mm}
+      $$
+
+  - id: li-06
+    titel: Lasche mit Halbkreis und Bohrung
+    schwierigkeit: 2
+    quelle: Kabus 4.35
+    angabe: |
+      Eine Lasche ist $25\,\text{mm}$ breit und insgesamt $50\,\text{mm}$ lang; das rechte Ende ist ein Halbkreis. Im
+      Halbkreismittelpunkt sitzt eine Bohrung mit $16\,\text{mm}$ Durchmesser.
+
+      Berechne den Schwerpunktsabstand $x_0$ aller Begrenzungslinien (einschließlich Bohrung) von der linken Kante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-435.png
+    bild_alt: "Lasche 25 mm breit, 50 mm lang, rechtes Ende halbkreisförmig mit Bohrung Ø 16."
+    bild_pruefen: true
+    ergebnis: '$x_0 = 26{,}8\,\text{mm}$'
+    loesungsweg: |
+      Halbkreisradius $12{,}5\,\text{mm}$, gerader Teil $50 - 12{,}5 = 37{,}5\,\text{mm}$.
+
+      | Linie | $l_i$ [mm] | $x_i$ [mm] | $l_i x_i$ [mm²] |
+      |---|---|---|---|
+      | linke Kante | 25 | 0 | 0 |
+      | Ober- und Unterkante | 2 · 37,5 | 18,75 | 1406 |
+      | Halbkreisbogen | 39,27 | $37{,}5 + \tfrac{2 \cdot 12{,}5}{\pi} = 45{,}46$ | 1785 |
+      | Bohrung $\pi \cdot 16$ | 50,27 | 37,5 | 1885 |
+      | $\Sigma$ | 189,5 | | 5077 |
+
+      $$
+      x_0 = \frac{5077}{189{,}5}\,\text{mm} = 26{,}8\,\text{mm}
+      $$
+
+  - id: li-07
+    titel: Halbkreisfläche mit Loch
+    schwierigkeit: 2
+    quelle: Kabus 4.36
+    angabe: |
+      Eine Halbkreisfläche ($R = 25\,\text{mm}$, gerade Kante links) hat ein Loch mit $10\,\text{mm}$ Durchmesser, dessen
+      Mittelpunkt $15\,\text{mm}$ von der geraden Kante entfernt auf der Symmetrieachse liegt.
+
+      Berechne den Schwerpunktsabstand $x_0$ der Begrenzungslinien von der geraden Kante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-436.png
+    bild_alt: "Halbkreisfläche R 25 mit gerader Kante links und einem Loch Ø 10 im Abstand 15 mm."
+    bild_pruefen: true
+    ergebnis: '$x_0 = 10{,}8\,\text{mm}$'
+    loesungsweg: |
+      | Linie | $l_i$ [mm] | $x_i$ [mm] | $l_i x_i$ [mm²] |
+      |---|---|---|---|
+      | gerade Kante | 50 | 0 | 0 |
+      | Halbkreisbogen $\pi R$ | 78,54 | $\tfrac{2R}{\pi} = 15{,}92$ | 1250 |
+      | Lochumfang $\pi \cdot 10$ | 31,42 | 15 | 471 |
+      | $\Sigma$ | 159,96 | | 1721 |
+
+      $$
+      x_0 = \frac{1721}{159{,}96}\,\text{mm} = 10{,}8\,\text{mm}
+      $$
+
+  - id: li-08
+    titel: Wandschwenkkran aus Rohren
+    schwierigkeit: 2
+    quelle: Kabus 4.40
+    angabe: |
+      Ein Wandschwenkkran besteht aus gleichen Rohren. Systemlinien (Drehachse = senkrechte Säule, 6 m hoch):
+      waagrechter Ausleger 5 m lang am oberen Säulenende; ein Knoten liegt 2 m neben der Säule und 2 m unter dem
+      Ausleger. Vom Knoten führen Stäbe zum oberen Säulenende, zur Auslegerspitze und zum Säulenfuß.
+
+      Welchen Abstand $x_0$ von der Drehachse hat der Schwerpunkt?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-440.png
+    bild_alt: "Systemlinien eines Wandschwenkkrans: senkrechte Säule, waagrechter Ausleger 2 m + 3 m, Knoten 2 m unter dem Ausleger, Strebe zum Säulenfuß 4 m tiefer."
+    bild_pruefen: true
+    ergebnis: '$x_0 = 1{,}48\,\text{m}$'
+    loesungsweg: |
+      Gleicher Rohrquerschnitt → Linienschwerpunkt der Systemlinien.
+
+      | Stab | $l_i$ [m] | $x_i$ [m] | $l_i x_i$ [m²] |
+      |---|---|---|---|
+      | Säule | 6 | 0 | 0 |
+      | Ausleger | 5 | 2,5 | 12,5 |
+      | Säulenkopf – Knoten $\sqrt{2^2 + 2^2}$ | 2,83 | 1 | 2,83 |
+      | Knoten – Auslegerspitze $\sqrt{3^2 + 2^2}$ | 3,61 | 3,5 | 12,62 |
+      | Knoten – Säulenfuß $\sqrt{2^2 + 4^2}$ | 4,47 | 1 | 4,47 |
+      | $\Sigma$ | 21,91 | | 32,42 |
+
+      $$
+      x_0 = \frac{32{,}42}{21{,}91}\,\text{m} = 1{,}48\,\text{m}
+      $$

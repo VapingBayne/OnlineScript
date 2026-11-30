@@ -1,0 +1,194 @@
+beispiele:
+  - id: st-01
+    titel: Gabelstapler
+    schwierigkeit: 2
+    quelle: Kabus 4.50
+    angabe: |
+      Ein Gabelstapler (Eigenmasse $5\,\text{t}$) hebt eine Last von $3\,\text{t}$. Radstand $L = 1{,}5\,\text{m}$ (Hinterachse A,
+      Vorderachse B). Der Schwerpunkt des Staplers liegt $l_E = 1{,}3\,\text{m}$ hinter B, die Last $l = 0{,}8\,\text{m}$ vor B.
+
+      Wie groß sind 1. die Stützkräfte $F_A$ und $F_B$ an den Radpaaren, 2. die Standsicherheit $S_{St}$?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-450.png
+    bild_alt: "Gabelstapler mit Hinterachse A und Vorderachse B, Eigengewicht F_GE im Abstand l_E hinter B und Last F_G im Abstand l vor B."
+    bild_pruefen: true
+    ergebnis: '$F_A = 26{,}8\,\text{kN}$, $F_B = 51{,}7\,\text{kN}$, $S_{St} = 2{,}71$'
+    loesungsweg: |
+      $$
+      F_{GE} = 5000 \cdot 9{,}81\,\text{N} = 49{,}05\,\text{kN}
+      \qquad
+      F_G = 3000 \cdot 9{,}81\,\text{N} = 29{,}43\,\text{kN}
+      $$
+
+      $$
+      \sum M_B = 0: \quad -F_A \cdot L + F_{GE} \cdot l_E - F_G \cdot l = 0
+      \;\Rightarrow\;
+      F_A = \frac{49{,}05 \cdot 1{,}3 - 29{,}43 \cdot 0{,}8}{1{,}5}\,\text{kN} = 26{,}8\,\text{kN}
+      $$
+
+      $$
+      F_B = F_{GE} + F_G - F_A = 49{,}05 + 29{,}43 - 26{,}8 = 51{,}7\,\text{kN}
+      $$
+
+      Kippkante ist die Vorderachse B:
+
+      $$
+      S_{St} = \frac{M_{St}}{M_{Ki}} = \frac{F_{GE} \cdot l_E}{F_G \cdot l} = \frac{49{,}05 \cdot 1{,}3}{29{,}43 \cdot 0{,}8} = 2{,}71
+      $$
+
+  - id: st-02
+    titel: Säulendrehkran
+    schwierigkeit: 3
+    quelle: Kabus 4.52
+    angabe: |
+      Ein Drehkran mit feststehender Säule trägt bei der größten Ausladung von $7{,}5\,\text{m}$ eine Last von $7{,}5\,\text{t}$.
+      Eigenmassen: Tragwerk $m_1 = 6{,}4\,\text{t}$ ($1{,}2\,\text{m}$ vor der Säulenachse), Gegengewicht $m_2 = 12{,}5\,\text{t}$
+      ($3{,}2\,\text{m}$ hinter der Achse), Laufkatze $m_3 = 0{,}9\,\text{t}$ (bei $7{,}5\,\text{m}$), Grundplatte mit Säule
+      $m_4 = 2{,}8\,\text{t}$ und Fundamentklotz $m_5 = 45\,\text{t}$ (beide in der Achse). Das Fundament ist $3\,\text{m}$ breit;
+      die Kippkante K liegt an seiner Vorderkante.
+
+      Ermittle 1. die Summe der Standmomente, 2. die Summe der Kippmomente, 3. die Standsicherheit,
+      4. dieselben Größen für den unbelasteten Kran.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-452.png
+    bild_alt: "Säulendrehkran auf einem Betonfundament (3 m breit, Kippkante K) mit Gegengewicht S2, Tragwerk S1, Laufkatze S3 mit Last 7,5 t, Säule S4 und Fundament S5."
+    bild_pruefen: true
+    ergebnis: |
+      1. $\sum M_{St} = 1298{,}6\,\text{kNm}$, 2. $\sum M_{Ki} = 494{,}4\,\text{kNm}$, 3. $S_{St} = 2{,}63$
+
+      4. unbelastet: $\sum M_{Ki} = 53{,}0\,\text{kNm}$, $S_{St} = 24{,}5$
+    loesungsweg: |
+      Die Kippkante K liegt $1{,}5\,\text{m}$ vor der Säulenachse. Alle Massen links von K wirken standsichernd.
+
+      **1. Standmomente** (Abstände zu K):
+
+      $$
+      \sum M_{St} = g \left[ m_2 \cdot (3{,}2 + 1{,}5) + (m_4 + m_5) \cdot 1{,}5 + m_1 \cdot (1{,}5 - 1{,}2) \right]
+      $$
+
+      $$
+      = 9{,}81 \cdot (12{,}5 \cdot 4{,}7 + 47{,}8 \cdot 1{,}5 + 6{,}4 \cdot 0{,}3)\,\text{kNm} = 9{,}81 \cdot 132{,}37\,\text{kNm} = 1298{,}6\,\text{kNm}
+      $$
+
+      **2. Kippmomente** (Laufkatze und Last, $7{,}5 - 1{,}5 = 6\,\text{m}$ vor K):
+
+      $$
+      \sum M_{Ki} = (0{,}9 + 7{,}5) \cdot 9{,}81 \cdot 6\,\text{kNm} = 494{,}4\,\text{kNm}
+      $$
+
+      **3.** $S_{St} = \dfrac{1298{,}6}{494{,}4} = 2{,}63$
+
+      **4. Unbelastet** – nur die Laufkatze kippt:
+
+      $$
+      M_{Ki} = 0{,}9 \cdot 9{,}81 \cdot 6\,\text{kNm} = 53{,}0\,\text{kNm}
+      \qquad
+      S_{St} = \frac{1298{,}6}{53{,}0} = 24{,}5
+      $$
+
+  - id: st-03
+    titel: Fahrbarer Gurtförderer
+    schwierigkeit: 3
+    quelle: Kabus 4.54
+    angabe: |
+      Ein fahrbarer Gurtförderer ist unter $\alpha = 25°$ geneigt. Sein oberes Ende liegt waagrecht $l = 5{,}2\,\text{m}$ vor der
+      Radachse (Kippkante). Die Eigenmasse $m_E = 320\,\text{kg}$ wirkt $l_E = 1\,\text{m}$ hinter der Radachse. Der Gurt
+      ($L = 10\,\text{m}$ lang, vom oberen Ende aus) trägt die Streckenlast $m' = 16\,\text{kg/m}$.
+
+      Berechne die Standsicherheit 1. im Betrieb (Gurt auf der ganzen Länge belastet), 2. kurz vor Betriebsende,
+      wenn nur noch der Gurtteil vor der Radachse belastet ist.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-454.png
+    bild_alt: "Schräger Gurtförderer unter dem Winkel α auf einem Fahrwerk; oberes Ende im waagrechten Abstand l vor der Radachse, Eigengewicht F_GE im Abstand l_E dahinter."
+    bild_pruefen: true
+    ergebnis: '1. $S_1 = 2{,}99$, 2. $S_2 = 1{,}34$'
+    loesungsweg: |
+      $$
+      F_{GE} = 320 \cdot 9{,}81\,\text{N} = 3139{,}2\,\text{N}
+      \qquad
+      M_{St} = F_{GE} \cdot l_E = 3139{,}2\,\text{Nm}
+      $$
+
+      **1. Ganzer Gurt belastet**
+
+      $$
+      F_{m'} = 16 \cdot 10 \cdot 9{,}81\,\text{N} = 1569{,}6\,\text{N}
+      \qquad
+      L_x = 10\,\text{m} \cdot \cos 25° = 9{,}06\,\text{m}
+      $$
+
+      Schwerpunkt der Gurtlast $L_x/2 = 4{,}53\,\text{m}$ vom oberen Ende, also $5{,}2 - 4{,}53 = 0{,}67\,\text{m}$ vor der Radachse:
+
+      $$
+      S_1 = \frac{3139{,}2\,\text{Nm}}{1569{,}6\,\text{N} \cdot 0{,}67\,\text{m}} = 2{,}99
+      $$
+
+      **2. Nur der Teil vor der Radachse belastet**
+
+      $$
+      l_2 = \frac{5{,}2\,\text{m}}{\cos 25°} = 5{,}74\,\text{m}
+      \qquad
+      F_{m'2} = 16 \cdot 5{,}74 \cdot 9{,}81\,\text{N} = 900{,}6\,\text{N}
+      $$
+
+      Schwerpunkt in der Mitte, $2{,}6\,\text{m}$ vor der Radachse:
+
+      $$
+      S_2 = \frac{3139{,}2\,\text{Nm}}{900{,}6\,\text{N} \cdot 2{,}6\,\text{m}} = 1{,}34
+      $$
+
+      Kurz vor Betriebsende ist die Standsicherheit deutlich geringer!
+
+  - id: st-04
+    titel: Mobilkran mit Lasthebemagnet
+    schwierigkeit: 2
+    quelle: HTL-Aufgabe (Standsicherheit 1)
+    angabe: |
+      Ein Mobilkran hebt mit einem Elektromagneten eine Last. Gewichtskräfte: Aufbau $F_{G1} = 65\,\text{kN}$ ($2\,\text{m}$
+      hinter der vorderen Achse), Fahrgestell $F_{G2} = 35\,\text{kN}$ ($1{,}2\,\text{m}$ dahinter), Ausleger
+      $F_{G3} = 7{,}5\,\text{kN}$ ($1{,}5\,\text{m}$ vor der Achse), Magnet $F_{G4} = 8\,\text{kN}$ und Last ($3\,\text{m}$ vor der
+      Achse). Die vordere Achse ist die Kippkante.
+
+      Welche Last $m$ (in Tonnen) darf gehoben werden, wenn eine 1,4-fache Standsicherheit gewährleistet sein soll?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-htl-1.png
+    bild_alt: "Mobilkran mit Aufbau S1, Fahrgestell S2, Ausleger S3 und Lasthebemagnet S4 mit Last m; Abstände 2 m und 1,2 m hinter sowie 1,5 m und 3 m vor der Vorderachse."
+    bild_pruefen: true
+    ergebnis: '$m = 2{,}98\,\text{t}$'
+    loesungsweg: |
+      $$
+      S = \frac{F_{G1} \cdot 2 + F_{G2} \cdot 1{,}2}{F_{G3} \cdot 1{,}5 + F_{G4} \cdot 3 + m g \cdot 3} = 1{,}4
+      $$
+
+      $$
+      m = \frac{F_{G1} \cdot 2 + F_{G2} \cdot 1{,}2 - S \cdot (F_{G3} \cdot 1{,}5 + F_{G4} \cdot 3)}{S \cdot g \cdot 3}
+      = \frac{130 + 42 - 1{,}4 \cdot (11{,}25 + 24)}{1{,}4 \cdot 9{,}81 \cdot 3}\,\text{t} = 2{,}98\,\text{t}
+      $$
+
+  - id: st-05
+    titel: Schlepper mit Hecklader
+    schwierigkeit: 2
+    quelle: HTL-Aufgabe (Standsicherheit 2)
+    angabe: |
+      Ein Schlepper mit Hecklader: Gewichtskraft des Schleppers $F_{G1} = 18\,\text{kN}$, Schwerpunkt $l_1 = 1{,}26\,\text{m}$ hinter
+      der Vorderachse; Ladegerät $F_{G2} = 4{,}2\,\text{kN}$ im Abstand $l_2 = 1{,}39\,\text{m}$ hinter der Hinterachse.
+      Ausladung $l_3 = 2{,}3\,\text{m}$, Radstand $l_4 = 2{,}10\,\text{m}$.
+
+      Welche Nutzlast $F$ darf höchstens gehoben werden, wenn die Standsicherheit $S = 1{,}3$ nicht unterschritten werden
+      darf?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-htl-2.png
+    bild_alt: "Schlepper mit Hecklader; Last F im Abstand l3 und Ladegerät F_G2 im Abstand l2 hinter der Hinterachse, Schlepper F_G1 im Abstand l1 von der Vorderachse, Radstand l4."
+    bild_pruefen: true
+    ergebnis: '$F = 2{,}52\,\text{kN}$ (entspricht $m = 257\,\text{kg}$)'
+    loesungsweg: |
+      Kippkante ist die Hinterachse. $F_{G1}$ liegt $l_4 - l_1 = 0{,}84\,\text{m}$ vor der Kippkante.
+
+      $$
+      S = \frac{F_{G1} \cdot (l_4 - l_1)}{F_{G2} \cdot l_2 + F \cdot l_3}
+      \;\Rightarrow\;
+      F = \frac{F_{G1} \cdot (l_4 - l_1)}{S \cdot l_3} - \frac{F_{G2} \cdot l_2}{l_3}
+      $$
+
+      $$
+      F = \frac{18 \cdot 0{,}84}{1{,}3 \cdot 2{,}3}\,\text{kN} - \frac{4{,}2 \cdot 1{,}39}{2{,}3}\,\text{kN} = 5{,}06\,\text{kN} - 2{,}54\,\text{kN} = 2{,}52\,\text{kN}
+      $$
+
+      $$
+      m = \frac{F}{g} = \frac{2520\,\text{N}}{9{,}81\,\text{m/s}^2} = 257\,\text{kg}
+      $$

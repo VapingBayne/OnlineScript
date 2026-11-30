@@ -1,0 +1,247 @@
+beispiele:
+  - id: fl-01
+    titel: T-Profil
+    schwierigkeit: 1
+    quelle: Böge 201
+    angabe: |
+      Ein T-Profil besteht aus einem Flansch $50\,\text{mm} \times 18\,\text{mm}$ und einem $15\,\text{mm}$ breiten Steg; die
+      Gesamthöhe beträgt $65\,\text{mm}$.
+
+      Ermittle den Schwerpunktsabstand $y_0$ von der oberen Kante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-201.png
+    bild_alt: "T-Profil mit Flansch 50 × 18 mm, Steg 15 mm breit, Gesamthöhe 65 mm, Schwerpunktsabstand y0 von oben."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 23{,}3\,\text{mm}$'
+    loesungsweg: |
+      Bezugsachse: Oberkante; $x_0 = 0$ (Symmetrie).
+
+      $$
+      A_1 = 50 \cdot 18 = 900\,\text{mm}^2,\; y_1 = 9\,\text{mm}
+      \qquad
+      A_2 = 15 \cdot 47 = 705\,\text{mm}^2,\; y_2 = 18 + 23{,}5 = 41{,}5\,\text{mm}
+      $$
+
+      $$
+      y_0 = \frac{A_1 y_1 + A_2 y_2}{A_1 + A_2} = \frac{900 \cdot 9 + 705 \cdot 41{,}5}{1605}\,\text{mm} = 23{,}3\,\text{mm}
+      $$
+
+  - id: fl-02
+    titel: Unsymmetrisches I-Profil
+    schwierigkeit: 2
+    quelle: Böge 202
+    angabe: |
+      Ein I-Profil ist $600\,\text{mm}$ hoch. Der obere Flansch ist $400\,\text{mm} \times 15\,\text{mm}$, der untere
+      $250\,\text{mm} \times 20\,\text{mm}$, der Steg $12\,\text{mm}$ dick.
+
+      Wie weit ist der Schwerpunkt von der Profilunterkante entfernt?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-202.png
+    bild_alt: "Unsymmetrisches I-Profil: oben Flansch 400 × 15, unten Flansch 250 × 20, Steg 12 mm, Höhe 600 mm."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 318{,}1\,\text{mm}$'
+    loesungsweg: |
+      Bezugsachse: Unterkante. Steghöhe $600 - 15 - 20 = 565\,\text{mm}$.
+
+      | Teil | $A_i$ [mm²] | $y_i$ [mm] | $A_i y_i$ [mm³] |
+      |---|---|---|---|
+      | unterer Flansch | 5000 | 10 | 50 000 |
+      | Steg | 6780 | 302,5 | 2 050 950 |
+      | oberer Flansch | 6000 | 592,5 | 3 555 000 |
+      | $\Sigma$ | 17 780 | | 5 655 950 |
+
+      $$
+      y_0 = \frac{5\,655\,950}{17\,780}\,\text{mm} = 318{,}1\,\text{mm}
+      $$
+
+  - id: fl-03
+    titel: Abkantprofil
+    schwierigkeit: 2
+    quelle: Böge 203
+    angabe: |
+      Ein Abkantprofil aus $1{,}5\,\text{mm}$ dickem Blech ist $32\,\text{mm}$ hoch. Der obere Schenkel ist (außen gemessen)
+      $18\,\text{mm}$ breit und am Ende $10\,\text{mm}$ nach unten abgekantet, der untere Schenkel ist $28\,\text{mm}$ breit.
+
+      Ermittle die Lage des Schwerpunkts (Abstände von der linken Außenkante und der Unterkante).
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-203.png
+    bild_alt: "C-förmiges Abkantprofil aus Blech: Höhe 32 mm, oberer Schenkel 18 mm mit 10 mm Abkantung, unterer Schenkel 28 mm, Blechdicke 1,5 mm."
+    bild_pruefen: true
+    ergebnis: '$x_0 = 8{,}65\,\text{mm}$, $y_0 = 15{,}22\,\text{mm}$'
+    loesungsweg: |
+      Zerlegung in vier Rechtecke (Maße in mm, Ursprung links unten):
+
+      | Teil | Abmessungen | $A_i$ | $x_i$ | $y_i$ |
+      |---|---|---|---|---|
+      | linker Steg | 1,5 × 32 | 48,00 | 0,75 | 16,00 |
+      | oberer Schenkel | 16,5 × 1,5 | 24,75 | 9,75 | 31,25 |
+      | Abkantung | 1,5 × 8,5 | 12,75 | 17,25 | 26,25 |
+      | unterer Schenkel | 26,5 × 1,5 | 39,75 | 14,75 | 0,75 |
+      | $\Sigma$ | | 125,25 | | |
+
+      $$
+      x_0 = \frac{\sum A_i x_i}{A} = \frac{1083{,}6}{125{,}25}\,\text{mm} = 8{,}65\,\text{mm}
+      \qquad
+      y_0 = \frac{\sum A_i y_i}{A} = \frac{1905{,}9}{125{,}25}\,\text{mm} = 15{,}22\,\text{mm}
+      $$
+
+  - id: fl-04
+    titel: Hohler Maschinenständer
+    schwierigkeit: 2
+    quelle: Böge 204
+    angabe: |
+      Der Querschnitt eines Maschinenständers ist ein Rechteck $200\,\text{mm} \times 360\,\text{mm}$ mit einer rechteckigen
+      Aussparung $140\,\text{mm} \times 240\,\text{mm}$. Die Aussparung liegt mittig, ihre Oberkante $90\,\text{mm}$ unter der
+      Querschnittsoberkante.
+
+      Ermittle den Schwerpunktsabstand $y_0$ von der Unterkante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-204.png
+    bild_alt: "Rechteckquerschnitt 200 × 360 mm mit rechteckiger Aussparung 140 × 240 mm, 90 mm unter der Oberkante."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 206{,}3\,\text{mm}$'
+    loesungsweg: |
+      Ausgesparte Flächen werden **abgezogen** (negative Fläche).
+
+      $$
+      A_1 = 200 \cdot 360 = 72\,000\,\text{mm}^2,\; y_1 = 180\,\text{mm}
+      \qquad
+      A_2 = -140 \cdot 240 = -33\,600\,\text{mm}^2,\; y_2 = 30 + 120 = 150\,\text{mm}
+      $$
+
+      $$
+      y_0 = \frac{72\,000 \cdot 180 - 33\,600 \cdot 150}{72\,000 - 33\,600}\,\text{mm} = \frac{7\,920\,000}{38\,400}\,\text{mm} = 206{,}3\,\text{mm}
+      $$
+
+  - id: fl-05
+    titel: Stange mit außermittiger Bohrung
+    schwierigkeit: 2
+    quelle: Böge 205
+    angabe: |
+      Eine zylindrische Stange ($D = 55\,\text{mm}$) hat eine Bohrung mit $d = 22\,\text{mm}$, deren Umfang gerade den
+      Stangenmittelpunkt berührt.
+
+      In welchem Abstand $x_0$ vom Stangenmittelpunkt liegt der Schwerpunkt der Querschnittsfläche?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-205.png
+    bild_alt: "Kreisquerschnitt D = 55 mm mit einer Bohrung d = 22 mm, deren Rand durch den Mittelpunkt geht; Schwerpunkt S um x0 versetzt."
+    bild_pruefen: true
+    ergebnis: '$x_0 = 2{,}1\,\text{mm}$ (auf der der Bohrung abgewandten Seite)'
+    loesungsweg: |
+      Bezugspunkt: Stangenmittelpunkt. Der Bohrungsmittelpunkt liegt $d/2 = 11\,\text{mm}$ daneben.
+
+      $$
+      A_1 = \frac{\pi}{4} \cdot 55^2 = 2375{,}8\,\text{mm}^2,\; x_1 = 0
+      \qquad
+      A_2 = -\frac{\pi}{4} \cdot 22^2 = -380{,}1\,\text{mm}^2,\; x_2 = 11\,\text{mm}
+      $$
+
+      $$
+      x_0 = \frac{0 - 380{,}1 \cdot 11}{2375{,}8 - 380{,}1}\,\text{mm} = -2{,}1\,\text{mm}
+      $$
+
+      Das Minus bedeutet: Der Schwerpunkt liegt auf der Seite gegenüber der Bohrung.
+
+  - id: fl-06
+    titel: Symmetrische Fläche
+    schwierigkeit: 1
+    quelle: Kabus 4.9
+    angabe: |
+      Eine symmetrische Fläche besteht aus einem Rechteck $40\,\text{mm} \times 10\,\text{mm}$ (unten) und einem mittig
+      aufgesetzten, $10\,\text{mm}$ breiten Steg; die Gesamthöhe beträgt $40\,\text{mm}$.
+
+      Berechne den Abstand $y_0$ des Schwerpunkts von der Unterkante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-k49.png
+    bild_alt: "Umgedrehtes T: Basis 40 × 10 mm, mittiger Steg 10 mm breit, Gesamthöhe 40 mm, Schwerpunkt S0 auf der Symmetrieachse."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 13{,}6\,\text{mm}$'
+    loesungsweg: |
+      $$
+      A_1 = 40 \cdot 10 = 400\,\text{mm}^2,\; y_1 = 5\,\text{mm}
+      \qquad
+      A_2 = 10 \cdot 30 = 300\,\text{mm}^2,\; y_2 = 25\,\text{mm}
+      $$
+
+      $$
+      y_0 = \frac{400 \cdot 5 + 300 \cdot 25}{700}\,\text{mm} = 13{,}6\,\text{mm}
+      $$
+
+  - id: fl-07
+    titel: Blechteil in C-Form
+    schwierigkeit: 2
+    angabe: |
+      Ein C-förmiges Blechteil ist $100\,\text{mm}$ hoch und oben $80\,\text{mm}$ breit. Der obere Schenkel ist
+      $30\,\text{mm}$ dick, die Öffnung $60\,\text{mm}$ hoch und $60\,\text{mm}$ tief. Der untere Schenkel ist $10\,\text{mm}$
+      dick und ragt $50\,\text{mm}$ in die Öffnung hinein.
+
+      Berechne die Schwerpunktsabstände $x_0$ (von links) und $y_0$ (von unten).
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-1.png
+    bild_alt: "C-förmiges Blechteil: Höhe 100, oben 80 breit, oberer Schenkel 30 dick, Öffnung 60 × 60, unterer Schenkel 50 lang und 10 dick."
+    bild_pruefen: true
+    ergebnis: '$x_0 = 30{,}8\,\text{mm}$, $y_0 = 59{,}4\,\text{mm}$'
+    loesungsweg: |
+      Die Stegdicke links ist $80 - 60 = 20\,\text{mm}$.
+
+      | Teil | Abmessungen | $A_i$ [mm²] | $x_i$ [mm] | $y_i$ [mm] |
+      |---|---|---|---|---|
+      | Steg | 20 × 100 | 2000 | 10 | 50 |
+      | oberer Schenkel | 60 × 30 | 1800 | 50 | 85 |
+      | unterer Schenkel | 50 × 10 | 500 | 45 | 5 |
+      | $\Sigma$ | | 4300 | | |
+
+      $$
+      x_0 = \frac{2000 \cdot 10 + 1800 \cdot 50 + 500 \cdot 45}{4300}\,\text{mm} = 30{,}8\,\text{mm}
+      \qquad
+      y_0 = \frac{2000 \cdot 50 + 1800 \cdot 85 + 500 \cdot 5}{4300}\,\text{mm} = 59{,}4\,\text{mm}
+      $$
+
+  - id: fl-08
+    titel: U-förmige Fläche
+    schwierigkeit: 1
+    angabe: |
+      Eine nach unten offene U-förmige Fläche ist $80\,\text{mm}$ breit und $56\,\text{mm}$ hoch; der obere Balken ist
+      $22\,\text{mm}$ dick, die Öffnung $50\,\text{mm}$ breit.
+
+      Berechne den Abstand $y_0$ des Schwerpunkts von der Oberkante.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-2.png
+    bild_alt: "Nach unten offenes U: Breite 80, Höhe 56, oberer Balken 22 dick, Öffnung 50 breit; Schwerpunktsabstand y0 von oben."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 21{,}3\,\text{mm}$'
+    loesungsweg: |
+      Schenkel: je $(80 - 50)/2 = 15\,\text{mm}$ breit und $56 - 22 = 34\,\text{mm}$ hoch.
+
+      $$
+      A_1 = 80 \cdot 22 = 1760\,\text{mm}^2,\; y_1 = 11\,\text{mm}
+      \qquad
+      A_2 = 2 \cdot 15 \cdot 34 = 1020\,\text{mm}^2,\; y_2 = 22 + 17 = 39\,\text{mm}
+      $$
+
+      $$
+      y_0 = \frac{1760 \cdot 11 + 1020 \cdot 39}{2780}\,\text{mm} = 21{,}3\,\text{mm}
+      $$
+
+  - id: fl-09
+    titel: Drehkörper (Körperschwerpunkt)
+    schwierigkeit: 3
+    quelle: Kabus 4.4
+    angabe: |
+      Ein homogener Drehkörper ($60\,\text{mm}$ hoch) besteht von unten nach oben aus einer Halbkugel ($R = 20\,\text{mm}$),
+      einem Zylinder ($\varnothing 40\,\text{mm}$, $20\,\text{mm}$ hoch) und einem Kegelstumpf ($\varnothing 40$ auf
+      $\varnothing 20\,\text{mm}$, $20\,\text{mm}$ hoch).
+
+      Welchen Abstand $y_0$ von der Unterkante hat der Schwerpunkt?
+
+      *Hinweis:* Schwerpunkt einer Halbkugel $\tfrac{3}{8} R$ von der ebenen Fläche, eines Kegelstumpfs
+      $\tfrac{h}{4} \cdot \tfrac{R^2 + 2Rr + 3r^2}{R^2 + Rr + r^2}$ von der großen Grundfläche.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-k44.png
+    bild_alt: "Drehkörper aus Halbkugel R 20 unten, Zylinder Ø 40 und Kegelstumpf Ø 40 auf Ø 20 oben, Gesamthöhe 60 mm."
+    bild_pruefen: true
+    ergebnis: '$y_0 = 29{,}4\,\text{mm}$'
+    loesungsweg: |
+      Bei Körpern treten die **Volumina** an die Stelle der Flächen.
+
+      | Teil | $V_i$ [mm³] | $y_i$ [mm] |
+      |---|---|---|
+      | Halbkugel: $\tfrac{2}{3}\pi R^3$ | 16 755 | $20 - \tfrac{3}{8} \cdot 20 = 12{,}5$ |
+      | Zylinder: $\pi R^2 h$ | 25 133 | 30 |
+      | Kegelstumpf: $\tfrac{\pi h}{3}(R^2 + Rr + r^2)$ | 14 661 | $40 + 7{,}86 = 47{,}86$ |
+      | $\Sigma$ | 56 549 | |
+
+      $$
+      y_0 = \frac{16\,755 \cdot 12{,}5 + 25\,133 \cdot 30 + 14\,661 \cdot 47{,}86}{56\,549}\,\text{mm} = 29{,}4\,\text{mm}
+      $$
