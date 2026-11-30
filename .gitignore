@@ -13,6 +13,9 @@ dist/
 # Rohunterlagen (OneNote-Exporte, PDFs, Scans) – nur lokal, nicht veröffentlichen
 unterlagen/
 
+# Abbildungen mit Verdacht auf Buchvorlage – nur lokal, nie veröffentlichen
+public/bilder-pruefen/
+
 # Logs
 npm-debug.log*
 *.log

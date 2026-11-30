@@ -142,6 +142,8 @@ $\sum F_x = 0,\quad \sum F_y = 0,\quad \sum M = 0$
 <Merksatz>Wichtiger Satz …</Merksatz>
 <Beispiel titel="…">Durchgerechnetes Beispiel …</Beispiel>
 <Abbildung beschreibung="Was die Abbildung zeigt" />   {/* ohne src = Platzhalter */}
+<Abbildung src="/bilder/technische-mechanik/…/x.png" beschreibung="…" />
+<Abbildung src="/bilder-pruefen/technische-mechanik/…/y.png" beschreibung="…" pruefen />
 
 <Balkenlager client:visible laenge={6} last={10} />
 ```
@@ -259,8 +261,16 @@ Zugriffsrechte ausschließlich über **Row Level Security** in Postgres, nicht n
 4. **Datenschutz:** Schüler:innen sind meist minderjährig. So wenig personenbezogene Daten wie
    möglich (Datensparsamkeit), keine externen Tracker/Analytics, keine Google Fonts per CDN –
    Schriften lokal einbinden. Externe Bibliotheken lokal bündeln statt per CDN laden.
-5. **Urheberrecht:** Keine Abbildungen aus Fachbüchern oder Normen übernehmen. Grafiken selbst als
-   SVG erstellen.
+5. **Urheberrecht:** Keine Abbildungen aus Fachbüchern oder Normen veröffentlichen. Neue Grafiken
+   selbst als SVG erstellen.
+   - Abbildungen aus den Skripten (`unterlagen/`) werden beim Aufbereiten mit übernommen
+     (`pdfimages`/`pdftoppm` aus Poppler).
+   - Eigene Abbildungen des Autors → `public/bilder/<fach>/<kapitel>/…`
+   - Alles, was aussieht, als stamme es aus einem Buch (Scans, Lehrbuch-Stil, Bildnummern wie
+     „Bild 5.1“, fremde Beschriftungsstile) → `public/bilder-pruefen/<fach>/<kapitel>/…` und
+     `<Abbildung … pruefen />`. Dieser Ordner ist nicht in Git, wird nach dem Build entfernt und
+     nur im Entwicklungsmodus mit Warnhinweis angezeigt (im Build: Platzhalter).
+   - Im Zweifel als `pruefen` markieren.
 6. **Barrierefreiheit:** semantisches HTML, Tastaturbedienung, ausreichende Kontraste,
    Alternativtexte für Bilder.
 7. **Qualität:** TypeScript strict, keine `any` ohne Begründung. Berechnungslogik mit Vitest
