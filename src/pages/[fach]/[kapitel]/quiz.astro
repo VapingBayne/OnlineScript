@@ -35,6 +35,8 @@ const fragen: VorbereiteteFrage[] = await Promise.all(
 <BaseLayout
   titel={`Quiz: ${k.eintrag.data.titel}`}
   fachFarbe={fach.data.farbe}
+  fach={fach.id}
+  kapitel={k.slug}
   krumen={[
     { label: 'Start', href: pfad() },
     { label: fach.data.kurztitel ?? fach.data.titel, href: pfad(fach.id) },

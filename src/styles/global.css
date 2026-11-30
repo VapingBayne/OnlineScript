@@ -32,6 +32,7 @@
 
   --radius: 0.5rem;
   --breite: 52rem;
+  --sidebar-breite: 16rem;
   --abstand: 1rem;
 
   /* wird pro Fach überschrieben */
@@ -84,12 +85,40 @@ body {
   flex-direction: column;
 }
 
-main {
+.rahmen {
   flex: 1;
   width: 100%;
-  max-width: var(--breite);
+  max-width: calc(var(--breite) + 2 * var(--abstand));
   margin: 0 auto;
-  padding: 1.5rem var(--abstand) 3rem;
+  padding: 0 var(--abstand);
+}
+
+main {
+  min-width: 0;
+  padding: 1.5rem 0 3rem;
+}
+
+/* Kapitelnavigation: am Handy oben einklappbar, ab 64rem als Spalte links */
+.rahmen.mit-sidebar > .sidebar {
+  padding-top: 1rem;
+}
+
+@media (min-width: 64rem) {
+  .rahmen.mit-sidebar {
+    max-width: calc(var(--breite) + var(--sidebar-breite) + 3rem + 2 * var(--abstand));
+    display: grid;
+    grid-template-columns: var(--sidebar-breite) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .rahmen.mit-sidebar > .sidebar {
+    padding-top: 1.5rem;
+  }
+
+  .rahmen.mit-sidebar > main {
+    max-width: var(--breite);
+  }
 }
 
 h1,

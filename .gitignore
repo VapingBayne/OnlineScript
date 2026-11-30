@@ -10,6 +10,9 @@ dist/
 .env.*
 !.env.example
 
+# Rohunterlagen (OneNote-Exporte, PDFs, Scans) – nur lokal, nicht veröffentlichen
+unterlagen/
+
 # Logs
 npm-debug.log*
 *.log

@@ -30,6 +30,8 @@ const { vorher, nachher } = nachbarn(
   titel={d.titel}
   beschreibung={d.lernziele.join(' · ')}
   fachFarbe={fach.data.farbe}
+  fach={fach.id}
+  kapitel={k.slug}
   krumen={[
     { label: 'Start', href: pfad() },
     { label: fach.data.kurztitel ?? fach.data.titel, href: pfad(fach.id) },

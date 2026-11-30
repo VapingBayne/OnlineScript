@@ -128,7 +128,15 @@
     display: none !important;
   }
 
-  main {
+  .rahmen,
+  .rahmen.mit-sidebar {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  main,
+  .rahmen.mit-sidebar > main {
     max-width: none;
     padding: 0;
   }

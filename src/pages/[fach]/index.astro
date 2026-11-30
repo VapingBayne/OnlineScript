@@ -22,6 +22,7 @@ const gruppen = gruppiereNachJahrgang(kapitel, (k) => k.eintrag.data);
   titel={fach.data.titel}
   beschreibung={fach.data.beschreibung}
   fachFarbe={fach.data.farbe}
+  fach={fach.id}
   krumen={[{ label: 'Start', href: pfad() }, { label: fach.data.titel }]}
 >
   <h1>{fach.data.titel}</h1>

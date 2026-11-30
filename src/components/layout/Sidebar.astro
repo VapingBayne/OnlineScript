@@ -1,0 +1,226 @@
+---
+/**
+ * Kapitelnavigation eines Fachs (links). Am Handy/Tablet hochkant über
+ * einen Knopf ein- und ausklappbar.
+ */
+import { fachZu, kapitelDesFachs } from '@/lib/inhalte';
+import { gruppiereNachJahrgang } from '@/lib/kapitel';
+import { kapitelPfad, pfad } from '@/lib/urls';
+
+interface Props {
+  fach: string;
+  /** Slug des aktuell geöffneten Kapitels (falls vorhanden) */
+  kapitel?: string;
+}
+
+const { fach: fachId, kapitel: aktuell } = Astro.props;
+const fach = await fachZu(fachId);
+const gruppen = gruppiereNachJahrgang(await kapitelDesFachs(fachId), (k) => k.eintrag.data);
+const pfadJetzt = Astro.url.pathname.replace(/\/?$/, '/');
+const istAktiv = (href: string) => (pfadJetzt === href ? 'page' : undefined);
+---
+
+<aside class="sidebar no-print" data-sidebar>
+  <button type="button" class="sidebar-knopf" aria-expanded="false" aria-controls="sidebar-inhalt">
+    <span aria-hidden="true">☰</span> Kapitel
+  </button>
+
+  <nav id="sidebar-inhalt" class="sidebar-inhalt" aria-label={`Kapitel: ${fach.data.titel}`}>
+    <a class="fach" href={pfad(fach.id)} aria-current={istAktiv(pfad(fach.id))}>
+      {fach.data.kurztitel ?? fach.data.titel}
+    </a>
+
+    {gruppen.length === 0 && <p class="leer">Noch keine Kapitel.</p>}
+
+    {
+      gruppen.map((g) => (
+        <section>
+          <h2>{g.jahrgang}. Jahrgang</h2>
+          <ol>
+            {g.kapitel.map((k) => {
+              const offen = k.slug === aktuell;
+              const unterseiten = [
+                { label: 'Theorie', href: kapitelPfad(k.fach, k.slug) },
+                ...(k.quiz ? [{ label: 'Quiz', href: kapitelPfad(k.fach, k.slug, 'quiz') }] : []),
+                ...(k.uebungen ? [{ label: 'Übungen', href: kapitelPfad(k.fach, k.slug, 'uebungen') }] : []),
+              ];
+              return (
+                <li class:list={{ offen }}>
+                  <a
+                    class="kapitel"
+                    href={kapitelPfad(k.fach, k.slug)}
+                    aria-current={offen ? (istAktiv(kapitelPfad(k.fach, k.slug)) ?? 'true') : undefined}
+                  >
+                    <span class="nr">{k.eintrag.data.nummer}</span>
+                    <span>{k.eintrag.data.titel}</span>
+                    {k.eintrag.data.status === 'entwurf' && <span class="badge entwurf">Entwurf</span>}
+                  </a>
+                  {offen && unterseiten.length > 1 && (
+                    <ul class="unterseiten">
+                      {unterseiten.map((u) => (
+                        <li>
+                          <a href={u.href} aria-current={istAktiv(u.href)}>
+                            {u.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))
+    }
+  </nav>
+</aside>
+
+<script>
+  for (const sidebar of document.querySelectorAll<HTMLElement>('[data-sidebar]')) {
+    const knopf = sidebar.querySelector<HTMLButtonElement>('.sidebar-knopf');
+    knopf?.addEventListener('click', () => {
+      const offen = sidebar.classList.toggle('ausgeklappt');
+      knopf.setAttribute('aria-expanded', String(offen));
+    });
+  }
+</script>
+
+<style>
+  .sidebar {
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Handy / schmale Fenster: einklappbar über dem Inhalt */
+  .sidebar-knopf {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sidebar-inhalt {
+    display: none;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+  }
+
+  .sidebar.ausgeklappt .sidebar-inhalt {
+    display: block;
+  }
+
+  /* ---------- breite Fenster: feste Spalte links */
+  @media (min-width: 64rem) {
+    .sidebar {
+      position: sticky;
+      top: 0;
+      max-height: 100vh;
+      overflow-y: auto;
+      padding: 1.5rem 0 2rem;
+    }
+
+    .sidebar-knopf {
+      display: none;
+    }
+
+    .sidebar-inhalt {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+  }
+
+  /* ---------- Inhalt */
+  .fach {
+    display: block;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text);
+    text-decoration: none;
+    padding-left: 0.6rem;
+    border-left: 4px solid var(--fach-farbe);
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-leise);
+    margin: 1rem 0 0.35rem;
+  }
+
+  ol,
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .kapitel {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+
+  .kapitel:hover {
+    background: var(--flaeche-2);
+  }
+
+  .nr {
+    flex-shrink: 0;
+    min-width: 1.4rem;
+    color: var(--text-leise);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .offen > .kapitel {
+    background: var(--flaeche-2);
+    font-weight: 600;
+  }
+
+  .unterseiten {
+    margin: 0.15rem 0 0.4rem 2.4rem;
+    border-left: 2px solid var(--rand);
+  }
+
+  .unterseiten a {
+    display: block;
+    padding: 0.25rem 0.75rem;
+    color: var(--text-leise);
+    text-decoration: none;
+  }
+
+  .unterseiten a:hover {
+    color: var(--text);
+  }
+
+  .unterseiten a[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+    border-left: 2px solid var(--fach-farbe);
+    margin-left: -2px;
+  }
+
+  .leer {
+    color: var(--text-leise);
+  }
+</style>
