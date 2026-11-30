@@ -1,0 +1,21 @@
+---
+const jahr = new Date().getFullYear();
+---
+
+<footer class="seitenfuss">
+  <p>Interaktive Unterrichtsskripte · HTL · {jahr}</p>
+</footer>
+
+<style>
+  .seitenfuss {
+    border-top: 1px solid var(--rand);
+    color: var(--text-leise);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1rem var(--abstand);
+  }
+
+  p {
+    margin: 0;
+  }
+</style>

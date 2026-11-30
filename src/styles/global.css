@@ -1,0 +1,276 @@
+/* ------------------------------------------------------------------
+   Grundlayout und Farben. Hell/Dunkel über prefers-color-scheme.
+   Schriften: Systemschriften (keine externen Fonts).
+   ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light dark;
+
+  --schrift: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --schrift-mono: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+
+  --hintergrund: #ffffff;
+  --flaeche: #f4f5f7;
+  --flaeche-2: #e8eaee;
+  --text: #1b1f24;
+  --text-leise: #535b66;
+  --rand: #d0d5dc;
+  --akzent: #1d4ed8;
+  --akzent-text: #ffffff;
+  --link: #1d4ed8;
+  --erfolg: #166534;
+  --erfolg-flaeche: #dcfce7;
+  --fehler: #b91c1c;
+  --fehler-flaeche: #fee2e2;
+  --hinweis-flaeche: #eff6ff;
+
+  /* Simulationen */
+  --sim-last: #c2410c;
+  --sim-reaktion: #1d4ed8;
+  --sim-traeger: #4b5563;
+  --sim-lager: #6b7280;
+
+  --radius: 0.5rem;
+  --breite: 52rem;
+  --abstand: 1rem;
+
+  /* wird pro Fach überschrieben */
+  --fach-farbe: var(--akzent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hintergrund: #14171c;
+    --flaeche: #1d2128;
+    --flaeche-2: #272c35;
+    --text: #e6e8eb;
+    --text-leise: #a3abb7;
+    --rand: #3a414c;
+    --akzent: #60a5fa;
+    --akzent-text: #0b1220;
+    --link: #93c5fd;
+    --erfolg: #86efac;
+    --erfolg-flaeche: #14301f;
+    --fehler: #fca5a5;
+    --fehler-flaeche: #3b1717;
+    --hinweis-flaeche: #172033;
+
+    --sim-last: #fb923c;
+    --sim-reaktion: #60a5fa;
+    --sim-traeger: #9ca3af;
+    --sim-lager: #9ca3af;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--schrift);
+  font-size: 100%;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--hintergrund);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 1.5rem var(--abstand) 3rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-top: 0.5rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p,
+ul,
+ol,
+table {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--akzent);
+  outline-offset: 2px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+code {
+  font-family: var(--schrift-mono);
+  font-size: 0.92em;
+  background: var(--flaeche);
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  display: block;
+  overflow-x: auto;
+}
+
+th,
+td {
+  border: 1px solid var(--rand);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--flaeche);
+}
+
+/* Formeln: lange Formeln horizontal scrollbar statt Layout zu sprengen */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* ------------------------------------------------------------------ Hilfsklassen */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  background: var(--akzent);
+  color: var(--akzent-text);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.leise {
+  color: var(--text-leise);
+}
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--akzent);
+  background: var(--akzent);
+  color: var(--akzent-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.knopf:hover {
+  filter: brightness(1.08);
+}
+
+.knopf.sekundaer {
+  background: transparent;
+  color: var(--link);
+}
+
+.knopf:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.knopfreihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--flaeche-2);
+  color: var(--text);
+}
+
+.badge.entwurf {
+  background: #fde68a;
+  color: #5b3b00;
+}
+
+.kasten {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-left: 4px solid var(--fach-farbe);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.kasten > :last-child {
+  margin-bottom: 0;
+}
+
+.kasten h2,
+.kasten h3 {
+  margin-top: 0;
+}

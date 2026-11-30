@@ -1,0 +1,141 @@
+/* ------------------------------------------------------------------
+   Druckansicht (A4). Wird nur auf den Druckseiten eingebunden.
+   Am Bildschirm wird ein A4-Blatt angedeutet.
+   ------------------------------------------------------------------ */
+
+@page {
+  size: A4;
+  margin: 15mm 15mm 18mm;
+}
+
+.druckblatt {
+  background: #fff;
+  color: #000;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 15mm;
+  box-shadow: 0 0 0 1px #ccc, 0 4px 20px rgb(0 0 0 / 0.15);
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+.druckblatt a {
+  color: inherit;
+}
+
+/* Kopfzeile mit Fach, Kapitel, Name, Datum */
+.druckkopf {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1.5rem;
+  border-bottom: 2px solid #000;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.druckkopf .fach {
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.druckkopf h1 {
+  font-size: 16pt;
+  margin: 0.1rem 0 0;
+}
+
+.druckkopf .felder {
+  display: grid;
+  grid-template-columns: auto 12rem;
+  gap: 0.4rem 0.5rem;
+  align-items: end;
+  font-size: 10pt;
+}
+
+.druckkopf .linie {
+  border-bottom: 1px solid #000;
+  min-height: 1.4em;
+}
+
+.druck-beispiel {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 1.25rem;
+}
+
+.druck-beispiel h2 {
+  font-size: 12pt;
+  margin: 0 0 0.35rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.druck-beispiel h2 .schwierigkeit {
+  font-weight: normal;
+  font-size: 10pt;
+}
+
+.druck-beispiel img {
+  display: block;
+  max-height: 55mm;
+  margin: 0.5rem 0;
+}
+
+/* Kariertes Rechenfeld */
+.rechenplatz {
+  border: 1px solid #999;
+  background-image:
+    linear-gradient(#ddd 1px, transparent 1px),
+    linear-gradient(90deg, #ddd 1px, transparent 1px);
+  background-size: 5mm 5mm;
+  margin-top: 0.5rem;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rechenplatz.s1 { height: 55mm; }
+.rechenplatz.s2 { height: 75mm; }
+.rechenplatz.s3 { height: 95mm; }
+
+.druck-loesung {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #000;
+}
+
+.druck-loesung h3 {
+  font-size: 10.5pt;
+  margin: 0 0 0.25rem;
+}
+
+/* Angabe- vs. Lösungsblatt (Umschaltung über ?loesungen=1) */
+:root:not(.mit-loesungen) .nur-loesung,
+:root.mit-loesungen .nur-angabe {
+  display: none !important;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .seitenkopf,
+  .seitenfuss,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .druckblatt {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,69 @@
+---
+import '@/styles/print.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import UebungDruck from '@/components/uebungen/UebungDruck.astro';
+import { fachZu, kapitelSeiten, type KapitelInfo } from '@/lib/inhalte';
+import { kapitelPfad, pfad } from '@/lib/urls';
+
+export function getStaticPaths() {
+  return kapitelSeiten((k) => k.uebungen !== undefined);
+}
+
+interface Props {
+  k: KapitelInfo;
+}
+
+const { k } = Astro.props;
+const uebungen = k.uebungen!;
+const fach = await fachZu(k.fach);
+const hier = kapitelPfad(k.fach, k.slug, 'druck');
+---
+
+<BaseLayout
+  titel={`Druck: ${k.eintrag.data.titel}`}
+  fachFarbe={fach.data.farbe}
+  krumen={[
+    { label: 'Start', href: pfad() },
+    { label: fach.data.kurztitel ?? fach.data.titel, href: pfad(fach.id) },
+    { label: k.eintrag.data.titel, href: kapitelPfad(k.fach, k.slug) },
+    { label: 'Druckversion' },
+  ]}
+>
+  <!-- Statische Seite: ?loesungen=1 wird im Browser ausgewertet, bevor gerendert wird. -->
+  <script is:inline slot="head">
+    if (new URLSearchParams(location.search).get('loesungen') === '1') {
+      document.documentElement.classList.add('mit-loesungen');
+    }
+  </script>
+
+  <div class="knopfreihe no-print">
+    <button type="button" class="knopf" id="drucken">Drucken</button>
+    <a class="knopf sekundaer nur-angabe" href={`${hier}?loesungen=1`}>Lösungsblatt anzeigen</a>
+    <a class="knopf sekundaer nur-loesung" href={hier}>Übungsblatt (ohne Lösungen) anzeigen</a>
+    <a class="knopf sekundaer" href={kapitelPfad(k.fach, k.slug, 'uebungen')}>Zur Online-Ansicht</a>
+  </div>
+
+  <div class="druckblatt">
+    <header class="druckkopf">
+      <div>
+        <div class="fach">{fach.data.titel}</div>
+        <h1>
+          {k.eintrag.data.titel}
+          <span class="nur-angabe"> – Übungsblatt</span>
+          <span class="nur-loesung"> – Lösungsblatt</span>
+        </h1>
+      </div>
+      <div class="felder">
+        <span>Name:</span><span class="linie"></span>
+        <span>Klasse:</span><span class="linie"></span>
+        <span>Datum:</span><span class="linie"></span>
+      </div>
+    </header>
+
+    {uebungen.data.beispiele.map((b, i) => <UebungDruck beispiel={b} nummer={i + 1} />)}
+  </div>
+
+  <script>
+    document.getElementById('drucken')?.addEventListener('click', () => window.print());
+  </script>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import type { Krume } from './typen';
+
+interface Props {
+  krumen: Krume[];
+}
+
+const { krumen } = Astro.props;
+---
+
+<nav class="breadcrumbs no-print" aria-label="Brotkrümelnavigation">
+  <ol>
+    {
+      krumen.map((k, i) => (
+        <li>
+          {k.href && i < krumen.length - 1 ? (
+            <a href={k.href}>{k.label}</a>
+          ) : (
+            <span aria-current="page">{k.label}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--text-leise);
+  }
+
+  li + li::before {
+    content: '›';
+    margin-right: 0.25rem;
+  }
+
+  a {
+    color: var(--text-leise);
+  }
+</style>

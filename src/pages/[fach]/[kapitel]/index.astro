@@ -1,0 +1,161 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { fachZu, kapitelDesFachs, kapitelSeiten, type KapitelInfo } from '@/lib/inhalte';
+import { nachbarn } from '@/lib/kapitel';
+import { kapitelPfad, pfad } from '@/lib/urls';
+
+export function getStaticPaths() {
+  return kapitelSeiten();
+}
+
+interface Props {
+  k: KapitelInfo;
+}
+
+const { k } = Astro.props;
+const d = k.eintrag.data;
+const fach = await fachZu(k.fach);
+const { Content, headings } = await render(k.eintrag);
+const inhaltsverzeichnis = headings.filter((h) => h.depth === 2);
+
+const geschwister = await kapitelDesFachs(k.fach);
+const { vorher, nachher } = nachbarn(
+  geschwister,
+  geschwister.findIndex((x) => x.slug === k.slug),
+);
+---
+
+<BaseLayout
+  titel={d.titel}
+  beschreibung={d.lernziele.join(' · ')}
+  fachFarbe={fach.data.farbe}
+  krumen={[
+    { label: 'Start', href: pfad() },
+    { label: fach.data.kurztitel ?? fach.data.titel, href: pfad(fach.id) },
+    { label: d.titel },
+  ]}
+>
+  <article>
+    <header>
+      <h1>{d.titel}</h1>
+      <p class="meta leise">
+        <span>{d.jahrgang}. Jahrgang</span>
+        {d.lehrplanbezug && <span>{d.lehrplanbezug}</span>}
+        {d.dauer_min && <span>ca. {d.dauer_min} min</span>}
+        {d.status === 'entwurf' && <span class="badge entwurf">Entwurf</span>}
+      </p>
+    </header>
+
+    <section class="kasten" aria-labelledby="lernziele">
+      <h2 id="lernziele">Lernziele</h2>
+      <p>Nach diesem Kapitel kannst du …</p>
+      <ul>{d.lernziele.map((z) => <li>{z}</li>)}</ul>
+    </section>
+
+    {
+      inhaltsverzeichnis.length > 1 && (
+        <nav class="toc" aria-labelledby="toc-titel">
+          <h2 id="toc-titel">Inhalt</h2>
+          <ol>
+            {inhaltsverzeichnis.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="inhalt">
+      <Content />
+    </div>
+
+    {
+      (k.quiz || k.uebungen) && (
+        <section class="kasten abschluss" aria-labelledby="weiter">
+          <h2 id="weiter">Wissen überprüfen</h2>
+          <div class="knopfreihe">
+            {k.quiz && (
+              <a class="knopf" href={kapitelPfad(k.fach, k.slug, 'quiz')}>
+                Abschlussquiz ({k.quiz.data.fragen.length} Fragen)
+              </a>
+            )}
+            {k.uebungen && (
+              <a class="knopf sekundaer" href={kapitelPfad(k.fach, k.slug, 'uebungen')}>
+                Übungsbeispiele ({k.uebungen.data.beispiele.length})
+              </a>
+            )}
+          </div>
+        </section>
+      )
+    }
+  </article>
+
+  <nav class="blaettern" aria-label="Kapitel blättern">
+    {
+      vorher ? (
+        <a href={kapitelPfad(vorher.fach, vorher.slug)} rel="prev">
+          <span class="leise">← Vorheriges Kapitel</span>
+          <span>{vorher.eintrag.data.titel}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      nachher && (
+        <a href={kapitelPfad(nachher.fach, nachher.slug)} rel="next" class="naechstes">
+          <span class="leise">Nächstes Kapitel →</span>
+          <span>{nachher.eintrag.data.titel}</span>
+        </a>
+      )
+    }
+  </nav>
+</BaseLayout>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .toc {
+    margin: 1.5rem 0 2rem;
+  }
+
+  .toc h2 {
+    font-size: 1rem;
+    margin: 0 0 0.25rem;
+  }
+
+  .toc ol {
+    margin: 0;
+  }
+
+  .abschluss {
+    margin-top: 3rem;
+  }
+
+  .blaettern {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .blaettern a {
+    display: flex;
+    flex-direction: column;
+    max-width: 48%;
+    text-decoration: none;
+  }
+
+  .blaettern .naechstes {
+    text-align: right;
+    margin-left: auto;
+  }
+</style>

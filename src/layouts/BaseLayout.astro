@@ -1,0 +1,39 @@
+---
+import 'katex/dist/katex.min.css';
+import '@/styles/global.css';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import type { Krume } from '@/components/layout/typen';
+
+interface Props {
+  titel: string;
+  beschreibung?: string;
+  fachFarbe?: string;
+  krumen?: Krume[];
+}
+
+const { titel, beschreibung, fachFarbe, krumen } = Astro.props;
+const seitentitel = titel === 'Unterrichtsskripte' ? titel : `${titel} · Unterrichtsskripte`;
+const stil = fachFarbe ? `--fach-farbe: ${fachFarbe}` : undefined;
+---
+
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitentitel}</title>
+    {beschreibung && <meta name="description" content={beschreibung} />}
+    <slot name="head" />
+  </head>
+  <body style={stil}>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <Header />
+    <main id="inhalt">
+      {krumen && <Breadcrumbs krumen={krumen} />}
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

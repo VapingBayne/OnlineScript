@@ -1,0 +1,76 @@
+---
+import { ladeInhalte } from '@/lib/inhalte';
+import { pfad } from '@/lib/urls';
+
+const { faecher } = await ladeInhalte();
+const aktuell = Astro.url.pathname;
+---
+
+<header class="seitenkopf">
+  <div class="innen">
+    <a class="marke" href={pfad()}>Unterrichtsskripte</a>
+    <nav aria-label="Fächer">
+      <ul>
+        {
+          faecher.map((f) => {
+            const href = pfad(f.id);
+            return (
+              <li>
+                <a href={href} aria-current={aktuell.startsWith(href) ? 'page' : undefined}>
+                  {f.data.kurztitel ?? f.data.titel}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .seitenkopf {
+    border-bottom: 1px solid var(--rand);
+    background: var(--flaeche);
+  }
+
+  .innen {
+    max-width: var(--breite);
+    margin: 0 auto;
+    padding: 0.6rem var(--abstand);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .marke {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    color: var(--text-leise);
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--text);
+    text-decoration: underline;
+  }
+</style>

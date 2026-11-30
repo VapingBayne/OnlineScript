@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Quiz from '@/components/quiz/Quiz.svelte';
+import type { VorbereiteteFrage } from '@/components/quiz/typen';
+import { fachZu, kapitelSeiten, type KapitelInfo } from '@/lib/inhalte';
+import { markdownInlineZuHtml, markdownZuHtml } from '@/lib/markdown';
+import { formatZahl } from '@/lib/format';
+import { kapitelPfad, pfad } from '@/lib/urls';
+
+export function getStaticPaths() {
+  return kapitelSeiten((k) => k.quiz !== undefined);
+}
+
+interface Props {
+  k: KapitelInfo;
+}
+
+const { k } = Astro.props;
+const quiz = k.quiz!;
+const fach = await fachZu(k.fach);
+
+const fragen: VorbereiteteFrage[] = await Promise.all(
+  quiz.data.fragen.map(async (f) => ({
+    daten: f,
+    html: {
+      frage: await markdownInlineZuHtml(f.frage),
+      erklaerung: f.erklaerung ? await markdownZuHtml(f.erklaerung) : undefined,
+      optionen: 'antworten' in f ? await Promise.all(f.antworten.map(markdownInlineZuHtml)) : undefined,
+      links: f.typ === 'zuordnung' ? await Promise.all(f.paare.map((p) => markdownInlineZuHtml(p.links))) : undefined,
+    },
+  })),
+);
+---
+
+<BaseLayout
+  titel={`Quiz: ${k.eintrag.data.titel}`}
+  fachFarbe={fach.data.farbe}
+  krumen={[
+    { label: 'Start', href: pfad() },
+    { label: fach.data.kurztitel ?? fach.data.titel, href: pfad(fach.id) },
+    { label: k.eintrag.data.titel, href: kapitelPfad(k.fach, k.slug) },
+    { label: 'Quiz' },
+  ]}
+>
+  <h1>Abschlussquiz</h1>
+  <p class="leise">
+    {k.eintrag.data.titel} · {fragen.length} Fragen · bestanden ab {formatZahl(quiz.data.bestehensgrenze * 100, 0)} %
+  </p>
+
+  <Quiz client:visible fragen={fragen} bestehensgrenze={quiz.data.bestehensgrenze} mischen={quiz.data.mischen} />
+
+  <p class="zurueck"><a href={kapitelPfad(k.fach, k.slug)}>← Zurück zum Kapitel</a></p>
+</BaseLayout>
+
+<style>
+  .zurueck {
+    margin-top: 2rem;
+  }
+</style>

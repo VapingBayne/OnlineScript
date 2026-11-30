@@ -1,0 +1,20 @@
+---
+interface Props {
+  stufe: number;
+}
+
+const { stufe } = Astro.props;
+const namen = ['', 'leicht', 'mittel', 'schwer'];
+---
+
+<span class="schwierigkeit" title={`Schwierigkeit: ${namen[stufe]}`}>
+  <span aria-hidden="true">{'●'.repeat(stufe)}{'○'.repeat(3 - stufe)}</span>
+  <span class="visually-hidden">Schwierigkeit {stufe} von 3 ({namen[stufe]})</span>
+</span>
+
+<style>
+  .schwierigkeit {
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+</style>

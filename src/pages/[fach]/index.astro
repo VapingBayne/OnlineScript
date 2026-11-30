@@ -1,0 +1,108 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ladeInhalte, kapitelDesFachs, type FachEintrag } from '@/lib/inhalte';
+import { gruppiereNachJahrgang } from '@/lib/kapitel';
+import { kapitelPfad, pfad } from '@/lib/urls';
+
+export async function getStaticPaths() {
+  const { faecher } = await ladeInhalte();
+  return faecher.map((fach) => ({ params: { fach: fach.id }, props: { fach } }));
+}
+
+interface Props {
+  fach: FachEintrag;
+}
+
+const { fach } = Astro.props;
+const kapitel = await kapitelDesFachs(fach.id);
+const gruppen = gruppiereNachJahrgang(kapitel, (k) => k.eintrag.data);
+---
+
+<BaseLayout
+  titel={fach.data.titel}
+  beschreibung={fach.data.beschreibung}
+  fachFarbe={fach.data.farbe}
+  krumen={[{ label: 'Start', href: pfad() }, { label: fach.data.titel }]}
+>
+  <h1>{fach.data.titel}</h1>
+  <p class="leise">{fach.data.beschreibung}</p>
+
+  {kapitel.length === 0 && <p class="kasten">Für dieses Fach gibt es noch keine Kapitel.</p>}
+
+  {
+    gruppen.map((g) => (
+      <section aria-labelledby={`jahrgang-${g.jahrgang}`}>
+        <h2 id={`jahrgang-${g.jahrgang}`}>{g.jahrgang}. Jahrgang</h2>
+        <ol class="kapitelliste">
+          {g.kapitel.map((k) => (
+            <li>
+              <a href={kapitelPfad(k.fach, k.slug)}>
+                <span class="nummer">{k.eintrag.data.nummer}</span>
+                <span class="titel">{k.eintrag.data.titel}</span>
+                {k.eintrag.data.status === 'entwurf' && <span class="badge entwurf">Entwurf</span>}
+              </a>
+              <span class="extras leise">
+                {k.eintrag.data.dauer_min && <span>{k.eintrag.data.dauer_min} min</span>}
+                {k.quiz && <span>Quiz</span>}
+                {k.uebungen && <span>{k.uebungen.data.beispiele.length} Übungen</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .kapitelliste {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--rand);
+  }
+
+  .kapitelliste li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rand);
+  }
+
+  .kapitelliste a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .kapitelliste a:hover .titel {
+    text-decoration: underline;
+  }
+
+  .nummer {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--fach-farbe);
+    color: #fff;
+    font-size: 0.9rem;
+  }
+
+  .extras {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .extras span + span::before {
+    content: '·';
+    margin-right: 0.75rem;
+  }
+</style>
