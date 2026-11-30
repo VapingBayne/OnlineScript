@@ -1,0 +1,280 @@
+# CLAUDE.md – Interaktive Unterrichtsskripte
+
+## Projektüberblick
+
+Web-Plattform für interaktive Unterrichtsskripte einer HTL (Maschinenbau / Informatik).
+Ersetzt bzw. ergänzt bisherige OneNote-Skripte durch Kapitel mit Theorie, interaktiven
+Simulationen, Abschlussquizzes und Übungsbeispielen (online + Druckversion, mit Lösungen).
+
+**Fächer (Start):**
+- Maschinenelemente (`maschinenelemente`)
+- Angewandte Informatik (`angewandte-informatik`)
+- Technische Mechanik und Berechnung (`technische-mechanik`)
+
+**Nutzung:**
+1. Zuerst nur der Autor selbst (Lehrer) im Unterricht.
+2. Danach Kolleg:innen mit eigenen Klassen.
+3. Mittelfristig Abo-Modell für externe Lehrer:innen und Nachhilfe-Schüler:innen (Kursteilnehmer).
+
+**Sprache:** Gesamte Oberfläche, Inhalte, Kommentare in Commit-Messages: **Deutsch** (österreichisches
+Deutsch, z. B. „Jänner“, „Hausübung“). Code-Bezeichner (Variablen, Funktionen) auf Englisch,
+Datenbank-Tabellen und Inhalts-Slugs auf Deutsch ohne Umlaute (`ue`, `ae`, `oe`, `ss`).
+
+---
+
+## Entwicklungsphasen – WICHTIG
+
+Immer nur die aktuelle Phase umsetzen. Nichts aus späteren Phasen vorbauen, außer es wird
+ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Umbau möglich sind.
+
+**Aktuelle Phase: 1**
+
+| Phase | Inhalt |
+|-------|--------|
+| 1 | Statische Seite: Fachauswahl, Fachseiten, Kapitel, Simulationen, Quizzes (Auswertung im Browser), Übungen mit Druck- und Lösungsansicht. Kein Login. |
+| 2 | Supabase: Login, Rollen, Schulen, Klassen, Speicherung von Quiz-Ergebnissen, Freigabe von Lösungen/Kapiteln pro Klasse, Lehrer-Dashboard. |
+| 3 | Stripe-Abos für Kursteilnehmer und Lehrerlizenzen, geschützte Premium-Inhalte. |
+
+---
+
+## Tech-Stack
+
+- **Astro** (aktuelle stabile Version) mit Content Collections, TypeScript (strict)
+- **Svelte** für interaktive Komponenten (Islands: `client:visible` bevorzugen)
+- **Styling:** schlichtes, eigenes CSS mit CSS-Variablen (`src/styles/`), kein schweres UI-Framework.
+  Hell/Dunkel-Modus über `prefers-color-scheme`.
+- **Mathematik:** KaTeX (remark-math / rehype-katex) für Formeln in Markdown
+- **Simulationen:**
+  - JSXGraph – Geometrie, Kräfte, Diagramme (Technische Mechanik)
+  - SVG/Canvas mit Svelte – Animationen (Maschinenelemente)
+  - Pyodide – Python im Browser (Angewandte Informatik), nur bei Bedarf lazy laden
+- **Phase 2:** Supabase (Postgres, Auth, Row Level Security), Region EU (Frankfurt); lokal über Supabase CLI + Docker
+- **Phase 3:** Stripe Billing (lokal im Testmodus, Webhooks über `stripe listen`)
+- **Hosting (später):** Netlify oder Cloudflare Pages; Astro-Ausgabe statisch, einzelne Seiten ab
+  Phase 2 serverseitig (`export const prerender = false`) über passenden Adapter
+
+Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz begründen.
+
+---
+
+## Ordnerstruktur
+
+```
+/
+├─ CLAUDE.md
+├─ astro.config.mjs
+├─ .env.example              # alle Variablen mit Platzhaltern, OHNE echte Werte
+├─ src/
+│  ├─ content/
+│  │  ├─ faecher/            # ein YAML/MD pro Fach (Titel, Beschreibung, Reihenfolge, Farbe)
+│  │  ├─ kapitel/
+│  │  │  └─ <fach>/<nr>-<slug>.mdx
+│  │  ├─ quizzes/
+│  │  │  └─ <fach>/<kapitel-slug>.yaml
+│  │  └─ uebungen/
+│  │     └─ <fach>/<kapitel-slug>.yaml
+│  ├─ content.config.ts      # Schemas (zod) für alle Collections
+│  ├─ components/
+│  │  ├─ layout/             # Header, Navigation, Breadcrumbs, Footer
+│  │  ├─ quiz/               # Quiz.svelte + Fragetypen
+│  │  ├─ uebungen/           # Übungsansicht, Lösungs-Toggle, Druckansicht
+│  │  └─ simulationen/
+│  │     └─ <fach>/<Name>.svelte
+│  ├─ layouts/
+│  ├─ pages/
+│  │  ├─ index.astro                         # Fachauswahl
+│  │  ├─ [fach]/index.astro                  # Kapitelübersicht des Fachs
+│  │  ├─ [fach]/[kapitel]/index.astro        # Kapitel (Theorie + Simulationen)
+│  │  ├─ [fach]/[kapitel]/quiz.astro         # Abschlussquiz
+│  │  ├─ [fach]/[kapitel]/uebungen.astro     # Übungen online
+│  │  └─ [fach]/[kapitel]/druck.astro        # Druckversion (?loesungen=1 für Lösungsblatt)
+│  ├─ lib/                   # Hilfsfunktionen (Quiz-Auswertung, Einheiten, Formatierung)
+│  └─ styles/
+│     ├─ global.css
+│     └─ print.css
+├─ public/
+│  └─ bilder/<fach>/...
+└─ supabase/                 # erst ab Phase 2
+   ├─ migrations/
+   └─ seed.sql
+```
+
+---
+
+## Inhaltsformate
+
+### Kapitel (`src/content/kapitel/<fach>/<nr>-<slug>.mdx`)
+
+```mdx
+---
+titel: Auflagerreaktionen am Einfeldträger
+fach: technische-mechanik
+nummer: 3
+jahrgang: 2           # Jahrgang laut Lehrplan
+lehrplanbezug: "Statik – Gleichgewichtsbedingungen"
+lernziele:
+  - Gleichgewichtsbedingungen am Balken anwenden
+  - Auflagerkräfte für Einzellasten berechnen
+dauer_min: 50
+status: entwurf       # entwurf | fertig
+---
+
+import Balkenlager from '@/components/simulationen/technische-mechanik/Balkenlager.svelte';
+
+## Gleichgewichtsbedingungen
+
+$\sum F_x = 0,\quad \sum F_y = 0,\quad \sum M = 0$
+
+<Balkenlager client:visible laenge={6} last={10} />
+```
+
+### Quiz (`src/content/quizzes/<fach>/<kapitel-slug>.yaml`)
+
+```yaml
+kapitel: auflagerreaktionen
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl        # einfachauswahl | mehrfachauswahl | zahl | wahrfalsch | zuordnung
+    frage: "Wie viele Gleichgewichtsbedingungen gibt es in der ebenen Statik?"
+    antworten: ["2", "3", "6"]
+    richtig: 1
+    erklaerung: "ΣFx, ΣFy und ΣM."
+  - typ: zahl
+    frage: "Balken 6 m, Last 12 kN in der Mitte. Wie groß ist F_A in kN?"
+    richtig: 6
+    toleranz: 0.01             # relative Toleranz
+    einheit: kN
+    erklaerung: "Symmetrische Last → F_A = F_B = F/2."
+```
+
+### Übungen (`src/content/uebungen/<fach>/<kapitel-slug>.yaml`)
+
+```yaml
+kapitel: auflagerreaktionen
+beispiele:
+  - id: ue-01
+    titel: Einzellast außermittig
+    schwierigkeit: 1           # 1 leicht – 3 schwer
+    angabe: |
+      Ein Balken der Länge $l = 5\,\text{m}$ trägt eine Last $F = 8\,\text{kN}$ bei $a = 2\,\text{m}$.
+      Berechne die Auflagerkräfte.
+    bild: /bilder/technische-mechanik/ue-01.svg   # optional
+    ergebnis: "F_A = 4{,}8 kN, F_B = 3{,}2 kN"
+    loesungsweg: |
+      $\sum M_A = 0: F_B \cdot l - F \cdot a = 0 \Rightarrow F_B = 3{,}2\,\text{kN}$
+      ...
+```
+
+Alle Formate werden in `src/content.config.ts` mit zod validiert. Fehlerhafte Inhalte sollen
+den Build mit verständlicher Fehlermeldung abbrechen.
+
+---
+
+## Funktionale Anforderungen
+
+### Navigation
+- Startseite: Kacheln pro Fach.
+- Fachseite: Kapitel nach Jahrgang gruppiert und nach `nummer` sortiert, Status `entwurf` nur im
+  Entwicklungsmodus sichtbar.
+- Kapitelseite: Inhaltsverzeichnis, Lernziele oben, am Ende Links zu Quiz und Übungen,
+  Vor/Zurück-Navigation.
+
+### Quiz (Phase 1)
+- Auswertung im Browser, Feedback pro Frage mit Erklärung, Gesamtergebnis und „bestanden“.
+- Fragen optional mischen. Komma als Dezimaltrennzeichen bei Zahleneingaben akzeptieren.
+- Die Auswertungslogik liegt in `src/lib/quiz.ts`, damit sie ab Phase 2 auch serverseitig nutzbar ist.
+
+### Übungen
+- Online: Lösung und Lösungsweg pro Beispiel ein-/ausklappbar.
+- Druck: eigene Seite mit `print.css`, A4, sauberer Seitenumbruch (`break-inside: avoid`),
+  Kopfzeile mit Fach/Kapitel/Name/Datum-Feld, Platz zum Rechnen. Mit `?loesungen=1` Lösungsblatt.
+- Ab Phase 2: Lösungen nur sichtbar, wenn für die Klasse freigegeben (in Phase 1 immer sichtbar).
+
+### Simulationen
+- Jede Simulation ist eine eigenständige Svelte-Komponente mit Props für Startwerte.
+- Eingaben über Schieberegler **und** Zahlenfelder, Einheiten immer anzeigen.
+- Ergebnisse live, Formeln mit eingesetzten Werten anzeigen (Lerneffekt!).
+- Physik/Berechnung in reine TS-Funktionen auslagern (`src/lib/`) und mit Vitest testen.
+- Muss auf Tablet/Handy bedienbar sein (Touch).
+
+---
+
+## Datenmodell (Phase 2 – nur zur Orientierung, noch NICHT umsetzen)
+
+```
+schulen(id, name, ort)
+profile(id = auth.users.id, vorname, nachname, anzeigename, rolle_global)  -- admin | nutzer
+schul_mitglieder(schule_id, profil_id, rolle)        -- lehrer | schueler
+klassen(id, schule_id, name, schuljahr, fach)        -- z. B. "2AHMBT", "2026/27"
+klassen_mitglieder(klasse_id, profil_id, rolle)      -- lehrer | schueler
+einladungen(code, klasse_id, gueltig_bis)            -- Beitritt per Klassencode
+abos(profil_id, typ, status, stripe_customer_id, laeuft_bis)  -- Phase 3: kursteilnehmer | lehrerlizenz
+freigaben(klasse_id, fach, kapitel_slug, loesungen_sichtbar, quiz_aktiv)
+quiz_versuche(id, profil_id, klasse_id null, fach, kapitel_slug, punkte, max_punkte, antworten jsonb, erstellt_am)
+```
+
+**Rollen:**
+- **Admin:** alles (Autor der Plattform)
+- **Lehrer:** gehört zu Schulen; legt Klassen an, sieht Ergebnisse nur der eigenen Klassen, setzt Freigaben
+- **Schüler:** gehört zu Schule/Klassen; sieht nur eigene Ergebnisse
+- **Kursteilnehmer:** keine Schule/Klasse nötig; Zugang über aktives Abo
+
+Zugriffsrechte ausschließlich über **Row Level Security** in Postgres, nicht nur im Frontend.
+
+---
+
+## Regeln für die Entwicklung
+
+1. **Git:** Kleine, sinnvolle Commits mit deutscher Commit-Message. Nie Secrets committen.
+2. **Konfiguration:** Alles, was sich zwischen lokal und online unterscheidet (URLs, Keys, Domain),
+   kommt aus Umgebungsvariablen. `.env` ist in `.gitignore`, `.env.example` wird gepflegt.
+   Keine festen `localhost`-Adressen im Code.
+3. **Datenbank (ab Phase 2):** Schemaänderungen nur über Migrationen
+   (`supabase migration new <name>`), nie manuell im Dashboard. Testdaten in `supabase/seed.sql`.
+4. **Datenschutz:** Schüler:innen sind meist minderjährig. So wenig personenbezogene Daten wie
+   möglich (Datensparsamkeit), keine externen Tracker/Analytics, keine Google Fonts per CDN –
+   Schriften lokal einbinden. Externe Bibliotheken lokal bündeln statt per CDN laden.
+5. **Urheberrecht:** Keine Abbildungen aus Fachbüchern oder Normen übernehmen. Grafiken selbst als
+   SVG erstellen.
+6. **Barrierefreiheit:** semantisches HTML, Tastaturbedienung, ausreichende Kontraste,
+   Alternativtexte für Bilder.
+7. **Qualität:** TypeScript strict, keine `any` ohne Begründung. Berechnungslogik mit Vitest
+   testen. Vor Abschluss einer Aufgabe `npm run build` und `npm run test` ausführen.
+8. **Einheiten & Zahlen:** Anzeige im österreichischen Format (Dezimalkomma, `Intl.NumberFormat('de-AT')`),
+   SI-Einheiten, Formelzeichen nach üblicher HTL-Notation (F_A, M_b, σ, τ ...).
+9. Bei Unklarheiten zu Inhalt oder Didaktik nachfragen statt raten.
+
+---
+
+## Befehle
+
+```bash
+npm install
+npm run dev          # lokal: http://localhost:4321
+npm run build        # Produktions-Build (muss fehlerfrei laufen)
+npm run preview      # Build lokal ansehen
+npm run test         # Vitest
+
+# ab Phase 2
+supabase start       # lokale Supabase (Docker nötig)
+supabase db reset    # Migrationen + seed.sql neu einspielen
+supabase migration new <name>
+
+# ab Phase 3
+stripe listen --forward-to localhost:4321/api/stripe/webhook
+```
+
+---
+
+## Erste Aufgabe
+
+1. Astro-Projekt mit TypeScript, Svelte, KaTeX und Vitest aufsetzen, Ordnerstruktur wie oben.
+2. Content Collections mit Schemas für Fächer, Kapitel, Quizzes, Übungen anlegen.
+3. Die drei Fächer anlegen, Startseite und Fachseiten bauen.
+4. Ein Beispielkapitel „Auflagerreaktionen am Einfeldträger“ (Technische Mechanik) mit:
+   - Theorieteil mit Formeln
+   - Simulation `Balkenlager.svelte` (Last per Schieberegler verschieben/ändern → F_A, F_B live,
+     Pfeile maßstäblich, Momentengleichung mit eingesetzten Werten)
+   - Quiz mit 5 Fragen (verschiedene Typen)
+   - 4 Übungsbeispiele mit Online-, Druck- und Lösungsansicht
+5. Danach Ergebnis zusammenfassen und auf Feedback warten.
