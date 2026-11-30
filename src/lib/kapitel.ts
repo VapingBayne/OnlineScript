@@ -1,50 +1,67 @@
 /**
- * Reine Hilfsfunktionen rund um Kapitel (ohne Astro-Abhängigkeit, testbar).
+ * Reine Hilfsfunktionen rund um Kapitel und Unterkapitel
+ * (ohne Astro-Abhängigkeit, testbar).
+ *
+ * Ablage:
+ *   kapitel/<fach>/<nr>-<kapitel>/kapitel.yaml        → Kapitel
+ *   kapitel/<fach>/<nr>-<kapitel>/<nr>-<unterkap>.mdx → Unterkapitel
+ *   quizzes|uebungen/<fach>/<kapitel>/<unterkap>.yaml → Zusatzinhalte
  */
 
-export interface KapitelSortierdaten {
+export interface Sortierdaten {
   jahrgang: number;
   nummer: number;
 }
 
-/**
- * Zerlegt eine Eintrags-ID wie `technische-mechanik/01-auflagerreaktionen`
- * in Ordner (= Fach) und Kapitel-Slug (ohne Nummernpräfix).
- */
-export function zerlegeKapitelId(id: string): { fach: string; slug: string } {
-  const teile = id.split('/');
-  if (teile.length !== 2 || !teile[0] || !teile[1]) {
-    throw new Error(
-      `Kapitel „${id}“ liegt nicht im erwarteten Ordner. Erwartet: src/content/kapitel/<fach>/<nr>-<slug>.mdx`,
-    );
-  }
-  return { fach: teile[0], slug: entferneNummer(teile[1]) };
-}
-
 /** `01-auflagerreaktionen` → `auflagerreaktionen` */
-export function entferneNummer(dateiname: string): string {
-  return dateiname.replace(/^\d+-/, '');
+export function entferneNummer(name: string): string {
+  return name.replace(/^\d+-/, '');
 }
 
-/**
- * Zerlegt die ID einer Quiz- oder Übungsdatei (`<fach>/<kapitel-slug>`).
- */
-export function zerlegeZuordnungsId(id: string, art: string): { fach: string; slug: string } {
-  const teile = id.split('/');
-  if (teile.length !== 2 || !teile[0] || !teile[1]) {
-    throw new Error(`${art} „${id}“ liegt nicht im erwarteten Ordner <fach>/<kapitel-slug>.yaml`);
-  }
-  return { fach: teile[0], slug: teile[1] };
+function teile(id: string, anzahl: number, fehler: string): string[] {
+  const t = id.split('/');
+  if (t.length !== anzahl || t.some((x) => !x)) throw new Error(fehler);
+  return t;
 }
 
-export function vergleicheKapitel(a: KapitelSortierdaten, b: KapitelSortierdaten): number {
+/** `technische-mechanik/03-analytische-methoden/kapitel` → Fach + Kapitel-Slug */
+export function zerlegeKapitelId(id: string): { fach: string; kapitel: string } {
+  const [fach, ordner] = teile(
+    id,
+    3,
+    `Kapitel „${id}“ liegt nicht im erwarteten Ordner. Erwartet: src/content/kapitel/<fach>/<nr>-<kapitel>/kapitel.yaml`,
+  );
+  return { fach: fach!, kapitel: entferneNummer(ordner!) };
+}
+
+/** `technische-mechanik/03-analytische-methoden/06-einfeldtraeger` → Fach, Kapitel, Slug */
+export function zerlegeUnterkapitelId(id: string): { fach: string; kapitel: string; slug: string } {
+  const [fach, ordner, datei] = teile(
+    id,
+    3,
+    `Unterkapitel „${id}“ liegt nicht im erwarteten Ordner. Erwartet: src/content/kapitel/<fach>/<nr>-<kapitel>/<nr>-<unterkapitel>.mdx`,
+  );
+  return { fach: fach!, kapitel: entferneNummer(ordner!), slug: entferneNummer(datei!) };
+}
+
+/** ID einer Quiz- oder Übungsdatei: `<fach>/<kapitel>/<unterkapitel>` (ohne Nummern) */
+export function zerlegeZusatzId(id: string, art: string): { fach: string; kapitel: string; slug: string } {
+  const [fach, kapitel, slug] = teile(
+    id,
+    3,
+    `${art} „${id}“ liegt nicht im erwarteten Ordner <fach>/<kapitel>/<unterkapitel>.yaml`,
+  );
+  return { fach: fach!, kapitel: kapitel!, slug: slug! };
+}
+
+export function vergleicheKapitel(a: Sortierdaten, b: Sortierdaten): number {
   return a.jahrgang - b.jahrgang || a.nummer - b.nummer;
 }
 
 /** Gruppiert nach Jahrgang (aufsteigend), innerhalb sortiert nach Nummer. */
 export function gruppiereNachJahrgang<T>(
   liste: readonly T[],
-  daten: (eintrag: T) => KapitelSortierdaten,
+  daten: (eintrag: T) => Sortierdaten,
 ): { jahrgang: number; kapitel: T[] }[] {
   const sortiert = [...liste].sort((a, b) => vergleicheKapitel(daten(a), daten(b)));
   const gruppen: { jahrgang: number; kapitel: T[] }[] = [];

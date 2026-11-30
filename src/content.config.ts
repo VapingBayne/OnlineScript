@@ -21,14 +21,25 @@ const faecher = defineCollection({
 });
 
 // ---------------------------------------------------------------- Kapitel
+// src/content/kapitel/<fach>/<nr>-<kapitel>/kapitel.yaml
 const kapitel = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/kapitel' }),
+  loader: glob({ pattern: '*/*/kapitel.{yaml,yml}', base: './src/content/kapitel' }),
   schema: z.object({
     titel: text,
-    fach: slug,
     nummer: z.number().int().positive(),
     jahrgang: z.number().int().min(1).max(5),
     lehrplanbezug: text.optional(),
+    beschreibung: text.optional(),
+  }),
+});
+
+// ---------------------------------------------------------------- Unterkapitel
+// src/content/kapitel/<fach>/<nr>-<kapitel>/<nr>-<unterkapitel>.mdx
+const unterkapitel = defineCollection({
+  loader: glob({ pattern: '*/*/*.mdx', base: './src/content/kapitel' }),
+  schema: z.object({
+    titel: text,
+    nummer: z.number().int().positive(),
     lernziele: z.array(text).min(1, 'Mindestens ein Lernziel angeben.'),
     dauer_min: z.number().int().positive().optional(),
     status: z.enum(['entwurf', 'fertig']),
@@ -74,11 +85,11 @@ const frage = z.discriminatedUnion('typ', [
   }),
 ]);
 
+// src/content/quizzes/<fach>/<kapitel>/<unterkapitel>.yaml
 const quizzes = defineCollection({
-  loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/quizzes' }),
+  loader: glob({ pattern: '*/*/*.{yaml,yml}', base: './src/content/quizzes' }),
   schema: z
     .object({
-      kapitel: slug,
       bestehensgrenze: z.number().min(0).max(1).default(0.7),
       mischen: z.boolean().default(false),
       fragen: z.array(frage).min(1),
@@ -118,11 +129,11 @@ const quizzes = defineCollection({
 });
 
 // ---------------------------------------------------------------- Übungen
+// src/content/uebungen/<fach>/<kapitel>/<unterkapitel>.yaml
 const uebungen = defineCollection({
-  loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/uebungen' }),
+  loader: glob({ pattern: '*/*/*.{yaml,yml}', base: './src/content/uebungen' }),
   schema: z
     .object({
-      kapitel: slug,
       beispiele: z
         .array(
           z.object({
@@ -156,4 +167,4 @@ const uebungen = defineCollection({
     }),
 });
 
-export const collections = { faecher, kapitel, quizzes, uebungen };
+export const collections = { faecher, kapitel, unterkapitel, quizzes, uebungen };

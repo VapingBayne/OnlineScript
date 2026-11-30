@@ -1,5 +1,8 @@
 /* ------------------------------------------------------------------
-   Grundlayout und Farben. Hell/Dunkel über prefers-color-scheme.
+   Grundlayout und Farben.
+   Farbschema: standardmäßig wie das Betriebssystem (prefers-color-scheme),
+   per Umschalter im Seitenkopf fest auf hell (data-theme="light") oder
+   dunkel (data-theme="dark") einstellbar.
    Schriften: Systemschriften (keine externen Fonts).
    ------------------------------------------------------------------ */
 
@@ -23,6 +26,8 @@
   --fehler: #b91c1c;
   --fehler-flaeche: #fee2e2;
   --hinweis-flaeche: #eff6ff;
+  --merksatz-flaeche: #fff4d6;
+  --merksatz-rand: #e0a800;
 
   /* Simulationen */
   --sim-last: #c2410c;
@@ -39,8 +44,15 @@
   --fach-farbe: var(--akzent);
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Dunkle Farben: bei System-Dunkelmodus (außer fest auf hell) … */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
+    --merksatz-flaeche: #3a2f0f;
+    --merksatz-rand: #c99a1a;
     --hintergrund: #14171c;
     --flaeche: #1d2128;
     --flaeche-2: #272c35;
@@ -61,6 +73,32 @@
     --sim-traeger: #9ca3af;
     --sim-lager: #9ca3af;
   }
+}
+
+/* … oder wenn fest auf dunkel gestellt */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --merksatz-flaeche: #3a2f0f;
+  --merksatz-rand: #c99a1a;
+  --hintergrund: #14171c;
+  --flaeche: #1d2128;
+  --flaeche-2: #272c35;
+  --text: #e6e8eb;
+  --text-leise: #a3abb7;
+  --rand: #3a414c;
+  --akzent: #60a5fa;
+  --akzent-text: #0b1220;
+  --link: #93c5fd;
+  --erfolg: #86efac;
+  --erfolg-flaeche: #14301f;
+  --fehler: #fca5a5;
+  --fehler-flaeche: #3b1717;
+  --hinweis-flaeche: #172033;
+
+  --sim-last: #fb923c;
+  --sim-reaktion: #60a5fa;
+  --sim-traeger: #9ca3af;
+  --sim-lager: #9ca3af;
 }
 
 *,

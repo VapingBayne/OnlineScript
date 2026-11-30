@@ -2,22 +2,24 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Quiz from '@/components/quiz/Quiz.svelte';
 import type { VorbereiteteFrage } from '@/components/quiz/typen';
-import { fachZu, kapitelSeiten, type KapitelInfo } from '@/lib/inhalte';
+import { fachZu, kapitelZu, unterkapitelSeiten, type UnterkapitelInfo } from '@/lib/inhalte';
 import { markdownInlineZuHtml, markdownZuHtml } from '@/lib/markdown';
 import { formatZahl } from '@/lib/format';
-import { kapitelPfad, pfad } from '@/lib/urls';
+import { krumen } from '@/lib/krumen';
+import { unterkapitelPfad } from '@/lib/urls';
 
 export function getStaticPaths() {
-  return kapitelSeiten((k) => k.quiz !== undefined);
+  return unterkapitelSeiten((u) => u.quiz !== undefined);
 }
 
 interface Props {
-  k: KapitelInfo;
+  u: UnterkapitelInfo;
 }
 
-const { k } = Astro.props;
-const quiz = k.quiz!;
-const fach = await fachZu(k.fach);
+const { u } = Astro.props;
+const quiz = u.quiz!;
+const fach = await fachZu(u.fach);
+const kapitel = await kapitelZu(u.fach, u.kapitel);
 
 const fragen: VorbereiteteFrage[] = await Promise.all(
   quiz.data.fragen.map(async (f) => ({
@@ -33,25 +35,21 @@ const fragen: VorbereiteteFrage[] = await Promise.all(
 ---
 
 <BaseLayout
-  titel={`Quiz: ${k.eintrag.data.titel}`}
+  titel={`Quiz: ${u.eintrag.data.titel}`}
   fachFarbe={fach.data.farbe}
   fach={fach.id}
-  kapitel={k.slug}
-  krumen={[
-    { label: 'Start', href: pfad() },
-    { label: fach.data.kurztitel ?? fach.data.titel, href: pfad(fach.id) },
-    { label: k.eintrag.data.titel, href: kapitelPfad(k.fach, k.slug) },
-    { label: 'Quiz' },
-  ]}
+  kapitel={kapitel.slug}
+  unterkapitel={u.slug}
+  krumen={krumen(fach, kapitel, u, 'Quiz')}
 >
-  <h1>Abschlussquiz</h1>
+  <h1>Quiz</h1>
   <p class="leise">
-    {k.eintrag.data.titel} · {fragen.length} Fragen · bestanden ab {formatZahl(quiz.data.bestehensgrenze * 100, 0)} %
+    {u.nummer} {u.eintrag.data.titel} · {fragen.length} Fragen · bestanden ab {formatZahl(quiz.data.bestehensgrenze * 100, 0)} %
   </p>
 
   <Quiz client:visible fragen={fragen} bestehensgrenze={quiz.data.bestehensgrenze} mischen={quiz.data.mischen} />
 
-  <p class="zurueck"><a href={kapitelPfad(k.fach, k.slug)}>← Zurück zum Kapitel</a></p>
+  <p class="zurueck"><a href={unterkapitelPfad(u)}>← Zurück zur Theorie</a></p>
 </BaseLayout>
 
 <style>

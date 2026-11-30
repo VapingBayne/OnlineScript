@@ -1,0 +1,32 @@
+---
+/** Durchgerechnetes Beispiel im Theorieteil. */
+interface Props {
+  titel?: string;
+}
+
+const { titel } = Astro.props;
+---
+
+<section class="beispiel">
+  <p class="kopf"><strong>Beispiel</strong>{titel && <span>: {titel}</span>}</p>
+  <slot />
+</section>
+
+<style>
+  .beispiel {
+    background: var(--flaeche);
+    border: 1px solid var(--rand);
+    border-left: 5px solid var(--fach-farbe);
+    border-radius: var(--radius);
+    padding: 0.75rem 1.1rem;
+    margin: 1.25rem 0;
+  }
+
+  .kopf {
+    margin: 0 0 0.4rem;
+  }
+
+  .beispiel :global(> :last-child) {
+    margin-bottom: 0;
+  }
+</style>

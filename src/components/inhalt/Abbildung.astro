@@ -1,0 +1,81 @@
+---
+/**
+ * Abbildung im Theorieteil. Solange `src` fehlt, wird ein Platzhalter mit
+ * der Beschreibung angezeigt (Abbildung muss noch selbst erstellt werden).
+ * Bilder liegen in public/bilder/<fach>/…
+ */
+import { dateiPfad } from '@/lib/urls';
+
+interface Props {
+  /** Was die Abbildung zeigt – dient auch als Alternativtext. */
+  beschreibung: string;
+  /** Bildunterschrift (optional, sonst keine) */
+  unterschrift?: string;
+  /** Pfad relativ zu public/, z. B. /bilder/technische-mechanik/xyz.svg */
+  src?: string;
+}
+
+const { beschreibung, unterschrift, src } = Astro.props;
+---
+
+{
+  src ? (
+    <figure class="abbildung">
+      <img src={dateiPfad(src)} alt={beschreibung} loading="lazy" />
+      {unterschrift && <figcaption>{unterschrift}</figcaption>}
+    </figure>
+  ) : (
+    <figure class="abbildung platzhalter" role="note" aria-label="Abbildung folgt">
+      <span class="symbol" aria-hidden="true">🖼</span>
+      <div>
+        <p class="titel">Abbildung folgt</p>
+        <p>{beschreibung}</p>
+      </div>
+    </figure>
+  )
+}
+
+<style>
+  .abbildung {
+    margin: 1.25rem 0;
+  }
+
+  .abbildung img {
+    display: block;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 0.5rem;
+  }
+
+  figcaption {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-leise);
+    margin-top: 0.35rem;
+  }
+
+  .platzhalter {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    border: 2px dashed var(--rand);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    color: var(--text-leise);
+    font-size: 0.92rem;
+  }
+
+  .platzhalter p {
+    margin: 0;
+  }
+
+  .platzhalter .titel {
+    font-weight: 700;
+  }
+
+  .symbol {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+</style>

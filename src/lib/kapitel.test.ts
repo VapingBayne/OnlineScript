@@ -1,16 +1,47 @@
 import { describe, expect, it } from 'vitest';
-import { entferneNummer, gruppiereNachJahrgang, nachbarn, zerlegeKapitelId } from './kapitel';
+import {
+  entferneNummer,
+  gruppiereNachJahrgang,
+  nachbarn,
+  zerlegeKapitelId,
+  zerlegeUnterkapitelId,
+  zerlegeZusatzId,
+} from './kapitel';
 
 describe('zerlegeKapitelId', () => {
-  it('trennt Fach und Slug und entfernt die Nummer', () => {
-    expect(zerlegeKapitelId('technische-mechanik/01-auflagerreaktionen')).toEqual({
+  it('liest Fach und Kapitel aus dem Ordner', () => {
+    expect(zerlegeKapitelId('technische-mechanik/03-analytische-methoden/kapitel')).toEqual({
       fach: 'technische-mechanik',
-      slug: 'auflagerreaktionen',
+      kapitel: 'analytische-methoden',
     });
   });
 
   it('meldet falsch abgelegte Dateien verständlich', () => {
-    expect(() => zerlegeKapitelId('auflagerreaktionen')).toThrow(/erwarteten Ordner/);
+    expect(() => zerlegeKapitelId('technische-mechanik/kapitel')).toThrow(/erwarteten Ordner/);
+  });
+});
+
+describe('zerlegeUnterkapitelId', () => {
+  it('trennt Fach, Kapitel und Slug und entfernt die Nummern', () => {
+    expect(zerlegeUnterkapitelId('technische-mechanik/03-analytische-methoden/06-einfeldtraeger')).toEqual({
+      fach: 'technische-mechanik',
+      kapitel: 'analytische-methoden',
+      slug: 'einfeldtraeger',
+    });
+  });
+
+  it('meldet Dateien ohne Kapitelordner', () => {
+    expect(() => zerlegeUnterkapitelId('technische-mechanik/01-auflagerreaktionen')).toThrow(/erwarteten Ordner/);
+  });
+});
+
+describe('zerlegeZusatzId', () => {
+  it('liest Quiz-/Übungspfade ohne Nummern', () => {
+    expect(zerlegeZusatzId('technische-mechanik/analytische-methoden/einfeldtraeger', 'Quiz')).toEqual({
+      fach: 'technische-mechanik',
+      kapitel: 'analytische-methoden',
+      slug: 'einfeldtraeger',
+    });
   });
 });
 

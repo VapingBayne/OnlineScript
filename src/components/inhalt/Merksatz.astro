@@ -1,0 +1,34 @@
+---
+/** Hervorgehobener Merksatz (entspricht den gelben Kästen im Skript). */
+interface Props {
+  titel?: string;
+}
+
+const { titel = 'Merksatz' } = Astro.props;
+---
+
+<aside class="merksatz" aria-label={titel}>
+  <p class="titel">{titel}</p>
+  <slot />
+</aside>
+
+<style>
+  .merksatz {
+    background: var(--merksatz-flaeche);
+    border: 1px solid var(--merksatz-rand);
+    border-left-width: 5px;
+    border-radius: var(--radius);
+    padding: 0.75rem 1.1rem;
+    margin: 1.25rem 0;
+    break-inside: avoid;
+  }
+
+  .titel {
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+  }
+
+  .merksatz :global(> :last-child) {
+    margin-bottom: 0;
+  }
+</style>

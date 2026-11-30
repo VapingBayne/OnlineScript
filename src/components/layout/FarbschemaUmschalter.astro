@@ -1,0 +1,94 @@
+---
+/**
+ * Umschalter Automatisch / Hell / Dunkel. Die Wahl wird lokal im Browser
+ * gespeichert (localStorage, keine personenbezogenen Daten).
+ */
+const optionen = [
+  { wert: 'auto', symbol: '◐', text: 'Automatisch (wie System)' },
+  { wert: 'hell', symbol: '☀', text: 'Hell' },
+  { wert: 'dunkel', symbol: '☾', text: 'Dunkel' },
+] as const;
+---
+
+<div class="farbschema" role="group" aria-label="Farbschema" data-farbschema>
+  {
+    optionen.map((o) => (
+      <button type="button" data-wert={o.wert} aria-pressed={o.wert === 'auto' ? 'true' : 'false'} title={o.text}>
+        <span aria-hidden="true">{o.symbol}</span>
+        <span class="visually-hidden">{o.text}</span>
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  type Schema = 'auto' | 'hell' | 'dunkel';
+
+  function lies(): Schema {
+    try {
+      const t = localStorage.getItem('farbschema');
+      return t === 'hell' || t === 'dunkel' ? t : 'auto';
+    } catch {
+      return 'auto';
+    }
+  }
+
+  function setze(schema: Schema) {
+    const html = document.documentElement;
+    if (schema === 'auto') delete html.dataset.theme;
+    else html.dataset.theme = schema === 'hell' ? 'light' : 'dark';
+    try {
+      if (schema === 'auto') localStorage.removeItem('farbschema');
+      else localStorage.setItem('farbschema', schema);
+    } catch {
+      /* Speichern nicht möglich (z. B. privater Modus) – Umschalten wirkt trotzdem */
+    }
+    for (const knopf of document.querySelectorAll<HTMLButtonElement>('[data-farbschema] button')) {
+      knopf.setAttribute('aria-pressed', String(knopf.dataset.wert === schema));
+    }
+  }
+
+  for (const gruppe of document.querySelectorAll<HTMLElement>('[data-farbschema]')) {
+    gruppe.addEventListener('click', (e) => {
+      const knopf = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-wert]');
+      if (knopf) setze(knopf.dataset.wert as Schema);
+    });
+  }
+  setze(lies());
+</script>
+
+<style>
+  .farbschema {
+    display: inline-flex;
+    border: 1px solid var(--rand);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--hintergrund);
+  }
+
+  button {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.5rem;
+    min-height: 2.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--text-leise);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  button + button {
+    border-left: 1px solid var(--rand);
+  }
+
+  button:hover {
+    color: var(--text);
+    background: var(--flaeche-2);
+  }
+
+  button[aria-pressed='true'] {
+    background: var(--akzent);
+    color: var(--akzent-text);
+  }
+</style>

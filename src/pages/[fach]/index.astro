@@ -2,7 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ladeInhalte, kapitelDesFachs, type FachEintrag } from '@/lib/inhalte';
 import { gruppiereNachJahrgang } from '@/lib/kapitel';
-import { kapitelPfad, pfad } from '@/lib/urls';
+import { krumen } from '@/lib/krumen';
+import { kapitelPfad, unterkapitelPfad } from '@/lib/urls';
 
 export async function getStaticPaths() {
   const { faecher } = await ladeInhalte();
@@ -23,7 +24,7 @@ const gruppen = gruppiereNachJahrgang(kapitel, (k) => k.eintrag.data);
   beschreibung={fach.data.beschreibung}
   fachFarbe={fach.data.farbe}
   fach={fach.id}
-  krumen={[{ label: 'Start', href: pfad() }, { label: fach.data.titel }]}
+  krumen={krumen(fach)}
 >
   <h1>{fach.data.titel}</h1>
   <p class="leise">{fach.data.beschreibung}</p>
@@ -36,17 +37,26 @@ const gruppen = gruppiereNachJahrgang(kapitel, (k) => k.eintrag.data);
         <h2 id={`jahrgang-${g.jahrgang}`}>{g.jahrgang}. Jahrgang</h2>
         <ol class="kapitelliste">
           {g.kapitel.map((k) => (
-            <li>
-              <a href={kapitelPfad(k.fach, k.slug)}>
-                <span class="nummer">{k.eintrag.data.nummer}</span>
-                <span class="titel">{k.eintrag.data.titel}</span>
-                {k.eintrag.data.status === 'entwurf' && <span class="badge entwurf">Entwurf</span>}
-              </a>
-              <span class="extras leise">
-                {k.eintrag.data.dauer_min && <span>{k.eintrag.data.dauer_min} min</span>}
-                {k.quiz && <span>Quiz</span>}
-                {k.uebungen && <span>{k.uebungen.data.beispiele.length} Übungen</span>}
-              </span>
+            <li class="kapitel">
+              <h3>
+                <a href={kapitelPfad(k.fach, k.slug)}>
+                  <span class="nummer">{k.eintrag.data.nummer}</span>
+                  {k.eintrag.data.titel}
+                </a>
+              </h3>
+              {k.eintrag.data.beschreibung && <p class="leise beschreibung">{k.eintrag.data.beschreibung}</p>}
+              <ol class="unterkapitel">
+                {k.unterkapitel.map((u) => (
+                  <li>
+                    <a href={unterkapitelPfad(u)}>
+                      <span class="leise">{u.nummer}</span> {u.eintrag.data.titel}
+                    </a>
+                    {u.eintrag.data.status === 'entwurf' && <span class="badge entwurf">Entwurf</span>}
+                    {u.quiz && <span class="badge">Quiz</span>}
+                    {u.uebungen && <span class="badge">Übungen</span>}
+                  </li>
+                ))}
+              </ol>
             </li>
           ))}
         </ol>
@@ -60,28 +70,32 @@ const gruppen = gruppiereNachJahrgang(kapitel, (k) => k.eintrag.data);
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid var(--rand);
+    display: grid;
+    gap: 1rem;
   }
 
-  .kapitelliste li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--rand);
+  .kapitel {
+    border: 1px solid var(--rand);
+    border-left: 4px solid var(--fach-farbe);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+    padding: 1rem 1.25rem;
   }
 
-  .kapitelliste a {
+  h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+  }
+
+  h3 a {
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
-    font-weight: 600;
+    color: var(--text);
     text-decoration: none;
   }
 
-  .kapitelliste a:hover .titel {
+  h3 a:hover {
     text-decoration: underline;
   }
 
@@ -93,17 +107,37 @@ const gruppen = gruppiereNachJahrgang(kapitel, (k) => k.eintrag.data);
     border-radius: 50%;
     background: var(--fach-farbe);
     color: #fff;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
 
-  .extras {
+  .beschreibung {
+    margin: 0.25rem 0 0.5rem 2.75rem;
+    font-size: 0.95rem;
+  }
+
+  .unterkapitel {
+    list-style: none;
+    margin: 0.5rem 0 0 2.75rem;
+    padding: 0;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .unterkapitel li {
     display: flex;
-    gap: 0.75rem;
-    font-size: 0.85rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
   }
 
-  .extras span + span::before {
-    content: '·';
-    margin-right: 0.75rem;
+  .unterkapitel .badge {
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 30rem) {
+    .beschreibung,
+    .unterkapitel {
+      margin-left: 0;
+    }
   }
 </style>

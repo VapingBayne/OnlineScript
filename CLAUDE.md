@@ -42,7 +42,7 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
 - **Astro** (aktuelle stabile Version) mit Content Collections, TypeScript (strict)
 - **Svelte** für interaktive Komponenten (Islands: `client:visible` bevorzugen)
 - **Styling:** schlichtes, eigenes CSS mit CSS-Variablen (`src/styles/`), kein schweres UI-Framework.
-  Hell/Dunkel-Modus über `prefers-color-scheme`.
+  Hell/Dunkel-Modus über `prefers-color-scheme`, per Umschalter (Auto/Hell/Dunkel) überschreibbar.
 - **Mathematik:** KaTeX (remark-math / rehype-katex) für Formeln in Markdown
 - **Simulationen:**
   - JSXGraph – Geometrie, Kräfte, Diagramme (Technische Mechanik)
@@ -68,14 +68,17 @@ Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz 
 │  ├─ content/
 │  │  ├─ faecher/            # ein YAML/MD pro Fach (Titel, Beschreibung, Reihenfolge, Farbe)
 │  │  ├─ kapitel/
-│  │  │  └─ <fach>/<nr>-<slug>.mdx
+│  │  │  └─ <fach>/<nr>-<kapitel>/
+│  │  │     ├─ kapitel.yaml               # Titel, Nummer, Jahrgang des Kapitels
+│  │  │     └─ <nr>-<unterkapitel>.mdx    # eine Seite pro Unterkapitel
 │  │  ├─ quizzes/
-│  │  │  └─ <fach>/<kapitel-slug>.yaml
+│  │  │  └─ <fach>/<kapitel>/<unterkapitel>.yaml   # Slugs ohne Nummern
 │  │  └─ uebungen/
-│  │     └─ <fach>/<kapitel-slug>.yaml
+│  │     └─ <fach>/<kapitel>/<unterkapitel>.yaml
 │  ├─ content.config.ts      # Schemas (zod) für alle Collections
 │  ├─ components/
-│  │  ├─ layout/             # Header, Navigation, Breadcrumbs, Footer
+│  │  ├─ layout/             # Header, Sidebar, Breadcrumbs, Footer, Farbschema-Umschalter
+│  │  ├─ inhalt/             # Merksatz, Beispiel, Abbildung (in MDX ohne Import nutzbar)
 │  │  ├─ quiz/               # Quiz.svelte + Fragetypen
 │  │  ├─ uebungen/           # Übungsansicht, Lösungs-Toggle, Druckansicht
 │  │  └─ simulationen/
@@ -83,11 +86,12 @@ Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz 
 │  ├─ layouts/
 │  ├─ pages/
 │  │  ├─ index.astro                         # Fachauswahl
-│  │  ├─ [fach]/index.astro                  # Kapitelübersicht des Fachs
-│  │  ├─ [fach]/[kapitel]/index.astro        # Kapitel (Theorie + Simulationen)
-│  │  ├─ [fach]/[kapitel]/quiz.astro         # Abschlussquiz
-│  │  ├─ [fach]/[kapitel]/uebungen.astro     # Übungen online
-│  │  └─ [fach]/[kapitel]/druck.astro        # Druckversion (?loesungen=1 für Lösungsblatt)
+│  │  ├─ [fach]/index.astro                               # Kapitelübersicht des Fachs
+│  │  ├─ [fach]/[kapitel]/index.astro                     # Kapitelübersicht (Unterkapitel)
+│  │  ├─ [fach]/[kapitel]/[unterkapitel]/index.astro      # Theorie + Simulationen
+│  │  ├─ [fach]/[kapitel]/[unterkapitel]/quiz.astro       # Quiz
+│  │  ├─ [fach]/[kapitel]/[unterkapitel]/uebungen.astro   # Übungen online
+│  │  └─ [fach]/[kapitel]/[unterkapitel]/druck.astro      # Druck (?loesungen=1 für Lösungsblatt)
 │  ├─ lib/                   # Hilfsfunktionen (Quiz-Auswertung, Einheiten, Formatierung)
 │  └─ styles/
 │     ├─ global.css
@@ -103,19 +107,29 @@ Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz 
 
 ## Inhaltsformate
 
-### Kapitel (`src/content/kapitel/<fach>/<nr>-<slug>.mdx`)
+Inhalte sind gegliedert in **Fach → Kapitel → Unterkapitel**. Jedes Unterkapitel ist eine eigene
+Seite (Nummerierung z. B. „3.6“). Quiz und Übungen gehören zu einem Unterkapitel.
+
+### Kapitel (`src/content/kapitel/<fach>/<nr>-<kapitel>/kapitel.yaml`)
+
+```yaml
+titel: Analytische Methoden
+nummer: 3
+jahrgang: 1           # Jahrgang laut Lehrplan
+lehrplanbezug: "Statik – rechnerische Lösung von Kräftesystemen"   # optional
+beschreibung: Kraftmoment, Zerlegen von Kräften, …                   # optional
+```
+
+### Unterkapitel (`src/content/kapitel/<fach>/<nr>-<kapitel>/<nr>-<unterkapitel>.mdx`)
 
 ```mdx
 ---
 titel: Auflagerreaktionen am Einfeldträger
-fach: technische-mechanik
-nummer: 3
-jahrgang: 2           # Jahrgang laut Lehrplan
-lehrplanbezug: "Statik – Gleichgewichtsbedingungen"
+nummer: 6
 lernziele:
   - Gleichgewichtsbedingungen am Balken anwenden
   - Auflagerkräfte für Einzellasten berechnen
-dauer_min: 50
+dauer_min: 50         # optional
 status: entwurf       # entwurf | fertig
 ---
 
@@ -125,13 +139,21 @@ import Balkenlager from '@/components/simulationen/technische-mechanik/Balkenlag
 
 $\sum F_x = 0,\quad \sum F_y = 0,\quad \sum M = 0$
 
+<Merksatz>Wichtiger Satz …</Merksatz>
+<Beispiel titel="…">Durchgerechnetes Beispiel …</Beispiel>
+<Abbildung beschreibung="Was die Abbildung zeigt" />   {/* ohne src = Platzhalter */}
+
 <Balkenlager client:visible laenge={6} last={10} />
 ```
 
-### Quiz (`src/content/quizzes/<fach>/<kapitel-slug>.yaml`)
+`Merksatz`, `Beispiel` und `Abbildung` sind in jeder MDX-Datei ohne Import verfügbar.
+Entwürfe sind nur mit `npm run dev` sichtbar (oder im Build mit `PUBLIC_ENTWUERFE_ZEIGEN=true`).
+
+### Quiz (`src/content/quizzes/<fach>/<kapitel>/<unterkapitel>.yaml`)
+
+Ordner- und Dateiname = Slugs ohne Nummern (z. B. `technische-mechanik/analytische-methoden/einfeldtraeger.yaml`).
 
 ```yaml
-kapitel: auflagerreaktionen
 bestehensgrenze: 0.7
 fragen:
   - typ: einfachauswahl        # einfachauswahl | mehrfachauswahl | zahl | wahrfalsch | zuordnung
@@ -147,10 +169,9 @@ fragen:
     erklaerung: "Symmetrische Last → F_A = F_B = F/2."
 ```
 
-### Übungen (`src/content/uebungen/<fach>/<kapitel-slug>.yaml`)
+### Übungen (`src/content/uebungen/<fach>/<kapitel>/<unterkapitel>.yaml`)
 
 ```yaml
-kapitel: auflagerreaktionen
 beispiele:
   - id: ue-01
     titel: Einzellast außermittig
@@ -159,6 +180,7 @@ beispiele:
       Ein Balken der Länge $l = 5\,\text{m}$ trägt eine Last $F = 8\,\text{kN}$ bei $a = 2\,\text{m}$.
       Berechne die Auflagerkräfte.
     bild: /bilder/technische-mechanik/ue-01.svg   # optional
+    bild_alt: "Skizze: …"                         # Pflicht, wenn bild gesetzt
     ergebnis: "F_A = 4{,}8 kN, F_B = 3{,}2 kN"
     loesungsweg: |
       $\sum M_A = 0: F_B \cdot l - F \cdot a = 0 \Rightarrow F_B = 3{,}2\,\text{kN}$
@@ -174,10 +196,13 @@ den Build mit verständlicher Fehlermeldung abbrechen.
 
 ### Navigation
 - Startseite: Kacheln pro Fach.
-- Fachseite: Kapitel nach Jahrgang gruppiert und nach `nummer` sortiert, Status `entwurf` nur im
-  Entwicklungsmodus sichtbar.
-- Kapitelseite: Inhaltsverzeichnis, Lernziele oben, am Ende Links zu Quiz und Übungen,
-  Vor/Zurück-Navigation.
+- Fachseite: Kapitel nach Jahrgang gruppiert und nach `nummer` sortiert, mit ihren Unterkapiteln.
+  Unterkapitel mit Status `entwurf` nur im Entwicklungsmodus sichtbar.
+- Sidebar links (auf Fach- und Kapitelseiten): Kapitel aufklappbar, darunter Unterkapitel, beim
+  aktuellen Unterkapitel Links zu Quiz/Übungen. Am Handy über „☰ Kapitel“ einklappbar.
+- Kapitelseite: Übersicht der Unterkapitel mit Lernzielen.
+- Unterkapitelseite: Lernziele oben, Inhaltsverzeichnis, am Ende Links zu Quiz und Übungen,
+  Vor/Zurück-Navigation über alle Unterkapitel des Fachs.
 
 ### Quiz (Phase 1)
 - Auswertung im Browser, Feedback pro Frage mit Erklärung, Gesamtergebnis und „bestanden“.

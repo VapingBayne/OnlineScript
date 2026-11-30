@@ -2,34 +2,32 @@
 import '@/styles/print.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import UebungDruck from '@/components/uebungen/UebungDruck.astro';
-import { fachZu, kapitelSeiten, type KapitelInfo } from '@/lib/inhalte';
-import { kapitelPfad, pfad } from '@/lib/urls';
+import { fachZu, kapitelZu, unterkapitelSeiten, type UnterkapitelInfo } from '@/lib/inhalte';
+import { krumen } from '@/lib/krumen';
+import { unterkapitelPfad } from '@/lib/urls';
 
 export function getStaticPaths() {
-  return kapitelSeiten((k) => k.uebungen !== undefined);
+  return unterkapitelSeiten((u) => u.uebungen !== undefined);
 }
 
 interface Props {
-  k: KapitelInfo;
+  u: UnterkapitelInfo;
 }
 
-const { k } = Astro.props;
-const uebungen = k.uebungen!;
-const fach = await fachZu(k.fach);
-const hier = kapitelPfad(k.fach, k.slug, 'druck');
+const { u } = Astro.props;
+const uebungen = u.uebungen!;
+const fach = await fachZu(u.fach);
+const kapitel = await kapitelZu(u.fach, u.kapitel);
+const hier = unterkapitelPfad(u, 'druck');
 ---
 
 <BaseLayout
-  titel={`Druck: ${k.eintrag.data.titel}`}
+  titel={`Druck: ${u.eintrag.data.titel}`}
   fachFarbe={fach.data.farbe}
   fach={fach.id}
-  kapitel={k.slug}
-  krumen={[
-    { label: 'Start', href: pfad() },
-    { label: fach.data.kurztitel ?? fach.data.titel, href: pfad(fach.id) },
-    { label: k.eintrag.data.titel, href: kapitelPfad(k.fach, k.slug) },
-    { label: 'Druckversion' },
-  ]}
+  kapitel={kapitel.slug}
+  unterkapitel={u.slug}
+  krumen={krumen(fach, kapitel, u, 'Druckversion')}
 >
   <!-- Statische Seite: ?loesungen=1 wird im Browser ausgewertet, bevor gerendert wird. -->
   <script is:inline slot="head">
@@ -42,15 +40,15 @@ const hier = kapitelPfad(k.fach, k.slug, 'druck');
     <button type="button" class="knopf" id="drucken">Drucken</button>
     <a class="knopf sekundaer nur-angabe" href={`${hier}?loesungen=1`}>Lösungsblatt anzeigen</a>
     <a class="knopf sekundaer nur-loesung" href={hier}>Übungsblatt (ohne Lösungen) anzeigen</a>
-    <a class="knopf sekundaer" href={kapitelPfad(k.fach, k.slug, 'uebungen')}>Zur Online-Ansicht</a>
+    <a class="knopf sekundaer" href={unterkapitelPfad(u, 'uebungen')}>Zur Online-Ansicht</a>
   </div>
 
   <div class="druckblatt">
     <header class="druckkopf">
       <div>
-        <div class="fach">{fach.data.titel}</div>
+        <div class="fach">{fach.data.titel} · Kapitel {kapitel.eintrag.data.nummer}: {kapitel.eintrag.data.titel}</div>
         <h1>
-          {k.eintrag.data.titel}
+          {u.nummer} {u.eintrag.data.titel}
           <span class="nur-angabe"> – Übungsblatt</span>
           <span class="nur-loesung"> – Lösungsblatt</span>
         </h1>

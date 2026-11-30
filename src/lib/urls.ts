@@ -17,5 +17,9 @@ export function dateiPfad(datei: string): string {
   return `${basis}/${datei.replace(/^\/+/, '')}`;
 }
 
-export const kapitelPfad = (fach: string, slug: string, unterseite?: string) =>
-  unterseite ? pfad(fach, slug, unterseite) : pfad(fach, slug);
+export const kapitelPfad = (fach: string, kapitel: string) => pfad(fach, kapitel);
+
+export const unterkapitelPfad = (
+  u: { fach: string; kapitel: string; slug: string },
+  unterseite?: 'quiz' | 'uebungen' | 'druck',
+) => pfad(u.fach, u.kapitel, u.slug, unterseite ?? '');
