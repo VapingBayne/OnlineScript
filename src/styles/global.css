@@ -28,12 +28,23 @@
   --hinweis-flaeche: #eff6ff;
   --merksatz-flaeche: #fff4d6;
   --merksatz-rand: #e0a800;
+  --warnung: #92400e;
+  --warnung-flaeche: #fef3c7;
 
   /* Simulationen */
   --sim-last: #c2410c;
   --sim-reaktion: #1d4ed8;
   --sim-traeger: #4b5563;
   --sim-lager: #6b7280;
+  /* Kraftfarben (einheitlich in allen Simulationen) */
+  --sim-fg: #1d4ed8;   /* Gewichtskraft */
+  --sim-fn: #0e7490;   /* Normalkräfte */
+  --sim-fr: #047857;   /* Reibungskräfte */
+  --sim-f: #c2410c;    /* äußere Kraft */
+  --sim-res: #7e22ce;  /* Resultierende */
+  --sim-gx: #be123c;   /* Komponente hangabwärts */
+  --sim-gy: #a16207;   /* Komponente in die Ebene */
+  --sim-koerper: #e2e8f0;
 
   --radius: 0.5rem;
   --breite: 52rem;
@@ -72,6 +83,16 @@
     --sim-reaktion: #60a5fa;
     --sim-traeger: #9ca3af;
     --sim-lager: #9ca3af;
+    --warnung: #fcd34d;
+    --warnung-flaeche: #3a2c0b;
+    --sim-fg: #60a5fa;
+    --sim-fn: #22d3ee;
+    --sim-fr: #34d399;
+    --sim-f: #fb923c;
+    --sim-res: #c084fc;
+    --sim-gx: #fb7185;
+    --sim-gy: #fbbf24;
+    --sim-koerper: #334155;
   }
 }
 
@@ -99,6 +120,16 @@
   --sim-reaktion: #60a5fa;
   --sim-traeger: #9ca3af;
   --sim-lager: #9ca3af;
+  --warnung: #fcd34d;
+  --warnung-flaeche: #3a2c0b;
+  --sim-fg: #60a5fa;
+  --sim-fn: #22d3ee;
+  --sim-fr: #34d399;
+  --sim-f: #fb923c;
+  --sim-res: #c084fc;
+  --sim-gx: #fb7185;
+  --sim-gy: #fbbf24;
+  --sim-koerper: #334155;
 }
 
 *,

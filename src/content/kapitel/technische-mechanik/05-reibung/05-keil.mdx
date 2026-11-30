@@ -8,6 +8,8 @@ lernziele:
 status: entwurf
 ---
 
+import Keil from '@/components/simulationen/technische-mechanik/Keil.svelte';
+
 Der **Keil** ist eines der ältesten Werkzeuge der Menschheit und ein wichtiges
 Maschinenbauteil. Keile werden zum **Heben schwerer Lasten** und zum gegenseitigen **Verklemmen**
 von Bauteilen (Verkeilen) verwendet.
@@ -107,3 +109,9 @@ $$
 Im Beispiel ist $F = 0{,}24\,\text{kN} > 0$: Der Keil ist **selbsthemmend**.
 
 </Merksatz>
+
+## Simulation
+
+Verändere Keilwinkel und Reibungszahl: Ab wann ist der Keil nicht mehr selbsthemmend?
+
+<Keil client:visible />

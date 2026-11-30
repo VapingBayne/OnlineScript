@@ -13,6 +13,10 @@ export default defineConfig({
   // Basis-URL kommt aus der Umgebung (keine festen Adressen im Code).
   site: env.PUBLIC_SITE_URL || undefined,
   integrations: [svelte(), mdx()],
+  vite: {
+    // Rohunterlagen nicht beobachten (gehören nicht zur Seite)
+    server: { watch: { ignored: ['**/unterlagen/**'] } },
+  },
   markdown: {
     // Der Standard-Prozessor (Sätteri) kennt keine Formeln → unified mit remark-math/KaTeX.
     processor: unified({

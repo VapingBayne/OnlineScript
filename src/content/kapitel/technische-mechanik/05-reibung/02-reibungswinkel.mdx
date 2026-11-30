@@ -10,6 +10,9 @@ lernziele:
 status: entwurf
 ---
 
+import SchiefeEbene from '@/components/simulationen/technische-mechanik/SchiefeEbene.svelte';
+import Reibungsfaecher from '@/components/simulationen/technische-mechanik/Reibungsfaecher.svelte';
+
 ## Reibungswinkel
 
 Oft ist es zweckmäßig, aus Reibungskraft und Normalkraft die **Resultierende** $F_E$ zu bilden.
@@ -45,6 +48,10 @@ $$
 
 <Abbildung beschreibung="Schiefe Ebene mit einstellbarem Neigungswinkel α und Prüfkörper; freigemachter Prüfkörper mit F_G, Komponenten F_G·sin ρ und F_G·cos ρ, Normalkraft F_N und Reibungskraft F_R; zugehöriges Krafteck." />
 
+Probiere es aus: Bis zu welchem Neigungswinkel bleibt der Körper liegen?
+
+<SchiefeEbene client:visible />
+
 ## Haftsicherheit
 
 Soll ein Körper sicher haften, muss die mögliche Haftreibungskraft immer größer sein als die
@@ -78,6 +85,8 @@ Ein Körper liegt auf einer rauen Unterlage ($\mu_0$, $\rho_0$):
    Randlinie des (etwas schmäleren) Gleitreibungsfächers mit $\rho \lt \rho_0$.
 
 <Abbildung beschreibung="Körper auf rauer Unterlage mit Reibungsfächer (Öffnungswinkel 2ρ₀) unter der Berührungsfläche; Resultierende F_E innerhalb bzw. am Rand des Fächers für verschiedene Zugkräfte F; räumlicher Reibungskegel." />
+
+<Reibungsfaecher client:visible />
 
 ## Lage von Reibungs- und Normalkraft
 

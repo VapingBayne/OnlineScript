@@ -1,0 +1,211 @@
+/* ------------------------------------------------------------------
+   Gemeinsames Layout aller Simulationen (Svelte-Komponenten).
+   ------------------------------------------------------------------ */
+
+.simulation {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+}
+
+.simulation figcaption,
+.simulation .sim-kopf {
+  margin-bottom: 0.75rem;
+}
+
+.sim-ansichten {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .sim-ansichten.zwei {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sim-ansicht {
+  margin: 0;
+}
+
+.sim-ansicht > p {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-leise);
+}
+
+.sim-zeichnung {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--hintergrund);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  font-family: var(--schrift);
+  font-size: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sim-zeichnung text {
+  fill: var(--text);
+}
+
+.sim-zeichnung .leise {
+  fill: var(--text-leise);
+}
+
+.sim-zeichnung .linie {
+  stroke: var(--text-leise);
+  stroke-width: 2;
+  fill: none;
+}
+
+.sim-zeichnung .hilfslinie {
+  stroke: var(--text-leise);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+
+.sim-zeichnung .koerper {
+  fill: var(--sim-koerper);
+  stroke: var(--text-leise);
+  stroke-width: 2;
+}
+
+.sim-zeichnung .boden {
+  stroke: var(--text-leise);
+  stroke-width: 2;
+}
+
+.sim-zeichnung .schraffur {
+  stroke: var(--text-leise);
+  stroke-width: 1;
+}
+
+.sim-eingaben {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.sim-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.sim-knoepfe button {
+  font: inherit;
+  font-size: 0.95rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rand);
+  background: var(--hintergrund);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.sim-knoepfe button[aria-pressed='true'] {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: var(--akzent-text);
+}
+
+.sim-werte {
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.sim-werte li {
+  background: var(--hintergrund);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.6rem;
+}
+
+.sim-werte .name {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-leise);
+}
+
+.sim-werte .wert {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-status {
+  margin: 0.5rem 0;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid;
+  font-weight: 600;
+}
+
+.sim-status small {
+  display: block;
+  font-weight: 400;
+}
+
+.sim-status.ok {
+  background: var(--erfolg-flaeche);
+  color: var(--erfolg);
+  border-color: var(--erfolg);
+}
+
+.sim-status.warn {
+  background: var(--warnung-flaeche);
+  color: var(--warnung);
+  border-color: var(--warnung);
+}
+
+.sim-status.bad {
+  background: var(--fehler-flaeche);
+  color: var(--fehler);
+  border-color: var(--fehler);
+}
+
+.sim-formeln {
+  background: var(--hintergrund);
+  border-radius: var(--radius);
+  padding: 0 0.75rem;
+  overflow-x: auto;
+}
+
+.sim-hinweis {
+  font-size: 0.85rem;
+  color: var(--text-leise);
+  margin: 0.5rem 0 0;
+}
+
+.sim-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sim-legende li::before {
+  content: '';
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+  vertical-align: -0.05rem;
+  background: var(--farbe);
+}

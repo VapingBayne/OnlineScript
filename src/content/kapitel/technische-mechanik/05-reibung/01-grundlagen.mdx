@@ -10,6 +10,8 @@ lernziele:
 status: entwurf
 ---
 
+import KippenGleiten from '@/components/simulationen/technische-mechanik/KippenGleiten.svelte';
+
 ## Was ist Reibung?
 
 Um einen Gegenstand auf seiner Unterlage zu verschieben, ist eine Kraft nötig. Der zu
@@ -121,3 +123,7 @@ $$
 gilt. Nur bei großem Abstand $h$ besteht **Kippgefahr** (vgl. Standsicherheit, 4.4).
 
 <Abbildung beschreibung="Gleichförmig bewegter Körper: freigemachter Körper mit F, F_G, F_N, F_R und freigemachte Unterlage mit F_R in Gegenrichtung; Körper mit Verschiebekraft in Höhe h, Normalkraft um a versetzt, dazu die Kraftecke für Haft- und Gleitreibung." />
+
+Wann rutscht der Körper, wann kippt er? Verschiebe die Angriffshöhe h und vergrößere die Kraft F:
+
+<KippenGleiten client:visible />

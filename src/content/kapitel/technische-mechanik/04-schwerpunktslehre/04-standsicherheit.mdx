@@ -8,6 +8,9 @@ lernziele:
 status: entwurf
 ---
 
+import Gleichgewichtslagen from '@/components/simulationen/technische-mechanik/Gleichgewichtslagen.svelte';
+import Standsicherheit from '@/components/simulationen/technische-mechanik/Standsicherheit.svelte';
+
 ## Gleichgewichtslagen
 
 Die Lage des Schwerpunkts bezogen auf die Standfläche bzw. den Drehpunkt bestimmt, wie sich ein
@@ -27,6 +30,8 @@ Beispiele:
 - **indifferent:** im Schwerpunkt gelagerter Körper, Kugel auf ebener Fläche.
 
 <Abbildung beschreibung="Skizzen der drei Gleichgewichtslagen mit Schwerpunkt S, Drehpunkt D, Gewichtskraft F_G und Schwerpunktsweg: stabil (Quader kippt um Kante D, hängender Körper, Kugel in Mulde), labil (Körper über Drehpunkt, Kugel auf Kuppe), indifferent (im Schwerpunkt gelagert, Kugel auf Ebene)." />
+
+<Gleichgewichtslagen client:visible />
 
 ## Standsicherheit
 
@@ -59,6 +64,8 @@ $$
 - $S \lt 1$: der Körper kippt
 
 </Merksatz>
+
+<Standsicherheit client:visible />
 
 Bei $S = 1$ geht die Resultierende aus $F$ und $F_G$ genau durch die Kippkante. Je näher ihr
 Durchstoßpunkt B an der Wirklinie von $F_G$ (Punkt A) liegt, umso größer ist die Standsicherheit.
