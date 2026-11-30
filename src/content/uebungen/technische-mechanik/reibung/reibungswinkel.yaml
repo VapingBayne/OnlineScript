@@ -1,0 +1,250 @@
+beispiele:
+  - id: rw-01
+    titel: Günstigster Zugwinkel
+    schwierigkeit: 2
+    quelle: HTL Reibung 1
+    angabe: |
+      Ein Block mit $F_G = 100\,\text{N}$ liegt auf einer rauen waagrechten Ebene ($\mu_0 = 0{,}2$). Er soll mit einer
+      Kraft $F$ bewegt werden, die schräg nach oben unter $\alpha = 30°$ zur Waagrechten zieht.
+
+      1. Mache den Block frei.
+      2. Berechne die Mindestkraft $F$, mit der die Haftreibung überwunden wird.
+      3. Bei welchem Winkel $\alpha$ wird $F$ am kleinsten?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/reib-block.png
+    bild_alt: "Block auf rauer Ebene mit Gewichtskraft F_G, Zugkraft F schräg nach oben unter dem Winkel α."
+    bild_pruefen: true
+    ergebnis: '$F \approx 20{,}7\,\text{N}$; Minimum bei $\alpha = \rho_0 = 11{,}31°$ ($F_{min} \approx 19{,}6\,\text{N}$)'
+    loesungsweg: |
+      **Freimachen:** $F$ schräg nach oben, $F_G$ nach unten, $F_N$ nach oben, $F_{R0}$ gegen die
+      Bewegungsrichtung.
+
+      $$
+      \sum F_x = 0: \quad F\cos\alpha - F_{R0} = 0
+      \qquad
+      \sum F_y = 0: \quad F\sin\alpha - F_G + F_N = 0
+      $$
+
+      Mit $F_{R0} = \mu_0 F_N = \mu_0\,(F_G - F\sin\alpha)$:
+
+      $$
+      F\cos\alpha = \mu_0 F_G - \mu_0 F\sin\alpha
+      \;\Rightarrow\;
+      F = \frac{\mu_0 F_G}{\cos\alpha + \mu_0\sin\alpha}
+      = \frac{0{,}2 \cdot 100}{0{,}866 + 0{,}2 \cdot 0{,}5}\,\text{N} \approx 20{,}7\,\text{N}
+      $$
+
+      **Günstigster Winkel:** $F$ ist am kleinsten, wenn der Nenner am größten ist. Ableiten und null setzen:
+
+      $$
+      -\sin\alpha + \mu_0\cos\alpha = 0
+      \;\Rightarrow\;
+      \tan\alpha = \mu_0
+      \;\Rightarrow\;
+      \alpha = \arctan 0{,}2 = 11{,}31° = \rho_0
+      $$
+
+      $$
+      F_{min} = \frac{\mu_0 F_G}{\sqrt{1 + \mu_0^2}} = F_G \sin\rho_0 = 100 \cdot \sin 11{,}31°\,\text{N} \approx 19{,}6\,\text{N}
+      $$
+
+      Am günstigsten zieht man also unter dem Reibungswinkel: Dann steht $F$ senkrecht auf der Ersatzkraft aus
+      $F_N$ und $F_{R0}$.
+
+  - id: rw-02
+    titel: Greifzange an der Palette
+    schwierigkeit: 3
+    quelle: HTL Reibung 4
+    angabe: |
+      Mit einer Greifzange wird eine Kiste auf einer Palette gezogen. Die Zugkraft $F$ wirkt über einen Ring auf
+      zwei Kettenstränge, die jeweils unter $\alpha$ zur Senkrechten an den Zangenarmen angreifen. Die beiden Arme
+      kreuzen sich im Gelenk C und klemmen die Palette mit den Backen A (oben) und B (unten).
+
+      Gegeben: $F = 300\,\text{N}$, $a = 75\,\text{mm}$ (waagrechter Abstand Kettenende–C und C–Backe),
+      $b = 20\,\text{mm}$ (Abstand der Backe von der Mittellinie durch C), $c = 30\,\text{mm}$ (Kettenende liegt
+      $b + c$ unter bzw. über der Mittellinie), $\alpha = 60°$, $\mu_{02} = 0{,}4$ zwischen Palette und Boden.
+
+      1. Mache die Kette und einen Zangenarm frei.
+      2. Welche Haftreibungszahl $\mu_{01}$ zwischen Zange und Palette ist mindestens nötig, damit die Zange
+         nicht abrutscht?
+      3. Welche Masse $m$ (Kiste und Palette) kann mit $F$ höchstens gezogen werden?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/reib-greifzange.png
+    bild_alt: "Greifzange mit Kette und Ring, Zugkraft F nach links, Kettenstränge unter α, gekreuzte Arme mit Gelenk C, Backen A und B klemmen eine Palette; darunter Kiste auf Palette."
+    bild_pruefen: true
+    ergebnis: '$F_K = 173{,}2\,\text{N}$, $F_N = 226{,}6\,\text{N}$, $\mu_{01} \geq 0{,}66$, $m_{max} \approx 76{,}5\,\text{kg}$'
+    loesungsweg: |
+      **Kette (Ring):** Zwei Strangkräfte $F_K$ unter $\alpha = 60°$ zur Senkrechten halten $F$ das Gleichgewicht.
+
+      $$
+      2 F_K \sin\alpha = F \;\Rightarrow\; F_K = \frac{300}{2 \cdot \sin 60°}\,\text{N} = 173{,}2\,\text{N}
+      $$
+
+      Am Armende: waagrecht $F_K \sin\alpha = 150\,\text{N}$ (nach links), senkrecht $F_K\cos\alpha = 86{,}6\,\text{N}$
+      (zur Mittellinie hin).
+
+      **Zangenarm** (unteres Kettenende → Backe A), Koordinaten bezogen auf C:
+
+      | Kraft | Angriffspunkt | Richtung |
+      |---|---|---|
+      | $150\,\text{N}$ / $86{,}6\,\text{N}$ | $(-75 \mid -50)\,\text{mm}$ | nach links / nach oben |
+      | $F_N$ | $(+75 \mid +20)\,\text{mm}$ | nach oben (Palette drückt Backe weg) |
+      | $F_{R1}$ | $(+75 \mid +20)\,\text{mm}$ | nach rechts (gegen das Herausziehen) |
+
+      Aus Symmetrie überträgt jede Backe die halbe Zugkraft: $F_{R1} = F/2 = 150\,\text{N}$.
+
+      $$
+      \sum M_C = 0: \quad -150 \cdot 50 - 86{,}6 \cdot 75 - 150 \cdot 20 + F_N \cdot 75 = 0
+      $$
+
+      $$
+      F_N = \frac{7500 + 6495 + 3000}{75}\,\text{N} = 226{,}6\,\text{N}
+      \qquad
+      \mu_{01} = \frac{F_{R1}}{F_N} = \frac{150}{226{,}6} = 0{,}66
+      $$
+
+      Die Gelenkkraft folgt aus den Kraftgleichgewichten: $C_x = 0$, $C_y = 86{,}6 + 226{,}6 = 313{,}2\,\text{N}$.
+
+      **Maximale Masse:** Die Klemmkräfte an A und B heben sich an der Palette auf, die Normalkraft am Boden ist
+      nur die Gewichtskraft:
+
+      $$
+      F = \mu_{02} \, m \, g \;\Rightarrow\; m_{max} = \frac{300}{0{,}4 \cdot 9{,}81}\,\text{kg} \approx 76{,}5\,\text{kg}
+      $$
+
+  - id: rw-03
+    titel: Federklemme für eine Rohrhülse
+    schwierigkeit: 3
+    quelle: Böge 323
+    angabe: |
+      Eine Rohrhülse wird von einer Federklemme gehalten. Die Klemme besteht aus zwei gleichen Hebeln mit
+      gemeinsamem Drehpunkt B auf der Mittelachse; rechts drücken die Klemmbacken A von innen gegen die
+      Hülsenwand, links verbindet eine Feder die Hebelenden. Die Hülse soll erst herausrutschen, wenn die
+      Zugkraft $F_z = 17{,}5\,\text{N}$ erreicht.
+
+      Gegeben: $l_1 = 21\,\text{mm}$ (Federlänge), $l_2 = 28\,\text{mm}$ (B bis Feder), $l_3 = 12\,\text{mm}$
+      (B bis Klemmbacke), $d = 12\,\text{mm}$, $\mu_0 = 0{,}22$.
+
+      Wie groß sind
+      1. die Reibungskraft an der Klemmbacke A beim Herausziehen,
+      2. die Normalkraft zwischen Klemmbacke A und Hülsenwand,
+      3. die erforderliche Federkraft (Zug- oder Druckfeder?),
+      4. die Lagerkraft im Drehpunkt B (an einem Hebel)?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/boe-323.png
+    bild_alt: "Federklemme mit Feder links, Drehpunkt B auf der Achse, Klemmbacke A in der Rohrhülse, Zugkraft F_z nach rechts; Maße l1, l2, l3 und d."
+    bild_pruefen: true
+    ergebnis: '$F_{R0} = 8{,}75\,\text{N}$, $F_N = 39{,}8\,\text{N}$, $F_F = 18{,}9\,\text{N}$ (Zugfeder), $F_B = 59{,}3\,\text{N}$'
+    loesungsweg: |
+      **1. Reibungskraft:** Die Zugkraft verteilt sich auf die obere und die untere Backe.
+
+      $$
+      F_{R0} = \frac{F_z}{2} = \frac{17{,}5}{2}\,\text{N} = 8{,}75\,\text{N}
+      $$
+
+      **2. Normalkraft:**
+
+      $$
+      F_N = \frac{F_{R0}}{\mu_0} = \frac{8{,}75}{0{,}22}\,\text{N} = 39{,}8\,\text{N}
+      $$
+
+      **3. Federkraft** – Momente um B am oberen Hebel. $F_N$ wirkt im Abstand $l_3$, die Reibungskraft
+      (nach rechts) im Abstand $d/2$ über der Achse; beide drehen in dieselbe Richtung:
+
+      $$
+      \sum M_B = 0: \quad F_F \cdot l_2 = F_N \cdot l_3 + F_{R0} \cdot \frac{d}{2}
+      $$
+
+      $$
+      F_F = \frac{39{,}77 \cdot 12 + 8{,}75 \cdot 6}{28}\,\text{N} = \frac{477{,}3 + 52{,}5}{28}\,\text{N} = 18{,}9\,\text{N}
+      $$
+
+      Damit die Backen rechts von B nach außen drücken, müssen die Hebelenden links von B zueinander gezogen
+      werden – es ist eine **Zugfeder**.
+
+      **4. Lagerkraft in B:**
+
+      $$
+      F_{Bx} = F_{R0} = 8{,}75\,\text{N}
+      \qquad
+      F_{By} = F_F + F_N = 18{,}92 + 39{,}77 = 58{,}69\,\text{N}
+      $$
+
+      $$
+      F_B = \sqrt{8{,}75^2 + 58{,}69^2}\,\text{N} = 59{,}3\,\text{N}
+      $$
+
+  - id: rw-04
+    titel: Blockzange
+    schwierigkeit: 3
+    quelle: Böge 324
+    angabe: |
+      Mit einer Blockzange werden Stahlblöcke ($F_G = 12\,\text{kN}$) transportiert. Der Block wird nur durch die
+      Reibungskräfte an den Klemmflächen A gehalten. Die Reibungszahl schwankt wegen Verzunderung zwischen $0{,}25$
+      und $0{,}35$. Die beiden Zangenhebel kreuzen sich im Bolzen B; die Kettenspreizen K stehen unter
+      $\alpha = 15°$ zur Waagrechten und senkrecht auf den Hebelarmen $l_1$.
+
+      Gegeben: $l_1 = 1\,\text{m}$, $l_2 = 0{,}3\,\text{m}$ (Höhe B über den Klemmflächen),
+      $l_3 = 0{,}3\,\text{m}$ (Abstand der Klemmflächen). Die Gewichtskraft der Zange wird vernachlässigt.
+
+      Bestimme
+      1. die Reibungszahl, mit der aus Sicherheitsgründen zu rechnen ist,
+      2. die Zugkraft in jeder Kettenspreize,
+      3. die Normalkraft an einer Klemmfläche,
+      4. die größte Reibungskraft $F_{R0,max}$, die eine Klemmfläche übertragen kann,
+      5. die Tragsicherheit der Zange,
+      6. die Belastung des Bolzens B.
+      7. Welchen Einfluss hat die Gewichtskraft des Blocks auf die Tragsicherheit?
+      8. Bis zu welchem Wert dürfte $\mu_0$ sinken, ohne dass der Block herausrutscht?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/boe-324.png
+    bild_alt: "Blockzange an einer Kette mit zwei Spreizen K unter α, gekreuzte Hebel mit Bolzen B, Klemmflächen A am Block, Maße l1, l2, l3."
+    bild_pruefen: true
+    ergebnis: '$\mu_0 = 0{,}25$, $F_K = 23{,}2\,\text{kN}$, $F_N = 80{,}3\,\text{kN}$, $F_{R0,max} = 20{,}1\,\text{kN}$, $\nu = 3{,}3$, $F_B = 102{,}7\,\text{kN}$, $\mu_{0,min} = 0{,}075$'
+    loesungsweg: |
+      **1.** Gerechnet wird mit dem ungünstigsten, also kleinsten Wert: $\mu_0 = 0{,}25$.
+
+      **2. Kettenspreizen:** Die senkrechten Anteile tragen zusammen $F_G$.
+
+      $$
+      2 F_K \sin\alpha = F_G \;\Rightarrow\; F_K = \frac{12}{2 \cdot \sin 15°}\,\text{kN} = 23{,}2\,\text{kN}
+      $$
+
+      **3. Normalkraft:** Jede Backe überträgt $F_R = F_G/2 = 6\,\text{kN}$ (wirkt am Hebel nach unten).
+      Momente um B an einem Hebel:
+
+      $$
+      \sum M_B = 0: \quad F_K \cdot l_1 + F_R \cdot \frac{l_3}{2} = F_N \cdot l_2
+      \;\Rightarrow\;
+      F_N = \frac{23{,}18 \cdot 1 + 6 \cdot 0{,}15}{0{,}3}\,\text{kN} = 80{,}3\,\text{kN}
+      $$
+
+      **4.**
+
+      $$
+      F_{R0,max} = \mu_0 F_N = 0{,}25 \cdot 80{,}27\,\text{kN} = 20{,}1\,\text{kN}
+      $$
+
+      **5. Tragsicherheit:**
+
+      $$
+      \nu = \frac{F_{R0,max}}{F_R} = \frac{20{,}07}{6} = 3{,}3
+      $$
+
+      **6. Bolzenkraft** (Kräfte an einem Hebel):
+
+      | Kraft | waagrecht | senkrecht |
+      |---|---|---|
+      | $F_K$ | $-23{,}18 \cdot \cos 15° = -22{,}39\,\text{kN}$ | $+23{,}18 \cdot \sin 15° = +6{,}0\,\text{kN}$ |
+      | $F_N$ | $-80{,}27\,\text{kN}$ | $0$ |
+      | $F_R$ | $0$ | $-6{,}0\,\text{kN}$ |
+      | Summe | $-102{,}7\,\text{kN}$ | $0$ |
+
+      Der Bolzen wird rein waagrecht mit $F_B \approx 102{,}7\,\text{kN}$ belastet.
+
+      **7.** Keinen: $F_K$, $F_N$ und $F_{R0,max}$ wachsen proportional mit $F_G$, im Verhältnis $\nu$ kürzt sich
+      $F_G$ heraus. Die Zange klemmt umso fester, je schwerer der Block ist (Selbsthemmung).
+
+      **8.**
+
+      $$
+      \mu_{0,min} = \frac{F_R}{F_N} = \frac{6}{80{,}27} = 0{,}075
+      $$
+
+      Probe: $0{,}25 / 0{,}075 \approx 3{,}3$ – das ist die Tragsicherheit aus 5.

@@ -1,0 +1,136 @@
+beispiele:
+  - id: se-01
+    titel: Verstellbare Gleitbahn
+    schwierigkeit: 1
+    quelle: Kabus 5.3
+    angabe: |
+      Bei einem Versuch mit einer Gleitbahn, deren Neigung sich verstellen lässt, beginnt der Prüfkörper bei
+      $16{,}7°$ gerade zu rutschen. Bei $8{,}7°$ gleitet er mit gleichbleibender Geschwindigkeit abwärts.
+
+      Wie groß sind die Haftreibungszahl $\mu_0$ und die Gleitreibungszahl $\mu$?
+    ergebnis: '$\mu_0 = 0{,}30$, $\mu = 0{,}153$'
+    loesungsweg: |
+      Die Gewichtskraft wird zerlegt in den Hangabtrieb $F_G \sin\alpha$ und die Normalkraft
+      $F_N = F_G \cos\alpha$. Im Grenzfall ist der Hangabtrieb gleich der Reibungskraft:
+
+      $$
+      F_G \sin\rho_0 = \mu_0 \, F_G \cos\rho_0 \;\Rightarrow\; \mu_0 = \tan\rho_0 = \tan 16{,}7° = 0{,}30
+      $$
+
+      Bei gleichbleibender Geschwindigkeit herrscht ebenfalls Gleichgewicht:
+
+      $$
+      \mu = \tan\rho = \tan 8{,}7° = 0{,}153
+      $$
+
+      Der Neigungswinkel ist in beiden Fällen gleich dem Reibungswinkel – deshalb ist die verstellbare
+      Gleitbahn ein einfaches Messverfahren für Reibungszahlen.
+
+  - id: se-02
+    titel: Rutschbeginn und gleichförmiges Gleiten
+    schwierigkeit: 1
+    quelle: Böge 303
+    angabe: |
+      Ein ruhender Körper auf einer schiefen Ebene mit verstellbarer Neigung beginnt bei $\alpha = 19°$ zu
+      rutschen. Damit er danach nicht schneller wird, sondern gleichförmig weitergleitet, muss die Neigung auf
+      $13°$ verringert werden.
+
+      Ermittle die Haftreibungszahl $\mu_0$ und die Gleitreibungszahl $\mu$.
+    ergebnis: '$\mu_0 = 0{,}344$, $\mu = 0{,}231$'
+    loesungsweg: |
+      Im Grenzfall gilt $F_G \sin\alpha = \mu F_G \cos\alpha$, also $\mu = \tan\alpha$:
+
+      $$
+      \mu_0 = \tan 19° = 0{,}344
+      \qquad
+      \mu = \tan 13° = 0{,}231
+      $$
+
+      Die Gewichtskraft kürzt sich heraus – Masse und Größe des Körpers spielen keine Rolle.
+
+  - id: se-03
+    titel: Rutsche aus Stahlblech
+    schwierigkeit: 1
+    quelle: Böge 304
+    angabe: |
+      Holzkisten gleiten auf einer Rutsche aus Stahlblech bei einer Neigung von $\alpha = 25°$ gleichförmig
+      abwärts.
+
+      1. Wie groß ist die Reibungszahl für Holz auf Stahl?
+      2. Handelt es sich um $\mu_0$ oder um $\mu$?
+    ergebnis: '$\mu = 0{,}466$ (Gleitreibungszahl)'
+    loesungsweg: |
+      Bei gleichförmiger Bewegung herrscht Gleichgewicht, der Hangabtrieb ist gleich der Reibungskraft:
+
+      $$
+      F_G \sin\alpha = \mu F_G \cos\alpha \;\Rightarrow\; \mu = \tan 25° = 0{,}466
+      $$
+
+      Es ist die **Gleitreibungszahl** $\mu$, weil sich die Kisten bereits bewegen. Die Haftreibungszahl
+      bekäme man aus dem Winkel, bei dem eine ruhende Kiste gerade zu rutschen beginnt – dieser wäre größer
+      als $25°$.
+
+  - id: se-04
+    titel: Schräg angreifende Kraft auf der schiefen Ebene
+    schwierigkeit: 3
+    quelle: Kabus 5.14
+    angabe: |
+      Ein Körper mit der Masse $m = 60\,\text{kg}$ liegt auf einer schiefen Ebene mit $\alpha = 38°$. Eine Kraft $F$
+      greift hangaufwärts in Richtung Schwerpunkt an. Ihre Wirkungslinie ist um $\beta = 12°$ gegen die Ebene
+      geneigt, und zwar so, dass sie den Körper zusätzlich **gegen die Ebene drückt** (sie verläuft flacher als
+      die Ebene). Es gilt $\mu_0 = 0{,}18$ und $\mu = 0{,}12$.
+
+      Berechne
+      1. die Kraft $F_1$, die das Abgleiten des ruhenden Körpers gerade verhindert,
+      2. die Kraft $F_2$, die nötig ist, um den Körper aufwärts in Bewegung zu setzen,
+      3. die Kraft $F_3$ für gleichförmiges Abwärtsgleiten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/kab-5-14.png
+    bild_alt: "Körper auf einer um 38° geneigten Ebene, Kraft F von unten rechts hangaufwärts auf den Schwerpunkt S, 12° gegen die Ebene geneigt."
+    bild_pruefen: true
+    ergebnis: '$F_1 \approx 274{,}6\,\text{N}$, $F_2 \approx 474{,}0\,\text{N}$, $F_3 \approx 305{,}8\,\text{N}$'
+    loesungsweg: |
+      $$
+      F_G = 60 \cdot 9{,}81\,\text{N} = 588{,}6\,\text{N}
+      \qquad
+      F_G \sin 38° = 362{,}4\,\text{N}
+      \qquad
+      F_G \cos 38° = 463{,}8\,\text{N}
+      $$
+
+      Der Querteil $F \sin\beta$ drückt den Körper gegen die Ebene und vergrößert die Normalkraft:
+
+      $$
+      F_N = F_G \cos\alpha + F \sin\beta
+      $$
+
+      **1. Haltekraft $F_1$:** Der Körper will abrutschen, die Haftreibung wirkt hangaufwärts.
+
+      $$
+      F_1 \cos\beta + \mu_0\,(F_G\cos\alpha + F_1 \sin\beta) = F_G \sin\alpha
+      $$
+
+      $$
+      F_1 = \frac{F_G\,(\sin\alpha - \mu_0\cos\alpha)}{\cos\beta + \mu_0 \sin\beta}
+      = \frac{362{,}4 - 83{,}5}{0{,}9781 + 0{,}0374}\,\text{N} \approx 274{,}6\,\text{N}
+      $$
+
+      **2. Kraft $F_2$ zum Aufwärtsschieben:** Losreißen aus der Ruhe, die Haftreibung wirkt hangabwärts.
+
+      $$
+      F_2 \cos\beta = F_G \sin\alpha + \mu_0\,(F_G\cos\alpha + F_2 \sin\beta)
+      $$
+
+      $$
+      F_2 = \frac{F_G\,(\sin\alpha + \mu_0\cos\alpha)}{\cos\beta - \mu_0 \sin\beta}
+      = \frac{362{,}4 + 83{,}5}{0{,}9781 - 0{,}0374}\,\text{N} \approx 474{,}0\,\text{N}
+      $$
+
+      **3. Kraft $F_3$ für gleichförmiges Abwärtsgleiten:** Der Körper gleitet, die Gleitreibung wirkt
+      hangaufwärts.
+
+      $$
+      F_3 = \frac{F_G\,(\sin\alpha - \mu\cos\alpha)}{\cos\beta + \mu \sin\beta}
+      = \frac{362{,}4 - 55{,}7}{0{,}9781 + 0{,}0249}\,\text{N} \approx 305{,}8\,\text{N}
+      $$
+
+      $F_3$ ist größer als $F_1$, weil die kleinere Gleitreibung weniger mitbremst.

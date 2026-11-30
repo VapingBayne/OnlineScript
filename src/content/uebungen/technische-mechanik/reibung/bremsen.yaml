@@ -1,0 +1,35 @@
+beispiele:
+  - id: br-01
+    titel: Sicherheitskupplung mit Reibbacken
+    schwierigkeit: 2
+    quelle: Böge 328
+    angabe: |
+      In einer Sicherheitskupplung drückt eine Feder zwei Reibbacken nach außen gegen die Kupplungshülse
+      (Innendurchmesser $d = 110\,\text{mm}$). Die Reibungszahl für Stahl auf Stahl beträgt $\mu = 0{,}15$. Die
+      Feder soll so bemessen werden, dass das übertragbare Drehmoment auf $M = 10\,\text{N·m}$ begrenzt wird.
+      Reibung an den seitlichen Führungsflächen der Backen und Fliehkräfte werden vernachlässigt.
+
+      1. Welche Reibungskraft muss jede Backe übertragen?
+      2. Wie groß ist die erforderliche Federkraft?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/boe-328.png
+    bild_alt: "Querschnitt einer Sicherheitskupplung: zwei Reibbacken mit Feder dazwischen in einer Kupplungshülse mit Innendurchmesser d."
+    bild_pruefen: true
+    ergebnis: '$F_R \approx 90{,}9\,\text{N}$, $F_F \approx 606\,\text{N}$'
+    loesungsweg: |
+      **1.** Jede der beiden Backen überträgt die Reibungskraft $F_R$ am Hebelarm $r = d/2 = 0{,}055\,\text{m}$:
+
+      $$
+      M = 2 \cdot F_R \cdot r
+      \;\Rightarrow\;
+      F_R = \frac{M}{2r} = \frac{10}{2 \cdot 0{,}055}\,\text{N} \approx 90{,}9\,\text{N}
+      $$
+
+      **2.** Die Feder drückt jede Backe radial gegen die Hülse, die Federkraft ist also gleich der Normalkraft an
+      einer Backe:
+
+      $$
+      F_F = F_N = \frac{F_R}{\mu} = \frac{90{,}9}{0{,}15}\,\text{N} \approx 606\,\text{N}
+      $$
+
+      Die Feder sitzt zwischen den Backen und drückt mit derselben Kraft nach beiden Seiten – deshalb nicht
+      $2 \cdot 606\,\text{N}$.

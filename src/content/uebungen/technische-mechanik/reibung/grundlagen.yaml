@@ -1,0 +1,340 @@
+beispiele:
+  - id: rg-01
+    titel: Reibungszahlen aus einem Zugversuch
+    schwierigkeit: 1
+    quelle: Kabus 5.1
+    angabe: |
+      Ein Körper mit der Masse $m = 20\,\text{kg}$ liegt auf einer waagrechten Gleitbahn. Um ihn in Bewegung zu
+      setzen, braucht man eine waagrechte Kraft von $26\,\text{N}$. Danach genügen $21\,\text{N}$, damit er
+      gleichförmig weitergleitet.
+
+      1. Wie groß sind die Haftreibungszahl $\mu_0$ und die Gleitreibungszahl $\mu$?
+      2. Wie groß sind der Haftreibungswinkel $\rho_0$ und der Gleitreibungswinkel $\rho$?
+    ergebnis: '$\mu_0 = 0{,}133$, $\mu = 0{,}107$, $\rho_0 = 7{,}55°$, $\rho = 6{,}11°$'
+    loesungsweg: |
+      Auf der waagrechten Bahn ist die Normalkraft gleich der Gewichtskraft:
+
+      $$
+      F_N = F_G = m \cdot g = 20 \cdot 9{,}81\,\text{N} = 196{,}2\,\text{N}
+      $$
+
+      Beim Losreißen ist die Zugkraft gleich der größten Haftreibungskraft, beim gleichförmigen Gleiten gleich
+      der Gleitreibungskraft:
+
+      $$
+      \mu_0 = \frac{F_{R0}}{F_N} = \frac{26}{196{,}2} = 0{,}133
+      \qquad
+      \mu = \frac{F_R}{F_N} = \frac{21}{196{,}2} = 0{,}107
+      $$
+
+      $$
+      \rho_0 = \arctan \mu_0 = \arctan 0{,}133 = 7{,}55°
+      \qquad
+      \rho = \arctan \mu = \arctan 0{,}107 = 6{,}11°
+      $$
+
+  - id: rg-02
+    titel: Haftreibungszahl und Schiebekraft
+    schwierigkeit: 1
+    quelle: nach Kabus 5.1
+    angabe: |
+      Ein Körper mit der Masse $m = 30\,\text{kg}$ liegt auf einer waagrechten Gleitbahn. Eine waagrechte Kraft von
+      $36\,\text{N}$, die an der Berührungsfläche angreift, setzt ihn gerade in Bewegung. Die Gleitreibungszahl
+      beträgt $\mu = 0{,}095$.
+
+      1. Zeichne eine Skizze und mache den Körper (Rechteck) frei.
+      2. Wie groß ist die Haftreibungszahl $\mu_0$?
+      3. Welche Kraft ist nötig, um den Körper gleichförmig in Bewegung zu halten (auf zwei Nachkommastellen)?
+    ergebnis: '$\mu_0 = 0{,}12$, $F = 27{,}96\,\text{N}$'
+    loesungsweg: |
+      **Freimachen:** Am Rechteck wirken die Gewichtskraft $F_G$ nach unten, die Normalkraft $F_N$ von der Bahn
+      nach oben, die Zugkraft $F$ waagrecht in Bewegungsrichtung und die Reibungskraft $F_R$ an der
+      Berührungsfläche entgegen der Bewegung.
+
+      $$
+      F_N = F_G = 30 \cdot 9{,}81\,\text{N} = 294{,}3\,\text{N}
+      $$
+
+      $$
+      \mu_0 = \frac{F_{R0}}{F_N} = \frac{36}{294{,}3} = 0{,}122 \approx 0{,}12
+      $$
+
+      Beim gleichförmigen Gleiten herrscht Gleichgewicht, die Zugkraft ist gleich der Gleitreibungskraft:
+
+      $$
+      F = F_R = \mu \cdot F_N = 0{,}095 \cdot 294{,}3\,\text{N} = 27{,}96\,\text{N}
+      $$
+
+  - id: rg-03
+    titel: Prüfkörper mit verschiedenen Oberflächen
+    schwierigkeit: 1
+    quelle: Kabus 5.2
+    angabe: |
+      Ein Prüfkörper mit der Masse $m = 10\,\text{kg}$ hat die Form eines dreiseitigen Prismas. Seine drei
+      Seitenflächen sind unterschiedlich bearbeitet. Er wird gleichförmig über eine waagrechte Prüfplatte gezogen,
+      deren Oberfläche sich durch Austauschen der Platte verändern lässt. Gemessen wurden folgende Zugkräfte:
+
+      1. $F = 9{,}85\,\text{N}$ – Stahl geschlichtet auf Stahl geschlichtet,
+      2. $F = 11{,}2\,\text{N}$ – Stahl geschruppt auf Stahl geschlichtet,
+      3. $F = 15{,}7\,\text{N}$ – Stahl geschliffen auf Grauguss geschlichtet.
+
+      Berechne jeweils die Gleitreibungszahl $\mu$.
+    ergebnis: '$\mu_1 = 0{,}100$, $\mu_2 = 0{,}114$, $\mu_3 = 0{,}160$'
+    loesungsweg: |
+      $$
+      F_N = F_G = 10 \cdot 9{,}81\,\text{N} = 98{,}1\,\text{N}
+      $$
+
+      Bei gleichförmiger Bewegung ist die Zugkraft gleich der Gleitreibungskraft, also $\mu = F / F_N$:
+
+      $$
+      \mu_1 = \frac{9{,}85}{98{,}1} = 0{,}100
+      \qquad
+      \mu_2 = \frac{11{,}2}{98{,}1} = 0{,}114
+      \qquad
+      \mu_3 = \frac{15{,}7}{98{,}1} = 0{,}160
+      $$
+
+  - id: rg-04
+    titel: Stahlklotz auf der Anreißplatte
+    schwierigkeit: 1
+    quelle: Böge 301
+    angabe: |
+      Ein Stahlklotz mit der Gewichtskraft $F_G = 180\,\text{N}$ liegt auf einer Anreißplatte aus Gusseisen. Er wird
+      mit einer Federwaage waagrecht über die Platte gezogen. Im Moment des Losreißens zeigt die Waage
+      $34\,\text{N}$, beim gleichförmigen Weiterziehen nur noch $32\,\text{N}$.
+
+      Wie groß sind Haftreibungszahl $\mu_0$ und Gleitreibungszahl $\mu$ für Stahl auf Gusseisen?
+    ergebnis: '$\mu_0 = 0{,}189$, $\mu = 0{,}178$'
+    loesungsweg: |
+      $$
+      F_N = F_G = 180\,\text{N}
+      $$
+
+      $$
+      \mu_0 = \frac{F_{R0}}{F_N} = \frac{34}{180} = 0{,}189
+      \qquad
+      \mu = \frac{F_R}{F_N} = \frac{32}{180} = 0{,}178
+      $$
+
+  - id: rg-05
+    titel: Holz auf Holz
+    schwierigkeit: 1
+    quelle: Böge 302
+    angabe: |
+      Zwei glatte Holzbalken liegen waagrecht aufeinander, der obere drückt mit $500\,\text{N}$ auf den unteren.
+      Um den oberen Balken aus der Ruhe zu verschieben, braucht man eine Kraft von $250\,\text{N}$ parallel zur
+      Auflagefläche. Beim gleichförmigen Weiterschieben sinkt die Kraft auf $150\,\text{N}$.
+
+      Ermittle Haftreibungszahl $\mu_0$ und Gleitreibungszahl $\mu$ für Holz auf Holz.
+    ergebnis: '$\mu_0 = 0{,}5$, $\mu = 0{,}3$'
+    loesungsweg: |
+      $$
+      \mu_0 = \frac{F_{R0}}{F_N} = \frac{250}{500} = 0{,}5
+      \qquad
+      \mu = \frac{F_R}{F_N} = \frac{150}{500} = 0{,}3
+      $$
+
+  - id: rg-06
+    titel: Leiter an der Wand
+    schwierigkeit: 3
+    quelle: HTL Reibung 3
+    angabe: |
+      Eine Leiter der Länge $L = 3\,\text{m}$ steht auf waagrechtem Boden und lehnt an einer senkrechten Wand.
+      Untersuche rechnerisch für die Neigungswinkel $\alpha_1 = 60°$ und $\alpha_2 = 75°$, bis zu welcher Höhe
+      $h_{max}$ eine Person hinaufsteigen kann, ohne dass die Leiter wegrutscht. Aus Sicherheitsgründen wird mit
+      der Gleitreibungszahl $\mu = 0{,}25$ für Boden und Wand gerechnet. Das Eigengewicht der Leiter wird
+      vernachlässigt.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/reib-leiter.png
+    bild_alt: "Leiter der Länge L unter dem Winkel α, Fußpunkt B am Boden, Kopf A an der Wand, Person im Punkt P in der Höhe h_max; Reibungszahl µ an Boden und Wand."
+    bild_pruefen: true
+    ergebnis: '$\alpha_1 = 60°$: $h_{max} \approx 1{,}21\,\text{m}$; $\alpha_2 = 75°$: $h_{max} \approx 2{,}72\,\text{m}$'
+    loesungsweg: |
+      **Freimachen:** Im Fußpunkt B wirken $F_{NB}$ (nach oben) und $F_{RB}$ (zur Wand hin), im Kopfpunkt A
+      wirken $F_{NW}$ (von der Wand weg) und $F_{RW}$ (nach oben). Die Person mit $F_G$ steht im waagrechten
+      Abstand $x_1$ von B. Im Grenzfall rutscht die Leiter an beiden Stellen gleichzeitig:
+      $F_{RB} = \mu F_{NB}$, $F_{RW} = \mu F_{NW}$.
+
+      $$
+      \sum F_x = 0: \quad F_{RB} - F_{NW} = 0 \;\Rightarrow\; F_{NW} = \mu \, F_{NB}
+      $$
+
+      $$
+      \sum F_y = 0: \quad F_{NB} + \mu F_{NW} - F_G = 0 \;\Rightarrow\; F_{NB}\,(1 + \mu^2) = F_G
+      \;\Rightarrow\; F_{NW} = \frac{\mu}{1 + \mu^2}\,F_G
+      $$
+
+      Momente um B (mit $x_A = L \cos\alpha$, $y_A = L \sin\alpha$):
+
+      $$
+      \sum M_B = 0: \quad F_G \, x_1 - F_{RW}\, L\cos\alpha - F_{NW}\, L \sin\alpha = 0
+      $$
+
+      $$
+      F_G \, x_1 = F_{NW}\, L\,(\sin\alpha + \mu \cos\alpha)
+      \;\Rightarrow\;
+      x_1 = \frac{\mu}{1 + \mu^2}\, L\,(\sin\alpha + \mu\cos\alpha)
+      $$
+
+      Die Gewichtskraft kürzt sich heraus, $h_{max} = x_1 \tan\alpha$.
+
+      **$\alpha_1 = 60°$:**
+
+      $$
+      x_1 = \frac{0{,}25}{1{,}0625} \cdot 3 \cdot (0{,}866 + 0{,}25 \cdot 0{,}5)\,\text{m} = 0{,}70\,\text{m}
+      \qquad
+      h_{max} = 0{,}70 \cdot \tan 60°\,\text{m} = 1{,}21\,\text{m}
+      $$
+
+      **$\alpha_2 = 75°$:**
+
+      $$
+      x_1 = \frac{0{,}25}{1{,}0625} \cdot 3 \cdot (0{,}966 + 0{,}25 \cdot 0{,}259)\,\text{m} = 0{,}73\,\text{m}
+      \qquad
+      h_{max} = 0{,}73 \cdot \tan 75°\,\text{m} = 2{,}72\,\text{m}
+      $$
+
+      Je steiler die Leiter steht, desto höher kann man gefahrlos steigen.
+
+  - id: rg-07
+    titel: Mittleres Brett herausziehen
+    schwierigkeit: 1
+    quelle: Kabus 5.4
+    angabe: |
+      Drei Holzbretter liegen flach aufeinander und werden von einem Gewichtsstück mit $m = 50\,\text{kg}$
+      belastet. Das obere und das untere Brett werden festgehalten. Welche Kraft $F$ ist nötig, um das mittlere
+      Brett herauszuziehen? Rechne mit dem Mittelwert der Haftreibungszahl für trockenes Holz auf Holz,
+      $\mu_0 = 0{,}5$. Die Eigengewichte der Bretter werden vernachlässigt.
+    ergebnis: '$F \approx 490{,}5\,\text{N}$'
+    loesungsweg: |
+      Das mittlere Brett hat **zwei** Reibflächen: oben am festgehaltenen oberen Brett und unten am
+      festgehaltenen unteren Brett. An beiden wirkt dieselbe Normalkraft:
+
+      $$
+      F_N = F_G = 50 \cdot 9{,}81\,\text{N} = 490{,}5\,\text{N}
+      $$
+
+      Beide Reibungskräfte wirken gegen die Zugrichtung und addieren sich:
+
+      $$
+      F = 2 \cdot \mu_0 \cdot F_N = 2 \cdot 0{,}5 \cdot 490{,}5\,\text{N} = 490{,}5\,\text{N}
+      $$
+
+  - id: rg-08
+    titel: Schieben oder Ziehen?
+    schwierigkeit: 2
+    quelle: Böge 317
+    angabe: |
+      Ein Körper mit $F_G = 80\,\text{N}$ liegt auf einer waagrechten Ebene ($\mu_0 = 0{,}35$). Er soll mit einer
+      Kraft $F$ aus der Ruhe angeschoben werden, die schräg von oben unter $\alpha = 30°$ zur Waagrechten
+      angreift. Ihre Wirkungslinie geht durch den Schwerpunkt.
+
+      1. Fertige eine Skizze an und mache den Körper frei.
+      2. Wie groß ist die zum Anschieben nötige Kraft $F$?
+      3. Wie groß ist $F$, wenn die Kraft mit derselben Neigung schräg nach oben gerichtet ist und den Körper
+         zieht?
+    ergebnis: 'Schieben: $F \approx 40{,}5\,\text{N}$; Ziehen: $F \approx 26{,}9\,\text{N}$'
+    loesungsweg: |
+      **Freimachen:** $F$ unter $\alpha$, $F_G$ nach unten, $F_N$ nach oben, $F_{R0}$ waagrecht gegen die
+      Bewegungsrichtung. $F$ wird zerlegt in $F\cos\alpha$ (waagrecht) und $F\sin\alpha$ (senkrecht).
+
+      **Schieben (von oben):** Der senkrechte Anteil drückt den Körper zusätzlich auf die Ebene.
+
+      $$
+      \sum F_y = 0: \quad F_N = F_G + F\sin\alpha
+      \qquad
+      \sum F_x = 0: \quad F\cos\alpha = \mu_0\,(F_G + F\sin\alpha)
+      $$
+
+      $$
+      F = \frac{\mu_0 F_G}{\cos\alpha - \mu_0\sin\alpha} = \frac{0{,}35 \cdot 80}{0{,}866 - 0{,}175}\,\text{N}
+      = \frac{28}{0{,}691}\,\text{N} \approx 40{,}5\,\text{N}
+      $$
+
+      **Ziehen (nach oben):** Der senkrechte Anteil entlastet den Körper.
+
+      $$
+      F_N = F_G - F\sin\alpha
+      \;\Rightarrow\;
+      F = \frac{\mu_0 F_G}{\cos\alpha + \mu_0\sin\alpha} = \frac{28}{0{,}866 + 0{,}175}\,\text{N} \approx 26{,}9\,\text{N}
+      $$
+
+      Ziehen braucht rund ein Drittel weniger Kraft als Schieben.
+
+  - id: rg-09
+    titel: Kasten verschieben – rutscht oder kippt er?
+    schwierigkeit: 2
+    quelle: HTL Reibung 2
+    angabe: |
+      Ein Kasten (Breite $a = 1\,\text{m}$, Höhe $b = 2{,}3\,\text{m}$, $F_G = 1000\,\text{N}$, Schwerpunkt in der
+      Mitte) soll mit einer waagrechten Kraft $F$ auf rauem Boden verschoben werden. $F$ greift in der Höhe $h$
+      an. Es gilt $\mu_0 = 0{,}3$ und $\mu = 0{,}26$.
+
+      1. Mache den Kasten frei.
+      2. Berechne die Kraft $F$ zum Anschieben.
+      3. Berechne die Kraft $F$ zum Weiterschieben.
+      4. Bis zu welcher Höhe $h$ darf $F$ jeweils angreifen, ohne dass der Kasten um die vordere Kante A kippt?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/reib-kasten.png
+    bild_alt: "Kasten mit Breite a und Höhe b auf rauem Boden, Gewichtskraft im Schwerpunkt S, waagrechte Kraft F in der Höhe h, Kippkante A unten links."
+    bild_pruefen: true
+    ergebnis: '$F_{an} = 300\,\text{N}$, $F_{weiter} = 260\,\text{N}$; $h_{max} = 1{,}67\,\text{m}$ (Anschieben) bzw. $1{,}92\,\text{m}$ (Weiterschieben)'
+    loesungsweg: |
+      **Freimachen:** $F_G$ im Schwerpunkt, $F$ waagrecht in der Höhe $h$, am Boden $F_N$ nach oben und die
+      Reibungskraft entgegen der Bewegung. Je höher $F$ angreift, desto weiter wandert $F_N$ zur Kante A; im
+      Grenzfall des Kippens greift $F_N$ genau in A an.
+
+      $$
+      \sum F_y = 0: \quad F_N = F_G = 1000\,\text{N}
+      \qquad
+      \sum F_x = 0: \quad F = F_R
+      $$
+
+      $$
+      F_{an} = \mu_0 F_N = 0{,}3 \cdot 1000\,\text{N} = 300\,\text{N}
+      \qquad
+      F_{weiter} = \mu F_N = 0{,}26 \cdot 1000\,\text{N} = 260\,\text{N}
+      $$
+
+      **Kippen um A:** $F_N$ und $F_R$ greifen in A an und haben kein Moment. Kippmoment von $F$ und Standmoment
+      von $F_G$ halten sich gerade das Gleichgewicht:
+
+      $$
+      \sum M_A = 0: \quad F \cdot h_{max} = F_G \cdot \frac{a}{2}
+      \;\Rightarrow\;
+      h_{max} = \frac{F_G \, a}{2F}
+      $$
+
+      $$
+      h_{max,an} = \frac{1000 \cdot 1}{2 \cdot 300}\,\text{m} = 1{,}67\,\text{m}
+      \qquad
+      h_{max,weiter} = \frac{1000 \cdot 1}{2 \cdot 260}\,\text{m} = 1{,}92\,\text{m}
+      $$
+
+      Maßgebend ist das Anschieben: $F$ darf höchstens $1{,}67\,\text{m}$ über dem Boden angreifen. Allgemein
+      rutscht der Kasten ohne zu kippen, solange $h < a / (2\mu_0)$.
+
+  - id: rg-10
+    titel: Stempel in Federbacken
+    schwierigkeit: 1
+    quelle: Böge 315
+    angabe: |
+      Ein Stempel wird von acht Federbacken (oben und unten je vier rundherum) in seiner Lage gehalten. Jede Backe
+      drückt mit $100\,\text{N}$ auf den Stempel, die Reibungszahl beträgt $\mu = 0{,}06$.
+
+      Welche Kraft $F$ ist nötig, um den Stempel gleichförmig nach unten zu bewegen? Die Gewichtskraft des
+      Stempels wird vernachlässigt.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/boe-315.png
+    bild_alt: "Stempel in Längs- und Querschnitt, oben und unten je vier Federbacken rundherum, Kraft F von oben."
+    bild_pruefen: true
+    ergebnis: '$F = 48\,\text{N}$'
+    loesungsweg: |
+      Bei gleichförmiger Bewegung muss $F$ genau die Summe aller Reibungskräfte aufbringen.
+
+      $$
+      F_R = \mu \cdot F_N = 0{,}06 \cdot 100\,\text{N} = 6\,\text{N}
+      \qquad
+      F = 8 \cdot F_R = 8 \cdot 6\,\text{N} = 48\,\text{N}
+      $$
+
+      Die Anpresskräfte liegen paarweise gegenüber und heben sich auf. Die Reibungskräfte zeigen dagegen alle nach
+      oben, gegen die Bewegung, und addieren sich.

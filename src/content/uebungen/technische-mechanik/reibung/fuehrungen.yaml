@@ -1,0 +1,114 @@
+beispiele:
+  - id: fu-01
+    titel: Tisch einer Langhobelmaschine
+    schwierigkeit: 2
+    quelle: Böge 319
+    angabe: |
+      Der Tisch einer Langhobelmaschine hat die Gewichtskraft $F_{G1} = 15\,\text{kN}$. Beim Arbeitshub wirkt
+      durch Werkstück und Passivkraft zusätzlich eine senkrechte Last $F_v = 22\,\text{kN}$; die Schnittkraft
+      $F_c = 18\,\text{kN}$ wirkt waagrecht gegen die Bewegung. Die Vorschubkraft wird vernachlässigt. Der Tisch
+      läuft in zwei waagrechten Flachführungen mit $v = 50\,\text{m/min}$, die Reibungszahl beträgt $\mu = 0{,}1$.
+
+      Gesucht sind
+      1. die Reibungskraft in den Führungen,
+      2. die gesamte Verschiebekraft beim Arbeitshub,
+      3. der Anteil der Reibung an der Verschiebekraft in Prozent,
+      4. die Antriebsleistung des Motors beim Arbeitshub (Getriebewirkungsgrad $\eta = 80\,\%$),
+      5. die Antriebsleistung beim Rückhub, wenn das Werkstück $F_{G2} = 16\,\text{kN}$ wiegt und die
+         Rücklaufgeschwindigkeit $v_r = 61\,\text{m/min}$ beträgt.
+    ergebnis: '$F_R = 3{,}7\,\text{kN}$, $F_{ges} = 21{,}7\,\text{kN}$, $17{,}1\,\%$, $P = 22{,}6\,\text{kW}$, $P_r = 3{,}94\,\text{kW}$'
+    loesungsweg: |
+      **1.** Die Normalkraft auf beide Führungen zusammen ist die gesamte senkrechte Last – wie sie sich auf die
+      Führungen verteilt, spielt keine Rolle:
+
+      $$
+      F_N = F_{G1} + F_v = 15 + 22 = 37\,\text{kN}
+      \qquad
+      F_R = \mu F_N = 0{,}1 \cdot 37\,\text{kN} = 3{,}7\,\text{kN}
+      $$
+
+      **2.**
+
+      $$
+      F_{ges} = F_c + F_R = 18 + 3{,}7 = 21{,}7\,\text{kN}
+      $$
+
+      **3.**
+
+      $$
+      \frac{F_R}{F_{ges}} = \frac{3{,}7}{21{,}7} = 0{,}171 = 17{,}1\,\%
+      $$
+
+      **4.** Mit $v = 50\,\text{m/min} = 0{,}833\,\text{m/s}$:
+
+      $$
+      P_{Tisch} = F_{ges} \cdot v = 21\,700 \cdot 0{,}833\,\text{W} = 18{,}08\,\text{kW}
+      \qquad
+      P_{Motor} = \frac{18{,}08}{0{,}8}\,\text{kW} = 22{,}6\,\text{kW}
+      $$
+
+      **5.** Beim Rückhub entfallen Schnitt- und Passivkraft, es wirken nur die Gewichtskräfte von Tisch und
+      Werkstück. Mit $v_r = 61\,\text{m/min} = 1{,}017\,\text{m/s}$:
+
+      $$
+      F_{R,r} = 0{,}1 \cdot (15 + 16)\,\text{kN} = 3{,}1\,\text{kN}
+      \qquad
+      P_{Motor,r} = \frac{3100 \cdot 1{,}017}{0{,}8}\,\text{W} = 3{,}94\,\text{kW}
+      $$
+
+  - id: fu-02
+    titel: Tisch einer Säulenbohrmaschine
+    schwierigkeit: 3
+    quelle: HTL Reibung 6
+    angabe: |
+      Der Tisch einer Säulenbohrmaschine sitzt mit einer Führungsbuchse der Länge $l_3$ auf der Säule
+      (Durchmesser $d$). Er wird durch seine Gewichtskraft $F_G$ und durch ein Werkstück mit der Kraft $F$
+      belastet; beide greifen seitlich neben der Säule an. Die Haftreibungszahl in der Führung beträgt $\mu_0$.
+
+      Gegeben: $F_G = 400\,\text{N}$, $F = 350\,\text{N}$, $l_1 = 250\,\text{mm}$ (Abstand $F_G$–Säulenachse),
+      $l_2 = 400\,\text{mm}$ (Abstand $F$–Säulenachse), $d = 120\,\text{mm}$, $\mu_0 = 0{,}15$.
+
+      1. Mache den Tisch frei.
+      2. Stelle die Gleichgewichtsbedingungen auf.
+      3. Wie lang darf die Führungsbuchse höchstens sein, damit der Tisch allein durch Reibung in Ruhe gehalten
+         wird?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/reib-bohrtisch.png
+    bild_alt: "Bohrtisch mit Führungsbuchse der Länge l3 an einer Säule mit Durchmesser d, Werkstückkraft F im Abstand l2 und Gewichtskraft F_G im Abstand l1 von der Säulenachse."
+    bild_pruefen: true
+    ergebnis: '$F_N = 2500\,\text{N}$, $l_{3,max} = 96\,\text{mm}$'
+    loesungsweg: |
+      **Freimachen:** $F$ und $F_G$ wollen den Tisch verkanten. Die Buchse liegt deshalb nur an zwei Kanten an der
+      Säule an: oben (A) drückt die Säule die Buchse mit $F_{NA}$ nach außen, unten (B) mit $F_{NB}$ in die
+      Gegenrichtung. An beiden Kanten wirken Haftreibungskräfte nach oben, weil der Tisch nach unten rutschen will.
+
+      **Gleichgewichtsbedingungen** (Grenzfall, der Tisch beginnt gerade zu rutschen):
+
+      $$
+      \sum F_x = 0: \quad F_{NA} = F_{NB} = F_N
+      $$
+
+      $$
+      \sum F_y = 0: \quad F_{R0A} + F_{R0B} = F + F_G \quad\text{mit}\quad F_{R0} = \mu_0 F_N
+      \;\Rightarrow\; 2\mu_0 F_N = F + F_G
+      $$
+
+      Momente um die Buchsenmitte auf der Säulenachse: Die beiden Normalkräfte bilden ein Kräftepaar mit dem
+      Abstand $l_3$, die beiden Reibungsmomente $\mu_0 F_N \cdot d/2$ heben sich auf.
+
+      $$
+      \sum M = 0: \quad F_N \cdot l_3 = F \cdot l_2 + F_G \cdot l_1
+      $$
+
+      **Maximale Buchsenlänge:**
+
+      $$
+      F_N = \frac{F + F_G}{2\mu_0} = \frac{350 + 400}{2 \cdot 0{,}15}\,\text{N} = 2500\,\text{N}
+      $$
+
+      $$
+      l_3 = \frac{F \, l_2 + F_G \, l_1}{F_N} = \frac{350 \cdot 400 + 400 \cdot 250}{2500}\,\text{mm} = 96\,\text{mm}
+      $$
+
+      Je kürzer die Buchse, desto größer werden die Kantenkräfte und damit die Reibung. Bis
+      $l_3 = 96\,\text{mm}$ klemmt der Tisch selbst; ist die Buchse länger, rutscht er ab. Der Säulendurchmesser
+      wird nicht gebraucht.
