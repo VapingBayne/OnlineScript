@@ -1,0 +1,51 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wie ist der Sinus eines Winkels im rechtwinkligen Dreieck definiert?
+    antworten:
+      - Gegenkathete durch Hypotenuse
+      - Ankathete durch Hypotenuse
+      - Gegenkathete durch Ankathete
+      - Ankathete durch Gegenkathete
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Eine Kraft $F = 200\,\text{N}$ wirkt unter $\alpha = 30°$ zur positiven x-Achse. Wie groß ist ihre x-Komponente $F_x$?'
+    richtig: 173.2
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_x = F \cdot \cos\alpha = 200\,\text{N} \cdot \cos 30° = 200\,\text{N} \cdot 0{,}866 = 173{,}2\,\text{N}$'
+
+  - typ: zahl
+    frage: 'Wie groß ist die y-Komponente $F_y$ derselben Kraft ($F = 200\,\text{N}$, $\alpha = 30°$)?'
+    richtig: 100
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_y = F \cdot \sin\alpha = 200\,\text{N} \cdot \sin 30° = 200\,\text{N} \cdot 0{,}5 = 100\,\text{N}$'
+
+  - typ: zahl
+    frage: 'Eine Kraft $F = 500\,\text{N}$ hat den Richtungswinkel $\alpha = 120°$. Wie groß ist $F_x$ (mit Vorzeichen)?'
+    richtig: -250
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_x = 500\,\text{N} \cdot \cos 120° = 500\,\text{N} \cdot (-0{,}5) = -250\,\text{N}$. Das Minus zeigt: $F_x$ wirkt nach links.'
+
+  - typ: zahl
+    frage: 'Eine Kraft hat die Komponenten $F_x = 60\,\text{N}$ und $F_y = -80\,\text{N}$. Wie groß ist ihr Betrag $F$?'
+    richtig: 100
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F = \sqrt{F_x^2 + F_y^2} = \sqrt{60^2 + (-80)^2}\,\text{N} = \sqrt{3600 + 6400}\,\text{N} = 100\,\text{N}$'
+
+  - typ: einfachauswahl
+    frage: 'In welchem Quadranten liegt eine Kraft mit $F_x \lt 0$ und $F_y \lt 0$?'
+    antworten: ["I", "II", "III", "IV"]
+    richtig: 2
+    erklaerung: 'Beide Komponenten zeigen in negative Richtung (links unten). Richtungswinkel: $\alpha = 180° + \arctan\left\lvert F_y / F_x \right\rvert$.'
+
+  - typ: zahl
+    frage: 'Eine Kraft hat die Komponenten $F_x = -50\,\text{N}$ und $F_y = -50\,\text{N}$. Wie groß ist ihr Richtungswinkel $\alpha$ (von der positiven x-Achse gegen den Uhrzeigersinn)?'
+    richtig: 225
+    toleranz: 0.005
+    einheit: °
+    erklaerung: 'III. Quadrant: $\alpha = 180° + \arctan\left\lvert \dfrac{-50}{-50} \right\rvert = 180° + 45° = 225°$'

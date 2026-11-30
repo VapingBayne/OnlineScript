@@ -1,0 +1,58 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jedem Bauteil zu, welche Kraft es übertragen kann.
+    paare:
+      - links: Seil, Kette, Riemen
+        rechts: nur Zugkraft in Seilrichtung
+      - links: ebene Fläche
+        rechts: Druckkraft senkrecht zur Fläche
+      - links: Pendelstütze
+        rechts: Zug- oder Druckkraft durch beide Gelenke
+      - links: feste Einspannung
+        rechts: zwei Kräfte und ein Moment
+
+  - typ: einfachauswahl
+    frage: Welche Wertigkeit hat ein Festlager?
+    antworten: ["1", "2", "3"]
+    richtig: 1
+    erklaerung: 'Das Festlager nimmt eine beliebig gerichtete Kraft auf, also zwei Komponenten $F_x$ und $F_y$ – aber kein Moment.'
+
+  - typ: wahrfalsch
+    frage: Ein Seil kann eine Kraft übertragen, die auf das Bauteil hin drückt.
+    richtig: false
+    erklaerung: Seile nehmen nur Zugkräfte auf. Die Seilkraft zeigt beim Freimachen immer vom Bauteil weg.
+
+  - typ: wahrfalsch
+    frage: An einer reibungsfreien Seilrolle sind die Seilkräfte auf beiden Seiten gleich groß.
+    richtig: true
+    erklaerung: Die Rolle ändert nur die Richtung der Seilkraft, nicht ihren Betrag.
+
+  - typ: einfachauswahl
+    frage: Wie verläuft die Wirklinie der Kraft, die eine Walze (Rollkörper) auf eine ebene Unterlage überträgt?
+    antworten:
+      - parallel zur Unterlage
+      - senkrecht zur Unterlage durch den Mittelpunkt der Walze
+      - unter 45° zur Unterlage
+    richtig: 1
+    erklaerung: Bei gewölbten Flächen wirkt die Kraft senkrecht zur Berührungsfläche, also durch den Krümmungsmittelpunkt.
+
+  - typ: mehrfachauswahl
+    frage: 'Ein Balken ist unten in A mit einem Festlager gelagert und lehnt oben in B an einer glatten, senkrechten Wand. Welche Kräfte zeichnest du beim Freimachen ein?'
+    antworten:
+      - die Gewichtskraft $F_G$ im Schwerpunkt
+      - eine waagrechte Kraft $F_B$ an der Wand
+      - die Lagerkräfte $F_{Ax}$ und $F_{Ay}$
+      - ein Moment im Lager A
+      - eine senkrechte Kraft $F_B$ an der Wand
+    richtig: [0, 1, 2]
+    erklaerung: Die glatte Wand wirkt wie ein Loslager – die Kraft steht senkrecht zur Wand, also waagrecht. Ein Festlager nimmt kein Moment auf.
+
+  - typ: einfachauswahl
+    frage: Wann sind drei nicht parallele Kräfte an einem Körper im Gleichgewicht?
+    antworten:
+      - wenn sie gleich groß sind
+      - wenn sich ihre Wirklinien in einem Punkt schneiden und das Krafteck geschlossen ist
+      - wenn sie alle in dieselbe Richtung zeigen
+    richtig: 1
+    erklaerung: Das ist die Grundlage des Drei-Kräfte-Verfahrens (siehe 2.2).

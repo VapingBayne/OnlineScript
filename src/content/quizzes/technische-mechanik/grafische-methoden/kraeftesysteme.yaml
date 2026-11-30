@@ -1,0 +1,46 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wann liegt ein zentrales Kräftesystem vor?
+    antworten:
+      - wenn alle Kräfte gleich groß sind
+      - wenn sich die Wirklinien aller Kräfte in einem Punkt schneiden
+      - wenn alle Kräfte parallel sind
+      - wenn die Kräfte in der Mitte des Bauteils angreifen
+    richtig: 1
+    erklaerung: Dieser gemeinsame Schnittpunkt heißt Zentralpunkt.
+
+  - typ: wahrfalsch
+    frage: Ein zentrales Kräftesystem kann ein Bauteil verdrehen.
+    richtig: false
+    erklaerung: Alle Kräfte lassen sich in den Zentralpunkt verschieben – dort haben sie keinen Hebelarm. Ein zentrales Kräftesystem kann den Körper nur verschieben.
+
+  - typ: mehrfachauswahl
+    frage: Was kann ein allgemeines Kräftesystem mit einem Körper machen?
+    antworten:
+      - ihn verschieben
+      - ihn drehen
+      - ihn verschieben und gleichzeitig drehen
+      - nichts, es ist immer im Gleichgewicht
+    richtig: [0, 1, 2]
+
+  - typ: einfachauswahl
+    frage: Wie setzt man zwei nicht parallele Kräfte an einem starren Körper zeichnerisch zusammen?
+    antworten:
+      - Man verschiebt beide Kräfte bis zum Schnittpunkt ihrer Wirklinien und zeichnet dort das Kräfteparallelogramm.
+      - Man addiert einfach ihre Beträge.
+      - Man verschiebt beide Kräfte parallel in den Schwerpunkt.
+    richtig: 0
+    erklaerung: Nach dem Verschiebungsaxiom dürfen die Kräfte entlang ihrer Wirklinien bis zum Schnittpunkt verschoben werden.
+
+  - typ: zahl
+    frage: 'Zwei parallele, gleich gerichtete Kräfte $F_A = 12\,\text{kN}$ und $F_B = 8\,\text{kN}$ wirken auf einen Balken. Wie groß ist ihre Resultierende?'
+    richtig: 20
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_R = F_A + F_B = 12\,\text{kN} + 8\,\text{kN} = 20\,\text{kN}$. Ihre Lage findet man zeichnerisch durch gedankliches Vertauschen der beiden Kräfte.'
+
+  - typ: wahrfalsch
+    frage: Die Resultierende zweier paralleler Kräfte liegt näher bei der größeren Kraft.
+    richtig: true
+    erklaerung: Je größer eine Kraft, desto stärker „zieht“ sie die Resultierende zu sich – genau wie beim Hebel.

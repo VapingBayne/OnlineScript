@@ -1,0 +1,61 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Was ist der Reibungswinkel?
+    antworten:
+      - der Winkel zwischen der Resultierenden aus Normal- und Reibungskraft und der Normalkraft
+      - der Winkel zwischen Reibungskraft und Unterlage
+      - der Neigungswinkel der Unterlage
+    richtig: 0
+    erklaerung: 'Es gilt $\tan\rho_0 = \dfrac{F_{R0}}{F_N} = \mu_0$.'
+
+  - typ: zahl
+    frage: 'Wie groß ist der Haftreibungswinkel $\rho_0$ bei $\mu_0 = 0{,}3$?'
+    richtig: 16.7
+    toleranz: 0.01
+    einheit: °
+    erklaerung: '$\tan\rho_0 = \mu_0 = 0{,}3 \quad\rightarrow\quad \rho_0 = \arctan 0{,}3 = 16{,}7°$'
+
+  - typ: zahl
+    frage: 'Der Gleitreibungswinkel beträgt $\rho = 10°$. Wie groß ist die Gleitreibungszahl $\mu$?'
+    richtig: 0.176
+    toleranz: 0.01
+    erklaerung: '$\mu = \tan\rho = \tan 10° = 0{,}176$'
+
+  - typ: einfachauswahl
+    frage: Wann bleibt ein ruhender Körper auf einer schiefen Ebene liegen (Selbsthemmung)?
+    antworten:
+      - 'wenn der Neigungswinkel $\alpha \le \rho_0$ ist'
+      - 'wenn der Neigungswinkel $\alpha > \rho_0$ ist'
+      - nur bei waagrechter Ebene
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Ein Körper wird mit $F_N = 500\,\text{N}$ angedrückt, $\mu_0 = 0{,}4$. Parallel zur Gleitfläche wirkt $F = 150\,\text{N}$. Wie groß ist die Haftsicherheit $S_H$?'
+    richtig: 1.333
+    toleranz: 0.01
+    erklaerung: '$S_H = \dfrac{\mu_0 \cdot F_N}{F} = \dfrac{0{,}4 \cdot 500\,\text{N}}{150\,\text{N}} = \dfrac{200}{150} = 1{,}33 > 1$ – der Körper haftet sicher.'
+
+  - typ: einfachauswahl
+    frage: Welchen Öffnungswinkel hat der Reibungsfächer?
+    antworten:
+      - '$\rho_0$'
+      - '$2\rho_0$'
+      - '$90° - \rho_0$'
+      - '$180°$'
+    richtig: 1
+    erklaerung: Er reicht um $\rho_0$ nach beiden Seiten der Normalen.
+
+  - typ: wahrfalsch
+    frage: Die Resultierende aus Normal- und Reibungskraft kann auch außerhalb des Reibungsfächers liegen.
+    richtig: false
+    erklaerung: Sie liegt immer innerhalb. An der Haftgrenze und beim Gleiten liegt sie genau auf dem Rand.
+
+  - typ: einfachauswahl
+    frage: Wo liegt die Resultierende $F_E$, während der Körper gleitet?
+    antworten:
+      - genau auf der Randlinie des Gleitreibungsfächers
+      - in der Mitte des Fächers, auf der Normalen
+      - außerhalb des Fächers
+    richtig: 0
+    erklaerung: Beim Gleiten gilt $F_R = \mu F_N$ – das entspricht dem Rand des (etwas schmäleren) Gleitreibungsfächers.

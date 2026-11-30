@@ -18,6 +18,24 @@ fragen:
 
       Die Last liegt näher bei A, daher trägt A mehr als die Hälfte.
 
+  - typ: zahl
+    frage: 'Ein Träger mit $l = 6\,\text{m}$ trägt eine Last $F = 12\,\text{kN}$ im Abstand $a = 4\,\text{m}$ vom Lager A. Wie groß ist $F_B$?'
+    richtig: 8
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: |
+      $\sum M_A = 0$: $F_B \cdot l - F \cdot a = 0 \quad\rightarrow\quad F_B = \dfrac{F \cdot a}{l} = \dfrac{12\,\text{kN} \cdot 4\,\text{m}}{6\,\text{m}} = 8\,\text{kN}$
+
+  - typ: zahl
+    frage: 'Ein Träger mit $l = 6\,\text{m}$ ist über die ganze Länge mit $q = 3\,\text{kN/m}$ belastet. Wie groß ist $F_A$?'
+    richtig: 9
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: |
+      Ersatzkraft $F_q = q \cdot l = 3\,\tfrac{\text{kN}}{\text{m}} \cdot 6\,\text{m} = 18\,\text{kN}$ in der Mitte.
+
+      Symmetrische Belastung: $F_A = F_B = \dfrac{18\,\text{kN}}{2} = 9\,\text{kN}$
+
   - typ: wahrfalsch
     frage: Ein Loslager kann eine Kraft in Richtung der Balkenachse (waagrecht) aufnehmen.
     richtig: false

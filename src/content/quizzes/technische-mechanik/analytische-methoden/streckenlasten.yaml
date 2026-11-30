@@ -1,0 +1,60 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: In welcher Einheit wird eine Streckenlast angegeben?
+    antworten:
+      - N
+      - N/m
+      - N/m²
+      - Nm
+    richtig: 1
+    erklaerung: Die Streckenlast ist eine Kraft pro Länge, z. B. kN/m.
+
+  - typ: einfachauswahl
+    frage: Wo greift die Ersatzkraft einer Streckenlast an?
+    antworten:
+      - im Schwerpunkt der Lastfläche
+      - immer in der Mitte des Trägers
+      - am Ende der Last
+      - beim größten Lastwert
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Eine konstante Streckenlast $q = 4\,\text{kN/m}$ wirkt auf einer Länge von $3\,\text{m}$. Wie groß ist die Ersatzkraft $F_G$?'
+    richtig: 12
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_G = q \cdot l = 4\,\tfrac{\text{kN}}{\text{m}} \cdot 3\,\text{m} = 12\,\text{kN}$, angreifend in der Mitte ($1{,}5\,\text{m}$).'
+
+  - typ: zahl
+    frage: 'Eine Dreieckslast steigt auf $3\,\text{m}$ Länge von $0$ auf $q = 6\,\text{kN/m}$. Wie groß ist die Ersatzkraft?'
+    richtig: 9
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_G = \dfrac{q}{2} \cdot l = \dfrac{6}{2}\,\tfrac{\text{kN}}{\text{m}} \cdot 3\,\text{m} = 9\,\text{kN}$'
+
+  - typ: zahl
+    frage: In welchem Abstand vom Nullpunkt der Dreieckslast ($l = 3\,\text{m}$) greift die Ersatzkraft an?
+    richtig: 2
+    toleranz: 0.01
+    einheit: m
+    erklaerung: '$x_S = \dfrac{2 \cdot l}{3} = \dfrac{2 \cdot 3\,\text{m}}{3} = 2\,\text{m}$ – also näher beim großen Lastwert.'
+
+  - typ: zahl
+    frage: 'Eine Trapezlast steigt auf $2\,\text{m}$ Länge von $q_1 = 2\,\text{kN/m}$ auf $q_2 = 4\,\text{kN/m}$. Wie groß ist die gesamte Ersatzkraft?'
+    richtig: 6
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: |
+      Aufteilen in Rechteck und Dreieck:
+
+      $F_{G1} = q_1 \cdot l = 2 \cdot 2\,\text{kN} = 4\,\text{kN}$
+
+      $F_{G2} = \dfrac{q_2 - q_1}{2} \cdot l = \dfrac{4 - 2}{2} \cdot 2\,\text{kN} = 2\,\text{kN}$
+
+      $F_G = 4\,\text{kN} + 2\,\text{kN} = 6\,\text{kN}$
+
+  - typ: wahrfalsch
+    frage: Eine Streckenlast ist ein paralleles Kräftesystem.
+    richtig: true
+    erklaerung: Sie besteht aus unendlich vielen kleinen, parallelen Teilkräften – deshalb kann man sie durch eine einzige Ersatzkraft ersetzen.

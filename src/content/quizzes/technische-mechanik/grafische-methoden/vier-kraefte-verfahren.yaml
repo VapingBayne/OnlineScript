@@ -1,0 +1,45 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Was ist die Culmann'sche Gerade?
+    antworten:
+      - die gemeinsame Wirklinie der Resultierenden je zweier Kräfte
+      - die Wirklinie der größten Kraft
+      - eine beliebige Hilfslinie durch den Schwerpunkt
+      - die Verbindung der beiden Lager
+    richtig: 0
+    erklaerung: Man fasst je zwei Kräfte zusammen. Die beiden Teilresultierenden können nur im Gleichgewicht sein, wenn sie auf derselben Wirklinie liegen.
+
+  - typ: einfachauswahl
+    frage: 'Wie konstruiert man die Culmann''sche Gerade, wenn man $F_1$ mit $F_A$ und $F_2$ mit $F_B$ zusammenfasst?'
+    antworten:
+      - 'Gerade durch den Schnittpunkt I (WL $F_1$ ∩ WL $F_A$) und den Schnittpunkt II (WL $F_2$ ∩ WL $F_B$)'
+      - 'Gerade durch die Angriffspunkte von $F_A$ und $F_B$'
+      - 'Parallele zu $F_1$ durch den Schnittpunkt von $F_A$ und $F_B$'
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Für das Vier-Kräfte-Verfahren müssen alle vier Wirklinien bekannt sein.
+    richtig: true
+    erklaerung: Gesucht sind nur die Beträge (und der Richtungssinn) der unbekannten Kräfte.
+
+  - typ: wahrfalsch
+    frage: Welche Kräfte man paarweise zusammenfasst, verändert das Ergebnis.
+    richtig: false
+    erklaerung: Die Lage der Culmann'schen Geraden ändert sich, die ermittelten Kräfte bleiben gleich.
+
+  - typ: einfachauswahl
+    frage: Wann ist das Vier-Kräfte-Verfahren nicht anwendbar?
+    antworten:
+      - bei mehr als zwei parallelen Kräften
+      - wenn eine Kraft bekannt ist
+      - wenn zwei Kräfte unbekannt sind
+    richtig: 0
+    erklaerung: Dann lassen sich die nötigen Schnittpunkte nicht bilden – es bleibt die rechnerische Lösung.
+
+  - typ: zahl
+    frage: 'Im Kräfteplan ($M_K = 20\,\text{N/cm}$) ist die Federkraft $F_2$ genau $2{,}65\,\text{cm}$ lang. Wie groß ist $F_2$?'
+    richtig: 53
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_2 = 2{,}65\,\text{cm} \cdot 20\,\tfrac{\text{N}}{\text{cm}} = 53\,\text{N}$'

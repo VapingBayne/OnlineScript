@@ -1,0 +1,57 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wie viele Unbekannte lassen sich mit den Gleichgewichtsbedingungen des allgemeinen ebenen Kräftesystems berechnen?
+    antworten: ["1", "2", "3", "4"]
+    richtig: 2
+    erklaerung: 'Es gibt drei Gleichungen: $\sum F_x = 0$, $\sum F_y = 0$ und $\sum M = 0$.'
+
+  - typ: einfachauswahl
+    frage: Wozu dient der Momentensatz beim allgemeinen Kräftesystem?
+    antworten:
+      - zur Berechnung der Lage der Resultierenden
+      - zur Berechnung des Betrags der Resultierenden
+      - zur Berechnung der Masse
+    richtig: 0
+    erklaerung: 'Betrag und Richtung kommen aus den Komponentensummen. Die Lage folgt aus $F_r \cdot l_0 = \sum F_i \cdot l_i$.'
+
+  - typ: wahrfalsch
+    frage: Den Bezugspunkt für die Momentensumme darf man beliebig wählen.
+    richtig: true
+    erklaerung: Zweckmäßig legt man ihn auf die Wirklinie einer unbekannten Kraft – deren Moment ist dann null und fällt aus der Gleichung heraus.
+
+  - typ: zahl
+    frage: 'Drei parallele Kräfte wirken nach unten: $10\,\text{N}$ im Bezugspunkt D, $20\,\text{N}$ in $1\,\text{m}$ und $30\,\text{N}$ in $2\,\text{m}$ Abstand von D. Wie groß ist die Resultierende $F_r$ (Betrag)?'
+    richtig: 60
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_r = 10\,\text{N} + 20\,\text{N} + 30\,\text{N} = 60\,\text{N}$ (nach unten)'
+
+  - typ: zahl
+    frage: In welchem Abstand $l_0$ von D liegt die Wirklinie dieser Resultierenden?
+    richtig: 1.333
+    toleranz: 0.01
+    einheit: m
+    erklaerung: |
+      Momentensatz um D:
+
+      $F_r \cdot l_0 = 10 \cdot 0 + 20 \cdot 1 + 30 \cdot 2 = 80\,\text{Nm}$
+
+      $l_0 = \dfrac{80\,\text{Nm}}{60\,\text{N}} = 1{,}333\,\text{m}$
+
+  - typ: einfachauswahl
+    frage: Bei der Berechnung ergibt sich $l_0$ negativ. Was bedeutet das?
+    antworten:
+      - Die Rechnung ist falsch.
+      - Die Wirklinie liegt im errechneten Abstand auf der anderen Seite des Bezugspunkts.
+      - Die Resultierende ist null.
+    richtig: 1
+
+  - typ: einfachauswahl
+    frage: Beim Berechnen einer Lagerkraft erhältst du einen negativen Wert. Was tust du?
+    antworten:
+      - Den Richtungssinn dieser Kraft in der Lageskizze umdrehen, der Betrag stimmt.
+      - Das Vorzeichen einfach weglassen, die Richtung bleibt wie angenommen.
+      - Neu rechnen, negative Kräfte gibt es nicht.
+    richtig: 0
+    erklaerung: Der Richtungssinn unbekannter Kräfte wird zunächst angenommen. Ein Minus zeigt nur, dass die Annahme falsch war.

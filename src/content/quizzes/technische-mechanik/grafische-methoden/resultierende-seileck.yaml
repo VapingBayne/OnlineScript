@@ -1,0 +1,48 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Was ist beim allgemeinen Kräftesystem gegenüber dem zentralen Kräftesystem zusätzlich gesucht?
+    antworten:
+      - die Lage der Wirklinie der Resultierenden
+      - der Betrag der Resultierenden
+      - die Masse des Körpers
+    richtig: 0
+    erklaerung: Betrag und Richtung liefert das Krafteck wie bisher. Weil es keinen gemeinsamen Schnittpunkt gibt, muss die Lage von $F_r$ eigens bestimmt werden.
+
+  - typ: wahrfalsch
+    frage: Die wiederholte Parallelogrammkonstruktion versagt bei parallelen Kräften.
+    richtig: true
+    erklaerung: Parallele Kräfte lassen sich nicht zum Schnitt bringen – dann hilft das Seileckverfahren.
+
+  - typ: zuordnung
+    frage: Ordne die Begriffe des Seileckverfahrens richtig zu.
+    paare:
+      - links: Polstrahlen
+        rechts: Strahlen vom Pol P im Kräfteplan
+      - links: Seilstrahlen
+        rechts: Parallelen zu den Polstrahlen im Lageplan
+      - links: Seileck
+        rechts: Linienzug durch die Schnittpunkte der Seilstrahlen
+      - links: Pol P
+        rechts: beliebig gewählter Punkt im Kräfteplan
+
+  - typ: einfachauswahl
+    frage: Wo liegt die Wirklinie der Resultierenden beim Seileckverfahren?
+    antworten:
+      - durch den Schnittpunkt von Anfangs- und Endseilstrahl
+      - durch den Pol P
+      - durch den Angriffspunkt der größten Kraft
+      - in der Mitte zwischen der ersten und der letzten Kraft
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Die Lage des Pols P beeinflusst das Ergebnis für die Resultierende.
+    richtig: false
+    erklaerung: Der Pol ist beliebig wählbar. Er ändert die Form des Seilecks, nicht aber Betrag, Richtung und Lage von $F_r$.
+
+  - typ: zahl
+    frage: 'Im Kräfteplan ($M_K = 25\,\text{N/cm}$) misst die Resultierende $4{,}5\,\text{cm}$. Wie groß ist $F_r$?'
+    richtig: 112.5
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_r = 4{,}5\,\text{cm} \cdot 25\,\tfrac{\text{N}}{\text{cm}} = 112{,}5\,\text{N}$'

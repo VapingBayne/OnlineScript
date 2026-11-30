@@ -1,0 +1,60 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: In welche Richtung wirkt die Reibungskraft auf einen Körper?
+    antworten:
+      - entgegen der Bewegung bzw. Bewegungstendenz
+      - in Bewegungsrichtung
+      - immer senkrecht zur Unterlage
+      - immer lotrecht nach unten
+    richtig: 0
+    erklaerung: Sie liegt in der Berührungsebene und steht senkrecht auf der Normalkraft.
+
+  - typ: wahrfalsch
+    frage: Die Haftreibungszahl ist größer als die Gleitreibungszahl.
+    richtig: true
+    erklaerung: '$\mu_0 > \mu$ – deshalb braucht man zum Losreißen mehr Kraft als zum Weiterschieben.'
+
+  - typ: wahrfalsch
+    frage: Die Reibungskraft wird umso größer, je größer die Berührungsfläche ist.
+    richtig: false
+    erklaerung: Die Reibungskraft ist weitgehend unabhängig von der Größe der Berührungsfläche. Sie hängt von der Normalkraft und der Oberfläche ab.
+
+  - typ: zahl
+    frage: 'Eine Kiste ($F_G = 500\,\text{N}$) steht auf waagrechtem Boden, $\mu_0 = 0{,}2$. Welche waagrechte Kraft ist mindestens nötig, um sie loszureißen?'
+    richtig: 100
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_N = F_G = 500\,\text{N}$, also $F_{R0,max} = \mu_0 \cdot F_N = 0{,}2 \cdot 500\,\text{N} = 100\,\text{N}$.'
+
+  - typ: zahl
+    frage: 'Ein Körper wird mit $F_N = 800\,\text{N}$ auf die Unterlage gedrückt und gleitet gleichförmig, wenn man mit $120\,\text{N}$ zieht. Wie groß ist die Gleitreibungszahl $\mu$?'
+    richtig: 0.15
+    toleranz: 0.01
+    erklaerung: '$F_R = \mu \cdot F_N \quad\rightarrow\quad \mu = \dfrac{F_R}{F_N} = \dfrac{120\,\text{N}}{800\,\text{N}} = 0{,}15$'
+
+  - typ: einfachauswahl
+    frage: 'Ein ruhender Körper könnte maximal $\mu_0 \cdot F_N = 50\,\text{N}$ Haftreibung aufbringen. Man zieht mit $30\,\text{N}$ an ihm. Wie groß ist die Haftreibungskraft?'
+    antworten:
+      - 0 N
+      - 30 N
+      - 50 N
+      - 80 N
+    richtig: 1
+    erklaerung: 'Die Haftreibungskraft ist nur so groß wie nötig: $F_{R0} \le \mu_0 F_N$. Sie hält der Zugkraft das Gleichgewicht.'
+
+  - typ: zuordnung
+    frage: Ordne jedem Reibungszustand die richtige Beschreibung zu.
+    paare:
+      - links: Trockenreibung
+        rechts: Die Oberflächen berühren sich direkt.
+      - links: Mischreibung
+        rechts: Ein Schmierfilm trennt die Oberflächen nur teilweise.
+      - links: Flüssigkeitsreibung
+        rechts: Ein Schmierfilm trennt die Oberflächen vollständig.
+    erklaerung: Flüssigkeitsreibung hat die geringste Reibung.
+
+  - typ: wahrfalsch
+    frage: Greift die Verschiebekraft in einer Höhe über der Berührungsfläche an, verschiebt sich die Normalkraft aus der Wirklinie der Gewichtskraft.
+    richtig: true
+    erklaerung: 'Nur so bleibt das Momentengleichgewicht $F_G \cdot a - F \cdot h = 0$ erhalten. Bei großer Höhe droht Kippen.'

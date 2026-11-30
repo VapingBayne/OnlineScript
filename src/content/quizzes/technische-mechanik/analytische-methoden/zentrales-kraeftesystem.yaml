@@ -1,0 +1,64 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: mehrfachauswahl
+    frage: Welche Gleichgewichtsbedingungen gelten im zentralen Kräftesystem?
+    antworten:
+      - '$\sum F_x = 0$'
+      - '$\sum F_y = 0$'
+      - '$\sum M = 0$'
+    richtig: [0, 1]
+    erklaerung: Im zentralen Kräftesystem haben alle Kräfte bezüglich des Zentralpunkts keinen Hebelarm – eine Momentenbedingung entfällt.
+
+  - typ: wahrfalsch
+    frage: Mit den Gleichgewichtsbedingungen des zentralen Kräftesystems lassen sich drei Unbekannte berechnen.
+    richtig: false
+    erklaerung: Es gibt nur zwei Gleichungen, also lassen sich zwei Unbekannte berechnen.
+
+  - typ: zahl
+    frage: 'In einem Punkt greifen $F_1 = 40\,\text{N}$ waagrecht nach rechts und $F_2 = 30\,\text{N}$ senkrecht nach oben an. Wie groß ist die Resultierende $F_R$?'
+    richtig: 50
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_{Rx} = 40\,\text{N}$, $F_{Ry} = 30\,\text{N}$, also $F_R = \sqrt{40^2 + 30^2}\,\text{N} = 50\,\text{N}$.'
+
+  - typ: zahl
+    frage: 'Zwei Kräfte von je $100\,\text{N}$ wirken unter $0°$ und $60°$ zur positiven x-Achse. Unter welchem Winkel $\alpha_R$ wirkt die Resultierende?'
+    richtig: 30
+    toleranz: 0.01
+    einheit: °
+    erklaerung: |
+      $F_{Rx} = 100 + 100 \cdot \cos 60° = 150\,\text{N}$, $F_{Ry} = 0 + 100 \cdot \sin 60° = 86{,}6\,\text{N}$
+
+      $\alpha_R = \arctan\dfrac{86{,}6}{150} = \arctan 0{,}577 = 30°$ – bei gleich großen Kräften genau die Winkelhalbierende.
+
+  - typ: einfachauswahl
+    frage: Wie unterscheidet sich die Gleichgewichtskraft $F_{GG}$ von der Resultierenden $F_R$?
+    antworten:
+      - Sie ist gleich groß, aber entgegengesetzt gerichtet.
+      - Sie ist doppelt so groß.
+      - Sie steht senkrecht auf $F_R$.
+      - Es gibt keinen Unterschied.
+    richtig: 0
+    erklaerung: '$F_{GG}$ bringt das System ins Gleichgewicht: $F_R + F_{GG} = 0$.'
+
+  - typ: zahl
+    frage: 'Eine Last mit $F_G = 10\,\text{kN}$ hängt symmetrisch an zwei Seilen. Jedes Seil ist um $30°$ gegen die Waagrechte geneigt. Wie groß ist die Kraft in einem Seil?'
+    richtig: 10
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: |
+      Die waagrechten Anteile heben sich auf. Senkrecht:
+
+      $2 \cdot F_S \cdot \sin 30° - F_G = 0 \quad\rightarrow\quad F_S = \dfrac{F_G}{2 \cdot \sin 30°} = \dfrac{10\,\text{kN}}{2 \cdot 0{,}5} = 10\,\text{kN}$
+
+      Je flacher die Seile, desto größer die Seilkräfte!
+
+  - typ: einfachauswahl
+    frage: 'Für eine Gleichgewichtskraft gilt $F_{GGx} > 0$ und $F_{GGy} \lt 0$. Wie berechnet man ihren Richtungswinkel?'
+    antworten:
+      - '$\alpha = \arctan\left\lvert F_y / F_x \right\rvert$'
+      - '$\alpha = 180° - \arctan\left\lvert F_y / F_x \right\rvert$'
+      - '$\alpha = 180° + \arctan\left\lvert F_y / F_x \right\rvert$'
+      - '$\alpha = 360° - \arctan\left\lvert F_y / F_x \right\rvert$'
+    richtig: 3
+    erklaerung: x positiv, y negativ – das ist der IV. Quadrant.

@@ -1,0 +1,41 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Was ist der Schwerpunkt eines Körpers?
+    antworten:
+      - der Angriffspunkt der Gewichtskraft
+      - der Mittelpunkt der Standfläche
+      - der höchste Punkt des Körpers
+      - der Punkt, an dem der Körper am dicksten ist
+    richtig: 0
+    erklaerung: Man kann sich die gesamte Masse des Körpers in diesem Punkt vereint vorstellen.
+
+  - typ: wahrfalsch
+    frage: Die Teilgewichtskräfte eines Körpers sind in jeder Lage lotrecht zum Erdmittelpunkt gerichtet.
+    richtig: true
+    erklaerung: Ihre Resultierende ist die Gewichtskraft $F_G = \sum \Delta F_{G,i}$.
+
+  - typ: einfachauswahl
+    frage: Ein Blech wird an einem Faden aufgehängt und kommt zur Ruhe. Wo liegt sein Schwerpunkt?
+    antworten:
+      - genau senkrecht unter dem Aufhängepunkt
+      - genau senkrecht über dem Aufhängepunkt
+      - irgendwo auf dem Rand des Blechs
+    richtig: 0
+    erklaerung: Sonst würde die Gewichtskraft ein Moment um den Aufhängepunkt erzeugen und das Blech weiterdrehen.
+
+  - typ: einfachauswahl
+    frage: Wie viele Aufhängungen braucht man mindestens, um den Flächenschwerpunkt eines Blechs experimentell zu finden?
+    antworten: ["1", "2", "3", "4"]
+    richtig: 1
+    erklaerung: Jede Aufhängung liefert eine Schwerlinie. Der Schwerpunkt liegt im Schnittpunkt von zwei Schwerlinien.
+
+  - typ: mehrfachauswahl
+    frage: Welche Arten von Schwerpunkten werden in diesem Kapitel unterschieden?
+    antworten:
+      - Massenschwerpunkt (Körperschwerpunkt)
+      - Flächenschwerpunkt
+      - Linienschwerpunkt
+      - Kraftschwerpunkt
+    richtig: [0, 1, 2]
+    erklaerung: Bei Profilen und Blechen bestimmt man den Flächenschwerpunkt des Querschnitts, bei Drähten und Stäben den Linienschwerpunkt.

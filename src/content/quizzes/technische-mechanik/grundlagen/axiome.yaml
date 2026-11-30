@@ -1,0 +1,57 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Aussage das passende Axiom zu.
+    paare:
+      - links: Eine Kraft darf am starren Körper entlang ihrer Wirklinie verschoben werden.
+        rechts: Verschiebungsaxiom
+      - links: Zwei gleich große, entgegengesetzte Kräfte auf derselben Wirklinie heben sich auf.
+        rechts: Gleichgewichtsaxiom
+      - links: Kräfte treten immer paarweise auf (actio = reactio).
+        rechts: Wechselwirkungsprinzip
+      - links: Lager dürfen durch die Reaktionskräfte ersetzt werden.
+        rechts: Befreiungsaxiom
+
+  - typ: wahrfalsch
+    frage: Ob man ein Auto mit der Kraft $F$ schiebt oder mit gleich großer Kraft an einem Seil zieht, macht für die Wirkung auf das Auto keinen Unterschied.
+    richtig: true
+    erklaerung: Verschiebungsaxiom – die Kraft wird nur entlang ihrer Wirklinie verschoben.
+
+  - typ: mehrfachauswahl
+    frage: Wann halten sich zwei Kräfte an einem starren Körper das Gleichgewicht?
+    antworten:
+      - wenn sie gleich groß sind
+      - wenn sie entgegengesetzt gerichtet sind
+      - wenn sie auf derselben Wirklinie liegen
+      - wenn ihre Wirklinien parallel zueinander versetzt sind
+    richtig: [0, 1, 2]
+    erklaerung: Parallel versetzte, entgegengesetzte Kräfte bilden ein Kräftepaar – sie würden den Körper verdrehen.
+
+  - typ: zahl
+    frage: 'Zwei Kräfte $F_1 = 30\,\text{N}$ und $F_2 = 40\,\text{N}$ greifen in einem Punkt an und stehen senkrecht aufeinander. Wie groß ist die Resultierende $F_R$?'
+    richtig: 50
+    toleranz: 0.01
+    einheit: N
+    erklaerung: 'Das Kräfteparallelogramm ist ein Rechteck, $F_R$ ist die Diagonale: $F_R = \sqrt{30^2 + 40^2}\,\text{N} = \sqrt{2500}\,\text{N} = 50\,\text{N}$.'
+
+  - typ: zahl
+    frage: 'Zwei Schlepper ziehen ein Schiff mit je $180\,\text{kN}$, jeweils unter $15°$ links und rechts der Fahrtrichtung. Wie groß ist die Resultierende in Fahrtrichtung?'
+    richtig: 347.7
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: 'Die Querkomponenten heben sich auf. In Fahrtrichtung: $F_R = 2 \cdot 180\,\text{kN} \cdot \cos 15° = 2 \cdot 180\,\text{kN} \cdot 0{,}966 = 347{,}7\,\text{kN}$.'
+
+  - typ: wahrfalsch
+    frage: Die Reihenfolge, in der man Kräfte im Kräfteplan aneinanderreiht, beeinflusst die Resultierende.
+    richtig: false
+    erklaerung: '$\vec{F}_R = \vec{F}_1 + \vec{F}_2 = \vec{F}_2 + \vec{F}_1$ – die Reihenfolge ist beliebig.'
+
+  - typ: einfachauswahl
+    frage: In welche Richtung wirkt die Kraft an einer idealen (reibungsfreien) Berührungsstelle?
+    antworten:
+      - parallel zur Berührungsfläche
+      - senkrecht zur Berührungsfläche
+      - in beliebiger Richtung
+      - immer lotrecht nach oben
+    richtig: 1
+    erklaerung: Ohne Reibung kann keine Tangentialkraft übertragen werden. Bei realen Bindungen kommt die Reibungskraft dazu.

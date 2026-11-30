@@ -1,0 +1,58 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Welche Gewichtskraft wirkt auf der Erde auf eine Kiste mit $m = 120\,\text{kg}$? ($g = 9{,}81\,\text{m/s}^2$)'
+    richtig: 1177.2
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_G = m \cdot g = 120\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 1177{,}2\,\text{N}$'
+
+  - typ: wahrfalsch
+    frage: Auf dem Mond ist die Masse eines Astronauten kleiner als auf der Erde.
+    richtig: false
+    erklaerung: Die Masse ist überall gleich. Nur die Gewichtskraft ist auf dem Mond kleiner, weil die Fallbeschleunigung kleiner ist.
+
+  - typ: zahl
+    frage: 'Ein Druck $p = 0{,}6\,\text{N/mm}^2$ wirkt auf einen Kolben mit der Fläche $A = 2000\,\text{mm}^2$. Wie groß ist die Druckkraft $F_D$?'
+    richtig: 1200
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_D = p \cdot A = 0{,}6\,\tfrac{\text{N}}{\text{mm}^2} \cdot 2000\,\text{mm}^2 = 1200\,\text{N}$'
+
+  - typ: mehrfachauswahl
+    frage: Welche dieser Größen sind Vektoren?
+    antworten:
+      - Kraft
+      - Masse
+      - Geschwindigkeit
+      - Temperatur
+      - Beschleunigung
+      - Energie
+    richtig: [0, 2, 4]
+    erklaerung: Vektoren haben Betrag und Richtung. Masse, Temperatur und Energie haben keine Richtung – sie sind Skalare.
+
+  - typ: mehrfachauswahl
+    frage: Durch welche Angaben ist eine Kraft vollständig bestimmt?
+    antworten:
+      - Betrag
+      - Wirklinie
+      - Richtungssinn
+      - Masse des Körpers
+    richtig: [0, 1, 2]
+    erklaerung: Betrag (Pfeillänge), Wirklinie (Lage und Winkel) und Richtungssinn (Pfeilspitze) sind die drei Bestimmungsstücke.
+
+  - typ: zahl
+    frage: 'Im Kräfteplan mit dem Kräftemaßstab $M_F = 25\,\text{N/cm}$ ist ein Kraftpfeil $4{,}4\,\text{cm}$ lang. Wie groß ist die Kraft?'
+    richtig: 110
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F = 4{,}4\,\text{cm} \cdot 25\,\tfrac{\text{N}}{\text{cm}} = 110\,\text{N}$'
+
+  - typ: einfachauswahl
+    frage: Welches Vorzeichen bekommt eine Kraft, die waagrecht nach links zeigt?
+    antworten:
+      - positiv (+)
+      - negativ (−)
+      - Das hängt vom Betrag ab.
+    richtig: 1
+    erklaerung: Kräfte nach oben bzw. rechts sind positiv, Kräfte nach unten bzw. links negativ.

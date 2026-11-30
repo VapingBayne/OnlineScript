@@ -1,0 +1,58 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wie groß ist die Reibungskraft in einer Flachführung, wenn die Kraft $F$ senkrecht auf die Führungsfläche drückt?
+    antworten:
+      - '$F_R = \mu \cdot F$'
+      - '$F_R = 2 \cdot \mu \cdot F$'
+      - '$F_R = \dfrac{\mu}{\sin\alpha} \cdot F$'
+    richtig: 0
+    erklaerung: 'Hier ist $F_N = F$.'
+
+  - typ: zahl
+    frage: 'Wie groß ist die Keilreibungszahl $\mu_k$ einer Prismenführung mit dem Keilwinkel $2\alpha = 60°$ und $\mu = 0{,}1$?'
+    richtig: 0.2
+    toleranz: 0.01
+    erklaerung: '$\alpha = 30°$: $\mu_k = \dfrac{\mu}{\sin\alpha} = \dfrac{0{,}1}{\sin 30°} = \dfrac{0{,}1}{0{,}5} = 0{,}2$ – doppelt so viel wie bei einer Flachführung.'
+
+  - typ: zahl
+    frage: 'Ein Schlitten drückt mit $F = 1000\,\text{N}$ auf eine Prismenführung mit $2\alpha = 90°$, $\mu = 0{,}05$. Wie groß ist die Reibungskraft?'
+    richtig: 70.7
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_R = \dfrac{\mu}{\sin\alpha} \cdot F = \dfrac{0{,}05}{\sin 45°} \cdot 1000\,\text{N} = 0{,}0707 \cdot 1000\,\text{N} = 70{,}7\,\text{N}$'
+
+  - typ: wahrfalsch
+    frage: Je kleiner der Keilwinkel einer Prismenführung, desto größer ist die Reibung.
+    richtig: true
+    erklaerung: Kleiner Winkel heißt große Reibung, aber gute Führungseigenschaften. Bei großem Winkel nähert sich $\mu_k$ dem Wert $\mu$.
+
+  - typ: einfachauswahl
+    frage: Was bedeutet Selbsthemmung?
+    antworten:
+      - Die mögliche Bewegung wird durch die Reibungskräfte blockiert – egal wie groß die äußere Kraft wird.
+      - Das Bauteil bremst langsam von selbst ab.
+      - Es tritt keine Reibung auf.
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Eine Nabe der Länge $l = 30\,\text{mm}$ sitzt auf einer Achse, $\mu = 0{,}15$. Ab welchem Abstand $h$ der Kraft von der Achsmitte klemmt die Nabe (Grenzfall)?'
+    richtig: 100
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: |
+      Grenzbedingung $l = 2 h \cdot \mu$, nach $h$ umformen:
+
+      $h = \dfrac{l}{2 \cdot \mu} = \dfrac{30\,\text{mm}}{2 \cdot 0{,}15} = 100\,\text{mm}$
+
+      Greift die Kraft weiter außen an, verkantet die Nabe und klemmt.
+
+  - typ: mehrfachauswahl
+    frage: Bei welchen Bauteilen nutzt man die Selbsthemmung einer Zylinderführung?
+    antworten:
+      - Schraubzwinge
+      - Tisch einer Ständerbohrmaschine
+      - Steigeisen
+      - Kugellager
+    richtig: [0, 1, 2]
+    erklaerung: Ein Kugellager soll gerade möglichst leicht laufen.

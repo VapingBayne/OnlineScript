@@ -1,0 +1,50 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jedem Teilgebiet der Mechanik die passende Beschreibung zu.
+    paare:
+      - links: Kinematik
+        rechts: Geometrie der Bewegung ohne Betrachtung der Kräfte
+      - links: Statik
+        rechts: Kräfte im Gleichgewicht an ruhenden Körpern
+      - links: Kinetik
+        rechts: Kräfte verändern den Bewegungszustand
+      - links: Festigkeitslehre
+        rechts: Wirkung von Kräften auf verformbare Körper
+    erklaerung: Statik und Kinetik gehören beide zur Dynamik. Die Festigkeitslehre baut auf der Statik auf.
+
+  - typ: einfachauswahl
+    frage: Auf welchen physikalischen Grundgrößen ist die Mechanik aufgebaut?
+    antworten:
+      - Kraft, Weg und Zeit
+      - Länge, Zeit und Masse
+      - Masse, Kraft und Geschwindigkeit
+      - Länge, Kraft und Temperatur
+    richtig: 1
+    erklaerung: Länge, Zeit und Masse sind die Grundgrößen. Alle anderen Größen – auch die Kraft – sind daraus abgeleitet.
+
+  - typ: wahrfalsch
+    frage: In der Statik werden die Verformungen der Bauteile berücksichtigt.
+    richtig: false
+    erklaerung: Die Statik betrachtet starre Körper. Verformungen untersucht erst die Festigkeitslehre.
+
+  - typ: einfachauswahl
+    frage: Was ermittelt man mit den Verfahren der Statik bei einem Maschinenteil?
+    antworten:
+      - die Stützkräfte (Auflagerkräfte), die den Körper im Gleichgewicht halten
+      - die Beschleunigung des Körpers
+      - die Verformung des Bauteils
+      - den Werkstoff des Bauteils
+    richtig: 0
+    erklaerung: Die Stützkräfte sind der erste Schritt zur Konstruktion. Mit ihnen werden danach die Abmessungen nach der Festigkeitslehre festgelegt.
+
+  - typ: mehrfachauswahl
+    frage: Welche der folgenden sind Belastungskräfte an technischen Bauteilen?
+    antworten:
+      - Eigengewicht
+      - Winddruck
+      - Riemenkräfte
+      - Temperatur
+      - Gasdruck
+    richtig: [0, 1, 2, 4]
+    erklaerung: Die Temperatur ist keine Kraft (sie kann aber über Wärmedehnung Kräfte hervorrufen).

@@ -1,0 +1,76 @@
+bestehensgrenze: 0.7
+mischen: true
+fragen:
+  - typ: mehrfachauswahl
+    frage: Welche der folgenden Einheiten sind SI-Basiseinheiten?
+    antworten:
+      - Meter (m)
+      - Kilogramm (kg)
+      - Newton (N)
+      - Kelvin (K)
+      - Joule (J)
+      - Ampere (A)
+    richtig: [0, 1, 3, 5]
+    erklaerung: Newton und Joule sind abgeleitete Einheiten ($1\,\text{N} = 1\,\text{kg} \cdot \text{m/s}^2$, $1\,\text{J} = 1\,\text{N} \cdot \text{m}$).
+
+  - typ: einfachauswahl
+    frage: Wie lautet die Einheit Newton in SI-Basiseinheiten?
+    antworten:
+      - '$\text{kg} \cdot \text{m/s}$'
+      - '$\text{kg} \cdot \text{m/s}^2$'
+      - '$\text{kg} \cdot \text{m}^2/\text{s}^2$'
+      - '$\text{kg/s}^2$'
+    richtig: 1
+    erklaerung: 'Aus $F = m \cdot a$ folgt $[\text{N}] = [\text{kg}] \cdot [\text{m/s}^2]$.'
+
+  - typ: zahl
+    frage: 'Rechne $2{,}5\,\text{kN}$ in Newton um.'
+    richtig: 2500
+    einheit: N
+    erklaerung: 'Kilo bedeutet $10^3$: $2{,}5\,\text{kN} = 2{,}5 \cdot 1000\,\text{N} = 2500\,\text{N}$.'
+
+  - typ: zahl
+    frage: 'Rechne $0{,}45\,\text{m}$ in Millimeter um.'
+    richtig: 450
+    einheit: mm
+    erklaerung: '$1\,\text{m} = 1000\,\text{mm}$, also $0{,}45\,\text{m} = 0{,}45 \cdot 1000\,\text{mm} = 450\,\text{mm}$.'
+
+  - typ: einfachauswahl
+    frage: 'Welcher Wert entspricht $1\,\text{MPa}$?'
+    antworten:
+      - '$1\,\text{N/m}^2$'
+      - '$1\,\text{N/cm}^2$'
+      - '$1\,\text{N/mm}^2$'
+      - '$1\,\text{kN/m}^2$'
+    richtig: 2
+    erklaerung: '$1\,\text{MPa} = 10^6\,\text{N/m}^2$. Da $1\,\text{m}^2 = 10^6\,\text{mm}^2$ ist, gilt $1\,\text{MPa} = 1\,\text{N/mm}^2$.'
+
+  - typ: zuordnung
+    frage: Ordne jedem Vorsatz die richtige Zehnerpotenz zu.
+    paare:
+      - links: Kilo (k)
+        rechts: '$10^{3}$'
+      - links: Mega (M)
+        rechts: '$10^{6}$'
+      - links: Milli (m)
+        rechts: '$10^{-3}$'
+      - links: Mikro (µ)
+        rechts: '$10^{-6}$'
+
+  - typ: zuordnung
+    frage: Ordne den griechischen Formelzeichen ihren Namen zu.
+    paare:
+      - links: '$\mu$'
+        rechts: My
+      - links: '$\sigma$'
+        rechts: Sigma
+      - links: '$\tau$'
+        rechts: Tau
+      - links: '$\eta$'
+        rechts: Eta
+    erklaerung: 'In der Mechanik: $\mu$ Reibungszahl, $\sigma$ Normalspannung, $\tau$ Schubspannung, $\eta$ Wirkungsgrad.'
+
+  - typ: wahrfalsch
+    frage: 'Eine Temperaturdifferenz von $1\,\text{K}$ ist gleich groß wie eine Temperaturdifferenz von $1\,°\text{C}$.'
+    richtig: true
+    erklaerung: 'Die beiden Skalen sind nur verschoben ($0\,\text{K} = -273{,}15\,°\text{C}$), die Schrittweite ist gleich.'

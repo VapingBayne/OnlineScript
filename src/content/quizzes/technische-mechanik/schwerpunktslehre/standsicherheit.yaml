@@ -1,0 +1,60 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Gleichgewichtslage das richtige Verhalten des Schwerpunkts bei einer kleinen Auslenkung zu.
+    paare:
+      - links: stabil
+        rechts: Der Schwerpunkt wird gehoben.
+      - links: labil
+        rechts: Der Schwerpunkt wird gesenkt.
+      - links: indifferent
+        rechts: Der Schwerpunkt bleibt auf gleicher Höhe.
+
+  - typ: einfachauswahl
+    frage: In welcher Gleichgewichtslage befindet sich eine Kugel auf einer Kuppe?
+    antworten:
+      - stabil
+      - labil
+      - indifferent
+    richtig: 1
+    erklaerung: Bei der kleinsten Auslenkung rollt sie hinunter – ihr Schwerpunkt wird gesenkt.
+
+  - typ: zahl
+    frage: 'Ein Schrank mit $F_G = 6\,\text{kN}$ hat den waagrechten Abstand $b = 0{,}5\,\text{m}$ zwischen Schwerpunkt und Kippkante. Eine waagrechte Kraft $F = 1\,\text{kN}$ greift in der Höhe $a = 2\,\text{m}$ an. Wie groß ist die Standsicherheit $S$?'
+    richtig: 1.5
+    toleranz: 0.01
+    erklaerung: |
+      $M_s = F_G \cdot b = 6\,\text{kN} \cdot 0{,}5\,\text{m} = 3\,\text{kNm}$
+
+      $M_k = F \cdot a = 1\,\text{kN} \cdot 2\,\text{m} = 2\,\text{kNm}$
+
+      $S = \dfrac{M_s}{M_k} = \dfrac{3}{2} = 1{,}5$
+
+  - typ: zahl
+    frage: 'Wie groß darf die Kraft $F$ beim selben Schrank ($M_s = 3\,\text{kNm}$, $a = 2\,\text{m}$) höchstens werden, bevor er kippt ($S = 1$)?'
+    richtig: 1.5
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: |
+      Bei $S = 1$ ist $M_k = M_s$:
+
+      $F \cdot a = M_s \quad\rightarrow\quad F = \dfrac{M_s}{a} = \dfrac{3\,\text{kNm}}{2\,\text{m}} = 1{,}5\,\text{kN}$
+
+  - typ: einfachauswahl
+    frage: Was bedeutet eine Standsicherheit $S \lt 1$?
+    antworten:
+      - Der Körper steht sicher.
+      - Der Körper ist genau an der Kippgrenze.
+      - Der Körper kippt.
+    richtig: 2
+
+  - typ: wahrfalsch
+    frage: Beim Berechnen von Standmoment und Kippmoment setzt man alle Momente mit positivem Vorzeichen ein.
+    richtig: true
+    erklaerung: Anders als sonst in der Statik – die Standsicherheit ist immer positiv.
+
+  - typ: zahl
+    frage: 'Die Resultierende aus $F$ und $F_G$ durchstößt die Standfläche im Abstand $f = 0{,}25\,\text{m}$ von der Wirklinie von $F_G$. Die Kippkante liegt $b = 0{,}4\,\text{m}$ von dieser Wirklinie entfernt. Wie groß ist $S$?'
+    richtig: 1.6
+    toleranz: 0.01
+    erklaerung: '$S = \dfrac{b}{f} = \dfrac{0{,}4\,\text{m}}{0{,}25\,\text{m}} = 1{,}6$'

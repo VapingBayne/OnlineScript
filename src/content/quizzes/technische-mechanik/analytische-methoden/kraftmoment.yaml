@@ -1,0 +1,59 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Eine Kraft $F = 150\,\text{N}$ wirkt im Wirkabstand $l = 0{,}2\,\text{m}$ vom Drehpunkt. Wie groß ist das Kraftmoment $M$?'
+    richtig: 30
+    toleranz: 0.01
+    einheit: Nm
+    erklaerung: '$M = F \cdot l = 150\,\text{N} \cdot 0{,}2\,\text{m} = 30\,\text{Nm}$'
+
+  - typ: zahl
+    frage: 'Mit einem Schraubenschlüssel wird eine Mutter angezogen. Die Handkraft $F = 80\,\text{N}$ wirkt rechtwinklig zum Schlüssel im Abstand $250\,\text{mm}$ von der Schraubenachse. Welches Moment entsteht?'
+    richtig: 20
+    toleranz: 0.01
+    einheit: Nm
+    erklaerung: 'Zuerst in Meter umrechnen: $250\,\text{mm} = 0{,}25\,\text{m}$. Dann $M = 80\,\text{N} \cdot 0{,}25\,\text{m} = 20\,\text{Nm}$.'
+
+  - typ: wahrfalsch
+    frage: Der Wirkabstand wird immer rechtwinklig zur Wirklinie der Kraft gemessen.
+    richtig: true
+    erklaerung: Steht die Kraft schräg zum Hebel, ist der Wirkabstand kürzer als die Hebellänge.
+
+  - typ: einfachauswahl
+    frage: Eine Tretkurbel steht senkrecht, die Fußkraft wirkt senkrecht nach unten. Wie groß ist das Drehmoment an der Tretlagerachse?
+    antworten:
+      - am größten
+      - halb so groß wie bei waagrechter Kurbel
+      - null („Totpunkt“)
+    richtig: 2
+    erklaerung: Die Wirklinie der Kraft geht durch die Achse – der Wirkabstand ist null, also auch das Moment.
+
+  - typ: einfachauswahl
+    frage: Welches Vorzeichen hat ein Moment, das im Uhrzeigersinn dreht?
+    antworten:
+      - positiv
+      - negativ
+    richtig: 1
+    erklaerung: Linksdrehend (gegen den Uhrzeigersinn) ist positiv, rechtsdrehend negativ.
+
+  - typ: zuordnung
+    frage: Ordne jedem Beispiel die passende Momentenart zu.
+    paare:
+      - links: Motorwelle treibt ein Zahnrad an
+        rechts: Drehmoment $M_d$
+      - links: Balken auf zwei Lagern mit Last
+        rechts: Biegemoment $M_b$
+      - links: eingespannte Welle wird mit einem Hebel verdreht
+        rechts: Torsionsmoment $M_t$
+
+  - typ: zahl
+    frage: 'Ein Kräftepaar besteht aus zwei Kräften von je $40\,\text{N}$, deren Wirklinien $0{,}35\,\text{m}$ voneinander entfernt sind. Wie groß ist sein Moment?'
+    richtig: 14
+    toleranz: 0.01
+    einheit: Nm
+    erklaerung: '$M = F \cdot l = 40\,\text{N} \cdot 0{,}35\,\text{m} = 14\,\text{Nm}$ – gerechnet wird mit dem Betrag **einer** der beiden Kräfte.'
+
+  - typ: wahrfalsch
+    frage: Die Resultierende eines Kräftepaars ist null.
+    richtig: true
+    erklaerung: Die beiden Kräfte sind gleich groß und entgegengesetzt. Ein Kräftepaar verschiebt den Körper deshalb nicht, es dreht ihn nur.

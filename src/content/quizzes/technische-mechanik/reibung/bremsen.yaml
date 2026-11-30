@@ -1,0 +1,61 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Bremsenart die Lage der Bremsbacken zu.
+    paare:
+      - links: Backenbremse
+        rechts: Backen liegen außen an der Trommel.
+      - links: Trommelbremse
+        rechts: Backen liegen innen in der Trommel.
+      - links: Scheibenbremse
+        rechts: Beläge werden seitlich an die Scheibe gepresst.
+
+  - typ: wahrfalsch
+    frage: Bei einer Backenbremse werden beide Bremsbacken immer gleich stark beansprucht.
+    richtig: false
+    erklaerung: Je nach Drehrichtung verstärkt das Moment der Reibungskraft bei einem Hebel die Anpresskraft (selbstverstärkend), beim anderen schwächt es sie ab.
+
+  - typ: zahl
+    frage: 'Linker Bremshebel: $\mu = 0{,}4$, $F = 200\,\text{N}$, $a = 300\,\text{mm}$, $b = 200\,\text{mm}$, $c = 50\,\text{mm}$. Wie groß ist die Reibungskraft $F_{R1} = \dfrac{\mu \cdot F \cdot (a + b)}{b - \mu \cdot c}$?'
+    richtig: 222.2
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_{R1} = \dfrac{0{,}4 \cdot 200\,\text{N} \cdot 500\,\text{mm}}{200\,\text{mm} - 0{,}4 \cdot 50\,\text{mm}} = \dfrac{40\,000\,\text{Nmm}}{180\,\text{mm}} = 222{,}2\,\text{N}$'
+
+  - typ: einfachauswahl
+    frage: Was passiert, wenn beim selbstverstärkenden Bremshebel der Nenner $b - \mu c = 0$ wird?
+    antworten:
+      - Die Bremse blockiert und ist unbrauchbar.
+      - Die Bremse bremst gar nicht.
+      - Die Bremskraft halbiert sich.
+    richtig: 0
+    erklaerung: '$F_{R1}$ würde unendlich groß (Selbsthemmung). Die Resultierende aus $F_{N1}$ und $F_{R1}$ geht dann genau durch den Drehpunkt.'
+
+  - typ: zahl
+    frage: 'Die Beläge einer Scheibenbremse werden mit $F_H = 1500\,\text{N}$ angepresst, $\mu = 0{,}4$, Reibradius $r = 100\,\text{mm}$. Wie groß ist das Bremsmoment?'
+    richtig: 120
+    toleranz: 0.01
+    einheit: Nm
+    erklaerung: 'Zwei Reibflächen: $M_{Br} = 2 \cdot r \cdot \mu \cdot F_H = 2 \cdot 0{,}1\,\text{m} \cdot 0{,}4 \cdot 1500\,\text{N} = 120\,\text{Nm}$'
+
+  - typ: zahl
+    frage: 'Eine Scheibenbremse ($\mu = 0{,}4$, $r = 125\,\text{mm}$) soll ein Bremsmoment von $200\,\text{Nm}$ aufbringen. Mit welcher Kraft $F_H$ müssen die Beläge angepresst werden?'
+    richtig: 2000
+    toleranz: 0.01
+    einheit: N
+    erklaerung: |
+      $M_{Br} = 2 \cdot r \cdot \mu \cdot F_H$ nach $F_H$ umformen:
+
+      $F_H = \dfrac{M_{Br}}{2 \cdot r \cdot \mu} = \dfrac{200\,\text{Nm}}{2 \cdot 0{,}125\,\text{m} \cdot 0{,}4} = \dfrac{200}{0{,}1}\,\text{N} = 2000\,\text{N}$
+
+  - typ: wahrfalsch
+    frage: Bei Scheibenbremsen besteht keine Gefahr des Blockierens durch Selbstverstärkung.
+    richtig: true
+
+  - typ: einfachauswahl
+    frage: Welchen Reibradius verwendet man bei einer Scheibenbremse, wenn $r$ nicht gegeben ist?
+    antworten:
+      - den Abstand des Flächenschwerpunkts des Bremsbelags von der Drehachse
+      - den Außenradius der Scheibe
+      - den Radius der Welle
+    richtig: 0

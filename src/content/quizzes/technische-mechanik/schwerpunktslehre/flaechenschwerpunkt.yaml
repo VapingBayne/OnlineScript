@@ -1,0 +1,62 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wie lautet der Momentensatz für Flächen (für die x-Richtung)?
+    antworten:
+      - '$x_0 = \dfrac{\sum A_n x_n}{A}$'
+      - '$x_0 = \dfrac{\sum A_n}{\sum x_n}$'
+      - '$x_0 = A \cdot \sum x_n$'
+      - '$x_0 = \dfrac{A}{\sum A_n x_n}$'
+    richtig: 0
+    erklaerung: 'Aus $A \cdot x_0 = \sum A_n x_n$ folgt durch Division durch $A$ die Formel für $x_0$.'
+
+  - typ: wahrfalsch
+    frage: Für die Berechnung des Flächenschwerpunkts braucht man die Dichte des Werkstoffs.
+    richtig: false
+    erklaerung: 'Dicke $s$, Dichte $\varrho$ und Fallbeschleunigung $g$ kürzen sich heraus – es zählen nur die Flächen.'
+
+  - typ: zuordnung
+    frage: Ordne jeder Fläche die Lage ihres Schwerpunkts zu.
+    paare:
+      - links: Rechteck
+        rechts: Schnittpunkt der Diagonalen
+      - links: Dreieck
+        rechts: Schnittpunkt der Seitenhalbierenden
+      - links: Kreis
+        rechts: Mittelpunkt
+
+  - typ: zahl
+    frage: 'Ein Dreieck hat die Höhe $h = 30\,\text{mm}$. Wie weit liegt sein Schwerpunkt von der Grundlinie entfernt?'
+    richtig: 10
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: '$y_0 = \dfrac{h}{3} = \dfrac{30\,\text{mm}}{3} = 10\,\text{mm}$'
+
+  - typ: zahl
+    frage: 'Wie weit liegt der Schwerpunkt einer Halbkreisfläche mit $r = 30\,\text{mm}$ vom Mittelpunkt entfernt?'
+    richtig: 12.73
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: '$y_0 = \dfrac{4 r}{3\pi} = 0{,}4244 \cdot 30\,\text{mm} = 12{,}73\,\text{mm}$'
+
+  - typ: zahl
+    frage: 'Eine Fläche besteht aus $A_1 = 2000\,\text{mm}^2$ mit $y_1 = 10\,\text{mm}$ und $A_2 = 1000\,\text{mm}^2$ mit $y_2 = 40\,\text{mm}$. Wie groß ist $y_0$?'
+    richtig: 20
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: |
+      $y_0 = \dfrac{A_1 y_1 + A_2 y_2}{A_1 + A_2} = \dfrac{2000 \cdot 10 + 1000 \cdot 40}{3000}\,\text{mm} = \dfrac{20\,000 + 40\,000}{3000}\,\text{mm} = 20\,\text{mm}$
+
+  - typ: einfachauswahl
+    frage: Wie berücksichtigt man eine Bohrung oder Aussparung beim Berechnen des Flächenschwerpunkts?
+    antworten:
+      - Man setzt sie als negative Fläche ein.
+      - Man lässt sie einfach weg.
+      - Man rechnet sie zur Gesamtfläche dazu.
+    richtig: 0
+    erklaerung: Man rechnet mit der vollen Fläche und zieht die Aussparung ab – sowohl bei $A$ als auch beim Produkt $A_i \cdot y_i$.
+
+  - typ: wahrfalsch
+    frage: Hat eine Fläche eine Symmetrieachse, so liegt der Schwerpunkt auf dieser Achse.
+    richtig: true
+    erklaerung: Dann braucht man nur noch die Lage auf der Symmetrieachse zu berechnen.

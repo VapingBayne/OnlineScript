@@ -1,0 +1,44 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: mehrfachauswahl
+    frage: Wofür werden Keile eingesetzt?
+    antworten:
+      - zum Heben schwerer Lasten
+      - zum Verklemmen von Bauteilen (Verkeilen)
+      - zum Verringern der Reibung
+    richtig: [0, 1]
+
+  - typ: wahrfalsch
+    frage: Bei der Berechnung eines Keils wird sein Eigengewicht meist vernachlässigt.
+    richtig: true
+    erklaerung: Es ist im Verhältnis zu den anderen Kräften sehr klein.
+
+  - typ: wahrfalsch
+    frage: Wird der Keil herausgezogen statt hineingeschoben, kehren die Reibungskräfte ihre Richtung um.
+    richtig: true
+    erklaerung: Reibungskräfte wirken immer gegen die Bewegung – ändert sich die Bewegungsrichtung, ändern sie ihren Richtungssinn.
+
+  - typ: einfachauswahl
+    frage: 'Beim Herausziehen eines Keils ergibt die Rechnung $F > 0$. Was bedeutet das?'
+    antworten:
+      - Der Keil ist selbsthemmend – man muss ihn mit Kraft herausziehen.
+      - Der Keil rutscht von selbst heraus.
+      - Die Last wird angehoben.
+    richtig: 0
+    erklaerung: 'Bei $F \lt 0$ müsste man den Keil festhalten, damit er nicht herausrutscht – dann ist er nicht selbsthemmend.'
+
+  - typ: zahl
+    frage: 'Eine Last $F_G = 2\,\text{kN}$ liegt auf einem Keil ($\alpha = 20°$, $\mu = 0{,}3$). Beim Anheben gilt für die Normalkraft an der Keilfläche $F_{N2} = \dfrac{F_G}{\cos\alpha - \mu\sin\alpha}$. Wie groß ist $F_{N2}$?'
+    richtig: 2.389
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_{N2} = \dfrac{2\,\text{kN}}{\cos 20° - 0{,}3 \cdot \sin 20°} = \dfrac{2\,\text{kN}}{0{,}940 - 0{,}103} = \dfrac{2\,\text{kN}}{0{,}837} = 2{,}39\,\text{kN}$'
+
+  - typ: einfachauswahl
+    frage: Als welches Kräftesystem werden Keil und Last in der Berechnung behandelt?
+    antworten:
+      - als zentrale Kräftesysteme
+      - als allgemeine Kräftesysteme mit Momenten
+      - als Streckenlasten
+    richtig: 0
+    erklaerung: Die genaue Lage der Normal- und Reibungskräfte ist meist nicht bekannt.

@@ -1,0 +1,48 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wie lautet der Momentensatz für Linien?
+    antworten:
+      - '$x_0 = \dfrac{\sum l_n x_n}{l}$'
+      - '$x_0 = \dfrac{\sum A_n x_n}{A}$'
+      - '$x_0 = \dfrac{l}{\sum l_n x_n}$'
+    richtig: 0
+    erklaerung: 'Bei konstantem Querschnitt kürzen sich $A$, $\varrho$ und $g$ heraus – es zählen nur die Längen.'
+
+  - typ: wahrfalsch
+    frage: Halbkreisfläche und Halbkreisbogen haben denselben Schwerpunkt.
+    richtig: false
+    erklaerung: 'Halbkreisfläche: $0{,}4244\,R$, Halbkreisbogen: $0{,}6366\,R$ vom Mittelpunkt. Beim Bogen liegt die ganze „Masse“ außen.'
+
+  - typ: zahl
+    frage: 'Wie weit liegt der Schwerpunkt eines Halbkreisbogens mit $R = 50\,\text{mm}$ vom Mittelpunkt entfernt?'
+    richtig: 31.83
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: '$y_0 = \dfrac{2R}{\pi} = 0{,}6366 \cdot 50\,\text{mm} = 31{,}83\,\text{mm}$'
+
+  - typ: zahl
+    frage: 'Wie lang ist ein Halbkreisbogen mit $R = 20\,\text{mm}$?'
+    richtig: 62.83
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: '$l = \pi \cdot R = \pi \cdot 20\,\text{mm} = 62{,}83\,\text{mm}$'
+
+  - typ: zahl
+    frage: 'Ein L-förmiger Draht besteht aus einem senkrechten Stück ($60\,\text{mm}$, liegt auf der y-Achse) und einem waagrechten Stück ($40\,\text{mm}$, liegt auf der x-Achse ab dem Ursprung). Wie groß ist $x_0$?'
+    richtig: 8
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: |
+      Senkrechtes Stück: $l_1 = 60\,\text{mm}$, $x_1 = 0$. Waagrechtes Stück: $l_2 = 40\,\text{mm}$, $x_2 = 20\,\text{mm}$.
+
+      $x_0 = \dfrac{60 \cdot 0 + 40 \cdot 20}{60 + 40}\,\text{mm} = \dfrac{800}{100}\,\text{mm} = 8\,\text{mm}$
+
+  - typ: einfachauswahl
+    frage: Wo liegt der Schwerpunkt des Umfangs eines Rechtecks?
+    antworten:
+      - im Schnittpunkt der Diagonalen
+      - in der Mitte der längsten Seite
+      - in einer Ecke
+    richtig: 0
+    erklaerung: Das gilt für jeden Parallelogrammumfang (auch Quadrat und Rhombus).

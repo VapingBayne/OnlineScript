@@ -1,0 +1,56 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Ein Körper beginnt auf einer schiefen Ebene bei $\alpha = 22°$ gerade zu rutschen. Wie groß ist die Haftreibungszahl $\mu_0$?'
+    richtig: 0.404
+    toleranz: 0.01
+    erklaerung: 'Im Grenzfall ist $\alpha = \rho_0$, also $\mu_0 = \tan 22° = 0{,}404$.'
+
+  - typ: wahrfalsch
+    frage: Ein schwererer Körper aus demselben Material beginnt bei einem kleineren Neigungswinkel zu rutschen.
+    richtig: false
+    erklaerung: 'Aus $F_G \sin\alpha = \mu_0 F_G \cos\alpha$ kürzt sich $F_G$ heraus – der Grenzwinkel hängt nur von $\mu_0$ ab.'
+
+  - typ: zahl
+    frage: 'Wie groß ist die Hangabtriebskraft eines Körpers mit $F_G = 800\,\text{N}$ auf einer Ebene mit $\alpha = 25°$?'
+    richtig: 338.1
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_G \cdot \sin\alpha = 800\,\text{N} \cdot \sin 25° = 800\,\text{N} \cdot 0{,}4226 = 338{,}1\,\text{N}$'
+
+  - typ: einfachauswahl
+    frage: Wie groß ist die Normalkraft auf einer schiefen Ebene, wenn außer der Gewichtskraft keine weitere Kraft quer zur Ebene wirkt?
+    antworten:
+      - '$F_N = F_G$'
+      - '$F_N = F_G \cdot \sin\alpha$'
+      - '$F_N = F_G \cdot \cos\alpha$'
+      - '$F_N = F_G \cdot \tan\alpha$'
+    richtig: 2
+
+  - typ: einfachauswahl
+    frage: Ein Körper wird eine schiefe Ebene hinaufgezogen. In welche Richtung wirkt die Gleitreibungskraft?
+    antworten:
+      - hangabwärts
+      - hangaufwärts
+      - senkrecht zur Ebene
+    richtig: 0
+    erklaerung: Die Reibungskraft wirkt immer gegen die Bewegung.
+
+  - typ: zahl
+    frage: 'Eine Kiste ($F_G = 1000\,\text{N}$) wird parallel zur Ebene ($\beta = 0°$) gleichförmig eine Rampe mit $\alpha = 30°$ hinaufgezogen, $\mu = 0{,}2$. Wie groß ist die Zugkraft $F_S$?'
+    richtig: 673.2
+    toleranz: 0.01
+    einheit: N
+    erklaerung: |
+      $F_S = F_G \cdot \dfrac{\sin\alpha + \mu\cos\alpha}{\cos\beta + \mu\sin\beta}$
+
+      $F_S = 1000\,\text{N} \cdot \dfrac{0{,}5 + 0{,}2 \cdot 0{,}866}{1 + 0} = 1000\,\text{N} \cdot 0{,}6732 = 673{,}2\,\text{N}$
+
+  - typ: einfachauswahl
+    frage: 'Ein Körper soll auf einer steilen Ebene ($\alpha > \rho$) gleichförmig nach unten gleiten. Was ist nötig?'
+    antworten:
+      - eine hangaufwärts gerichtete Haltekraft
+      - eine hangabwärts gerichtete Schubkraft
+      - keine zusätzliche Kraft
+    richtig: 0
+    erklaerung: Ohne Haltekraft würde der Körper immer schneller werden, weil der Hangabtrieb größer ist als die Gleitreibung.

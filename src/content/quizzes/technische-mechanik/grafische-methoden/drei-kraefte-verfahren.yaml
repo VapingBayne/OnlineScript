@@ -1,0 +1,58 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: mehrfachauswahl
+    frage: Welche Bedingungen müssen erfüllt sein, damit drei nicht parallele Kräfte im Gleichgewicht sind?
+    antworten:
+      - Die Wirklinien schneiden sich in einem Punkt.
+      - Das Krafteck ist geschlossen.
+      - Alle drei Kräfte sind gleich groß.
+      - Die Kräfte stehen senkrecht aufeinander.
+    richtig: [0, 1]
+
+  - typ: zuordnung
+    frage: Ordne jedem Kräfteplan die richtige Bedeutung zu.
+    paare:
+      - links: geschlossener Kräfteplan
+        rechts: Der Körper ist im Gleichgewicht.
+      - links: offener Kräfteplan
+        rechts: Es bleibt eine Resultierende übrig.
+
+  - typ: wahrfalsch
+    frage: Das Drei-Kräfte-Verfahren funktioniert auch, wenn die Wirklinien parallel sind.
+    richtig: false
+    erklaerung: Parallele Wirklinien schneiden sich nicht – dann bleibt nur die rechnerische Lösung (Kapitel 3).
+
+  - typ: einfachauswahl
+    frage: 'Beim Wanddrehkran sind die Last $F$ und die Wirklinie der Halslagerkraft $F_A$ (waagrecht) bekannt. Wie findet man die Wirklinie der Spurlagerkraft $F_B$?'
+    antworten:
+      - Sie ist immer senkrecht.
+      - Sie geht durch das Spurlager B und den Schnittpunkt S der Wirklinien von $F$ und $F_A$.
+      - Sie ist parallel zur Last $F$.
+      - Sie geht durch B und den Angriffspunkt der Last.
+    richtig: 1
+    erklaerung: Drei Kräfte sind nur im Gleichgewicht, wenn sich ihre Wirklinien in einem Punkt schneiden.
+
+  - typ: einfachauswahl
+    frage: Wie bestimmt man im geschlossenen Krafteck den Richtungssinn der unbekannten Kräfte?
+    antworten:
+      - nach der „Einbahnverkehrs“-Regel – alle Pfeile laufen im gleichen Umlaufsinn
+      - Alle unbekannten Kräfte zeigen nach oben.
+      - Die Pfeile zeigen alle zum Anfangspunkt der ersten Kraft.
+    richtig: 0
+    erklaerung: Man beginnt mit der bekannten Kraft und folgt ihrem Pfeil einmal rund um das Krafteck.
+
+  - typ: zahl
+    frage: 'Im Kräfteplan ($M_K = 15\,\text{kN/cm}$) misst die Lagerkraft $F_B$ eine Länge von $2{,}6\,\text{cm}$. Wie groß ist $F_B$?'
+    richtig: 39
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_B = 2{,}6\,\text{cm} \cdot 15\,\tfrac{\text{kN}}{\text{cm}} = 39\,\text{kN}$'
+
+  - typ: einfachauswahl
+    frage: Welche Kraft zeichnet man im Kräfteplan als erste?
+    antworten:
+      - die bekannte Kraft (Betrag, Wirklinie und Richtungssinn bekannt)
+      - die größte unbekannte Kraft
+      - die Kraft im Festlager
+    richtig: 0
+    erklaerung: Nur die bekannte Kraft kann maßstäblich gezeichnet werden. Danach schließt man das Krafteck mit Parallelen zu den bekannten Wirklinien.
