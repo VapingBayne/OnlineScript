@@ -1,0 +1,660 @@
+beispiele:
+  - id: aek-79
+    titel: Resultierende am Träger mit Seil
+    schwierigkeit: 2
+    quelle: Böge 79
+    angabe: |
+      Ein Träger (Lager A links, B rechts) trägt die senkrechten Lasten $F_1 = 30\,\text{kN}$ (am linken Ende) und
+      $F_2 = 20\,\text{kN}$. Dazwischen zieht ein Seil mit $F_s = 25\,\text{kN}$ unter $\alpha = 60°$ zur Waagrechten
+      schräg nach rechts oben. Abstände: $F_1$ bis Seil $l_1 = 2\,\text{m}$, Seil bis $F_2$ $l_2 = 1{,}5\,\text{m}$,
+      $F_2$ bis B $l_3 = 0{,}7\,\text{m}$.
+
+      Bestimme a) den Betrag der Resultierenden der drei Kräfte, b) den Winkel ihrer Wirklinie zur
+      Senkrechten, c) ihren (rechtwinkligen) Abstand vom Lager B.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-79.png
+    bild_alt: "Träger auf den Lagern A und B mit den Lasten F1 und F2 und einem schräg nach rechts oben ziehenden Seil F_s unter dem Winkel α."
+    bild_pruefen: true
+    ergebnis: 'a) $F_r = 30{,}98\,\text{kN}$, b) $23{,}79°$ zur Senkrechten, c) $2{,}981\,\text{m}$ von B'
+    loesungsweg: |
+      $$
+      F_{rx} = F_s \cos 60° = 12{,}5\,\text{kN}
+      \qquad
+      F_{ry} = -30\,\text{kN} - 20\,\text{kN} + 25\,\text{kN} \cdot \sin 60° = -28{,}35\,\text{kN}
+      $$
+
+      $$
+      F_r = \sqrt{12{,}5^2 + 28{,}35^2}\,\text{kN} = 30{,}98\,\text{kN}
+      \qquad
+      \tan\beta = \frac{12{,}5}{28{,}35} \;\Rightarrow\; \beta = 23{,}79° \text{ zur Senkrechten}
+      $$
+
+      Momentensatz um B ($F_1$ ist 4,2 m, das Seil 2,2 m, $F_2$ 0,7 m links von B; linksdrehend positiv):
+
+      $$
+      M_B = 30 \cdot 4{,}2 - 21{,}65 \cdot 2{,}2 + 20 \cdot 0{,}7 = 92{,}37\,\text{kNm}
+      \qquad
+      l_0 = \frac{M_B}{F_r} = \frac{92{,}37\,\text{kNm}}{30{,}98\,\text{kN}} = 2{,}981\,\text{m}
+      $$
+
+  - id: aek-80
+    titel: Bodenklappe
+    schwierigkeit: 3
+    quelle: Böge 80
+    angabe: |
+      Auf eine Bodenklappe (Drehpunkt O) wirken ihre Gewichtskraft $F_G = 2\,\text{kN}$, die senkrechte Kraft
+      $F_1 = 1{,}5\,\text{kN}$ und über eine Kette die Kraft $F_2 = 0{,}5\,\text{kN}$. Die Kette greift am freien Ende der
+      Klappe unter $\alpha = 45°$ an. Abstände von links: Kette bis $F_G$ $l_3 = 0{,}9\,\text{m}$, $F_G$ bis O
+      $l_2 = 0{,}8\,\text{m}$, O bis $F_1$ $l_1 = 0{,}2\,\text{m}$.
+
+      Bestimme a) den Betrag der Resultierenden, b) ihren Winkel zur Waagrechten, c) ihren Wirkabstand vom
+      Drehpunkt O.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-80.png
+    bild_alt: "Bodenklappe mit Drehpunkt O, Gewichtskraft F_G, Kraft F1 und einer Kette, die über eine Rolle mit dem Gewicht F2 gespannt wird."
+    bild_pruefen: true
+    ergebnis: 'a) $F_r = 3{,}166\,\text{kN}$, b) $-83{,}59°$, c) $0{,}2208\,\text{m}$'
+    loesungsweg: |
+      Kettenkraft: $F_{2x} = F_{2y} = 0{,}5\,\text{kN} \cdot \cos 45° = 0{,}354\,\text{kN}$ (nach rechts oben).
+
+      $$
+      F_{rx} = 0{,}354\,\text{kN}
+      \qquad
+      F_{ry} = -2 - 1{,}5 + 0{,}354 = -3{,}146\,\text{kN}
+      $$
+
+      $$
+      F_r = \sqrt{0{,}354^2 + 3{,}146^2}\,\text{kN} = 3{,}166\,\text{kN}
+      \qquad
+      \alpha_r = -\arctan\frac{3{,}146}{0{,}354} = -83{,}59°
+      $$
+
+      Momentensatz um O (Kette 1,7 m, $F_G$ 0,8 m links von O, $F_1$ 0,2 m rechts):
+
+      $$
+      M_O = -0{,}354 \cdot 1{,}7 + 2 \cdot 0{,}8 - 1{,}5 \cdot 0{,}2 = 0{,}699\,\text{kNm}
+      \qquad
+      l_0 = \frac{0{,}699}{3{,}166}\,\text{m} = 0{,}2208\,\text{m}
+      $$
+
+  - id: aek-81
+    titel: Zweiarmiger Hebel
+    schwierigkeit: 2
+    quelle: Böge 81
+    angabe: |
+      Ein zweiarmiger Hebel trägt die Kräfte $F_1 = 300\,\text{N}$ (links, nach unten), $F_2 = 200\,\text{N}$ (nach unten),
+      $F_3 = 500\,\text{N}$ (schräg nach links unten unter $\alpha = 50°$ zum Hebel) und $F_4 = 100\,\text{N}$ (rechtes Ende,
+      nach oben). Abstände: $F_1$ bis $F_2$ $l_1 = 2\,\text{m}$, $F_2$ bis $F_3$ $l_2 = 4\,\text{m}$, $F_3$ bis $F_4$ $l_3 = 3{,}5\,\text{m}$.
+
+      a) Wie groß ist die Stützkraft im Lager A? b) Unter welchem Winkel zum Hebel wirkt sie?
+      c) In welchem Abstand $l$ von $F_1$ muss das Lager A liegen, damit Gleichgewicht herrscht?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-81.png
+    bild_alt: "Waagrechter Hebel mit Lager A und den Kräften F1, F2 (nach unten), F3 (schräg unter α) und F4 (nach oben)."
+    bild_pruefen: true
+    ergebnis: 'a) $F_A = 846{,}4\,\text{N}$, b) $67{,}68°$, c) $l = 2{,}233\,\text{m}$'
+    loesungsweg: |
+      Die Stützkraft ist die Gegenkraft der Resultierenden aus $F_1$ bis $F_4$.
+
+      $$
+      F_{rx} = -500\,\text{N} \cdot \cos 50° = -321{,}4\,\text{N}
+      \qquad
+      F_{ry} = -300 - 200 - 500 \cdot \sin 50° + 100 = -783{,}0\,\text{N}
+      $$
+
+      $$
+      F_A = \sqrt{321{,}4^2 + 783{,}0^2}\,\text{N} = 846{,}4\,\text{N}
+      \qquad
+      \alpha_A = \arctan\frac{783{,}0}{321{,}4} = 67{,}68°
+      $$
+
+      Momentensatz um den Angriffspunkt von $F_1$ (die waagrechten Anteile haben keinen Hebelarm):
+
+      $$
+      F_{ry} \cdot l = -200 \cdot 2 - 383{,}0 \cdot 6 + 100 \cdot 9{,}5 = -1748\,\text{Nm}
+      \;\Rightarrow\;
+      l = \frac{1748\,\text{Nm}}{783{,}0\,\text{N}} = 2{,}233\,\text{m}
+      $$
+
+  - id: aek-82
+    titel: Sicherheitsklappe
+    schwierigkeit: 3
+    quelle: Böge 82
+    angabe: |
+      Eine Sicherheitsklappe ($F_G = 11\,\text{N}$) verschließt mit Hilfe einer Feder ($F = 50\,\text{N}$) eine Öffnung mit
+      $d = 20\,\text{mm}$ in einer Druckleitung. Die Klappe soll bei $p = 6\,\text{bar}$ Überdruck öffnen. Gemessen von der
+      Öffnung greift $F_G$ in $l_1 = 90\,\text{mm}$ und die Feder in $l_2 = 225\,\text{mm}$ an; der Hebeldrehpunkt A liegt
+      dazwischen.
+
+      a) Mit welcher Kraft wird der Hebeldrehpunkt A belastet?
+      b) In welchem Abstand $l_0$ von der Öffnung muss A liegen?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-82.png
+    bild_alt: "Hebel mit Drehpunkt A über einer Rohrleitung; links verschließt die Klappe die Öffnung d, die Gewichtskraft F_G wirkt bei l1, rechts drückt die Feder F bei l2."
+    bild_pruefen: true
+    ergebnis: 'a) $F_A = 227{,}5\,\text{N}$, b) $l_0 = 45{,}1\,\text{mm}$'
+    loesungsweg: |
+      Druckkraft auf die Klappe beim Öffnen ($6\,\text{bar} = 0{,}6\,\text{N/mm}^2$):
+
+      $$
+      F_p = p \cdot \frac{\pi d^2}{4} = 0{,}6\,\tfrac{\text{N}}{\text{mm}^2} \cdot \frac{\pi \cdot (20\,\text{mm})^2}{4} = 188{,}5\,\text{N}
+      $$
+
+      Kräfte am Hebel: $F_p$ nach oben (Öffnung), $F_G$ nach unten, Federkraft $F$ nach oben (rechts von A),
+      Lagerkraft $F_A$.
+
+      $$
+      \sum F_y = 0: \quad F_p - F_G + F - F_A = 0 \;\Rightarrow\; F_A = 188{,}5 - 11 + 50 = 227{,}5\,\text{N}
+      $$
+
+      Momente um die Öffnung:
+
+      $$
+      -F_G \cdot l_1 + F \cdot l_2 - F_A \cdot l_0 = 0
+      \;\Rightarrow\;
+      l_0 = \frac{-11 \cdot 90 + 50 \cdot 225}{227{,}5}\,\text{mm} = 45{,}1\,\text{mm}
+      $$
+
+  - id: aek-83
+    titel: Winkelhebel
+    schwierigkeit: 2
+    quelle: Böge 83
+    angabe: |
+      Die gleich langen Arme eines Winkelhebels schließen $\beta = 120°$ ein. Am Ende des waagrechten Arms hängt die
+      Last $F_1 = 500\,\text{N}$; am Ende des schrägen Arms zieht eine waagrechte Kraft $F$.
+
+      Gesucht sind a) die erforderliche Zugkraft $F$, b) der Betrag der Stützkraft $F_A$ im Drehpunkt,
+      c) ihr Winkel $\alpha$ zur Waagrechten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-83.png
+    bild_alt: "Winkelhebel mit Drehpunkt; der waagrechte Arm trägt F1 nach unten, der schräge Arm (Winkel β zwischen den Armen) wird waagrecht mit F gezogen."
+    bild_pruefen: true
+    ergebnis: 'a) $F = 577{,}4\,\text{N}$, b) $F_A = 763{,}8\,\text{N}$, c) $\alpha = 40{,}89°$'
+    loesungsweg: |
+      Armlänge $l$. Der schräge Arm steht $60°$ über der Waagrechten, sein Ende liegt $l \cdot \sin 60°$ über dem
+      Drehpunkt.
+
+      $$
+      \sum M_A = 0: \quad F \cdot l \sin 60° - F_1 \cdot l = 0
+      \;\Rightarrow\;
+      F = \frac{500\,\text{N}}{\sin 60°} = 577{,}4\,\text{N}
+      $$
+
+      $$
+      F_{Ax} = 577{,}4\,\text{N} \qquad F_{Ay} = 500\,\text{N}
+      \qquad
+      F_A = \sqrt{577{,}4^2 + 500^2}\,\text{N} = 763{,}8\,\text{N}
+      \qquad
+      \alpha = \arctan\frac{500}{577{,}4} = 40{,}89°
+      $$
+
+  - id: aek-84
+    titel: Stange mit Pendelstütze
+    schwierigkeit: 2
+    quelle: Böge 84
+    angabe: |
+      Die waagrechte Stange AC ($l_1 = 3\,\text{m}$) ist in A drehbar gelagert und in C gelenkig mit der senkrechten
+      Stange BC ($l_2 = 1\,\text{m}$, in B gelagert) verbunden. In der Mitte von AC greift $F = 1\,\text{kN}$ unter
+      $\alpha = 45°$ schräg nach links unten an.
+
+      Gesucht sind a) die Kraft in der Stange BC, b) die Stützkraft in A, c) ihr Winkel zur Stange AC.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-84.png
+    bild_alt: "Waagrechte Stange AC mit Lager A links, in der Mitte die schräge Kraft F unter α, rechts in C eine senkrechte Pendelstütze zum Lager B."
+    bild_pruefen: true
+    ergebnis: 'a) $F_B = 353{,}6\,\text{N}$, b) $F_A = 790{,}6\,\text{N}$, c) $26{,}57°$'
+    loesungsweg: |
+      BC ist eine Pendelstütze – ihre Kraft wirkt senkrecht. $F_x = F_y = 707{,}1\,\text{N}$.
+
+      $$
+      \sum M_A = 0: \quad F_B \cdot 3\,\text{m} - 707{,}1\,\text{N} \cdot 1{,}5\,\text{m} = 0 \;\Rightarrow\; F_B = 353{,}6\,\text{N}
+      $$
+
+      $$
+      F_{Ax} = 707{,}1\,\text{N} \qquad F_{Ay} = 707{,}1 - 353{,}6 = 353{,}6\,\text{N}
+      $$
+
+      $$
+      F_A = \sqrt{707{,}1^2 + 353{,}6^2}\,\text{N} = 790{,}6\,\text{N}
+      \qquad
+      \alpha_A = \arctan\frac{353{,}6}{707{,}1} = 26{,}57°
+      $$
+
+  - id: aek-85
+    titel: Tür in zwei Haken
+    schwierigkeit: 1
+    quelle: Böge 85
+    angabe: |
+      Eine Tür ($F_G = 800\,\text{N}$) hängt in den Haken A (oben) und B (unten). Nur der untere Haken nimmt auch
+      senkrechte Kräfte auf. Die Haken liegen $l_1 = 1\,\text{m}$ übereinander, der Schwerpunkt $l_2 = 0{,}6\,\text{m}$
+      neben der Hakenachse.
+
+      a) Wie liegt die Wirklinie von $F_A$? b) Wie groß ist $F_A$? c) Wie groß ist $F_B$?
+      d) Wie groß sind die Komponenten $F_{Bx}$ und $F_{By}$?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-85.png
+    bild_alt: "Tür an einer Wand in zwei Stützhaken A und B im Abstand l1, Gewichtskraft F_G im Abstand l2 von der Wand."
+    bild_pruefen: true
+    ergebnis: 'a) waagrecht, b) $F_A = 480\,\text{N}$, c) $F_B = 933\,\text{N}$, d) $F_{Bx} = 480\,\text{N}$, $F_{By} = 800\,\text{N}$'
+    loesungsweg: |
+      Haken A nimmt nur waagrechte Kräfte auf → Wirklinie von $F_A$ waagrecht.
+
+      $$
+      \sum M_B = 0: \quad F_A \cdot l_1 - F_G \cdot l_2 = 0 \;\Rightarrow\; F_A = \frac{800\,\text{N} \cdot 0{,}6\,\text{m}}{1\,\text{m}} = 480\,\text{N}
+      $$
+
+      $$
+      F_{Bx} = F_A = 480\,\text{N} \qquad F_{By} = F_G = 800\,\text{N}
+      \qquad
+      F_B = \sqrt{480^2 + 800^2}\,\text{N} = 933\,\text{N}
+      $$
+
+  - id: aek-86
+    titel: Umlenksäule mit Halteseil
+    schwierigkeit: 3
+    quelle: Böge 86
+    angabe: |
+      Eine senkrechte Säule ist im Fußpunkt C schwenkbar gelagert. Am Kopf A greift $F = 2{,}2\,\text{kN}$ unter
+      $\alpha = 60°$ zur Säule schräg nach rechts unten an. Ein Seil verbindet einen Punkt der Säule in der Höhe
+      $l_2 = 1{,}1\,\text{m}$ mit dem Bodenpunkt B, der $l_3 = 0{,}9\,\text{m}$ links von C liegt. Der Kopf A liegt weitere
+      $l_1 = 0{,}9\,\text{m}$ höher.
+
+      Gesucht sind a) die Seilkraft $F_B$, b) die Stützkraft $F_C$, c) der Winkel von $F_C$ zur Waagrechten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-86.png
+    bild_alt: "Senkrechte Säule mit Fußgelenk C, Kraft F am Kopf A unter α, Halteseil von der Säule schräg zum Bodenpunkt B."
+    bild_pruefen: true
+    ergebnis: 'a) $F_B = 5{,}47\,\text{kN}$, b) $F_C = 5{,}557\,\text{kN}$, c) $73{,}71°$'
+    loesungsweg: |
+      $F_x = 2{,}2 \sin 60° = 1{,}905\,\text{kN}$ (nach rechts), $F_y = -2{,}2 \cos 60° = -1{,}1\,\text{kN}$.
+      Seilrichtung: $\tan\gamma = \frac{1{,}1}{0{,}9}$ → $\cos\gamma = 0{,}633$, $\sin\gamma = 0{,}774$.
+
+      $$
+      \sum M_C = 0: \quad -F_x \cdot 2\,\text{m} + F_B \cos\gamma \cdot 1{,}1\,\text{m} = 0
+      \;\Rightarrow\;
+      F_B = \frac{1{,}905 \cdot 2}{0{,}633 \cdot 1{,}1}\,\text{kN} = 5{,}47\,\text{kN}
+      $$
+
+      $$
+      F_{Cx} = -1{,}905 + 5{,}47 \cdot 0{,}633 = 1{,}559\,\text{kN}
+      \qquad
+      F_{Cy} = 1{,}1 + 5{,}47 \cdot 0{,}774 = 5{,}333\,\text{kN}
+      $$
+
+      $$
+      F_C = \sqrt{1{,}559^2 + 5{,}333^2}\,\text{kN} = 5{,}557\,\text{kN}
+      \qquad
+      \alpha_C = \arctan\frac{5{,}333}{1{,}559} = 73{,}71°
+      $$
+
+  - id: aek-87
+    titel: Ausleger mit Haltekette
+    schwierigkeit: 2
+    quelle: Böge 87
+    angabe: |
+      Ein waagrechter Ausleger ist in A gelagert und am Kopfende durch eine Kette gehalten, die $l_3 = 2\,\text{m}$ über A
+      an der Wand befestigt ist. Er trägt die Last $F = 8\,\text{kN}$ im Abstand $l_2 = 3\,\text{m}$ von A, also
+      $l_1 = 1\,\text{m}$ vor dem Kopfende.
+
+      Gesucht sind a) die Kettenkraft $F_k$, b) die Stützkraft $F_A$, c) ihre Komponenten $F_{Ax}$ und $F_{Ay}$.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-87.png
+    bild_alt: "Waagrechter Ausleger mit Lager A an der Wand, Last F und einer schrägen Haltekette vom Kopfende zur Wand."
+    bild_pruefen: true
+    ergebnis: 'a) $F_k = 13{,}42\,\text{kN}$, b) $F_A = 12{,}17\,\text{kN}$, c) $F_{Ax} = 12\,\text{kN}$, $F_{Ay} = 2\,\text{kN}$'
+    loesungsweg: |
+      Kette: waagrecht 4 m, senkrecht 2 m, Länge $\sqrt{20}\,\text{m} = 4{,}472\,\text{m}$.
+
+      $$
+      \sum M_A = 0: \quad F_k \cdot \frac{2}{4{,}472} \cdot 4\,\text{m} - 8\,\text{kN} \cdot 3\,\text{m} = 0
+      \;\Rightarrow\;
+      F_k = 13{,}42\,\text{kN}
+      $$
+
+      $$
+      F_{Ax} = F_k \cdot \frac{4}{4{,}472} = 12\,\text{kN}
+      \qquad
+      F_{Ay} = 8 - F_k \cdot \frac{2}{4{,}472} = 2\,\text{kN}
+      \qquad
+      F_A = \sqrt{12^2 + 2^2}\,\text{kN} = 12{,}17\,\text{kN}
+      $$
+
+  - id: aek-88
+    titel: Drehkran auf einer Drehmaschine
+    schwierigkeit: 1
+    quelle: Böge 88
+    angabe: |
+      Ein Drehkran trägt die Last $F = 7{,}5\,\text{kN}$ im Abstand $l_1 = 1{,}6\,\text{m}$ von seiner Achse. Er ist oben im
+      Halslager A (nur waagrechte Kraft) und unten im Spurlager B geführt; die Lager haben den Abstand
+      $l_2 = 0{,}65\,\text{m}$.
+
+      Gesucht sind a) $F_A$, b) $F_B$, c) die Komponenten $F_{Bx}$ und $F_{By}$.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-88.png
+    bild_alt: "Drehkran mit Halslager A und Spurlager B im Abstand l2 und der Last F im Abstand l1."
+    bild_pruefen: true
+    ergebnis: 'a) $F_A = 18{,}46\,\text{kN}$, b) $F_B = 19{,}93\,\text{kN}$, c) $F_{Bx} = 18{,}46\,\text{kN}$, $F_{By} = 7{,}5\,\text{kN}$'
+    loesungsweg: |
+      $$
+      \sum M_B = 0: \quad F_A \cdot l_2 - F \cdot l_1 = 0 \;\Rightarrow\; F_A = \frac{7{,}5 \cdot 1{,}6}{0{,}65}\,\text{kN} = 18{,}46\,\text{kN}
+      $$
+
+      $$
+      F_{Bx} = F_A = 18{,}46\,\text{kN} \qquad F_{By} = F = 7{,}5\,\text{kN}
+      \qquad
+      F_B = \sqrt{18{,}46^2 + 7{,}5^2}\,\text{kN} = 19{,}93\,\text{kN}
+      $$
+
+  - id: aek-89
+    titel: Geführte Säule mit Konsole
+    schwierigkeit: 1
+    quelle: Böge 89
+    angabe: |
+      Eine am Fuß B schwenkbar gelagerte Säule ist am Kopf A seitlich geführt (nur waagrechte Kraft). Eine Konsole trägt
+      $F = 6{,}3\,\text{kN}$ im Abstand $l_1 = 0{,}58\,\text{m}$ von der Säulenachse. A liegt $l_2 = 2{,}75\,\text{m}$ über B,
+      die Konsole $l_3 = 2{,}1\,\text{m}$ über B.
+
+      Gesucht sind a) $F_A$, b) $F_B$, c) der Winkel von $F_B$ zur Waagrechten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-89.png
+    bild_alt: "Senkrechte Säule mit Fußlager B, Kopfführung A und einer Konsole mit der Last F."
+    bild_pruefen: true
+    ergebnis: 'a) $F_A = 1{,}329\,\text{kN}$, b) $F_B = 6{,}439\,\text{kN}$, c) $78{,}09°$'
+    loesungsweg: |
+      Die Höhe der Konsole spielt für die Momente keine Rolle, nur der waagrechte Abstand $l_1$.
+
+      $$
+      \sum M_B = 0: \quad F_A \cdot l_2 - F \cdot l_1 = 0 \;\Rightarrow\; F_A = \frac{6{,}3 \cdot 0{,}58}{2{,}75}\,\text{kN} = 1{,}329\,\text{kN}
+      $$
+
+      $$
+      F_B = \sqrt{1{,}329^2 + 6{,}3^2}\,\text{kN} = 6{,}439\,\text{kN}
+      \qquad
+      \alpha_B = \arctan\frac{6{,}3}{1{,}329} = 78{,}09°
+      $$
+
+  - id: aek-91
+    titel: Klapptisch mit Hydraulikkolben
+    schwierigkeit: 3
+    quelle: Böge 91
+    angabe: |
+      Der waagrechte Klapptisch einer Biegepresse (Schwenklager S rechts) trägt $F = 12\,\text{kN}$ im Abstand
+      $500\,\text{mm}$ von S. Der Hydraulikzylinder greift $300\,\text{mm}$ links von S und $100\,\text{mm}$ unter S am
+      Tisch an; sein unteres Lager liegt $500\,\text{mm}$ rechts und $300\,\text{mm}$ unter dem oberen Angriffspunkt.
+
+      Gesucht sind a) die Kolbenkraft $F_k$, b) die Lagerkraft $F_s$, c) ihr Winkel zur Waagrechten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-91.png
+    bild_alt: "Waagrechter Klapptisch mit Schwenklager rechts, Last F und schräg darunter angreifendem Hydraulikzylinder, Maße in mm."
+    bild_pruefen: true
+    ergebnis: 'a) $F_k = 24{,}99\,\text{kN}$, b) $F_s = 21{,}45\,\text{kN}$, c) $2{,}29°$'
+    loesungsweg: |
+      Zylinderrichtung: 500 mm waagrecht, 300 mm senkrecht → Einheitsvektor $(-0{,}857;\ 0{,}514)$.
+      Angriffspunkt am Tisch: $x = -300\,\text{mm}$, $y = -100\,\text{mm}$ (bezogen auf S).
+
+      $$
+      \sum M_S = 0: \quad 12\,\text{kN} \cdot 500\,\text{mm} - F_k \,(300 \cdot 0{,}514 + 100 \cdot 0{,}857)\,\text{mm} = 0
+      \;\Rightarrow\;
+      F_k = \frac{6000}{240{,}1}\,\text{kN} = 24{,}99\,\text{kN}
+      $$
+
+      $$
+      F_{sx} = 24{,}99 \cdot 0{,}857 = 21{,}43\,\text{kN}
+      \qquad
+      F_{sy} = 12 - 24{,}99 \cdot 0{,}514 = -0{,}86\,\text{kN}
+      $$
+
+      $$
+      F_s = \sqrt{21{,}43^2 + 0{,}86^2}\,\text{kN} = 21{,}45\,\text{kN}
+      \qquad
+      \alpha = \arctan\frac{0{,}86}{21{,}43} = 2{,}29°
+      $$
+
+  - id: aek-92
+    titel: Bogenleuchte
+    schwierigkeit: 2
+    quelle: Böge 92
+    angabe: |
+      Eine Bogenleuchte ($F_G = 600\,\text{N}$) ist im Punkt A an der Wand drehbar gelagert und bei B durch ein Seil
+      gehalten. Das Seil ist $l_1 = 3\,\text{m}$ über A an der Wand befestigt; B liegt $l_2 = 2{,}7\,\text{m}$ über A und
+      $l_3 = 1\,\text{m}$ vor der Wand. Die Gewichtskraft wirkt $l_4 = 1{,}2\,\text{m}$ vor der Wand.
+
+      Gesucht sind a) die Seilkraft $F_B$, b) die Stützkraft in A, c) ihr Winkel zur Waagrechten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-92.png
+    bild_alt: "Bogenleuchte mit Gelenk A unten an der Wand, Halteseil von B zur Wand und Gewichtskraft F_G."
+    bild_pruefen: true
+    ergebnis: 'a) $F_B = 250{,}6\,\text{N}$, b) $F_A = 580\,\text{N}$, c) $65{,}56°$'
+    loesungsweg: |
+      Seil von B (1 m; 2,7 m) zur Wand (0; 3 m): Richtung $(-1;\ 0{,}3)/1{,}044 = (-0{,}958;\ 0{,}287)$.
+
+      $$
+      \sum M_A = 0: \quad F_B\,(1 \cdot 0{,}287 + 2{,}7 \cdot 0{,}958)\,\text{m} - 600\,\text{N} \cdot 1{,}2\,\text{m} = 0
+      \;\Rightarrow\;
+      F_B = \frac{720}{2{,}873}\,\text{N} = 250{,}6\,\text{N}
+      $$
+
+      $$
+      F_{Ax} = 250{,}6 \cdot 0{,}958 = 240\,\text{N}
+      \qquad
+      F_{Ay} = 600 - 250{,}6 \cdot 0{,}287 = 528\,\text{N}
+      $$
+
+      $$
+      F_A = \sqrt{240^2 + 528^2}\,\text{N} = 580\,\text{N}
+      \qquad
+      \alpha_A = \arctan\frac{528}{240} = 65{,}56°
+      $$
+
+  - id: aek-93
+    titel: Vorderrad eines Fahrrads
+    schwierigkeit: 3
+    quelle: Böge 93
+    angabe: |
+      Das Vorderrad eines Fahrrads wird am Boden mit $F = 250\,\text{N}$ belastet. Die Lenksäule ist um $\alpha = 15°$ gegen
+      die Senkrechte geneigt; ihre Achse trifft den Boden im Radaufstandspunkt. Das Halslager B (nimmt nur Kräfte
+      rechtwinklig zur Lenksäule auf) liegt $l_1 = 200\,\text{mm}$ über dem Spurlager A, dieses $l_2 = 750\,\text{mm}$ über dem
+      Aufstandspunkt (jeweils entlang der Lenksäule gemessen).
+
+      Gesucht sind a) $F_B$, b) $F_A$, c) der Winkel zwischen $F_B$ und Lenksäule, d) der Winkel zwischen $F_A$ und
+      Lenksäule.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-93.png
+    bild_alt: "Fahrrad-Vorderrad mit schräger Lenksäule (Winkel α), Halslager B, Spurlager A und der Bodenkraft F."
+    bild_pruefen: true
+    ergebnis: 'a) $F_B = 242{,}6\,\text{N}$, b) $F_A = 390{,}9\,\text{N}$, c) $90°$, d) $51{,}84°$'
+    loesungsweg: |
+      Wirkabstand von $F$ zu A: $l_2 \cdot \sin 15° = 194{,}1\,\text{mm}$. $F_B$ steht rechtwinklig auf der Lenksäule
+      (Wirkabstand $l_1$):
+
+      $$
+      \sum M_A = 0: \quad F_B \cdot 200\,\text{mm} - 250\,\text{N} \cdot 194{,}1\,\text{mm} = 0 \;\Rightarrow\; F_B = 242{,}6\,\text{N}
+      $$
+
+      $F_A$ ist die Gegenkraft der Resultierenden aus $F$ und $F_B$ ($F_B$ zerlegt: $234{,}3\,\text{N}$ waagrecht,
+      $62{,}8\,\text{N}$ senkrecht):
+
+      $$
+      F_A = \sqrt{234{,}3^2 + (250 + 62{,}8)^2}\,\text{N} = 390{,}9\,\text{N}
+      $$
+
+      Winkel zur Lenksäule über das Skalarprodukt bzw. den Richtungswinkel ($53{,}2°$ zur Waagrechten,
+      Lenksäule $75°$): $\delta = 180° - 75° - 53{,}2° = 51{,}8°$.
+
+  - id: aek-94
+    titel: Bremspedal
+    schwierigkeit: 2
+    quelle: Böge 94
+    angabe: |
+      Ein Bremspedal (Drehpunkt A) wird mit $F = 110\,\text{N}$ rechtwinklig zum Hebel betätigt; der Wirkabstand beträgt
+      $l_1 = 290\,\text{mm}$. Das Gestänge greift im Abstand $l_2 = 45\,\text{mm}$ von A unter $\alpha = 75°$ zur Hebelachse an.
+
+      a) Welche Kraft wirkt im Gestänge B? b) Wie groß ist die Lagerkraft $F_A$?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-94.png
+    bild_alt: "Gekrümmtes Bremspedal mit Drehpunkt A, Fußkraft F und Gestänge B unter dem Winkel α."
+    bild_pruefen: true
+    ergebnis: 'a) $F_B = 733{,}9\,\text{N}$, b) $F_A = 628{,}3\,\text{N}$'
+    loesungsweg: |
+      Wirkabstand der Gestängekraft: $l_2 \cdot \sin 75° = 43{,}47\,\text{mm}$.
+
+      $$
+      \sum M_A = 0: \quad F_B \cdot 43{,}47\,\text{mm} - 110\,\text{N} \cdot 290\,\text{mm} = 0 \;\Rightarrow\; F_B = 733{,}9\,\text{N}
+      $$
+
+      Koordinaten entlang (x) und quer (y) zur Hebelachse: $F = (0;\ -110)\,\text{N}$,
+      $F_B = 733{,}9 \cdot (\cos 75°;\ \sin 75°) = (189{,}9;\ 708{,}9)\,\text{N}$.
+
+      $$
+      F_A = \sqrt{189{,}9^2 + (708{,}9 - 110)^2}\,\text{N} = 628{,}3\,\text{N}
+      $$
+
+  - id: aek-95
+    titel: Hubkarren
+    schwierigkeit: 2
+    quelle: Böge 95 (Teile a und b)
+    angabe: |
+      Mit einem Hubkarren wird eine Kiste ($F_G = 1{,}25\,\text{kN}$) gehoben; ihr Schwerpunkt liegt senkrecht unter dem
+      Tragzapfen T, $l_3 = 0{,}21\,\text{m}$ waagrecht neben der Radachse A. Der Raddurchmesser ist $d = 0{,}6\,\text{m}$, die
+      waagrechte Handkraft greift in der Höhe $l_1 = 1{,}6\,\text{m}$ über dem Boden an.
+
+      Gesucht sind a) die erforderliche waagrechte Handkraft $F_h$, b) die Belastung der Radachse A und ihre
+      Komponenten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-95.png
+    bild_alt: "Hubkarren mit Rad (Achse A), Kiste am Tragzapfen T und waagrechter Handkraft F_h am Griff."
+    bild_pruefen: true
+    ergebnis: 'a) $F_h = 0{,}2019\,\text{kN}$, b) $F_A = 1{,}266\,\text{kN}$ ($F_{Ax} = 0{,}2019\,\text{kN}$, $F_{Ay} = 1{,}25\,\text{kN}$)'
+    loesungsweg: |
+      Die Radachse liegt $d/2 = 0{,}3\,\text{m}$ über dem Boden, der Griff also $1{,}3\,\text{m}$ über der Achse.
+
+      $$
+      \sum M_A = 0: \quad F_h \cdot 1{,}3\,\text{m} - 1{,}25\,\text{kN} \cdot 0{,}21\,\text{m} = 0 \;\Rightarrow\; F_h = 0{,}2019\,\text{kN}
+      $$
+
+      $$
+      F_{Ax} = F_h = 0{,}2019\,\text{kN} \qquad F_{Ay} = F_G = 1{,}25\,\text{kN}
+      \qquad
+      F_A = \sqrt{0{,}2019^2 + 1{,}25^2}\,\text{kN} = 1{,}266\,\text{kN}
+      $$
+
+  - id: aek-102
+    titel: Leiter an einer Mauerkante
+    schwierigkeit: 2
+    quelle: Böge 102
+    angabe: |
+      Eine Leiter liegt bei A reibungsfrei auf einer Mauerkante auf und ist bei B in einer Vertiefung abgestützt.
+      A liegt $l_1 = 4\,\text{m}$ über B, waagrecht $l_2 = 1{,}5\,\text{m}$ versetzt. Auf halber Höhe steht ein Mann mit
+      $F_G = 800\,\text{N}$ (Eigengewicht der Leiter vernachlässigt).
+
+      Gesucht sind a) $F_A$ mit $F_{Ax}$, $F_{Ay}$, b) $F_B$ mit $F_{Bx}$, $F_{By}$.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-102.png
+    bild_alt: "Schräge Leiter, oben auf einer Mauerkante A, unten in einer Vertiefung B, Gewichtskraft F_G auf halber Höhe."
+    bild_pruefen: true
+    ergebnis: 'a) $F_A = 140{,}4\,\text{N}$ ($131{,}5\,\text{N}$; $49{,}32\,\text{N}$), b) $F_B = 762{,}1\,\text{N}$ ($131{,}5\,\text{N}$; $750{,}7\,\text{N}$)'
+    loesungsweg: |
+      Leiterlänge $L = \sqrt{4^2 + 1{,}5^2}\,\text{m} = 4{,}272\,\text{m}$. An der Kante A wirkt die Kraft rechtwinklig zur Leiter.
+
+      $$
+      \sum M_B = 0: \quad F_A \cdot 4{,}272\,\text{m} - 800\,\text{N} \cdot 0{,}75\,\text{m} = 0 \;\Rightarrow\; F_A = 140{,}4\,\text{N}
+      $$
+
+      $$
+      F_{Ax} = 140{,}4 \cdot \frac{4}{4{,}272} = 131{,}5\,\text{N}
+      \qquad
+      F_{Ay} = 140{,}4 \cdot \frac{1{,}5}{4{,}272} = 49{,}3\,\text{N}
+      $$
+
+      $$
+      F_{Bx} = 131{,}5\,\text{N} \qquad F_{By} = 800 - 49{,}3 = 750{,}7\,\text{N}
+      \qquad
+      F_B = \sqrt{131{,}5^2 + 750{,}7^2}\,\text{N} = 762{,}1\,\text{N}
+      $$
+
+  - id: aek-103
+    titel: Stab auf zwei Kanten
+    schwierigkeit: 2
+    quelle: Böge 103
+    angabe: |
+      Ein Stab liegt in A (auf einer Kante) und B (in einer Ecke) reibungsfrei auf. A liegt $l_2 = 3\,\text{m}$ waagrecht
+      und $l_3 = 1\,\text{m}$ senkrecht von B entfernt. Die Gewichtskraft $F_G = 100\,\text{N}$ wirkt $l_1 = 2\,\text{m}$
+      (waagrecht) von B entfernt.
+
+      Gesucht sind a) $F_A$ mit Komponenten, b) $F_B$ mit Komponenten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-103.png
+    bild_alt: "Schräger Stab, unten in einer Ecke B, oben auf einer Kante A, Gewichtskraft F_G."
+    bild_pruefen: true
+    ergebnis: 'a) $F_A = 63{,}25\,\text{N}$ ($20\,\text{N}$; $60\,\text{N}$), b) $F_B = 44{,}72\,\text{N}$ ($20\,\text{N}$; $40\,\text{N}$)'
+    loesungsweg: |
+      Stablänge bis A: $\sqrt{3^2 + 1^2}\,\text{m} = 3{,}162\,\text{m}$; $F_A$ steht rechtwinklig auf dem Stab.
+
+      $$
+      \sum M_B = 0: \quad F_A \cdot 3{,}162\,\text{m} - 100\,\text{N} \cdot 2\,\text{m} = 0 \;\Rightarrow\; F_A = 63{,}25\,\text{N}
+      $$
+
+      $$
+      F_{Ax} = 63{,}25 \cdot \frac{1}{3{,}162} = 20\,\text{N}
+      \qquad
+      F_{Ay} = 63{,}25 \cdot \frac{3}{3{,}162} = 60\,\text{N}
+      $$
+
+      $$
+      F_{Bx} = 20\,\text{N} \qquad F_{By} = 100 - 60 = 40\,\text{N}
+      \qquad
+      F_B = \sqrt{20^2 + 40^2}\,\text{N} = 44{,}72\,\text{N}
+      $$
+
+  - id: aek-104
+    titel: Platte auf einer Rolle
+    schwierigkeit: 2
+    quelle: Böge 104
+    angabe: |
+      Eine Platte ($l_1 = 2\,\text{m}$, $F_G = 2{,}5\,\text{kN}$, Schwerpunkt in der Mitte) ist in A drehbar gelagert und
+      liegt unter $\alpha = 45°$ geneigt auf einer Rolle B auf (Kraft rechtwinklig zur Platte).
+
+      Bestimme die Kräfte in A und B und ihre Winkel zur Waagrechten, wenn die Rolle
+      a) $l_2 = 0{,}5\,\text{m}$ vor dem oberen Ende, b) $l_2 = 0{,}5\,\text{m}$ von A entfernt liegt.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-104.png
+    bild_alt: "Zwei Anordnungen einer um 45° geneigten Platte mit Gelenk A und Rolle B – einmal nahe dem oberen Ende, einmal nahe A."
+    bild_pruefen: true
+    ergebnis: |
+      a) $F_A = 1{,}863\,\text{kN}$ unter $63{,}43°$, $F_B = 1{,}179\,\text{kN}$ unter $45°$
+
+      b) $F_A = 2{,}5\,\text{kN}$ unter $0°$, $F_B = 3{,}536\,\text{kN}$ unter $45°$
+    loesungsweg: |
+      Wirkabstand von $F_G$ zu A: $1\,\text{m} \cdot \cos 45° = 0{,}707\,\text{m}$ → $M = 1{,}768\,\text{kNm}$.
+
+      **a)** Rolle 1,5 m von A:
+
+      $$
+      F_B = \frac{1{,}768}{1{,}5}\,\text{kN} = 1{,}179\,\text{kN}
+      \qquad
+      F_{Ax} = 1{,}179 \cos 45° = 0{,}834\,\text{kN}, \quad F_{Ay} = 2{,}5 - 0{,}834 = 1{,}667\,\text{kN}
+      $$
+
+      $$
+      F_A = \sqrt{0{,}834^2 + 1{,}667^2}\,\text{kN} = 1{,}863\,\text{kN}
+      \qquad
+      \alpha_A = \arctan\frac{1{,}667}{0{,}834} = 63{,}43°
+      $$
+
+      **b)** Rolle 0,5 m von A:
+
+      $$
+      F_B = \frac{1{,}768}{0{,}5}\,\text{kN} = 3{,}536\,\text{kN}
+      \qquad
+      F_{Ax} = 3{,}536 \cos 45° = 2{,}5\,\text{kN}, \quad F_{Ay} = 2{,}5 - 2{,}5 = 0
+      $$
+
+      $F_A = 2{,}5\,\text{kN}$, waagrecht ($\alpha_A = 0°$).
+
+  - id: aek-107
+    titel: Wanddrehkran mit Eigengewicht
+    schwierigkeit: 1
+    quelle: Böge 107
+    angabe: |
+      Ein Wanddrehkran trägt $F = 20\,\text{kN}$ im Abstand $l_1 = 2{,}2\,\text{m}$ von der Drehachse; sein Eigengewicht
+      $F_G = 8\,\text{kN}$ wirkt in $l_2 = 0{,}55\,\text{m}$. Halslager A (oben) und Spurlager B haben den Abstand
+      $l_3 = 1{,}2\,\text{m}$.
+
+      Gesucht sind a) $F_A$, b) $F_B$ mit Komponenten, c) der Winkel von $F_B$ zur Waagrechten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-107.png
+    bild_alt: "Wanddrehkran (Fachwerk) mit Halslager A, Spurlager B, Eigengewicht F_G und Last F."
+    bild_pruefen: true
+    ergebnis: 'a) $F_A = 40{,}33\,\text{kN}$, b) $F_B = 49{,}1\,\text{kN}$ ($40{,}33\,\text{kN}$; $28\,\text{kN}$), c) $34{,}77°$'
+    loesungsweg: |
+      $$
+      \sum M_B = 0: \quad F_A \cdot 1{,}2 - 20 \cdot 2{,}2 - 8 \cdot 0{,}55 = 0 \;\Rightarrow\; F_A = \frac{48{,}4}{1{,}2}\,\text{kN} = 40{,}33\,\text{kN}
+      $$
+
+      $$
+      F_{Bx} = 40{,}33\,\text{kN} \qquad F_{By} = 20 + 8 = 28\,\text{kN}
+      \qquad
+      F_B = \sqrt{40{,}33^2 + 28^2}\,\text{kN} = 49{,}1\,\text{kN}
+      \qquad
+      \alpha_B = \arctan\frac{28}{40{,}33} = 34{,}77°
+      $$

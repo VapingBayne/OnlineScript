@@ -1,0 +1,251 @@
+beispiele:
+  - id: moment-01
+    titel: Wippe mit zwei Kindern
+    schwierigkeit: 1
+    angabe: |
+      Auf einer Wippe sitzen zwei Kinder in unterschiedlichen Abständen vom Drehpunkt; die Wippe ist im
+      Gleichgewicht. Das rechte Kind ($m_2 = 28\,\text{kg}$) sitzt im Abstand $l_2 = 2{,}5\,\text{m}$, das linke
+      Kind wiegt $m_1 = 37\,\text{kg}$.
+
+      Berechne die Gewichtskräfte $F_1$ und $F_2$ und den Abstand $l_1$, in dem das linke Kind sitzen muss.
+      Runde auf eine Nachkommastelle und beachte den Drehsinn (Rechte-Hand-Regel).
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/moment-1.png
+    bild_alt: "Wippe auf einem Drehpunkt; links die Kraft F1 im Abstand l1, rechts die Kraft F2 im Abstand l2."
+    ergebnis: '$F_1 = 363{,}0\,\text{N}$, $F_2 = 274{,}7\,\text{N}$, $l_1 = 1{,}9\,\text{m}$'
+    loesungsweg: |
+      $$
+      F_1 = m_1 \cdot g = 37\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 363{,}0\,\text{N}
+      \qquad
+      F_2 = m_2 \cdot g = 28\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 274{,}7\,\text{N}
+      $$
+
+      $$
+      \sum M = 0: \quad F_1 \cdot l_1 - F_2 \cdot l_2 = 0
+      \;\Rightarrow\;
+      l_1 = \frac{F_2 \cdot l_2}{F_1} = \frac{274{,}7\,\text{N} \cdot 2{,}5\,\text{m}}{363{,}0\,\text{N}} = 1{,}9\,\text{m}
+      $$
+
+  - id: moment-02
+    titel: Wippe mit drei Kindern
+    schwierigkeit: 1
+    angabe: |
+      Auf einer Wippe im Gleichgewicht sitzen drei Kinder. Rechts vom Drehpunkt sitzen
+      $m_2 = 30\,\text{kg}$ im Abstand $l_2 = 1{,}7\,\text{m}$ und $m_3 = 25\,\text{kg}$ um $l_3 = 0{,}5\,\text{m}$ weiter
+      außen; das linke Kind sitzt im Abstand $l_1 = 2\,\text{m}$.
+
+      Berechne die Gewichtskräfte $F_2$, $F_3$ und $F_1$ sowie die Masse $m_1$ des linken Kindes.
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/moment-2.png
+    bild_alt: "Wippe; links F1 im Abstand l1, rechts F2 im Abstand l2 und F3 um l3 weiter außen."
+    ergebnis: '$F_2 = 294{,}3\,\text{N}$, $F_3 = 245{,}3\,\text{N}$, $F_1 = 519{,}9\,\text{N}$, $m_1 = 53{,}0\,\text{kg}$'
+    loesungsweg: |
+      $$
+      F_2 = 30\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 294{,}3\,\text{N}
+      \qquad
+      F_3 = 25\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 245{,}3\,\text{N}
+      $$
+
+      $$
+      \sum M = 0: \quad F_1 \cdot l_1 - F_2 \cdot l_2 - F_3 \cdot (l_2 + l_3) = 0
+      $$
+
+      $$
+      F_1 = \frac{F_2 \cdot l_2 + F_3 \cdot (l_2 + l_3)}{l_1} = \frac{294{,}3\,\text{N} \cdot 1{,}7\,\text{m} + 245{,}3\,\text{N} \cdot 2{,}2\,\text{m}}{2\,\text{m}} = 519{,}9\,\text{N}
+      $$
+
+      $$
+      m_1 = \frac{F_1}{g} = \frac{519{,}9\,\text{N}}{9{,}81\,\text{m/s}^2} = 53{,}0\,\text{kg}
+      $$
+
+  - id: moment-03
+    titel: Schaukel
+    schwierigkeit: 2
+    angabe: |
+      Ein Kind ($m = 45\,\text{kg}$) schaukelt; die Schaukel ist $l = 2{,}5\,\text{m}$ lang. Betrachtet werden zwei
+      Stellungen mit $\alpha_1 = 30°$ und $\alpha_2 = 60°$ gegen die Senkrechte.
+
+      Erstelle eine vereinfachte Skizze, in der das Kind durch seine Gewichtskraft ersetzt wird. Berechne
+      für beide Stellungen das Moment um den Aufhängepunkt und die Seilkraft.
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/moment-3.png
+    bild_alt: "Schaukelgerüst mit zwei Stellungen der Schaukel: grün unter α1 links der Senkrechten, blau unter α2 rechts der Senkrechten, Seillänge l."
+    ergebnis: |
+      $F_G = 441{,}5\,\text{N}$
+
+      Stellung 1: $M_1 = 551{,}8\,\text{Nm}$, $F_{S1} = 382{,}3\,\text{N}$
+
+      Stellung 2: $M_2 = 955{,}8\,\text{Nm}$, $F_{S2} = 220{,}7\,\text{N}$ (Drehsinn entgegengesetzt zu Stellung 1)
+    loesungsweg: |
+      $$
+      F_G = m \cdot g = 45\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 441{,}5\,\text{N}
+      $$
+
+      **Stellung 1:** Der Wirkabstand der Gewichtskraft zum Aufhängepunkt ist der waagrechte Abstand.
+
+      $$
+      l_1 = l \cdot \sin\alpha_1 = 2{,}5\,\text{m} \cdot \sin 30° = 1{,}25\,\text{m}
+      \qquad
+      M_1 = F_G \cdot l_1 = 441{,}5\,\text{N} \cdot 1{,}25\,\text{m} = 551{,}8\,\text{Nm}
+      $$
+
+      Die Seilkraft hält der Komponente von $F_G$ in Seilrichtung das Gleichgewicht:
+
+      $$
+      F_{S1} = F_G \cdot \cos\alpha_1 = 441{,}5\,\text{N} \cdot \cos 30° = 382{,}3\,\text{N}
+      $$
+
+      (Tangentialkomponente: $F_{T1} = F_G \cdot \sin\alpha_1 = 220{,}7\,\text{N}$)
+
+      **Stellung 2:**
+
+      $$
+      l_2 = 2{,}5\,\text{m} \cdot \sin 60° = 2{,}165\,\text{m}
+      \qquad
+      M_2 = 441{,}5\,\text{N} \cdot 2{,}165\,\text{m} = 955{,}8\,\text{Nm}
+      $$
+
+      $$
+      F_{S2} = F_G \cdot \cos\alpha_2 = 441{,}5\,\text{N} \cdot \cos 60° = 220{,}7\,\text{N}
+      $$
+
+      (Tangentialkomponente: $F_{T2} = F_G \cdot \sin\alpha_2 = 382{,}3\,\text{N}$)
+
+      Auf der einen Seite dreht das Moment links-, auf der anderen rechtsherum – es treibt die Schaukel
+      immer zurück zur Mitte.
+
+  - id: moment-04
+    titel: Bizepsübung
+    schwierigkeit: 2
+    angabe: |
+      Bei einer Bizepsübung wird ein Gewicht mit $m_1 = 30\,\text{kg}$ gehalten (Unterarm waagrecht).
+      Der Bizeps greift im Abstand $l_1 = 4\,\text{cm}$ vom Ellbogengelenk D an, das Gewicht weitere
+      $l_2 = 0{,}32\,\text{m}$ entfernt.
+
+      Berechne die Kraft $F_2$, die der Bizeps aufbringen muss, und welcher Masse $m_2$ das entspräche.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-4.png
+    bild_alt: "Angewinkelter Arm mit Drehpunkt D im Ellbogen, Muskelkraft F2 nach oben im Abstand l1, Gewichtskraft F1 an der Hand um l2 weiter außen."
+    bild_pruefen: true
+    ergebnis: '$F_1 = 294{,}3\,\text{N}$, $F_2 = 2648{,}7\,\text{N}$, $m_2 = 270\,\text{kg}$'
+    loesungsweg: |
+      $$
+      F_1 = m_1 \cdot g = 30\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 294{,}3\,\text{N}
+      $$
+
+      $$
+      \sum M_D = 0: \quad -F_1 \cdot (l_1 + l_2) + F_2 \cdot l_1 = 0
+      \;\Rightarrow\;
+      F_2 = \frac{F_1 \cdot (l_1 + l_2)}{l_1} = \frac{294{,}3\,\text{N} \cdot 0{,}36\,\text{m}}{0{,}04\,\text{m}} = 2648{,}7\,\text{N}
+      $$
+
+      $$
+      m_2 = \frac{F_2}{g} = \frac{2648{,}7\,\text{N}}{9{,}81\,\text{m/s}^2} = 270\,\text{kg}
+      $$
+
+      Der Muskel muss wegen seines kurzen Hebelarms das Neunfache der Last aufbringen.
+
+  - id: moment-05
+    titel: Schubkarre
+    schwierigkeit: 1
+    angabe: |
+      Eine Schubkarre ist mit $m_1 = 80\,\text{kg}$ Schutt beladen. Der Schwerpunkt des Schutts liegt
+      $l_1 = 50\,\text{cm}$ vom Rad (Drehpunkt D) entfernt, die Griffe weitere $l_2 = 1200\,\text{mm}$.
+
+      Mit welcher Kraft $F_2$ wird die Schubkarre angehoben? Welcher Masse $m_2$ entspricht das?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-5.png
+    bild_alt: "Schubkarre mit Drehpunkt D in der Radachse, Gewichtskraft F1 des Schutts im Abstand l1, Hubkraft F2 an den Griffen um l2 weiter."
+    bild_pruefen: true
+    ergebnis: '$F_1 = 784{,}8\,\text{N}$, $F_2 = 230{,}8\,\text{N}$, $m_2 = 23{,}5\,\text{kg}$'
+    loesungsweg: |
+      $$
+      F_1 = 80\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 784{,}8\,\text{N}
+      $$
+
+      $$
+      \sum M_D = 0: \quad -F_1 \cdot l_1 + F_2 \cdot (l_1 + l_2) = 0
+      \;\Rightarrow\;
+      F_2 = \frac{784{,}8\,\text{N} \cdot 0{,}5\,\text{m}}{1{,}7\,\text{m}} = 230{,}8\,\text{N}
+      $$
+
+      $$
+      m_2 = \frac{230{,}8\,\text{N}}{9{,}81\,\text{m/s}^2} = 23{,}5\,\text{kg}
+      $$
+
+  - id: moment-06
+    titel: Schubkarre mit Eigengewicht
+    schwierigkeit: 2
+    angabe: |
+      Eine Schubkarre trägt $m_1 = 70\,\text{kg}$ Schutt (Schwerpunkt $l_1 = 40\,\text{cm}$ vom Rad D). Die
+      Schubkarre selbst wiegt $m_3 = 15\,\text{kg}$, ihr Schwerpunkt liegt $l_3 = 0{,}5\,\text{m}$ vom Rad. Die Griffe
+      sind $l_2 = 1115\,\text{mm}$ vom Rad entfernt.
+
+      Mit welcher Kraft $F_2$ wird die Schubkarre angehoben? Welcher Masse $m_2$ entspricht das?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-6.png
+    bild_alt: "Schubkarre mit Drehpunkt D, Gewichtskräften F1 (Schutt, Abstand l1) und F3 (Eigengewicht, Abstand l3) und Hubkraft F2 im Abstand l2, alle Abstände von D gemessen."
+    bild_pruefen: true
+    ergebnis: '$F_1 = 686{,}7\,\text{N}$, $F_3 = 147{,}2\,\text{N}$, $F_2 = 312{,}3\,\text{N}$, $m_2 = 31{,}8\,\text{kg}$'
+    loesungsweg: |
+      $$
+      F_1 = 70\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 686{,}7\,\text{N}
+      \qquad
+      F_3 = 15\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 147{,}2\,\text{N}
+      $$
+
+      $$
+      \sum M_D = 0: \quad -F_1 \cdot l_1 - F_3 \cdot l_3 + F_2 \cdot l_2 = 0
+      $$
+
+      $$
+      F_2 = \frac{686{,}7\,\text{N} \cdot 0{,}4\,\text{m} + 147{,}2\,\text{N} \cdot 0{,}5\,\text{m}}{1{,}115\,\text{m}} = 312{,}3\,\text{N}
+      \qquad
+      m_2 = \frac{312{,}3\,\text{N}}{9{,}81\,\text{m/s}^2} = 31{,}8\,\text{kg}
+      $$
+
+  - id: moment-07
+    titel: Schräger Zug an einem Haken
+    schwierigkeit: 2
+    angabe: |
+      An einem Haken am Ende eines waagrechten Auslegers zieht die Kraft $F_R = 1{,}2\,\text{kN}$ schräg nach
+      rechts unten, unter $\alpha = 30°$ zur positiven x-Achse. Der Haken liegt $l_1 = 30\,\text{cm}$ vom Drehpunkt D
+      an der Wand entfernt, auf der Höhe von D.
+
+      Berechne die Komponenten $F_{Rx}$ und $F_{Ry}$ sowie das Moment $M_D$ um den Drehpunkt (in Nm, auf eine
+      Nachkommastelle).
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/moment-7.png
+    bild_alt: "Waagrechter Ausleger an einer Wand mit Drehpunkt D, Haken im Abstand l1, Kraft F_R schräg nach rechts unten unter dem Winkel α zur Waagrechten."
+    ergebnis: '$F_{Rx} = 1039{,}2\,\text{N}$, $F_{Ry} = -600{,}0\,\text{N}$, $M_D = -180{,}0\,\text{Nm}$ (rechtsdrehend)'
+    loesungsweg: |
+      $$
+      F_{Rx} = F_R \cdot \cos\alpha = 1200\,\text{N} \cdot \cos 30° = 1039{,}2\,\text{N}
+      \qquad
+      F_{Ry} = -F_R \cdot \sin\alpha = -1200\,\text{N} \cdot \sin 30° = -600{,}0\,\text{N}
+      $$
+
+      Die Wirklinie von $F_{Rx}$ geht durch D – sie erzeugt kein Moment. Nur $F_{Ry}$ hat den Wirkabstand $l_1$:
+
+      $$
+      M_D = F_{Ry} \cdot l_1 = -600\,\text{N} \cdot 0{,}3\,\text{m} = -180{,}0\,\text{Nm}
+      $$
+
+      Das Minuszeichen bedeutet: Das Moment dreht im Uhrzeigersinn (rechtsdrehend).
+
+  - id: moment-08
+    titel: Schraubenschlüssel
+    schwierigkeit: 1
+    angabe: |
+      Eine Schraube soll gelöst werden; dazu muss an den Backen des Schlüssels die Kraft
+      $F_2 = 17{,}2\,\text{kN}$ im Abstand $l_1 = 5\,\text{mm}$ vom Drehpunkt D überwunden werden. Die Hand greift
+      um $l_2 = 30\,\text{cm}$ weiter außen an.
+
+      Wie groß muss die Handkraft $F_1$ sein, und welcher Masse $m_1$ entspricht sie?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-9.png
+    bild_alt: "Verstellbarer Schraubenschlüssel mit Drehpunkt D an der Schraube, Kraft F2 an den Backen im Abstand l1, Handkraft F1 am Griff um l2 weiter außen."
+    bild_pruefen: true
+    ergebnis: '$F_1 = 282{,}0\,\text{N}$, $m_1 = 28{,}7\,\text{kg}$'
+    loesungsweg: |
+      $$
+      \sum M_D = 0: \quad F_2 \cdot l_1 - F_1 \cdot (l_1 + l_2) = 0
+      \;\Rightarrow\;
+      F_1 = \frac{F_2 \cdot l_1}{l_1 + l_2} = \frac{17\,200\,\text{N} \cdot 0{,}005\,\text{m}}{0{,}305\,\text{m}} = 282{,}0\,\text{N}
+      $$
+
+      $$
+      m_1 = \frac{F_1}{g} = \frac{282{,}0\,\text{N}}{9{,}81\,\text{m/s}^2} = 28{,}7\,\text{kg}
+      $$

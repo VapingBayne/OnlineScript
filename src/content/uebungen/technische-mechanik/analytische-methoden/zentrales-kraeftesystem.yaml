@@ -1,0 +1,177 @@
+beispiele:
+  - id: zek-01
+    titel: Resultierende zweier Kräfte
+    schwierigkeit: 1
+    quelle: Kabus 2.17
+    angabe: |
+      In einem Punkt greifen die Kräfte $F_1 = 110\,\text{N}$ (waagrecht nach rechts) und
+      $F_2 = 75\,\text{N}$ an. Die beiden Kräfte schließen einen Winkel von $120°$ ein.
+
+      Bestimme die Resultierende $F_r$ und ihren spitzen Winkel $\alpha_r$ zur größeren Kraft –
+      zeichnerisch ($m_F = 20\,\text{N/cm}$) und rechnerisch.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/zek-1.png
+    bild_alt: "Zwei Kräfte in einem Punkt: 110 N waagrecht nach rechts, 75 N schräg nach links oben, eingeschlossener Winkel 120°."
+    bild_pruefen: true
+    ergebnis: '$F_r = 97{,}3\,\text{N}$, $\alpha_r = 41{,}9°$ zur Kraft $F_1$'
+    loesungsweg: |
+      $F_1$ liegt auf der x-Achse ($\alpha_1 = 0°$), $F_2$ unter $\alpha_2 = 120°$.
+
+      $$
+      F_{rx} = 110\,\text{N} + 75\,\text{N} \cdot \cos 120° = 110\,\text{N} - 37{,}5\,\text{N} = 72{,}5\,\text{N}
+      $$
+
+      $$
+      F_{ry} = 0 + 75\,\text{N} \cdot \sin 120° = 64{,}95\,\text{N}
+      $$
+
+      $$
+      F_r = \sqrt{72{,}5^2 + 64{,}95^2}\,\text{N} = 97{,}3\,\text{N}
+      \qquad
+      \alpha_r = \arctan\frac{64{,}95}{72{,}5} = 41{,}9°
+      $$
+
+      Zeichnerisch: $F_1$ = 5,5 cm, $F_2$ = 3,75 cm aneinanderreihen, gemessen $F_r \approx 4{,}85\,\text{cm} \approx 97\,\text{N}$.
+
+  - id: zek-02
+    titel: Schlitten an zwei Seilen
+    schwierigkeit: 1
+    quelle: Kabus 2.19
+    angabe: |
+      Ein beladener Schlitten wird mit zwei Seilen gezogen. Jedes Seil zieht mit $F_S = 600\,\text{N}$
+      und ist um $20°$ gegen die Bewegungsrichtung geneigt (eines nach links, eines nach rechts).
+
+      Wie groß ist die Zugkraft $F_z$ in Bewegungsrichtung?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/zek-2.png
+    bild_alt: "Schlitten in Draufsicht, zwei Seilkräfte F_S symmetrisch unter je 20° zur Bewegungsrichtung, resultierende Zugkraft F_z in Bewegungsrichtung."
+    bild_pruefen: true
+    ergebnis: '$F_z = 1128\,\text{N}$'
+    loesungsweg: |
+      Die Komponenten quer zur Bewegungsrichtung heben sich auf (symmetrische Anordnung).
+      Es bleiben die Komponenten in Bewegungsrichtung:
+
+      $$
+      F_z = 2 \cdot F_S \cdot \cos 20° = 2 \cdot 600\,\text{N} \cdot 0{,}9397 = 1128\,\text{N}
+      $$
+
+  - id: zek-03
+    titel: Lasthaken mit zwei Seilen
+    schwierigkeit: 2
+    quelle: Kabus 2.20
+    angabe: |
+      An einem Kranhaken ziehen zwei Seile schräg nach unten: $F_1 = 9{,}7\,\text{kN}$ unter $50°$ links der
+      Senkrechten und $F_2 = 8{,}2\,\text{kN}$ unter $65°$ rechts der Senkrechten.
+
+      Ermittle die resultierende Kraft auf den Haken und ihre Wirkrichtung.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/zek-3.png
+    bild_alt: "Kranhaken mit zwei Seilkräften nach unten: 9,7 kN unter 50° links und 8,2 kN unter 65° rechts der Senkrechten."
+    bild_pruefen: true
+    ergebnis: '$F_r = 9{,}7\,\text{kN}$, lotrecht nach unten'
+    loesungsweg: |
+      x-Achse waagrecht nach rechts, y-Achse senkrecht nach oben:
+
+      $$
+      F_{rx} = -9{,}7\,\text{kN} \cdot \sin 50° + 8{,}2\,\text{kN} \cdot \sin 65° = -7{,}43\,\text{kN} + 7{,}43\,\text{kN} \approx 0
+      $$
+
+      $$
+      F_{ry} = -9{,}7\,\text{kN} \cdot \cos 50° - 8{,}2\,\text{kN} \cdot \cos 65° = -6{,}24\,\text{kN} - 3{,}47\,\text{kN} = -9{,}70\,\text{kN}
+      $$
+
+      Die waagrechten Komponenten heben sich auf: $F_r = 9{,}7\,\text{kN}$ wirkt lotrecht nach unten.
+
+  - id: zek-04
+    titel: Fünf Kräfte in einem Punkt
+    schwierigkeit: 3
+    quelle: Kabus 2.24
+    angabe: |
+      In einer senkrechten Ebene greifen in einem Punkt fünf Kräfte an (Richtungswinkel von der positiven
+      x-Achse gegen den Uhrzeigersinn gemessen):
+
+      | Kraft | $F_1$ | $F_2$ | $F_3$ | $F_4$ | $F_5$ |
+      |---|---|---|---|---|---|
+      | Betrag | 40 N | 60 N | 50 N | 70 N | 30 N |
+      | Richtungswinkel | 0° | 32° | 132° | 240° | 270° |
+
+      Bestimme Betrag, spitzen Richtungswinkel zur Waagrechten und Quadrant der Resultierenden –
+      zeichnerisch ($m_F = 10\,\text{N/cm}$) und zur Kontrolle rechnerisch.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/zek-4.png
+    bild_alt: "Zentrales Kräftesystem mit fünf Kräften (30 N, 40 N, 50 N, 60 N, 70 N) und den Winkeln 90°, 122°, 28° und 72° zwischen den Wirklinien."
+    bild_pruefen: true
+    ergebnis: '$F_r = 31{,}2\,\text{N}$, $\alpha_r = 44°$ unter der Waagrechten, IV. Quadrant'
+    loesungsweg: |
+      | $i$ | $F_i$ [N] | $\alpha_i$ [°] | $F_{ix}$ [N] | $F_{iy}$ [N] |
+      |---|---|---|---|---|
+      | 1 | 40 | 0 | 40,00 | 0 |
+      | 2 | 60 | 32 | 50,88 | 31,80 |
+      | 3 | 50 | 132 | −33,46 | 37,16 |
+      | 4 | 70 | 240 | −35,00 | −60,62 |
+      | 5 | 30 | 270 | 0 | −30,00 |
+      | $\Sigma$ | | | **22,42** | **−21,66** |
+
+      $$
+      F_r = \sqrt{22{,}42^2 + 21{,}66^2}\,\text{N} = 31{,}2\,\text{N}
+      \qquad
+      \alpha_r = \arctan\frac{21{,}66}{22{,}42} = 44{,}0°
+      $$
+
+      $F_{rx} > 0$, $F_{ry} \lt 0$ → IV. Quadrant (Richtungswinkel $360° - 44° = 316°$).
+
+  - id: zek-05
+    titel: Lasthebemagnet
+    schwierigkeit: 2
+    quelle: Kabus 2.28
+    angabe: |
+      Ein Lasthebemagnet ($m = 500\,\text{kg}$) hebt einen Stahlblock mit $4{,}5\,\text{t}$. Er hängt an einem
+      zweisträngigen Kettengehänge; die beiden Kettenstränge schließen einen Winkel von $100°$ ein.
+
+      Berechne die Kettenkraft $F_K$ in jedem Strang.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/zek-5.png
+    bild_alt: "Lasthebemagnet mit Stahlblock, an einem Ring über zwei Kettenstränge aufgehängt, die einen Winkel von 100° einschließen."
+    bild_pruefen: true
+    ergebnis: '$F_K = 38{,}2\,\text{kN}$'
+    loesungsweg: |
+      Gesamtmasse $m = 0{,}5\,\text{t} + 4{,}5\,\text{t} = 5\,\text{t}$:
+
+      $$
+      F_G = m \cdot g = 5000\,\text{kg} \cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 49{,}05\,\text{kN}
+      $$
+
+      Jeder Strang ist um $50°$ gegen die Senkrechte geneigt. Die waagrechten Komponenten heben sich
+      auf, die senkrechten tragen die Last:
+
+      $$
+      \sum F_y = 0: \quad 2 \cdot F_K \cdot \cos 50° - F_G = 0
+      \;\Rightarrow\;
+      F_K = \frac{49{,}05\,\text{kN}}{2 \cdot \cos 50°} = 38{,}2\,\text{kN}
+      $$
+
+  - id: zek-06
+    titel: Drei Kräfte – rechnerisch und zeichnerisch
+    schwierigkeit: 2
+    angabe: |
+      In einem Punkt greifen $F_1 = 650\,\text{N}$ (waagrecht nach rechts), $F_2 = 1{,}2\,\text{kN}$ unter
+      $\alpha_1 = 35°$ zu $F_1$ und $F_3 = 0{,}9\,\text{kN}$ unter weiteren $\alpha_2 = 110°$ zu $F_2$ an.
+
+      Berechne die Resultierende $F_R$ und ihren Winkel $\alpha_R$ zur positiven x-Achse. Überprüfe das Ergebnis
+      mit einem Kräfteplan ($M_F = 200\,\text{N/cm}$).
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-8.png
+    bild_alt: "Drei Kräfte in einem Punkt: F1 waagrecht nach rechts, F2 unter α1 darüber, F3 nach links oben, α2 zwischen F2 und F3."
+    bild_pruefen: true
+    ergebnis: '$F_R = 1501\,\text{N}$, $\alpha_R = 53{,}4°$'
+    loesungsweg: |
+      Richtungswinkel von der positiven x-Achse: $F_1$: 0°, $F_2$: 35°, $F_3$: $35° + 110° = 145°$.
+
+      | $i$ | $F_i$ [N] | $\alpha_i$ [°] | $F_{ix}$ [N] | $F_{iy}$ [N] |
+      |---|---|---|---|---|
+      | 1 | 650 | 0 | 650,0 | 0 |
+      | 2 | 1200 | 35 | 983,0 | 688,3 |
+      | 3 | 900 | 145 | −737,2 | 516,2 |
+      | $\Sigma$ | | | **895,8** | **1204,5** |
+
+      $$
+      F_R = \sqrt{895{,}8^2 + 1204{,}5^2}\,\text{N} = 1501\,\text{N}
+      \qquad
+      \alpha_R = \arctan\frac{1204{,}5}{895{,}8} = 53{,}4°
+      $$
+
+      Im Kräfteplan: $F_1$ = 3,25 cm, $F_2$ = 6 cm, $F_3$ = 4,5 cm; $F_R$ misst rund 7,5 cm.

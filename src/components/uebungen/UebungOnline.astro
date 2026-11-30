@@ -1,8 +1,8 @@
 ---
 import type { UebungenEintrag } from '@/lib/inhalte';
 import { markdownZuHtml } from '@/lib/markdown';
-import { dateiPfad } from '@/lib/urls';
 import Schwierigkeit from './Schwierigkeit.astro';
+import UebungBild from './UebungBild.astro';
 
 type Beispiel = UebungenEintrag['data']['beispiele'][number];
 
@@ -23,8 +23,9 @@ const loesungsweg = await markdownZuHtml(b.loesungsweg);
     <Schwierigkeit stufe={b.schwierigkeit} />
   </header>
 
+  {import.meta.env.DEV && b.quelle && <p class="quelle">Quelle (nur lokal sichtbar): {b.quelle}</p>}
   <div class="angabe" set:html={angabe} />
-  {b.bild && <img class="bild" src={dateiPfad(b.bild)} alt={b.bild_alt} loading="lazy" />}
+  {b.bild && <UebungBild src={b.bild} alt={b.bild_alt ?? ''} pruefen={b.bild_pruefen} />}
 
   <details>
     <summary>Ergebnis anzeigen</summary>
@@ -45,6 +46,12 @@ const loesungsweg = await markdownZuHtml(b.loesungsweg);
     padding: 1rem 1.25rem;
     margin: 0 0 1.5rem;
     scroll-margin-top: 1rem;
+  }
+
+  .quelle {
+    font-size: 0.8rem;
+    color: var(--text-leise);
+    margin: -0.5rem 0 0.75rem;
   }
 
   header {

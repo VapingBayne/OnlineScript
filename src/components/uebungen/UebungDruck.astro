@@ -1,8 +1,8 @@
 ---
 import type { UebungenEintrag } from '@/lib/inhalte';
 import { markdownZuHtml } from '@/lib/markdown';
-import { dateiPfad } from '@/lib/urls';
 import Schwierigkeit from './Schwierigkeit.astro';
+import UebungBild from './UebungBild.astro';
 
 type Beispiel = UebungenEintrag['data']['beispiele'][number];
 
@@ -23,7 +23,7 @@ const loesungsweg = await markdownZuHtml(b.loesungsweg);
     <Schwierigkeit stufe={b.schwierigkeit} />
   </h2>
   <div set:html={angabe} />
-  {b.bild && <img src={dateiPfad(b.bild)} alt={b.bild_alt} />}
+  {b.bild && <UebungBild src={b.bild} alt={b.bild_alt ?? ''} pruefen={b.bild_pruefen} druck />}
 
   <div class={`rechenplatz s${b.schwierigkeit} nur-angabe`} aria-hidden="true"></div>
 

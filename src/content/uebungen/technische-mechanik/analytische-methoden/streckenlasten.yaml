@@ -1,0 +1,259 @@
+beispiele:
+  - id: str-01
+    titel: Balken mit Streckenlast und Kragarm
+    schwierigkeit: 1
+    quelle: Kabus 2.82
+    angabe: |
+      Ein Balken liegt in A und B auf ($l_s = 3\,\text{m}$). Zwischen A und B wirkt eine Streckenlast mit
+      $m' = 300\,\text{kg/m}$. Am Ende des Kragarms, $l = 1{,}5\,\text{m}$ rechts von B, hängt an einem Seil die Masse
+      $m = 600\,\text{kg}$.
+
+      Wie groß sind die Auflagerkräfte in A und B?
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/str-282.png
+    bild_alt: "Balken auf zwei Lagern A und B mit Streckenlast m' zwischen den Lagern und einer hängenden Masse m am Kragarmende."
+    bild_pruefen: true
+    ergebnis: '$F_A = 1{,}47\,\text{kN}$, $F_B = 13{,}24\,\text{kN}$'
+    loesungsweg: |
+      Ersatzkräfte:
+
+      $$
+      F_{Gs} = m' \cdot l_s \cdot g = 300 \cdot 3 \cdot 9{,}81\,\text{N} = 8829\,\text{N} \;\text{ (bei } 1{,}5\,\text{m)}
+      \qquad
+      F_G = 600 \cdot 9{,}81\,\text{N} = 5886\,\text{N} \;\text{ (bei } 4{,}5\,\text{m)}
+      $$
+
+      $$
+      \sum M_A = 0: \quad F_B \cdot 3 - 8829 \cdot 1{,}5 - 5886 \cdot 4{,}5 = 0 \;\Rightarrow\; F_B = 13\,244\,\text{N} = 13{,}24\,\text{kN}
+      $$
+
+      $$
+      \sum F_y = 0: \quad F_A = 8829 + 5886 - 13\,244 = 1471\,\text{N} = 1{,}47\,\text{kN}
+      $$
+
+  - id: str-02
+    titel: Träger mit schräger Kraft und Streckenlast
+    schwierigkeit: 3
+    quelle: Kabus 2.83
+    angabe: |
+      Ein Träger liegt links auf einem Loslager A, dessen Auflagerfläche um $30°$ geneigt ist (Kraft $30°$ gegen die
+      Senkrechte), und rechts auf einem Festlager B; Stützweite $5{,}2\,\text{m}$. In der Mitte greift $F = 3{,}6\,\text{kN}$
+      unter $40°$ zur Senkrechten schräg nach rechts unten an. Auf der rechten Trägerhälfte ($2{,}6\,\text{m}$) liegt eine
+      Streckenlast mit $200\,\text{kg/m}$.
+
+      Bestimme die Auflagerkräfte $F_A$ und $F_B$ und den spitzen Winkel $\beta$ zwischen $F_B$ und Trägerachse.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/str-283.png
+    bild_alt: "Träger auf schrägem Loslager A und Festlager B, Einzelkraft 3,6 kN schräg in der Mitte und Streckenlast 200 kg/m auf der rechten Hälfte."
+    bild_pruefen: true
+    ergebnis: '$F_A = 3065\,\text{N}$, $F_B = 6472\,\text{N}$, $\beta = 53{,}54°$'
+    loesungsweg: |
+      $$
+      F_{Gs} = 200 \cdot 2{,}6 \cdot 9{,}81\,\text{N} = 5101\,\text{N} \;\text{ (bei } 3{,}9\,\text{m von A)}
+      \qquad
+      F_x = 3600 \sin 40° = 2314\,\text{N}, \quad F_y = 3600 \cos 40° = 2758\,\text{N}
+      $$
+
+      $$
+      \sum M_B = 0: \quad F_{Ay} \cdot 5{,}2 - 2758 \cdot 2{,}6 - 5101 \cdot 1{,}3 = 0 \;\Rightarrow\; F_{Ay} = 2654\,\text{N}
+      $$
+
+      $$
+      F_A = \frac{F_{Ay}}{\cos 30°} = 3065\,\text{N}
+      \qquad
+      F_{Ax} = F_{Ay} \cdot \tan 30° = 1532\,\text{N}
+      $$
+
+      $$
+      F_{Bx} = 2314 + 1532 = 3846\,\text{N}
+      \qquad
+      F_{By} = 2758 + 5101 - 2654 = 5205\,\text{N}
+      $$
+
+      $$
+      F_B = \sqrt{3846^2 + 5205^2}\,\text{N} = 6472\,\text{N}
+      \qquad
+      \beta = \arctan\frac{5205}{3846} = 53{,}54°
+      $$
+
+  - id: str-03
+    titel: Konsolträger mit Strebe
+    schwierigkeit: 2
+    quelle: Böge 109
+    angabe: |
+      Ein waagrechter Konsolträger (Länge $2 l_1 = 1{,}2\,\text{m}$, Gelenk A an der Wand) wird durch eine Strebe abgestützt,
+      die vom Trägerende zum Wandpunkt B führt. B liegt $l_2 = 0{,}7\,\text{m}$ unter dem Träger und $l_3 = 0{,}35\,\text{m}$
+      vor der Wand. Belastung: Einzelkraft $F = 15\,\text{kN}$ in der Trägermitte und Streckenlast $F' = 1\,\text{kN/m}$ über
+      die ganze Länge.
+
+      Gesucht sind a) die Strebenkraft $F_B$, b) die Stützkraft $F_A$, c) ihr Winkel zur Waagrechten.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/str-109.png
+    bild_alt: "Waagrechter Konsolträger mit Gelenk A, Einzelkraft F in der Mitte, Streckenlast F' und einer schrägen Strebe vom Trägerende zum Wandpunkt B."
+    bild_pruefen: true
+    ergebnis: 'a) $F_B = 12{,}74\,\text{kN}$, b) $F_A = 12{,}74\,\text{kN}$, c) $39{,}47°$'
+    loesungsweg: |
+      Ersatzkraft der Streckenlast: $F_q = 1\,\tfrac{\text{kN}}{\text{m}} \cdot 1{,}2\,\text{m} = 1{,}2\,\text{kN}$ in der Mitte –
+      zusammen mit $F$: $F_\text{res} = 16{,}2\,\text{kN}$ bei $0{,}6\,\text{m}$.
+
+      Neigung der Strebe: $\tan\alpha = \frac{0{,}7}{1{,}2 - 0{,}35} \Rightarrow \alpha = 39{,}47°$
+
+      $$
+      \sum M_A = 0: \quad F_{By} \cdot 1{,}2 - 16{,}2 \cdot 0{,}6 = 0 \;\Rightarrow\; F_{By} = 8{,}1\,\text{kN}
+      $$
+
+      $$
+      F_{Bx} = \frac{F_{By}}{\tan\alpha} = \frac{8{,}1}{0{,}8235}\,\text{kN} = 9{,}84\,\text{kN}
+      \qquad
+      F_B = \sqrt{9{,}84^2 + 8{,}1^2}\,\text{kN} = 12{,}74\,\text{kN}
+      $$
+
+      $$
+      F_{Ax} = -9{,}84\,\text{kN}, \quad F_{Ay} = 16{,}2 - 8{,}1 = 8{,}1\,\text{kN}
+      \qquad
+      F_A = 12{,}74\,\text{kN}, \quad \alpha_A = \arctan\frac{8{,}1}{9{,}84} = 39{,}47°
+      $$
+
+  - id: str-04
+    titel: Querträger auf schräger Pendelstütze
+    schwierigkeit: 3
+    quelle: Böge 158
+    angabe: |
+      Ein waagrechter Querträger ist links in B gelenkig gelagert und liegt rechts (Punkt A, $l_4 = 1{,}8\,\text{m}$ von B)
+      auf einer schrägen Pendelstütze mit $\alpha = 75°$ Neigung zur Waagrechten. Belastung: $F_1 = 9\,\text{kN}$ bei
+      $l_1 = 0{,}4\,\text{m}$, eine Streckenlast $F' = 6\,\text{kN/m}$ über $l_3 = 0{,}6\,\text{m}$, die $l_2 = 0{,}3\,\text{m}$ nach
+      $F_1$ beginnt, und $F_2 = 6{,}5\,\text{kN}$ direkt über A.
+
+      Gesucht sind a) die Druckkraft $F_A$ in der Pendelstütze, b) die Stützkraft $F_B$, c) ihr Winkel zum Träger.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/str-158.png
+    bild_alt: "Waagrechter Träger mit Gelenk B links und schräger Pendelstütze bei A, Einzellasten F1, F2 und Streckenlast F'."
+    bild_pruefen: true
+    ergebnis: 'a) $F_A = 10{,}87\,\text{kN}$, b) $F_B = 9{,}05\,\text{kN}$, c) $71{,}9°$'
+    loesungsweg: |
+      Ersatzkraft: $F_q = 6\,\tfrac{\text{kN}}{\text{m}} \cdot 0{,}6\,\text{m} = 3{,}6\,\text{kN}$ bei $0{,}7 + 0{,}3 = 1{,}0\,\text{m}$ von B.
+
+      Die Pendelstützenkraft wirkt in Stützenrichtung ($75°$):
+
+      $$
+      \sum M_B = 0: \quad F_A \sin 75° \cdot 1{,}8 - 9 \cdot 0{,}4 - 3{,}6 \cdot 1{,}0 - 6{,}5 \cdot 1{,}8 = 0
+      \;\Rightarrow\;
+      F_A = \frac{18{,}9}{1{,}8 \cdot 0{,}9659}\,\text{kN} = 10{,}87\,\text{kN}
+      $$
+
+      $$
+      F_{Bx} = -F_A \cos 75° = -2{,}81\,\text{kN}
+      \qquad
+      F_{By} = 9 + 3{,}6 + 6{,}5 - F_A \sin 75° = 8{,}60\,\text{kN}
+      $$
+
+      $$
+      F_B = \sqrt{2{,}81^2 + 8{,}60^2}\,\text{kN} = 9{,}05\,\text{kN}
+      \qquad
+      \alpha_B = \arctan\frac{8{,}60}{2{,}81} = 71{,}9°
+      $$
+
+  - id: str-05
+    titel: Auskragender Träger 1
+    schwierigkeit: 3
+    quelle: HTL-Aufgabe (AEK allgemein 1)
+    angabe: |
+      Ein Träger liegt links auf einem Festlager A und bei $2a$ auf einem Loslager B und kragt um $a$ aus
+      ($a = 4\,\text{m}$). Belastung:
+
+      - konstante Streckenlast $q_1 = 18\,\text{kN/m}$ von A bis $a$,
+      - $F_1 = 30\,\text{kN}$ bei $a$, schräg nach links unten unter $\alpha = 60°$ zum Träger,
+      - $F_2 = 10\,\text{kN}$ senkrecht über B,
+      - Dreieckslast am Kragarm, von 0 bei B auf $q_2 = 12\,\text{kN/m}$ am Ende ansteigend.
+
+      a) Mache den Träger frei. b) Gib die Abstände der Ersatzkräfte vom Festlager an. c) Berechne die Ersatzkräfte.
+      d) Stelle die drei Gleichgewichtsbedingungen auf. e) Berechne die Auflagerreaktionen.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/str-htl-1.png
+    bild_alt: "Auskragender Träger mit Rechtecklast q1, schräger Kraft F1 unter α, Kraft F2 über dem rechten Lager und Dreieckslast q2 am Kragarm; Feldlängen je a."
+    bild_pruefen: true
+    ergebnis: |
+      Ersatzkräfte: $F_{q1} = 72\,\text{kN}$ bei $2\,\text{m}$, $F_{q2} = 24\,\text{kN}$ bei $10{,}67\,\text{m}$
+
+      $F_B = 73{,}0\,\text{kN}$, $F_{Ax} = 15{,}0\,\text{kN}$, $F_{Ay} = 59{,}0\,\text{kN}$, $F_A = 60{,}9\,\text{kN}$
+    loesungsweg: |
+      **b), c) Ersatzkräfte**
+
+      $$
+      F_{q1} = q_1 \cdot a = 18 \cdot 4\,\text{kN} = 72\,\text{kN}, \quad x_1 = \tfrac{a}{2} = 2\,\text{m}
+      \qquad
+      F_{q2} = \tfrac{q_2}{2} \cdot a = 24\,\text{kN}, \quad x_2 = 2a + \tfrac{2a}{3} = 10{,}67\,\text{m}
+      $$
+
+      $F_1$ zerlegt: $F_{1x} = -30 \cos 60° = -15\,\text{kN}$, $F_{1y} = -30 \sin 60° = -25{,}98\,\text{kN}$ (bei 4 m).
+
+      **d) Gleichgewichtsbedingungen**
+
+      $$
+      \begin{aligned}
+      \textstyle\sum F_x &= 0: & F_{Ax} - 15 &= 0\\
+      \textstyle\sum F_y &= 0: & F_{Ay} + F_B - 72 - 25{,}98 - 10 - 24 &= 0\\
+      \textstyle\sum M_A &= 0: & F_B \cdot 8 - 72 \cdot 2 - 25{,}98 \cdot 4 - 10 \cdot 8 - 24 \cdot 10{,}67 &= 0
+      \end{aligned}
+      $$
+
+      **e) Auflagerreaktionen**
+
+      $$
+      F_B = \frac{144 + 103{,}9 + 80 + 256}{8}\,\text{kN} = 73{,}0\,\text{kN}
+      \qquad
+      F_{Ax} = 15{,}0\,\text{kN}
+      \qquad
+      F_{Ay} = 131{,}98 - 73{,}0 = 59{,}0\,\text{kN}
+      $$
+
+      $$
+      F_A = \sqrt{15^2 + 59^2}\,\text{kN} = 60{,}9\,\text{kN}
+      $$
+
+  - id: str-06
+    titel: Auskragender Träger 2
+    schwierigkeit: 3
+    quelle: HTL-Aufgabe (AEK allgemein 2)
+    angabe: |
+      Gleicher Träger wie im vorigen Beispiel, jetzt mit $F_1 = 25\,\text{kN}$, $F_2 = 12\,\text{kN}$, $q_1 = 15\,\text{kN/m}$,
+      $q_2 = 20\,\text{kN/m}$, $\alpha = 50°$ und $a = 3\,\text{m}$.
+
+      a) Mache den Träger frei. b) Gib die Abstände der Ersatzkräfte vom Festlager an. c) Berechne die Ersatzkräfte.
+      d) Stelle die drei Gleichgewichtsbedingungen auf. e) Berechne die Auflagerreaktionen.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/str-htl-2.png
+    bild_alt: "Auskragender Träger mit Rechtecklast q1, schräger Kraft F1 unter α, Kraft F2 über dem rechten Lager und Dreieckslast q2 am Kragarm; Feldlängen je a."
+    bild_pruefen: true
+    ergebnis: |
+      Ersatzkräfte: $F_{q1} = 45\,\text{kN}$ bei $1{,}5\,\text{m}$, $F_{q2} = 30\,\text{kN}$ bei $8\,\text{m}$
+
+      $F_B = 72{,}8\,\text{kN}$, $F_{Ax} = 16{,}1\,\text{kN}$, $F_{Ay} = 33{,}3\,\text{kN}$, $F_A = 37{,}0\,\text{kN}$
+    loesungsweg: |
+      **b), c) Ersatzkräfte**
+
+      $$
+      F_{q1} = 15 \cdot 3\,\text{kN} = 45\,\text{kN}, \quad x_1 = 1{,}5\,\text{m}
+      \qquad
+      F_{q2} = \tfrac{20}{2} \cdot 3\,\text{kN} = 30\,\text{kN}, \quad x_2 = 6 + 2 = 8\,\text{m}
+      $$
+
+      $F_{1x} = -25 \cos 50° = -16{,}07\,\text{kN}$, $F_{1y} = -25 \sin 50° = -19{,}15\,\text{kN}$ (bei 3 m).
+
+      **d) Gleichgewichtsbedingungen**
+
+      $$
+      \begin{aligned}
+      \textstyle\sum F_x &= 0: & F_{Ax} - 16{,}07 &= 0\\
+      \textstyle\sum F_y &= 0: & F_{Ay} + F_B - 45 - 19{,}15 - 12 - 30 &= 0\\
+      \textstyle\sum M_A &= 0: & F_B \cdot 6 - 45 \cdot 1{,}5 - 19{,}15 \cdot 3 - 12 \cdot 6 - 30 \cdot 8 &= 0
+      \end{aligned}
+      $$
+
+      **e) Auflagerreaktionen**
+
+      $$
+      F_B = \frac{67{,}5 + 57{,}45 + 72 + 240}{6}\,\text{kN} = 72{,}8\,\text{kN}
+      \qquad
+      F_{Ax} = 16{,}1\,\text{kN}
+      \qquad
+      F_{Ay} = 106{,}15 - 72{,}8 = 33{,}3\,\text{kN}
+      $$
+
+      $$
+      F_A = \sqrt{16{,}1^2 + 33{,}3^2}\,\text{kN} = 37{,}0\,\text{kN}
+      $$

@@ -143,6 +143,10 @@ const uebungen = defineCollection({
             angabe: text,
             bild: z.string().startsWith('/', 'Bildpfad relativ zu public/, beginnend mit „/“.').optional(),
             bild_alt: text.optional(),
+            /** Skizze vermutlich aus einem Buch → nur lokal anzeigen (siehe CLAUDE.md, Urheberrecht) */
+            bild_pruefen: z.boolean().default(false),
+            /** interne Herkunftsangabe (z. B. „Kabus 2.17“), nur im Entwicklungsmodus sichtbar */
+            quelle: z.string().optional(),
             ergebnis: text,
             loesungsweg: text,
           }),

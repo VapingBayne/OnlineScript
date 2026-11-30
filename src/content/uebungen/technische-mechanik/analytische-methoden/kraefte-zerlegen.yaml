@@ -1,0 +1,101 @@
+beispiele:
+  - id: trig-01
+    titel: Winkelfunktionen im Dreieck
+    schwierigkeit: 1
+    angabe: |
+      Ein Dreieck wird durch die Höhe $h$ in zwei rechtwinklige Dreiecke geteilt
+      (Seiten $w$, $x$, $y$, $z$, $h$; Winkel $\alpha$, $\beta$, $\gamma$, $\delta$).
+
+      Gib $\sin$, $\cos$ und $\tan$ der Winkel $\alpha$, $\beta$, $\gamma$ und $\delta$ als Verhältnis der
+      Seitenlängen an.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/trig-1.png
+    bild_alt: "Dreieck mit Höhe h; links Seite z und Winkel α, rechts Seite y und Winkel β, Grundseite geteilt in w und x, oben die Winkel δ (links der Höhe) und γ (rechts der Höhe)."
+    bild_pruefen: true
+    ergebnis: |
+      | | $\alpha$ | $\beta$ | $\gamma$ | $\delta$ |
+      |---|---|---|---|---|
+      | $\sin$ | $h/z$ | $h/y$ | $x/y$ | $w/z$ |
+      | $\cos$ | $w/z$ | $x/y$ | $h/y$ | $h/z$ |
+      | $\tan$ | $h/w$ | $h/x$ | $x/h$ | $w/h$ |
+    loesungsweg: |
+      Linkes Dreieck (Hypotenuse $z$): Für $\alpha$ ist $h$ die Gegenkathete und $w$ die Ankathete,
+      für $\delta$ ist es umgekehrt.
+
+      Rechtes Dreieck (Hypotenuse $y$): Für $\beta$ ist $h$ die Gegenkathete und $x$ die Ankathete,
+      für $\gamma$ ist es umgekehrt.
+
+      $\sin = \frac{\text{Gegenkathete}}{\text{Hypotenuse}}$, $\cos = \frac{\text{Ankathete}}{\text{Hypotenuse}}$,
+      $\tan = \frac{\text{Gegenkathete}}{\text{Ankathete}}$
+
+  - id: trig-02
+    titel: Rechtwinkliges Dreieck berechnen
+    schwierigkeit: 1
+    angabe: |
+      Gegeben ist ein rechtwinkliges Dreieck mit den Katheten $x$ und $z$ und der Hypotenuse $y$
+      ($\alpha$ liegt $x$ gegenüber, $\beta$ liegt $z$ gegenüber).
+
+      a) Es gilt $\alpha = 48°$, $x = 50\,\text{cm}$. Berechne $y$, $z$ und $\beta$.
+
+      b) Es gilt $x = 74\,\text{cm}$, $y = 1{,}8\,\text{m}$. Berechne $z$, $\alpha$ und $\beta$.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/trig-2.png
+    bild_alt: "Rechtwinkliges Dreieck: rechter Winkel unten zwischen x und z, Hypotenuse y, Winkel β oben, Winkel α rechts."
+    bild_pruefen: true
+    ergebnis: |
+      a) $y = 67{,}3\,\text{cm}$, $z = 45{,}0\,\text{cm}$, $\beta = 42°$
+
+      b) $z = 164{,}1\,\text{cm}$, $\alpha = 24{,}3°$, $\beta = 65{,}7°$
+    loesungsweg: |
+      **a)**
+
+      $$
+      y = \frac{x}{\sin\alpha} = \frac{50\,\text{cm}}{\sin 48°} = 67{,}3\,\text{cm}
+      \qquad
+      z = \frac{x}{\tan\alpha} = \frac{50\,\text{cm}}{\tan 48°} = 45{,}0\,\text{cm}
+      \qquad
+      \beta = 90° - 48° = 42°
+      $$
+
+      **b)** Einheiten angleichen: $y = 180\,\text{cm}$.
+
+      $$
+      z = \sqrt{y^2 - x^2} = \sqrt{180^2 - 74^2}\,\text{cm} = 164{,}1\,\text{cm}
+      $$
+
+      $$
+      \alpha = \arcsin\frac{x}{y} = \arcsin\frac{74}{180} = 24{,}3°
+      \qquad
+      \beta = 90° - 24{,}3° = 65{,}7°
+      $$
+
+  - id: trig-03
+    titel: Dreieck mit Höhe
+    schwierigkeit: 2
+    angabe: |
+      Vom dargestellten rechtwinkligen Dreieck (rechter Winkel oben) sind die Katheten
+      $a = 7\,\text{cm}$ und $b = 4\,\text{cm}$ bekannt.
+
+      Berechne die Länge $c$, die Höhe $h_c$, die Winkel $\alpha$ und $\beta$ sowie den Flächeninhalt $A$.
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/trig-3.png
+    bild_alt: "Rechtwinkliges Dreieck mit rechtem Winkel oben, Kathete b links, Kathete a rechts, Hypotenuse c unten, Höhe h_c auf c; Winkel α links, β rechts."
+    bild_pruefen: true
+    ergebnis: '$c = 8{,}06\,\text{cm}$, $\alpha = 60{,}26°$, $\beta = 29{,}74°$, $h_c = 3{,}47\,\text{cm}$, $A = 14\,\text{cm}^2$'
+    loesungsweg: |
+      $$
+      c = \sqrt{a^2 + b^2} = \sqrt{7^2 + 4^2}\,\text{cm} = 8{,}06\,\text{cm}
+      $$
+
+      $$
+      \alpha = \arcsin\frac{a}{c} = \arcsin\frac{7}{8{,}06} = 60{,}26°
+      \qquad
+      \beta = 180° - 90° - \alpha = 29{,}74°
+      $$
+
+      $$
+      \sin\alpha = \frac{h_c}{b} \;\Rightarrow\; h_c = b \cdot \sin\alpha = 4\,\text{cm} \cdot \sin 60{,}26° = 3{,}47\,\text{cm}
+      $$
+
+      $$
+      A = \frac{a \cdot b}{2} = \frac{7\,\text{cm} \cdot 4\,\text{cm}}{2} = 14\,\text{cm}^2
+      $$
+
+      Kontrolle: $A = \frac{c \cdot h_c}{2} = \frac{8{,}06 \cdot 3{,}47}{2}\,\text{cm}^2 = 14\,\text{cm}^2$ ✓
