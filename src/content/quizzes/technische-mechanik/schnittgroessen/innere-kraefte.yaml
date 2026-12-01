@@ -1,0 +1,39 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Schnittgröße ihre Wirkung zu.
+    paare:
+      - links: Normalkraft F_N
+        rechts: Zug oder Druck senkrecht zur Schnittfläche
+      - links: Querkraft F_Q
+        rechts: Abscheren in der Schnittebene
+      - links: Biegemoment M_B
+        rechts: Biegung durch verteilten Zug und Druck
+
+  - typ: einfachauswahl
+    frage: Wie macht man innere Belastungen sichtbar?
+    antworten:
+      - durch einen gedachten Schnitt durch das Bauteil
+      - durch Messen der Auflagerkräfte
+      - durch Wiegen des Bauteils
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Wo greifen die Schnittgrößen an?
+    antworten:
+      - im Schwerpunkt der Schnittfläche
+      - am oberen Rand des Querschnitts
+      - am nächstgelegenen Auflager
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: An den beiden Schnittufern sind die Schnittgrößen gleich groß, aber entgegengesetzt gerichtet.
+    richtig: true
+    erklaerung: actio = reactio
+
+  - typ: zahl
+    frage: 'Ein Kragträger ($l = 2\,\text{m}$) wird am freien Ende mit einer senkrechten Kraft $F = 5\,\text{kN}$ belastet. Wie groß ist das Einspannmoment?'
+    richtig: 10
+    toleranz: 0.01
+    einheit: kNm
+    erklaerung: '$M_A = F \cdot l = 5\,\text{kN} \cdot 2\,\text{m} = 10\,\text{kNm}$'

@@ -1,0 +1,81 @@
+---
+titel: Gleichgewicht und statisch bestimmte Tragwerke
+nummer: 1
+lernziele:
+  - die Gleichgewichtsbedingungen für einen Körper und für ein Mehrkörpersystem anwenden
+  - Auflager- und Gelenkkräfte eines Tragwerks abzählen
+  - mit a + g = 3k prüfen, ob ein Tragwerk statisch bestimmt ist
+status: entwurf
+---
+
+## Gleichgewicht eines einzelnen Körpers
+
+Ein Körper ist im Gleichgewicht, wenn gilt:
+
+$$
+\textstyle\sum F_x = 0, \qquad \sum F_y = 0, \qquad \sum M = 0
+$$
+
+Damit stehen **drei Gleichungen** zur Verfügung, um unbekannte Kräfte – meist Auflagerkräfte –
+zu berechnen.
+
+## Gleichgewicht eines Mehrkörpersystems
+
+Ein **Mehrkörpersystem** besteht aus mehreren Körpern, die über **Gelenke** miteinander verbunden
+sind, z. B. ein Dreigelenkbogen oder ein Gerberträger.
+
+<Merksatz titel="Grundsatz">
+
+Ist ein Mehrkörpersystem im Gleichgewicht, so ist auch **jeder einzelne Teilkörper** im
+Gleichgewicht.
+
+</Merksatz>
+
+Für jeden Teilkörper gelten also wieder die drei Gleichgewichtsbedingungen. Bei $k$ Teilkörpern
+stehen insgesamt $3 \cdot k$ Gleichungen zur Verfügung. Natürlich gelten die drei Bedingungen auch
+für das Gesamtsystem – diese Gleichungen sind aber keine zusätzlichen, sondern folgen aus denen der
+Teilkörper.
+
+## Statisch bestimmtes ebenes Tragwerk
+
+<Merksatz titel="Statische Bestimmtheit">
+
+Ein ein- oder mehrteiliges ebenes Tragwerk ist statisch bestimmt, wenn gilt:
+
+$$
+a + g = 3 \cdot k
+$$
+
+$a$ … Anzahl aller Auflagerkräfte ($F_{Ax}, F_{Ay}, F_{Bx}, \ldots$),
+$g$ … Anzahl aller Gelenkkräfte ($F_{G1x}, F_{G1y}, \ldots$),
+$k$ … Anzahl der Körper
+
+</Merksatz>
+
+- $a + g \gt 3k$: Das Tragwerk ist **statisch unbestimmt** (überbestimmt) – zur Berechnung braucht
+  man zusätzlich die Verformungen (Festigkeitslehre).
+- $a + g \lt 3k$: Das Tragwerk ist **beweglich** (ein Mechanismus).
+
+Beim Abzählen hilft die **Wertigkeit**: Ein Loslager ist einwertig (1 Kraft), ein Festlager und
+ein Gelenk sind zweiwertig (2 Kraftkomponenten), eine feste Einspannung ist dreiwertig (2 Kräfte
+und 1 Moment).
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/01-gleichgewicht-01.png" beschreibung="Tragwerk aus vier Körpern 1 bis 4 mit den Festlagern A, B und C und den Gelenken G_1, G_2 und G_3; Kräfte F_1 und F_2. Rechts die freigemachten Einzelkörper mit allen Auflagerkräften (F_Ax, F_Ay, F_Bx, F_By, F_Cx, F_Cy) und den Gelenkkräften (F_G1x, F_G1y, F_G2x, F_G2y, F_G3x, F_G3y), die an den beiden verbundenen Körpern jeweils entgegengesetzt wirken." />
+
+<Beispiel titel="Tragwerk aus vier Körpern">
+
+- 4 Körper: $k = 4$
+- 3 zweiwertige Lager A, B, C: 6 Auflagerkräfte, $a = 6$
+- 3 zweiwertige Gelenke $G_1, G_2, G_3$: 6 Gelenkkräfte, $g = 6$
+
+$$
+\begin{aligned}
+a + g &= 6 + 6 = 12 \\
+3 \cdot k &= 3 \cdot 4 = 12
+\end{aligned}
+$$
+
+$a + g = 3k$ ist erfüllt – das Tragwerk ist statisch bestimmt und kann mit den Methoden der
+Statik berechnet werden.
+
+</Beispiel>

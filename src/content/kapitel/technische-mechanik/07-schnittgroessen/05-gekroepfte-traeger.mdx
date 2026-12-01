@@ -1,0 +1,144 @@
+---
+titel: Gekröpfte Träger
+nummer: 5
+lernziele:
+  - gekröpfte Träger und Träger mit Auskragungen in Berechnungsabschnitte einteilen
+  - für schräge oder senkrechte Abschnitte eine eigene Schnittkoordinate einführen
+  - das Gleichgewicht in Richtung der Normal- und Querkraft ansetzen
+  - die Schnittgrößenverläufe eines abgewinkelten Trägers berechnen
+status: entwurf
+---
+
+**Gekröpfte Träger** verlaufen nur abschnittsweise gerade. Zwischen den geraden Abschnitten gibt es
+**Knicke** und/oder **auskragende Seitenarme**.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/05-gekroepfte-traeger-01.png" beschreibung="Vier Beispiele gekröpfter Träger mit den Lagern A und B: ein Träger mit senkrechtem Seitenarm, ein rechtwinklig abgewinkelter Träger, ein Träger mit Stufe und ein dachförmig geknickter Träger, jeweils mit Kräften belastet." />
+
+## Ablauf der Berechnung
+
+1. Auflagerkräfte berechnen.
+2. Den Träger in Berechnungsabschnitte einteilen. Zusätzlich zur bisherigen Regel (neue äußere
+   Kraft → neuer Abschnitt) gilt: Ein neuer Abschnitt beginnt auch, wenn die **Mittellinie** des
+   Trägers ihre **Richtung ändert** oder wenn ein Seitenarm abzweigt.
+3. Für Abschnitte, die nicht parallel zur $z$-Achse verlaufen, führt man eine **neue Koordinate**
+   (z. B. $\bar z$) ein, die parallel zum jeweiligen Abschnitt verläuft.
+4. Den Träger an einer beliebigen Stelle schneiden und $F_N$, $F_Q$, $M_B$ anbringen.
+5. Am einfachsten wird die Rechnung, wenn man das Gleichgewicht in Richtung der **Normal- und
+   Querkraft** ansetzt: $\sum F_n = 0$, $\sum F_q = 0$, $\sum M = 0$.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/05-gekroepfte-traeger-02.png" beschreibung="Geknickter Träger mit schräger Kraft F; freigemacht mit F_Az, F_Ay und F_By; im schrägen Abschnitt wird die Koordinate z̄ entlang der Balkenachse eingeführt, die Schnittgrößen F_N und F_Q zeigen in Richtung bzw. quer zur schrägen Achse." />
+
+## Beispiel: rechtwinklig abgewinkelter Träger
+
+Ein Träger besteht aus einem waagrechten Teil der Länge $a$ und einem senkrechten Teil der Länge
+$b$. Er ist links in A auf einem **Loslager** und unten in B auf einem **Festlager** gelagert. In
+der Mitte des waagrechten Teils ($\dfrac{a}{2}$) greift die Kraft $F$ unter dem Winkel $\alpha$
+schräg von links oben an.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/05-gekroepfte-traeger-03.png" beschreibung="Rechtwinklig abgewinkelter Träger: waagrechter Teil der Länge a von A nach rechts, senkrechter Teil der Länge b nach unten bis B. In der Mitte des waagrechten Teils (a/2) greift die Kraft F unter dem Winkel α schräg nach rechts unten an." breite={340} />
+
+### Auflagerkräfte
+
+Die Kraft hat die Komponenten $F \cdot \cos\alpha$ (nach rechts) und $F \cdot \sin\alpha$
+(nach unten). Aus $\sum F_z = 0$, $\sum F_y = 0$ und $\sum M_B = 0$ folgt:
+
+$$
+\begin{aligned}
+F_{Ay} &= \frac{F}{2} \cdot \sin\alpha - F \cdot \frac{b}{a} \cdot \cos\alpha \\
+F_{Bz} &= -F \cdot \cos\alpha \\
+F_{By} &= \frac{F}{2} \cdot \sin\alpha + F \cdot \frac{b}{a} \cdot \cos\alpha
+\end{aligned}
+$$
+
+### Abschnitt I: 0 ≤ z ≤ a/2
+
+Linkes Teilstück – hier wirkt nur $F_{Ay}$:
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/05-gekroepfte-traeger-04.png" beschreibung="Abschnitt I: linkes Teilstück von A bis zur Stelle z mit F_Ay und den Schnittgrößen F_N, F_Q und M_B." breite={200} />
+
+$$
+\begin{aligned}
+\textstyle\sum F_z = 0&: \quad F_N = 0 \\
+\textstyle\sum F_y = 0&: \quad F_Q = F_{Ay} \\
+\textstyle\sum M_S = 0&: \quad M_B = F_{Ay} \cdot z
+\end{aligned}
+$$
+
+### Abschnitt II: a/2 ≤ z ≤ a
+
+Rechtes Teilstück – es enthält den senkrechten Teil mit dem Lager B:
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/05-gekroepfte-traeger-05.png" beschreibung="Abschnitt II: rechtes Teilstück von der Stelle z bis B, bestehend aus dem restlichen waagrechten Teil und dem senkrechten Teil, mit F_Bz und F_By sowie den Schnittgrößen F_N, F_Q und M_B am Schnitt." breite={220} />
+
+$$
+\begin{aligned}
+\textstyle\sum F_z = 0&: \quad F_N = F_{Bz} = -F \cdot \cos\alpha \\
+\textstyle\sum F_y = 0&: \quad F_Q = -F_{By} \\
+\textstyle\sum M_S = 0&: \quad M_B = F_{By} \cdot (a - z) + F_{Bz} \cdot b
+\end{aligned}
+$$
+
+Die waagrechte Kraft $F_{Bz}$ hat bezüglich der Schnittstelle den Hebelarm $b$.
+
+### Abschnitt III: 0 ≤ z̄ ≤ b
+
+Für den senkrechten Teil wird die Koordinate $\bar z$ eingeführt, sie zeigt von der Ecke nach unten.
+Betrachtet wird das untere Teilstück mit dem Lager B:
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/05-gekroepfte-traeger-06.png" beschreibung="Abschnitt III: unteres Teilstück des senkrechten Teils von der Stelle z̄ bis B mit F_Bz und F_By; am Schnitt zeigt F_N nach oben, F_Q nach rechts, dazu M_B." breite={220} />
+
+$$
+\begin{aligned}
+\textstyle\sum F_n = 0&: \quad F_N + F_{By} = 0 & F_N &= -F_{By} \\
+\textstyle\sum F_q = 0&: \quad F_Q + F_{Bz} = 0 & F_Q &= -F_{Bz} = F \cdot \cos\alpha \\
+\textstyle\sum M_S = 0&: \quad -M_B + F_{Bz} \cdot (b - \bar z) = 0 & M_B &= F_{Bz} \cdot (b - \bar z)
+\end{aligned}
+$$
+
+Der senkrechte Teil ist also auf **Druck** beansprucht ($F_N = -F_{By}$).
+
+### Ergebnis als Diagramm
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/05-gekroepfte-traeger-07.png" beschreibung="Schnittgrößenverläufe am abgewinkelten Träger, waagrechter Teil nach rechts, senkrechter Teil nach unten angetragen: F_N ist im Abschnitt I null, im Abschnitt II −F·cos α und im senkrechten Teil −F_By. F_Q ist im Abschnitt I F_Ay, im Abschnitt II −F_By und im senkrechten Teil F·cos α. M_B steigt im Abschnitt I auf F_Ay·a/2, fällt im Abschnitt II auf −F·b·cos α an der Ecke und geht im senkrechten Teil linear auf 0 bei B." breite={260} />
+
+<Merksatz titel="Kontrolle an der Ecke">
+
+An einer Ecke **ohne äußeres Moment** geht das Biegemoment stetig vom einen Abschnitt in den
+anderen über. Hier: $M_B(z = a) = F_{Bz} \cdot b = -F \cdot b \cdot \cos\alpha$ und
+$M_B(\bar z = 0) = F_{Bz} \cdot b$ ✓
+
+</Merksatz>
+
+<Beispiel titel="Mit Zahlen">
+
+$F = 10\,\text{kN}$, $\alpha = 60°$, $a = 4\,\text{m}$, $b = 1\,\text{m}$.
+
+$$
+\begin{aligned}
+F_{Ay} &= \frac{10\,\text{kN}}{2} \cdot \sin 60° - 10\,\text{kN} \cdot \frac{1\,\text{m}}{4\,\text{m}} \cdot \cos 60° \\
+&= 5\,\text{kN} \cdot 0{,}866 - 2{,}5\,\text{kN} \cdot 0{,}5 \\
+&= 4{,}33\,\text{kN} - 1{,}25\,\text{kN} = 3{,}08\,\text{kN} \\[4pt]
+F_{By} &= 4{,}33\,\text{kN} + 1{,}25\,\text{kN} = 5{,}58\,\text{kN} \\
+F_{Bz} &= -10\,\text{kN} \cdot 0{,}5 = -5\,\text{kN}
+\end{aligned}
+$$
+
+Biegemoment unter der Kraft ($z = 2\,\text{m}$), von links gerechnet:
+
+$$
+M_B = F_{Ay} \cdot z = 3{,}08\,\text{kN} \cdot 2\,\text{m} = 6{,}16\,\text{kNm}
+$$
+
+Kontrolle von rechts mit Abschnitt II:
+
+$$
+\begin{aligned}
+M_B &= F_{By} \cdot (a - z) + F_{Bz} \cdot b \\
+&= 5{,}58\,\text{kN} \cdot 2\,\text{m} + (-5\,\text{kN}) \cdot 1\,\text{m} \\
+&= 11{,}16\,\text{kNm} - 5\,\text{kNm} = 6{,}16\,\text{kNm} \ \checkmark
+\end{aligned}
+$$
+
+An der Ecke: $M_B = F_{Bz} \cdot b = -5\,\text{kN} \cdot 1\,\text{m} = -5\,\text{kNm}$.
+
+</Beispiel>

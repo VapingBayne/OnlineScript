@@ -1,0 +1,72 @@
+---
+titel: Innere Kräfte und Momente
+nummer: 2
+lernziele:
+  - erklären, wie äußere Kräfte innere Belastungen in einem Bauteil hervorrufen
+  - innere Belastungen mit einem gedachten Schnitt sichtbar machen
+  - Normalkraft, Querkraft und Biegemoment unterscheiden
+status: entwurf
+---
+
+## Einleitung: der eingespannte Balken
+
+Ein Balken ist im Punkt A **fest eingespannt** und wird im Punkt B von einer schrägen Kraft $F$
+belastet. Beim Freimachen werden in A die Auflagerkräfte $F_{Ax}$, $F_{Ay}$ und das
+**Einspannmoment** $M_A$ angebracht.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/02-innere-kraefte-01.png" beschreibung="Oben: Balken der Länge l, links in A fest eingespannt, rechts in B greift die Kraft F unter dem Winkel α zur Waagrechten schräg von rechts oben an. Unten: der freigemachte Balken mit F_Ax, F_Ay und dem Einspannmoment M in A." breite={420} />
+
+Die Einspannung ist dreiwertig, es gibt nur einen Körper und kein Gelenk:
+
+$$
+a + g = 3 \cdot k \qquad 3 + 0 = 3 \cdot 1 \ \checkmark
+$$
+
+Die Lagerung ist also statisch bestimmt. Die Kraft $F$ hat die Komponenten $F \cdot \cos\alpha$
+(waagrecht, nach links) und $F \cdot \sin\alpha$ (senkrecht, nach unten). Aus den
+Gleichgewichtsbedingungen folgt:
+
+$$
+\begin{aligned}
+\textstyle\sum F_x = 0&: \quad F_{Ax} - F \cdot \cos\alpha = 0 & F_{Ax} &= F \cdot \cos\alpha \\
+\textstyle\sum F_y = 0&: \quad F_{Ay} - F \cdot \sin\alpha = 0 & F_{Ay} &= F \cdot \sin\alpha \\
+\textstyle\sum M_A = 0&: \quad M_A - F \cdot \sin\alpha \cdot l = 0 & M_A &= F \cdot l \cdot \sin\alpha
+\end{aligned}
+$$
+
+Mit den Lagerreaktionen ist der Balken im Gleichgewicht. Man kann sich gut vorstellen, dass die
+Wirkung der Kraft $F$ von B nach A **durch den Balken hindurchgeleitet** wird. Der Balken ist also
+an jeder Stelle zwischen A und B in seinem Inneren belastet.
+
+<Merksatz titel="Ziel dieses Kapitels">
+
+Die **inneren Belastungen** in Bauteilen verstehen und berechnen – die **Schnittgrößen**.
+
+</Merksatz>
+
+## Normalkraft, Querkraft und Biegemoment
+
+Äußere Kräfte bewirken **innere Belastungen** in Bauteilen. Man macht sie mit einem gedachten
+**ebenen Schnitt** durch das Bauteil sichtbar: Am Schnitt werden die inneren Belastungen zu
+äußeren Kräften, die man in die Gleichgewichtsbedingungen einsetzen kann.
+
+Wie die Belastung über die Schnittfläche verteilt ist, interessiert vorerst nicht – das ist
+Aufgabe der Festigkeitslehre. Hier betrachtet man nur die **resultierende** Belastung.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/02-innere-kraefte-02.png" beschreibung="Oben: beliebiger Körper mit Festlager A, Loslager B und den Kräften F_1 und F_2. Unten: der Körper ist durchgeschnitten; an beiden Schnittufern greifen im Schwerpunkt S der Schnittfläche die Normalkraft F_N, die Querkraft F_Q und das Biegemoment M_B an – an den beiden Ufern jeweils entgegengesetzt." breite={420} />
+
+In einem ebenen Bauteil gibt es drei Arten innerer Belastungen:
+
+| Schnittgröße | Lage | Wirkung |
+| --- | --- | --- |
+| **Normalkraft** $F_N$ | senkrecht zur Schnittfläche | Zug oder Druck |
+| **Querkraft** $F_Q$ | in der Schnittebene | Abscheren, Schub |
+| **Biegemoment** $M_B$ | Drehachse senkrecht zur Zeichenebene | Biegung (verteilter Zug und Druck) |
+
+<Merksatz titel="Angriffspunkt">
+
+Die Schnittgrößen $F_N$, $F_Q$ und $M_B$ greifen im **Schwerpunkt der Schnittfläche** an.
+An den beiden Schnittufern sind sie gleich groß, aber entgegengesetzt gerichtet
+(actio = reactio).
+
+</Merksatz>

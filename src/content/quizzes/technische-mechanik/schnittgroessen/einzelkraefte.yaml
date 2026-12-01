@@ -1,0 +1,56 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wann beginnt ein neuer Berechnungsabschnitt?
+    antworten:
+      - wenn eine neue äußere Last (Kraft, Streckenlast, Auflagerkraft) angreift
+      - jeden Meter
+      - nur in der Trägermitte
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Welche Schnittgrößen sind am rechten Ende des linken Teilstücks positiv?
+    antworten:
+      - eine Normalkraft, die aus der Schnittfläche herauszeigt (Zug)
+      - eine Querkraft nach unten
+      - ein Biegemoment, das den Balken unten zieht
+      - eine Querkraft nach oben
+    richtig: [0, 1, 2]
+
+  - typ: wahrfalsch
+    frage: Man darf für die Berechnung das linke oder das rechte Teilstück verwenden – das Ergebnis ist gleich.
+    richtig: true
+    erklaerung: Man wählt das Teilstück, bei dem die Rechnung einfacher ist.
+
+  - typ: zahl
+    frage: 'Ein Einfeldträger ($l = 4\,\text{m}$) trägt in der Mitte eine senkrechte Kraft $F = 12\,\text{kN}$. Wie groß ist das größte Biegemoment?'
+    richtig: 12
+    toleranz: 0.01
+    einheit: kNm
+    erklaerung: |
+      $F_A = F_B = 6\,\text{kN}$. Unter der Kraft ($z = 2\,\text{m}$):
+
+      $M_{B\,max} = F_A \cdot 2\,\text{m} = 6\,\text{kN} \cdot 2\,\text{m} = 12\,\text{kNm}$ (allgemein: $\frac{F \cdot l}{4}$)
+
+  - typ: zahl
+    frage: 'Einfeldträger: $F = 10\,\text{kN}$ unter $\alpha = 30°$, $a = 4\,\text{m}$, $b = 2\,\text{m}$. Wie groß ist die Normalkraft im Abschnitt I (mit Vorzeichen)?'
+    richtig: -8.66
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_N = -F_{Az} = -F \cdot \cos\alpha = -10\,\text{kN} \cdot 0{,}866 = -8{,}66\,\text{kN}$ (Druck)'
+
+  - typ: einfachauswahl
+    frage: Wie verläuft das Biegemoment zwischen zwei Einzelkräften (ohne Streckenlast)?
+    antworten:
+      - linear (Gerade)
+      - konstant
+      - quadratisch (Parabel)
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: 'Was ergibt die Gleichung $\sum M_S = 0$ am linken Teilstück im Abschnitt I eines Einfeldträgers?'
+    antworten:
+      - '$M_B = F_{Ay} \cdot z$'
+      - '$M_B = F_{Ay}$'
+      - '$M_B = F_{By} \cdot z$'
+    richtig: 0

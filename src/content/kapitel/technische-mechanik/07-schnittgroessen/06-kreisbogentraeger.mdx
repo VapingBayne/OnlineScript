@@ -1,0 +1,170 @@
+---
+titel: Kreisbogenträger
+nummer: 6
+lernziele:
+  - erklären, warum für krumme Träger die Form der Mittellinie bekannt sein muss
+  - die Schnittkoordinate φ und das mitwandernde n-q-Koordinatensystem verwenden
+  - Kräfte in die Richtungen n und q zerlegen
+  - die Schnittgrößen eines Halbkreisbogens als Funktionen von φ berechnen
+status: entwurf
+---
+
+Für die Berechnung der Schnittgrößen in **krummen** Trägern muss die mathematische Funktion der
+Trägerform (Kreis, Parabel …) bekannt sein. Wir beschränken uns auf **kreisförmig gekrümmte**
+Träger – bei anderen Formen wird der mathematische Aufwand schnell groß.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/06-kreisbogentraeger-01.png" beschreibung="Beispiele krummer Träger: Halbkreisbogen auf den Lagern A und B mit schräger Kraft F; gerader Träger mit kreisförmig gebogenem Ende; parabelförmiger Dreigelenkbogen mit Gelenk C und den Kräften F_1 und F_2." breite={260} />
+
+## Ablauf der Berechnung
+
+1. Auflagerkräfte berechnen.
+2. Den Träger in Abschnitte einteilen: Ein neuer Abschnitt beginnt, wenn eine neue äußere Kraft
+   angreift oder wenn sich die **Funktion der Mittellinie** ändert.
+3. Den Träger an einer beliebigen Stelle **senkrecht zur Balkenachse** schneiden.
+4. Gerechnet wird nicht mehr im festen $z$-$y$-System, sondern im Koordinatensystem der
+   Schnittkräfte: $n$ zeigt in Richtung der **Normalkraft** (tangential zur Achse), $q$ in Richtung
+   der **Querkraft** (radial). Dieses Koordinatensystem **wandert mit der Schnittstelle mit**.
+5. Statt der Schnittkoordinate $z$ verwendet man beim Kreisbogen den **Winkel $\varphi$**. Die
+   Schnittgrößen $F_N$, $F_Q$ und $M_B$ sind Funktionen von $\varphi$.
+6. Die Gleichgewichtsbedingungen werden in den Richtungen $n$ und $q$ angesetzt:
+   $\sum F_n = 0$, $\sum F_q = 0$, $\sum M_S = 0$.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/06-kreisbogentraeger-02.png" beschreibung="Ausschnitt eines Kreisbogenträgers mit Radius r und Lager B; Schnitt unter dem Winkel φ, am Schnitt die Normalkraft F_N tangential, die Querkraft F_Q radial und das Biegemoment M_B; Kraft F und Auflagerkraft F_By." breite={320} />
+
+## Beispiel: Halbkreisbogen mit zwei Einzelkräften
+
+Ein Halbkreisbogen mit dem Radius $r$ liegt links in A auf einem Festlager und rechts in B auf
+einem Loslager. Am Scheitel greifen die senkrechte Kraft $F_1$ (nach unten) und die waagrechte
+Kraft $F_2$ (nach links) an.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/06-kreisbogentraeger-03.png" beschreibung="Halbkreisbogen mit Radius r, links Lager A mit F_Az und F_Ay, rechts Lager B mit F_By. Am Scheitel greifen F_1 senkrecht nach unten und F_2 waagrecht nach links an. Der Winkel φ wird vom Mittelpunkt aus von A an gemessen; links der Scheitel ist Abschnitt I, rechts Abschnitt II." breite={380} />
+
+### Auflagerkräfte
+
+$$
+\begin{aligned}
+\textstyle\sum F_z = 0&: \quad F_{Az} - F_2 = 0 \\
+\textstyle\sum F_y = 0&: \quad F_{Ay} + F_{By} - F_1 = 0 \\
+\textstyle\sum M_A = 0&: \quad F_{By} \cdot 2r - F_1 \cdot r + F_2 \cdot r = 0
+\end{aligned}
+$$
+
+Aus der Momentengleichung:
+
+$$
+\begin{aligned}
+F_{By} \cdot 2r - F_1 \cdot r + F_2 \cdot r &= 0 && \mid : r \\
+2 \cdot F_{By} - F_1 + F_2 &= 0 && \mid + F_1 - F_2 \\
+2 \cdot F_{By} &= F_1 - F_2 && \mid : 2 \\
+F_{By} &= \frac{F_1 - F_2}{2}
+\end{aligned}
+$$
+
+Damit:
+
+$$
+F_{Az} = F_2
+\qquad
+F_{Ay} = F_1 - F_{By} = \frac{F_1 + F_2}{2}
+$$
+
+### Abschnitt I: 0 ≤ φ ≤ 90°
+
+Man legt durch den Auflagerpunkt A Parallelen zu den Richtungen $n$ und $q$. Dann lässt sich der
+Winkel $\varphi$ einzeichnen und die Auflagerkräfte $F_{Az}$ und $F_{Ay}$ in die Richtungen $n$ und
+$q$ zerlegen.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/06-kreisbogentraeger-04.png" beschreibung="Linkes Teilstück von A bis zur Schnittstelle S unter dem Winkel φ. Am Schnitt F_N in Richtung n (tangential), F_Q in Richtung q (zum Mittelpunkt) und M_B. Durch A sind Parallelen zu n und q gezeichnet, damit F_Az und F_Ay mit dem Winkel φ in die Richtungen n und q zerlegt werden können." breite={360} />
+
+Die Komponenten der Auflagerkräfte:
+
+| Kraft | Anteil in Richtung $n$ | Anteil in Richtung $q$ |
+| --- | --- | --- |
+| $F_{Az}$ | $F_{Az} \cdot \sin\varphi$ | $F_{Az} \cdot \cos\varphi$ |
+| $F_{Ay}$ | $F_{Ay} \cdot \cos\varphi$ | $-F_{Ay} \cdot \sin\varphi$ |
+
+**Normalkraft:**
+
+$$
+\textstyle\sum F_n = 0: \quad F_N + F_{Az} \cdot \sin\varphi + F_{Ay} \cdot \cos\varphi = 0
+$$
+
+Beide Kraftanteile auf die rechte Seite bringen (Vorzeichen wechseln):
+
+$$
+F_N = -F_{Az} \cdot \sin\varphi - F_{Ay} \cdot \cos\varphi
+$$
+
+**Querkraft:**
+
+$$
+\textstyle\sum F_q = 0: \quad F_Q + F_{Az} \cdot \cos\varphi - F_{Ay} \cdot \sin\varphi = 0
+$$
+
+$$
+F_Q = -F_{Az} \cdot \cos\varphi + F_{Ay} \cdot \sin\varphi
+$$
+
+**Biegemoment** – die Hebelarme bezüglich S sind $r \cdot \sin\varphi$ (für $F_{Az}$) und
+$r - r \cdot \cos\varphi$ (für $F_{Ay}$):
+
+$$
+\textstyle\sum M_S = 0: \quad M_B + F_{Az} \cdot r \cdot \sin\varphi - F_{Ay} \cdot (r - r \cdot \cos\varphi) = 0
+$$
+
+Nach $M_B$ umformen und bei $F_{Ay}$ den Radius $r$ herausheben:
+
+$$
+M_B = -F_{Az} \cdot r \cdot \sin\varphi + F_{Ay} \cdot r \cdot (1 - \cos\varphi)
+$$
+
+### Abschnitt II: 90° ≤ φ ≤ 180°
+
+Rechts vom Scheitel betrachtet man das **rechte** Teilstück – dort greift nur $F_{By}$ an. Am
+linken Ende des rechten Teilstücks wirken die Schnittgrößen entgegengesetzt. Der Hebelarm von
+$F_{By}$ bezüglich S ist $r + r \cdot \cos\varphi$ (für $\varphi \gt 90°$ ist $\cos\varphi$ negativ).
+
+$$
+\begin{aligned}
+F_N &= F_{By} \cdot \cos\varphi \\
+F_Q &= -F_{By} \cdot \sin\varphi \\
+M_B &= F_{By} \cdot r \cdot (1 + \cos\varphi)
+\end{aligned}
+$$
+
+<Merksatz titel="Kontrolle am Scheitel (φ = 90°)">
+
+- $M_B$ von links: $-F_{Az} \cdot r + F_{Ay} \cdot r = r \cdot \left(\dfrac{F_1 + F_2}{2} - F_2\right) = r \cdot \dfrac{F_1 - F_2}{2}$,
+  von rechts: $F_{By} \cdot r = r \cdot \dfrac{F_1 - F_2}{2}$ ✓ – das Moment ist stetig.
+- $F_Q$ springt am Scheitel um $F_1$, $F_N$ um $F_2$ – genau um die dort angreifenden Kräfte.
+
+</Merksatz>
+
+<Beispiel titel="Mit Zahlen">
+
+$F_1 = 10\,\text{kN}$, $F_2 = 4\,\text{kN}$, $r = 2\,\text{m}$.
+
+$$
+\begin{aligned}
+F_{Az} &= F_2 = 4\,\text{kN} \\
+F_{Ay} &= \frac{10\,\text{kN} + 4\,\text{kN}}{2} = 7\,\text{kN} \\
+F_{By} &= \frac{10\,\text{kN} - 4\,\text{kN}}{2} = 3\,\text{kN}
+\end{aligned}
+$$
+
+Schnittgrößen bei $\varphi = 45°$ ($\sin 45° = \cos 45° = 0{,}7071$):
+
+$$
+\begin{aligned}
+F_N &= -4\,\text{kN} \cdot 0{,}7071 - 7\,\text{kN} \cdot 0{,}7071 \\
+&= -2{,}83\,\text{kN} - 4{,}95\,\text{kN} = -7{,}78\,\text{kN} \quad (\text{Druck}) \\[4pt]
+F_Q &= -4\,\text{kN} \cdot 0{,}7071 + 7\,\text{kN} \cdot 0{,}7071 \\
+&= -2{,}83\,\text{kN} + 4{,}95\,\text{kN} = 2{,}12\,\text{kN} \\[4pt]
+M_B &= -4\,\text{kN} \cdot 2\,\text{m} \cdot 0{,}7071 + 7\,\text{kN} \cdot 2\,\text{m} \cdot (1 - 0{,}7071) \\
+&= -5{,}66\,\text{kNm} + 4{,}10\,\text{kNm} = -1{,}56\,\text{kNm}
+\end{aligned}
+$$
+
+Am Scheitel ($\varphi = 90°$): $M_B = F_{By} \cdot r = 3\,\text{kN} \cdot 2\,\text{m} = 6\,\text{kNm}$.
+
+</Beispiel>

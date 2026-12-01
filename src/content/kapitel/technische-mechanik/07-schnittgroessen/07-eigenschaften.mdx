@@ -1,0 +1,93 @@
+---
+titel: Eigenschaften der Schnittgrößenverläufe
+nummer: 7
+lernziele:
+  - aus der Lagerung auf Schnittgrößen an den Lagern schließen
+  - Sprünge und Knicke in den Schnittgrößenverläufen erklären
+  - den Zusammenhang zwischen Querkraft und Biegemoment nutzen
+  - Schnittgrößenverläufe auf Plausibilität prüfen
+status: entwurf
+---
+
+import Schnittgroessen from '@/components/simulationen/technische-mechanik/Schnittgroessen.svelte';
+
+Viele Eigenschaften der Schnittgrößenverläufe kann man erkennen, **ohne zu rechnen**. Sie helfen,
+Ergebnisse auf Plausibilität zu prüfen.
+
+## Lagerung
+
+Aus der Art der Lagerung kann man auf die Schnittgrößen am Lager schließen – vorausgesetzt, am
+Lager greift **kein äußeres Moment** an:
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/07-eigenschaften-01.png" beschreibung="Balkenenden mit Lager A und den Schnittgrößen F_N, F_Q und M_B kurz neben dem Lager: oben Festlager, Mitte Loslager mit senkrechter Lagerkraft, unten Loslager an einer senkrechten Wand mit waagrechter Lagerkraft." breite={260} />
+
+- **Festlager:** Am Lager ist $M_B = 0$.
+- **Loslager:** Am Lager ist $M_B = 0$. Kann das Loslager nur senkrechte Kräfte aufnehmen, ist dort
+  auch $F_N = 0$. Bei einem Loslager, das nur waagrechte Kräfte aufnimmt, ist dagegen $F_Q = 0$.
+- **Gelenke** (z. B. beim Gerberträger) können keine Biegemomente übertragen: Am Gelenk ist
+  $M_B = 0$.
+- An einem **freien Balkenende**, an dem keine äußere Last angreift, sind $F_N$, $F_Q$ und $M_B$
+  null.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/07-eigenschaften-02.png" beschreibung="Freies Balkenende ohne Last: Die Schnittgrößen F_N, F_Q und M_B müssen null sein." breite={220} />
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/07-eigenschaften-03.png" beschreibung="Gelenk A in einem Träger: links und rechts vom Gelenk F_N, F_Q und M_B; das Gelenk kann kein Biegemoment übertragen." breite={280} />
+
+## Zusammenhang zwischen Querkraft und Biegemoment
+
+<Merksatz titel="Querkraft = Steigung des Biegemoments">
+
+Die Querkraft gibt an, wie stark sich das Biegemoment entlang des Balkens ändert:
+
+$$
+F_Q = \frac{\mathrm{d}M_B}{\mathrm{d}z}
+$$
+
+- Wo $F_Q \gt 0$ ist, **steigt** $M_B$; wo $F_Q \lt 0$ ist, **fällt** $M_B$.
+- Wo $F_Q = 0$ ist (bzw. das Vorzeichen wechselt), hat $M_B$ ein **(lokales) Maximum** oder
+  Minimum.
+
+</Merksatz>
+
+Das lässt sich an jedem Beispiel nachprüfen. Beim Einfeldträger mit Einzelkraft war im Abschnitt I
+$M_B = F_{Ay} \cdot z$ – eine Gerade mit der Steigung $F_{Ay}$, und genau das ist die Querkraft
+$F_Q = F_{Ay}$.
+
+## Verläufe bei Einzelkräften
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/07-eigenschaften-04.png" beschreibung="Einfeldträger mit senkrechter Einzelkraft F: F_Q ist links positiv und konstant, springt unter der Kraft auf einen negativen konstanten Wert; M_B steigt linear bis zum Maximum M_Bmax unter der Kraft und fällt dann linear auf null." breite={360} />
+
+- Bei Einzelkräften haben die $F_N$- und $F_Q$-Verläufe **Sprünge** an den Angriffspunkten der
+  Kräfte – auch an den Lagern. Die Sprünge sind so groß wie die dort angreifende Kraftkomponente in
+  der jeweiligen Richtung.
+- Zwischen den Kräften sind $F_N$ und $F_Q$ **konstant**, $M_B$ verläuft **linear**.
+- An den Sprungstellen des $F_Q$-Verlaufs hat der $M_B$-Verlauf einen **Knick**.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/07-eigenschaften-05.png" beschreibung="Einfeldträger mit zwei schrägen Einzelkräften F_1 (Winkel α) und F_2 (Winkel β): F_N ist abschnittsweise konstant und negativ mit Sprüngen an den Kräften; F_Q springt an F_1 um F_1·sin α und an F_2 um F_2·sin β; M_B ist abschnittsweise linear mit Knicken unter den Kräften." breite={360} />
+
+## Verläufe bei konstanten Streckenlasten
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/07-eigenschaften-06.png" beschreibung="Einfeldträger mit zwei unterschiedlich großen, aneinander anschließenden konstanten Streckenlasten: F_Q verläuft in beiden Abschnitten linear mit verschiedener Steigung und hat an der Abschnittsgrenze einen Knick; M_B besteht aus zwei Parabeln, die an der Grenze mit gemeinsamer Tangente glatt ineinander übergehen." breite={360} />
+
+- Unter einer konstanten Streckenlast verläuft $F_Q$ **linear** und $M_B$ **quadratisch**
+  (Parabel).
+- Sprünge im $F_Q$-Verlauf gibt es nur dort, wo **zusätzlich** Einzelkräfte angreifen – Achtung,
+  auch Lagerkräfte sind Einzelkräfte.
+- Ändert sich die Streckenlast, hat der $F_Q$-Verlauf dort einen **Knick**. Die $M_B$-Verläufe
+  gehen an dieser Stelle **glatt** ineinander über (gemeinsame Tangente) – obwohl sie in den beiden
+  Abschnitten unterschiedliche Parabeln sind.
+
+<Merksatz titel="Übersicht">
+
+| Belastung im Abschnitt | $F_Q$-Verlauf | $M_B$-Verlauf |
+| --- | --- | --- |
+| keine Last | konstant | linear (Gerade) |
+| konstante Streckenlast | linear | quadratisch (Parabel) |
+| Einzelkraft (an der Stelle) | Sprung | Knick |
+
+</Merksatz>
+
+Diese Eigenschaften lassen sich in der Simulation gut beobachten: Kraft und Streckenlast verändern
+und darauf achten, wo $F_Q$ springt, wo $M_B$ knickt und wo das größte Biegemoment liegt.
+
+<Schnittgroessen client:visible laenge={6} kraft={12} winkel={70} position={2} streckenlast={1.5} />

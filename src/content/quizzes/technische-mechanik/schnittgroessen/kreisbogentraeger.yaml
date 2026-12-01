@@ -1,0 +1,45 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Was muss für die Berechnung eines krummen Trägers bekannt sein?
+    antworten:
+      - die mathematische Funktion der Trägerform (z. B. Kreis)
+      - der Werkstoff
+      - nur die Länge des Trägers
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Welche Schnittkoordinate verwendet man beim Kreisbogenträger?
+    antworten:
+      - 'den Winkel $\varphi$'
+      - 'die Länge $z$ entlang einer festen waagrechten Achse'
+      - 'den Radius $r$'
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Das n-q-Koordinatensystem wandert mit der Schnittstelle mit.
+    richtig: true
+    erklaerung: '$n$ zeigt immer tangential (Normalkraft), $q$ radial (Querkraft).'
+
+  - typ: zahl
+    frage: 'Halbkreisbogen: Am Scheitel greifen $F_1 = 8\,\text{kN}$ (nach unten) und $F_2 = 2\,\text{kN}$ (nach links) an. Wie groß ist $F_{By}$?'
+    richtig: 3
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_{By} = \dfrac{F_1 - F_2}{2} = \dfrac{8\,\text{kN} - 2\,\text{kN}}{2} = 3\,\text{kN}$'
+
+  - typ: zahl
+    frage: 'Wie groß ist beim selben Bogen ($F_1 = 8\,\text{kN}$, $F_2 = 2\,\text{kN}$, $r = 1{,}5\,\text{m}$) das Biegemoment am Scheitel?'
+    richtig: 4.5
+    toleranz: 0.01
+    einheit: kNm
+    erklaerung: '$M_B(90°) = F_{By} \cdot r = 3\,\text{kN} \cdot 1{,}5\,\text{m} = 4{,}5\,\text{kNm}$'
+
+  - typ: einfachauswahl
+    frage: 'Welchen Anteil hat $F_{Ay}$ in Richtung $n$ (Normalkraft) an der Stelle $\varphi$?'
+    antworten:
+      - '$F_{Ay} \cdot \cos\varphi$'
+      - '$F_{Ay} \cdot \sin\varphi$'
+      - '$F_{Ay} \cdot \tan\varphi$'
+    richtig: 0
+    erklaerung: 'Bei $\varphi = 0$ (am Lager A) zeigt $n$ senkrecht nach oben – dann wirkt $F_{Ay}$ voll als Normalkraft.'

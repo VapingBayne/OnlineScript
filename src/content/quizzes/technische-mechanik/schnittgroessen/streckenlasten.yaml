@@ -1,0 +1,43 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wo greift die Ersatzkraft einer konstanten Streckenlast an?
+    antworten:
+      - in der Mitte der Lastlänge (Schwerpunkt der Rechteckfläche)
+      - am Anfang der Streckenlast
+      - im Drittelpunkt
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Beim Schnitt an der Stelle z wird für das Teilstück die Ersatzkraft der gesamten Streckenlast verwendet.
+    richtig: false
+    erklaerung: Nur der abgeschnittene Teil der Streckenlast zählt, z. B. $q_S \cdot (l - z)$ für das rechte Teilstück.
+
+  - typ: zahl
+    frage: 'Ein Kragträger ($l = 2\,\text{m}$) trägt $q_S = 3\,\text{kN/m}$. Wie groß ist die größte Querkraft?'
+    richtig: 6
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_{Q\,max} = q_S \cdot l = 3\,\tfrac{\text{kN}}{\text{m}} \cdot 2\,\text{m} = 6\,\text{kN}$ (an der Einspannung)'
+
+  - typ: zahl
+    frage: 'Wie groß ist beim selben Kragträger ($l = 2\,\text{m}$, $q_S = 3\,\text{kN/m}$) das Biegemoment an der Einspannung (mit Vorzeichen)?'
+    richtig: -6
+    toleranz: 0.01
+    einheit: kNm
+    erklaerung: '$M_{B\,max} = -q_S \cdot \dfrac{l^2}{2} = -3\,\tfrac{\text{kN}}{\text{m}} \cdot \dfrac{(2\,\text{m})^2}{2} = -6\,\text{kNm}$'
+
+  - typ: zuordnung
+    frage: Ordne zu, wie die Schnittgrößen unter einer konstanten Streckenlast verlaufen.
+    paare:
+      - links: Querkraft F_Q
+        rechts: linear
+      - links: Biegemoment M_B
+        rechts: quadratisch (Parabel)
+
+  - typ: zahl
+    frage: 'Ein Einfeldträger ($l = 6\,\text{m}$) trägt eine konstante Streckenlast $q = 4\,\text{kN/m}$. Wie groß ist das größte Biegemoment?'
+    richtig: 18
+    toleranz: 0.01
+    einheit: kNm
+    erklaerung: '$M_{B\,max} = \dfrac{q \cdot l^2}{8} = \dfrac{4\,\tfrac{\text{kN}}{\text{m}} \cdot (6\,\text{m})^2}{8} = \dfrac{144}{8}\,\text{kNm} = 18\,\text{kNm}$ in Trägermitte'

@@ -1,0 +1,38 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: wahrfalsch
+    frage: Ist ein Mehrkörpersystem im Gleichgewicht, so ist auch jeder einzelne Teilkörper im Gleichgewicht.
+    richtig: true
+
+  - typ: zahl
+    frage: 'Wie viele Gleichgewichtsbedingungen stehen bei einem ebenen Tragwerk aus $k = 3$ Körpern insgesamt zur Verfügung?'
+    richtig: 9
+    toleranz: 0
+    erklaerung: 'Drei Gleichungen pro Körper: $3 \cdot k = 3 \cdot 3 = 9$.'
+
+  - typ: zuordnung
+    frage: Ordne jeder Lagerung ihre Wertigkeit (Anzahl der Lagerreaktionen) zu.
+    paare:
+      - links: Loslager
+        rechts: '1'
+      - links: Festlager
+        rechts: '2'
+      - links: feste Einspannung
+        rechts: '3'
+
+  - typ: einfachauswahl
+    frage: 'Ein Tragwerk hat $a + g \gt 3k$. Was bedeutet das?'
+    antworten:
+      - Es ist statisch unbestimmt – man braucht die Festigkeitslehre.
+      - Es ist beweglich.
+      - Es ist statisch bestimmt.
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: 'Ein Gerberträger besteht aus 2 Körpern, die durch ein Gelenk verbunden sind. Er liegt auf einem Festlager und zwei Loslagern. Ist er statisch bestimmt?'
+    antworten:
+      - 'ja: $a + g = 4 + 2 = 6 = 3 \cdot 2$'
+      - 'nein, er ist beweglich: $a + g = 3 \lt 6$'
+      - 'nein, er ist statisch unbestimmt: $a + g = 8 \gt 6$'
+    richtig: 0
+    erklaerung: 'Festlager 2 + zwei Loslager je 1 = 4 Auflagerkräfte, das Gelenk hat 2 Gelenkkräfte.'

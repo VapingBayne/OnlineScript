@@ -1,0 +1,37 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: mehrfachauswahl
+    frage: Wann beginnt bei einem gekröpften Träger ein neuer Berechnungsabschnitt?
+    antworten:
+      - wenn eine neue äußere Kraft angreift
+      - wenn die Mittellinie ihre Richtung ändert
+      - wenn ein Seitenarm abzweigt
+      - alle 50 cm
+    richtig: [0, 1, 2]
+
+  - typ: einfachauswahl
+    frage: Wozu führt man für einen senkrechten Abschnitt eine neue Koordinate z̄ ein?
+    antworten:
+      - damit die Koordinate parallel zum jeweiligen Balkenabschnitt verläuft
+      - weil man sonst die Auflagerkräfte nicht berechnen kann
+      - um das Biegemoment zu vermeiden
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: In welchen Richtungen setzt man das Kräftegleichgewicht am einfachsten an?
+    antworten:
+      - in Richtung der Normal- und der Querkraft
+      - immer waagrecht und senkrecht
+      - in Richtung der äußeren Kraft
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: An einer Ecke ohne äußeres Moment geht das Biegemoment stetig vom einen Abschnitt in den anderen über.
+    richtig: true
+
+  - typ: zahl
+    frage: 'Abgewinkelter Träger: $F_{Bz} = -5\,\text{kN}$, Höhe des senkrechten Teils $b = 1\,\text{m}$. Wie groß ist das Biegemoment an der Ecke (mit Vorzeichen)?'
+    richtig: -5
+    toleranz: 0.01
+    einheit: kNm
+    erklaerung: '$M_B = F_{Bz} \cdot b = -5\,\text{kN} \cdot 1\,\text{m} = -5\,\text{kNm}$'

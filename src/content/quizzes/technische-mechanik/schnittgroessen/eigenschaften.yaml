@@ -1,0 +1,45 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: mehrfachauswahl
+    frage: Wo ist das Biegemoment null (ohne äußeres Moment an dieser Stelle)?
+    antworten:
+      - am Festlager eines Einfeldträgers
+      - am Loslager eines Einfeldträgers
+      - an einem Gelenk
+      - an einer festen Einspannung
+    richtig: [0, 1, 2]
+    erklaerung: An der Einspannung ist das Biegemoment meist am größten.
+
+  - typ: einfachauswahl
+    frage: Was passiert im Biegemomentverlauf dort, wo die Querkraft null ist?
+    antworten:
+      - Das Biegemoment hat ein (lokales) Maximum oder Minimum.
+      - Das Biegemoment ist ebenfalls null.
+      - Das Biegemoment springt.
+    richtig: 0
+    erklaerung: 'Die Querkraft ist die Steigung des Biegemoments: $F_Q = \frac{\mathrm{d}M_B}{\mathrm{d}z}$.'
+
+  - typ: zuordnung
+    frage: Ordne zu, was an der Angriffsstelle einer Einzelkraft passiert.
+    paare:
+      - links: Querkraftverlauf
+        rechts: Sprung
+      - links: Biegemomentverlauf
+        rechts: Knick
+
+  - typ: zuordnung
+    frage: Ordne jeder Belastung im Abschnitt den Verlauf des Biegemoments zu.
+    paare:
+      - links: keine Last
+        rechts: linear
+      - links: konstante Streckenlast
+        rechts: quadratisch
+
+  - typ: wahrfalsch
+    frage: An einem freien Balkenende ohne Last sind Normalkraft, Querkraft und Biegemoment null.
+    richtig: true
+
+  - typ: wahrfalsch
+    frage: Ändert sich die Größe einer Streckenlast, hat der Biegemomentverlauf an dieser Stelle einen Knick.
+    richtig: false
+    erklaerung: Der Querkraftverlauf knickt, die beiden Parabeln des Biegemoments gehen glatt (mit gemeinsamer Tangente) ineinander über.
