@@ -5,26 +5,34 @@ import FarbschemaUmschalter from './FarbschemaUmschalter.astro';
 
 const { faecher } = await ladeInhalte();
 const aktuell = Astro.url.pathname;
+const aktuellesFach = faecher.find((f) => aktuell.startsWith(pfad(f.id)));
 ---
 
 <header class="seitenkopf">
   <div class="innen">
     <a class="marke" href={pfad()}>Unterrichtsskripte</a>
-    <nav aria-label="Fächer">
-      <ul>
-        {
-          faecher.map((f) => {
-            const href = pfad(f.id);
-            return (
-              <li>
-                <a href={href} aria-current={aktuell.startsWith(href) ? 'page' : undefined}>
-                  {f.data.kurztitel ?? f.data.titel}
+    <nav aria-label="Fächer" class="faecher-nav">
+      <details class="faecher">
+        <summary>
+          <span class="leise-klein">Fach:</span>
+          <span>{aktuellesFach ? (aktuellesFach.data.kurztitel ?? aktuellesFach.data.titel) : 'Fach wählen'}</span>
+          <svg class="pfeil" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M2 4 L6 8 L10 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <ul>
+          {
+            faecher.map((f) => (
+              <li style={`--fach-farbe: ${f.data.farbe}`}>
+                <a href={pfad(f.id)} aria-current={f.id === aktuellesFach?.id ? 'page' : undefined}>
+                  <span class="titel">{f.data.titel}</span>
+                  {f.data.beschreibung && <span class="beschreibung">{f.data.beschreibung}</span>}
                 </a>
               </li>
-            );
-          })
-        }
-      </ul>
+            ))
+          }
+        </ul>
+      </details>
     </nav>
     {
       !aktuell.startsWith(pfad('suche')) && (
@@ -44,6 +52,22 @@ const aktuell = Astro.url.pathname;
   </div>
 </header>
 
+<script>
+  // Fächerauswahl schließen bei Klick außerhalb oder mit Escape
+  const auswahl = document.querySelector<HTMLDetailsElement>('details.faecher');
+  if (auswahl) {
+    document.addEventListener('click', (e) => {
+      if (auswahl.open && !auswahl.contains(e.target as Node)) auswahl.open = false;
+    });
+    auswahl.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && auswahl.open) {
+        auswahl.open = false;
+        auswahl.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
 <style>
   .seitenkopf {
     border-bottom: 1px solid var(--rand);
@@ -61,7 +85,7 @@ const aktuell = Astro.url.pathname;
     gap: 0.5rem 1.5rem;
   }
 
-  nav {
+  .faecher-nav {
     flex: 1;
   }
 
@@ -72,20 +96,93 @@ const aktuell = Astro.url.pathname;
     text-decoration: none;
   }
 
-  ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    margin: 0;
-    padding: 0;
+  .faecher {
+    position: relative;
+    display: inline-block;
   }
 
-  nav a {
-    display: inline-block;
-    padding: 0.35rem 0;
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--hintergrund);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    border-color: var(--text-leise);
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--fach-farbe, currentColor);
+    outline-offset: 1px;
+  }
+
+  .leise-klein {
     color: var(--text-leise);
+    font-size: 0.9rem;
+  }
+
+  .pfeil {
+    transition: transform 0.15s;
+  }
+
+  .faecher[open] .pfeil {
+    transform: rotate(180deg);
+  }
+
+  .faecher ul {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    width: min(22rem, calc(100vw - 2 * var(--abstand)));
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+  }
+
+  .faecher li a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.55rem 0.75rem;
+    border-left: 4px solid var(--fach-farbe);
+    border-radius: calc(var(--radius) / 2);
+    color: var(--text);
     text-decoration: none;
+  }
+
+  .faecher li + li {
+    margin-top: 0.25rem;
+  }
+
+  .faecher li a:hover,
+  .faecher li a:focus-visible {
+    background: var(--hintergrund);
+  }
+
+  .faecher li a[aria-current='page'] .titel {
+    font-weight: 700;
+  }
+
+  .beschreibung {
+    font-size: 0.85rem;
+    color: var(--text-leise);
   }
 
   .kopfsuche {
@@ -128,11 +225,5 @@ const aktuell = Astro.url.pathname;
 
   .kopfsuche button:hover {
     color: var(--text);
-  }
-
-  nav a:hover,
-  nav a[aria-current='page'] {
-    color: var(--text);
-    text-decoration: underline;
   }
 </style>
