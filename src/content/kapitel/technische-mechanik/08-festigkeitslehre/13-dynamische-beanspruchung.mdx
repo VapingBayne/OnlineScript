@@ -1,0 +1,131 @@
+---
+titel: Dynamische Beanspruchung
+nummer: 13
+lernziele:
+  - statische und dynamische Beanspruchung unterscheiden
+  - Ober-, Unter-, Mittelspannung, Spannungsamplitude und Spannungsverhältnis berechnen
+  - die Lastfälle ruhend, schwellend und wechselnd zuordnen
+  - die äquivalente Belastung mit dem Anwendungsfaktor K_A berechnen
+status: entwurf
+---
+
+## Statisch oder dynamisch?
+
+Bisher wurde angenommen, dass die Belastung **ruhend** (statisch) ist – sie wird einmal aufgebracht
+und bleibt dann gleich. Viele Bauteile werden aber **dynamisch** beansprucht: Die Spannung ändert
+sich ständig, zum Beispiel in einer umlaufenden Welle, in einer Feder oder in einer Pleuelstange.
+Dynamisch beanspruchte Bauteile können schon bei Spannungen weit unter der Streckgrenze durch
+**Dauerbruch** (Ermüdung) versagen.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/13-dynamisch-01.png" beschreibung="Idealisierte dynamische Beanspruchung: Die Spannung σ schwingt sinusförmig über der Zeit zwischen σ_min = σ_u und σ_max = σ_o. Eingezeichnet sind die Mittelspannung σ_m, die Spannungsamplitude σ_a (zweimal σ_a ergibt die Schwingbreite) und die Dauer eines Schwingspiels." breite={380} pruefen />
+
+## Kenngrößen des Schwingspiels
+
+Reale Belastungen schwanken unregelmäßig. Für die Berechnung idealisiert man sie als
+**Sinusschwingung**:
+
+<Merksatz titel="Kenngrößen">
+
+| Zeichen | Bedeutung |
+| --- | --- |
+| $\sigma_o = \sigma_{max}$ | Oberspannung (größte Spannung) |
+| $\sigma_u = \sigma_{min}$ | Unterspannung (kleinste Spannung) |
+| $\sigma_m = \dfrac{\sigma_o + \sigma_u}{2}$ | Mittelspannung |
+| $\sigma_a = \dfrac{\sigma_o - \sigma_u}{2}$ | Spannungsamplitude (Ausschlag) |
+| $\kappa = \dfrac{\sigma_u}{\sigma_o}$ | Spannungsverhältnis |
+
+Es gilt $\sigma_o = \sigma_m + \sigma_a$ und $\sigma_u = \sigma_m - \sigma_a$.
+
+</Merksatz>
+
+## Lastfälle
+
+Je nach Spannungsverhältnis $\kappa$ unterscheidet man:
+
+<Merksatz titel="Beanspruchungsarten">
+
+| Lastfall | Spannungsverlauf | $\kappa$ | Kennzeichen |
+| --- | --- | --- | --- |
+| I – ruhend (statisch) | konstant | $1$ | $\sigma_o = \sigma_u = \sigma_m$, $\sigma_a = 0$ |
+| schwellend (allgemein) | schwankt, bleibt auf einer Seite | $0 \le \kappa \lt 1$ | $\sigma_u \gt 0$ |
+| II – rein schwellend | zwischen null und einem Höchstwert | $0$ | $\sigma_u = 0$, $\sigma_m = \sigma_a = \dfrac{\sigma_o}{2}$ |
+| wechselnd (allgemein) | wechselt das Vorzeichen | $-1 \lt \kappa \lt 0$ | $\sigma_m \gt 0$, $\sigma_u \lt 0$ |
+| III – rein wechselnd | symmetrisch um null | $-1$ | $\sigma_m = 0$, $\sigma_u = -\sigma_o$ |
+
+</Merksatz>
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/13-dynamisch-02.png" beschreibung="Tabelle der Beanspruchungsarten: statisch (Fall I, κ = 1, waagrechte Linie), dynamisch schwellend allgemein (1 > κ ≥ 0) und Fall II (κ = 0, Schwingung zwischen 0 und σ_o), dynamisch wechselnd allgemein (0 > κ ≥ −1) und Fall III (κ = −1, symmetrisch um die Nulllinie), jeweils mit Skizze und Kenngrößen." pruefen />
+
+Typische Beispiele:
+
+- **ruhend:** Schraube nach dem Anziehen, Behälterwand unter konstantem Druck,
+- **schwellend:** Zahn eines Zahnrads (wird bei jeder Umdrehung belastet und wieder entlastet),
+  Kranseil beim Heben,
+- **wechselnd:** umlaufende Achse unter Biegung – jede Faser wird bei einer Umdrehung einmal gezogen
+  und einmal gedrückt.
+
+<Beispiel titel="Kenngrößen bestimmen">
+
+In einem Bauteil schwankt die Spannung zwischen $\sigma_o = 120\,\text{N/mm}^2$ und
+$\sigma_u = -40\,\text{N/mm}^2$.
+
+$$
+\begin{aligned}
+\sigma_m &= \frac{\sigma_o + \sigma_u}{2} = \frac{120 + (-40)}{2}\,\frac{\text{N}}{\text{mm}^2} = \frac{80}{2}\,\frac{\text{N}}{\text{mm}^2} = 40\,\frac{\text{N}}{\text{mm}^2} \\[4pt]
+\sigma_a &= \frac{\sigma_o - \sigma_u}{2} = \frac{120 - (-40)}{2}\,\frac{\text{N}}{\text{mm}^2} = \frac{160}{2}\,\frac{\text{N}}{\text{mm}^2} = 80\,\frac{\text{N}}{\text{mm}^2} \\[4pt]
+\kappa &= \frac{\sigma_u}{\sigma_o} = \frac{-40}{120} = -0{,}33
+\end{aligned}
+$$
+
+$-1 \lt \kappa \lt 0$ → allgemein **wechselnde** Beanspruchung.
+
+</Beispiel>
+
+## Betriebs- und Anwendungsfaktor
+
+Die Lasten an einem Bauteil schwanken oft je nach Antrieb und angetriebener Maschine sehr
+unterschiedlich. Vergleiche:
+
+- Ein **Elektromotor** treibt ein **Förderband** an – gleichmäßiger Lauf.
+- Ein **Einzylinder-Verbrennungsmotor** treibt einen **Schredder** für Äste an – starke Stöße durch
+  den Motor und durch das Häckseln.
+
+Stöße und Lastspitzen belasten die Antriebswelle deutlich stärker, als das **Nenndrehmoment** $T_n$
+vermuten lässt. Das berücksichtigt man mit dem **Anwendungsfaktor** (Betriebsfaktor) $K_A$, der auf
+Erfahrung beruht:
+
+<Merksatz titel="Äquivalente Belastung">
+
+$$
+T_{eq} = K_A \cdot T_n \qquad\qquad F_{eq} = K_A \cdot F_n
+$$
+
+Mit dem äquivalenten Drehmoment $T_{eq}$ bzw. der äquivalenten Kraft $F_{eq}$ wird das Bauteil
+dimensioniert.
+
+</Merksatz>
+
+Anhaltswerte für $K_A$ (nach DIN 3990) – Zeilen: getriebene Maschine, Spalten: Antriebsmaschine:
+
+| getriebene Maschine ↓ / Antrieb → | gleichmäßig (Elektromotor, Turbine) | leichte Stöße | mäßige Stöße (Mehrzylindermotor) | starke Stöße (Einzylindermotor) |
+| --- | --- | --- | --- | --- |
+| gleichmäßig (Stromerzeuger, Förderband, Lüfter) | 1,0 | 1,1 | 1,25 | 1,5 |
+| mäßige Stöße (Kran-Hauptantrieb, schwere Aufzüge) | 1,25 | 1,35 | 1,5 | 1,75 |
+| mittlere Stöße (Holzbearbeitung, Hubwerke) | 1,5 | 1,6 | 1,75 | ≥ 2,0 |
+| starke Stöße (Bagger, Brecher, Walzwerke) | 1,75 | 1,85 | 2,0 | ≥ 2,25 |
+
+<Beispiel titel="Äquivalentes Drehmoment">
+
+Eine Holzbearbeitungsmaschine (mittlere Stöße) wird von einem Mehrzylinder-Verbrennungsmotor (mäßige
+Stöße) mit $T_n = 150\,\text{N·m}$ angetrieben.
+
+Aus der Tabelle: $K_A = 1{,}75$.
+
+$$
+T_{eq} = K_A \cdot T_n = 1{,}75 \cdot 150\,\text{N·m} = 262{,}5\,\text{N·m}
+$$
+
+Die Antriebswelle muss also für 262,5 N·m ausgelegt werden. Bei einem Elektromotor wäre
+$K_A = 1{,}5$ und $T_{eq} = 225\,\text{N·m}$ – die Welle könnte dünner sein.
+
+</Beispiel>

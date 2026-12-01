@@ -1,0 +1,46 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: wahrfalsch
+    frage: Eine Normalspannung und eine Schubspannung darf man einfach addieren.
+    richtig: false
+    erklaerung: Nur gleichartige Spannungen dürfen addiert werden. Für σ und τ zusammen braucht man eine Vergleichsspannung.
+
+  - typ: zahl
+    frage: 'In einem Stab wirken eine Zugspannung $\sigma_N = 40\,\text{N/mm}^2$ und eine Biegespannung $\sigma_b = 60\,\text{N/mm}^2$ (in der Zugfaser). Wie groß ist die resultierende Spannung dort?'
+    richtig: 100
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_{res} = \sigma_N + \sigma_b = 40 + 60 = 100\,\text{N/mm}^2$ – beides sind Normalspannungen.'
+
+  - typ: einfachauswahl
+    frage: Wozu dient die Vergleichsspannung?
+    antworten:
+      - um einen mehrachsigen Spannungszustand mit Kennwerten aus dem einachsigen Zugversuch vergleichen zu können
+      - um die Querkraft zu berechnen
+      - um die Knicklänge zu bestimmen
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Welche Festigkeitshypothese verwendet man für zähe Baustähle meistens?
+    antworten:
+      - Gestaltänderungsenergiehypothese (GEH)
+      - Normalspannungshypothese (NH)
+      - keine – man addiert σ und τ
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Eine Welle hat $\sigma_b = 80\,\text{N/mm}^2$ und $\tau_t = 30\,\text{N/mm}^2$. Wie groß ist die Vergleichsspannung nach GEH?'
+    richtig: 95.39
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_v = \sqrt{80^2 + 3 \cdot 30^2}\,\text{N/mm}^2 = \sqrt{6400 + 2700}\,\text{N/mm}^2 = \sqrt{9100}\,\text{N/mm}^2 = 95{,}4\,\text{N/mm}^2$'
+
+  - typ: zuordnung
+    frage: Ordne jeder Hypothese ihren typischen Einsatz zu.
+    paare:
+      - links: Normalspannungshypothese
+        rechts: spröde Werkstoffe (Trennbruch)
+      - links: Schubspannungshypothese (Tresca)
+        rechts: zähe Werkstoffe, spröde unter Druck
+      - links: Gestaltänderungsenergiehypothese (von Mises)
+        rechts: zähe Stähle, Dauerbeanspruchung

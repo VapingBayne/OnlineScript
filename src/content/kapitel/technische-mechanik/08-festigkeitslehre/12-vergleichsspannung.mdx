@@ -1,0 +1,107 @@
+---
+titel: Zusammengesetzte Beanspruchung und Vergleichsspannung
+nummer: 12
+lernziele:
+  - gleichartige Spannungen überlagern (Normal- mit Normal-, Schub- mit Schubspannungen)
+  - erklären, wozu eine Vergleichsspannung dient
+  - die drei Festigkeitshypothesen unterscheiden und die Vergleichsspannung berechnen
+status: entwurf
+---
+
+## Mehrere Beanspruchungen gleichzeitig
+
+In der Praxis wirken oft **mehrere** Beanspruchungen gleichzeitig – eine Getriebewelle wird zum
+Beispiel gebogen **und** verdreht. Die Spannungen überlagern sich, im Inneren des Bauteils entsteht
+ein **mehrachsiger Spannungszustand**.
+
+Auf ein kleines Volumenelement im Bauteil können wirken:
+
+- **Normalspannungen** $\sigma$ (senkrecht zur Schnittfläche) durch Zug, Druck und Biegung,
+- **Schubspannungen** $\tau$ (in der Schnittfläche) durch Abscheren, Torsion und die Querkraft bei
+  Biegung.
+
+<Merksatz titel="Überlagerung">
+
+Nur **gleichartige** Spannungen dürfen addiert werden:
+
+- Normalspannungen mit Normalspannungen: $\sigma_{res} = \sigma_N + \sigma_b$
+- Schubspannungen mit Schubspannungen: $\tau_{res} = \tau_s + \tau_t$
+
+Normal- und Schubspannungen werden **nie** einfach addiert – dafür braucht man eine
+Vergleichsspannung.
+
+</Merksatz>
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/12-vergleichsspannung-02.png" beschreibung="Eingespannter Stab mit Zugkraft F und Biegemoment M_b. Die gleichmäßige Zugspannung σ_N = F/A und die linear verteilte Biegespannung σ_b = M_b/W addieren sich zu einer verschobenen linearen Verteilung σ_res = σ_N + σ_b." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/12-vergleichsspannung-03.png" beschreibung="Eingespannter Rundstab mit Querkraft Q und Torsionsmoment M_t. Die Schubspannung aus der Querkraft τ_s = Q/A und die Torsionsspannung τ_t = M_t/W_t addieren sich zu τ_res = τ_s + τ_t." pruefen />
+
+## Vergleichsspannung
+
+Die Werkstoffkennwerte (Streckgrenze, Zugfestigkeit) stammen aus dem **einachsigen** Zugversuch. Um
+einen mehrachsigen Spannungszustand damit vergleichen zu können, rechnet man ihn in eine
+gleichwertige einachsige Spannung um – die **Vergleichsspannung** $\sigma_v$.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/12-vergleichsspannung-01.png" beschreibung="Links ein Würfel mit dem mehrachsigen Spannungszustand: Normalspannungen σ_x, σ_y, σ_z (rot) und Schubspannungen τ_xy, τ_yz, τ_xz (blau). Ein Doppelpfeil „für den Körper gleichwertig“ führt zu einem Würfel rechts, an dem nur eine einachsige Vergleichsspannung σ_v wirkt." breite={460} />
+
+Wie die Umrechnung erfolgt, hängt davon ab, **wodurch** der Werkstoff versagt. Dafür gibt es
+verschiedene **Festigkeitshypothesen**.
+
+## Festigkeitshypothesen
+
+Für den häufigen Fall „eine Normalspannung $\sigma$ und eine Schubspannung $\tau$“ (z. B. Biegung und
+Torsion einer Welle) gilt:
+
+<Merksatz titel="Die drei gebräuchlichen Hypothesen">
+
+| Hypothese | Versagen durch | Werkstoffe | Vergleichsspannung |
+| --- | --- | --- | --- |
+| Normalspannungshypothese (NH) | größte Normalspannung | spröde Werkstoffe (Trennbruch), z. B. Grauguss | $\sigma_v = \tfrac{1}{2}\left(\sigma + \sqrt{\sigma^2 + 4\tau^2}\right)$ |
+| Schubspannungshypothese nach Tresca (SH) | größte Schubspannung | zähe Werkstoffe, spröde Werkstoffe unter Druck | $\sigma_v = \sqrt{\sigma^2 + 4\tau^2}$ |
+| Gestaltänderungsenergiehypothese nach von Mises (GEH) | unzulässig große plastische Verformung | zähe Werkstoffe (Baustähle, Vergütungsstähle), Dauerbeanspruchung | $\sigma_v = \sqrt{\sigma^2 + 3\tau^2}$ |
+
+Die **GEH** ist für die meisten praktischen Fälle im Maschinenbau anzuwenden.
+
+</Merksatz>
+
+Der Festigkeitsnachweis lautet dann: $\sigma_v \le \sigma_{zul}$.
+
+<Beispiel titel="Welle unter Biegung und Torsion">
+
+Eine Stahlwelle mit $d = 40\,\text{mm}$ wird an der gefährdeten Stelle mit $M_b = 400\,\text{N·m}$ und
+$M_t = 300\,\text{N·m}$ belastet. Wie groß ist die Vergleichsspannung?
+
+**Biegespannung:**
+
+$$
+\begin{aligned}
+W_b &= \frac{\pi \cdot d^3}{32} = \frac{\pi \cdot (40\,\text{mm})^3}{32} = 6283\,\text{mm}^3 \\[4pt]
+\sigma_b &= \frac{M_b}{W_b} = \frac{400\,000\,\text{N·mm}}{6283\,\text{mm}^3} = 63{,}7\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**Torsionsspannung:**
+
+$$
+\begin{aligned}
+W_p &= \frac{\pi \cdot d^3}{16} = \frac{\pi \cdot (40\,\text{mm})^3}{16} = 12\,566\,\text{mm}^3 \\[4pt]
+\tau_t &= \frac{M_t}{W_p} = \frac{300\,000\,\text{N·mm}}{12\,566\,\text{mm}^3} = 23{,}9\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**Vergleichsspannung nach GEH:**
+
+$$
+\begin{aligned}
+\sigma_v &= \sqrt{\sigma_b^2 + 3 \cdot \tau_t^2} \\
+&= \sqrt{(63{,}7\,\text{N/mm}^2)^2 + 3 \cdot (23{,}9\,\text{N/mm}^2)^2} \\
+&= \sqrt{4053\,\text{N}^2/\text{mm}^4 + 1710\,\text{N}^2/\text{mm}^4} \\
+&= \sqrt{5763\,\text{N}^2/\text{mm}^4} \\
+\sigma_v &= 75{,}9\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+Zum Vergleich: Nach der SH ergibt sich $\sigma_v = 79{,}6\,\text{N/mm}^2$, nach der NH
+$\sigma_v = 71{,}6\,\text{N/mm}^2$.
+
+</Beispiel>

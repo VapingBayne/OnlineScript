@@ -1,0 +1,144 @@
+---
+titel: Torsion
+nummer: 7
+lernziele:
+  - Torsionsmoment und Torsionsspannung berechnen
+  - polare Widerstands- und Flächenträgheitsmomente anwenden
+  - Verdrehwinkel und Scherwinkel einer Welle berechnen
+status: entwurf
+---
+
+## Torsionsbeanspruchung
+
+Torsion bedeutet, dass ein Bauteil – meist ein Stab oder eine Welle – mit einem Moment
+(**Torsionsmoment**, Drehmoment) belastet wird, das **um seine Längsachse** wirkt.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/07-torsion-01.png" beschreibung="Zylindrischer Stab, am Ende greift ein Kräftepaar F – F im Abstand r von der Achse an und erzeugt das Torsionsmoment M_t. Im Querschnitt ist die Torsionsspannung τ_t eingezeichnet: in der Mitte (neutrale Faser) null, nach außen linear zunehmend." breite={420} />
+
+$$
+M_t = F \cdot r
+$$
+
+$M_t$ … Torsionsmoment in N·m bzw. N·mm, $F$ … Tangentialkraft, $r$ … Hebelarm (Radius)
+
+Das Torsionsmoment erzeugt **Schubspannungen** in der Querschnittsfläche. Beim Kreisquerschnitt sind
+sie in der Mitte null und nehmen nach außen linear zu – am größten sind sie in der **Randfaser**.
+
+<Merksatz titel="Torsionsspannung">
+
+$$
+\tau_{t,max} = \frac{M_t}{W_p}
+$$
+
+$\tau_t$ … Torsionsspannung in N/mm² (in der Randfaser), $M_t$ … Torsionsmoment in N·mm,
+$W_p$ … **polares Widerstandsmoment** in mm³
+
+</Merksatz>
+
+## Polares Widerstandsmoment
+
+$$
+W_p = \frac{I_p}{r}
+$$
+
+$I_p$ … **polares Flächenträgheitsmoment** (Torsionsträgheitsmoment) in mm⁴,
+$r$ … Abstand der Randfaser von der Achse
+
+<Merksatz titel="Polare Widerstands- und Flächenträgheitsmomente">
+
+| Querschnitt | Polares Widerstandsmoment | Polares Flächenträgheitsmoment |
+| --- | --- | --- |
+| Vollkreis, Durchmesser $d$ | $W_p = \dfrac{\pi \cdot d^3}{16}$ | $I_p = \dfrac{\pi \cdot d^4}{32}$ |
+| Kreisring, $d_a$ und $d_i$ | $W_p = \dfrac{\pi \cdot (d_a^4 - d_i^4)}{16 \cdot d_a}$ | $I_p = \dfrac{\pi \cdot (d_a^4 - d_i^4)}{32}$ |
+| dünnwandiges Rohr, $d_m$ und $t$ | $W_p \approx \dfrac{\pi \cdot d_m^2 \cdot t}{2}$ | $I_p \approx \dfrac{\pi \cdot d_m^3 \cdot t}{4}$ |
+| Rechteck $h \times b$ ($h \ge b$) | $W_p = c_2 \cdot h \cdot b^2$ | $I_p = c_1 \cdot h \cdot b^3$ |
+| Quadrat, Seite $a$ | $W_p = 0{,}208 \cdot a^3$ | $I_p = 0{,}141 \cdot a^4$ |
+
+</Merksatz>
+
+Beiwerte für das Rechteck ($n = h/b$):
+
+| $n = h/b$ | 1 | 1,5 | 2 | 3 | 4 | 6 | 8 | 10 | ∞ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $c_1$ | 0,141 | 0,196 | 0,229 | 0,263 | 0,281 | 0,298 | 0,307 | 0,312 | 0,333 |
+| $c_2$ | 0,208 | 0,231 | 0,246 | 0,267 | 0,282 | 0,299 | 0,307 | 0,312 | 0,333 |
+
+Beim Kreis ist das polare Moment genau doppelt so groß wie das axiale:
+$W_p = 2 \cdot W_b$, $I_p = 2 \cdot I_b$.
+
+## Verdrehwinkel und Scherwinkel
+
+Unter dem Torsionsmoment verdreht sich das Ende der Welle um den **Verdrehwinkel** $\varphi$.
+Eine gerade Linie auf der Oberfläche wird dabei um den **Scherwinkel** $\gamma$ schräg gestellt.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/07-torsion-02.png" beschreibung="Welle der Länge l, am Ende das Torsionsmoment M_t aus dem Kräftepaar F. Eine Mantellinie wird um den Scherwinkel γ schräg gestellt, die Stirnfläche um den Verdrehwinkel φ verdreht; r ist der Radius." breite={420} />
+
+<Merksatz titel="Verdrehwinkel">
+
+$$
+\varphi = \frac{M_t \cdot l}{G \cdot I_p} \qquad\text{bzw.}\qquad \varphi = \frac{\tau_t \cdot l}{r \cdot G}
+$$
+
+$\varphi$ in **rad**, $l$ … Länge der Welle, $G$ … **Schubmodul** in N/mm² (Werkstoffkennwert,
+Stahl: $G \approx 81\,000\,\text{N/mm}^2$)
+
+</Merksatz>
+
+Der Bogen $b$, um den sich ein Punkt am Rand verschiebt, lässt sich auf zwei Arten ausdrücken:
+
+$$
+b = \gamma \cdot l = \varphi \cdot r
+$$
+
+Daraus folgt der Scherwinkel:
+
+$$
+\begin{aligned}
+\gamma \cdot l &= \varphi \cdot r && \mid : l \\
+\gamma &= \frac{\varphi \cdot r}{l}
+\end{aligned}
+$$
+
+oder direkt aus Torsionsmoment, polarem Widerstandsmoment und Schubmodul:
+
+$$
+\gamma = \frac{\tau_t}{G} = \frac{M_t}{W_p \cdot G}
+$$
+
+Auch $\gamma$ ergibt sich in **rad**. Umrechnung in Grad:
+$\varphi° = \varphi \cdot \dfrac{180°}{\pi}$.
+
+<Beispiel titel="Getriebewelle">
+
+Eine Stahlwelle mit $d = 30\,\text{mm}$ und $l = 1\,\text{m}$ überträgt
+$M_t = 200\,\text{N·m}$ ($G = 81\,000\,\text{N/mm}^2$).
+
+**Torsionsspannung:**
+
+$$
+\begin{aligned}
+W_p &= \frac{\pi \cdot d^3}{16} = \frac{\pi \cdot (30\,\text{mm})^3}{16} = 5301\,\text{mm}^3 \\[4pt]
+\tau_t &= \frac{M_t}{W_p} = \frac{200\,000\,\text{N·mm}}{5301\,\text{mm}^3} = 37{,}7\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**Verdrehwinkel:**
+
+$$
+\begin{aligned}
+I_p &= \frac{\pi \cdot d^4}{32} = \frac{\pi \cdot (30\,\text{mm})^4}{32} = 79\,522\,\text{mm}^4 \\[4pt]
+\varphi &= \frac{M_t \cdot l}{G \cdot I_p} = \frac{200\,000\,\text{N·mm} \cdot 1000\,\text{mm}}{81\,000\,\text{N/mm}^2 \cdot 79\,522\,\text{mm}^4} \\[4pt]
+\varphi &= 0{,}0310\,\text{rad} \\
+\varphi &= 0{,}0310 \cdot \frac{180°}{\pi} = 1{,}78°
+\end{aligned}
+$$
+
+**Scherwinkel:**
+
+$$
+\gamma = \frac{\tau_t}{G} = \frac{37{,}7\,\text{N/mm}^2}{81\,000\,\text{N/mm}^2} = 0{,}000\,466\,\text{rad}
+$$
+
+Probe: $\gamma = \dfrac{\varphi \cdot r}{l} = \dfrac{0{,}0310 \cdot 15\,\text{mm}}{1000\,\text{mm}} = 0{,}000\,466\,\text{rad}$ ✓
+
+</Beispiel>

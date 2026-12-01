@@ -1,0 +1,100 @@
+---
+titel: Abscheren
+nummer: 8
+lernziele:
+  - erkennen, wo Abscherbeanspruchung auftritt
+  - die Anzahl der Scherflächen (Schnittigkeit) bestimmen
+  - Abscherspannung und Schneidkraft berechnen
+status: entwurf
+---
+
+## Abscherbeanspruchung
+
+Abscheren tritt vor allem bei **formschlüssigen Verbindungen** auf: Niete, Bolzen, Passfedern,
+Stifte. Zwei Kräfte wirken quer zum Bauteil und versuchen, es in einer Ebene zu durchtrennen – wie
+die beiden Klingen einer Schere. Es entsteht eine **Abscherspannung** (Scherspannung,
+Schubspannung) $\tau_a$ in der Scherfläche.
+
+<Merksatz titel="Abscherspannung">
+
+$$
+\tau_a = \frac{F}{n \cdot S}
+$$
+
+$\tau_a$ … Abscherspannung in N/mm², $F$ … Kraft in N, $S$ … Scherfläche in mm²,
+$n$ … **Schnittigkeit** (Anzahl der Scherflächen)
+
+</Merksatz>
+
+Vereinfachend nimmt man an, dass sich die Spannung gleichmäßig über die Scherfläche verteilt.
+
+## Schnittigkeit
+
+Wie oft das Bauteil durchtrennt werden müsste, damit die Verbindung versagt, gibt die Anzahl der
+Scherflächen an.
+
+**Nietverbindung** – einschnittig, $n = 1$:
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/08-abscheren-01.png" beschreibung="Zwei überlappende Bleche, durch einen Niet verbunden. Das obere Blech wird nach rechts, das untere nach links gezogen (Kraft F). Der Niet wird in einer Ebene zwischen den Blechen abgeschert (grün markiert)." breite={320} />
+
+$$
+S = \frac{\pi}{4} \cdot d^2 \qquad n = 1
+$$
+
+**Bolzenverbindung** (Gabelkopf) – zweischnittig, $n = 2$:
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/08-abscheren-02.png" beschreibung="Gabelkopf mit Lasche, durch einen Bolzen verbunden. Die Lasche wird nach oben, die Gabel nach unten gezogen. Der Bolzen wird in zwei Ebenen abgeschert (zwei grüne Linien links und rechts der Lasche)." breite={200} />
+
+$$
+S = \frac{\pi}{4} \cdot d^2 \qquad n = 2
+$$
+
+Bei gleicher Kraft ist die Spannung im zweischnittigen Bolzen nur halb so groß.
+
+**Stempel** (Lochen von Blech) – die Scherfläche ist der Mantel des ausgestanzten Zylinders, $n = 1$:
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/08-abscheren-03.png" beschreibung="Ein Stempel mit Durchmesser d drückt mit der Kraft F auf ein Blech der Dicke s, das auf einer Schnittplatte mit Loch liegt. Das Blech wird entlang des Stempelumfangs abgeschert." breite={340} />
+
+$$
+S = d \cdot \pi \cdot s \qquad n = 1
+$$
+
+<Beispiel titel="Bolzen im Gabelkopf">
+
+Ein Bolzen mit $d = 10\,\text{mm}$ verbindet Gabel und Lasche und überträgt $F = 10\,\text{kN}$.
+Wie groß ist die Abscherspannung?
+
+$$
+\begin{aligned}
+S &= \frac{\pi}{4} \cdot d^2 = \frac{\pi}{4} \cdot (10\,\text{mm})^2 = 78{,}54\,\text{mm}^2 \\[4pt]
+\tau_a &= \frac{F}{n \cdot S} = \frac{10\,000\,\text{N}}{2 \cdot 78{,}54\,\text{mm}^2} = \frac{10\,000\,\text{N}}{157{,}1\,\text{mm}^2} \\[4pt]
+\tau_a &= 63{,}7\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+</Beispiel>
+
+<Beispiel titel="Schneidkraft beim Lochen">
+
+In ein Blech mit $s = 2\,\text{mm}$ soll ein Loch mit $d = 20\,\text{mm}$ gestanzt werden. Die
+Scherfestigkeit des Blechs ist $\tau_{aB} = 320\,\text{N/mm}^2$. Welche Kraft muss der Stempel
+mindestens aufbringen?
+
+Hier soll das Blech **abgeschert werden** – die Spannung muss die Scherfestigkeit erreichen:
+
+$$
+\begin{aligned}
+\frac{F}{n \cdot S} &= \tau_{aB} && \mid \cdot n \cdot S \\
+F &= \tau_{aB} \cdot n \cdot S
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+S &= d \cdot \pi \cdot s = 20\,\text{mm} \cdot \pi \cdot 2\,\text{mm} = 125{,}7\,\text{mm}^2 \\[4pt]
+F &= 320\,\frac{\text{N}}{\text{mm}^2} \cdot 1 \cdot 125{,}7\,\text{mm}^2 = 40\,212\,\text{N} \\
+F &\approx 40{,}2\,\text{kN}
+\end{aligned}
+$$
+
+</Beispiel>

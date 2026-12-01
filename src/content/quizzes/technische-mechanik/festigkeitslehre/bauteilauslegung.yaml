@@ -1,0 +1,42 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Konstruktionsphase den Berechnungsschritt zu.
+    paare:
+      - links: Entwurfsphase
+        rechts: Dimensionierung (grobe Abmessungen)
+      - links: Ausarbeitungsphase
+        rechts: Festigkeitsnachweis (Sicherheit prüfen)
+
+  - typ: zahl
+    frage: 'Ein Bauteil aus S355 ($R_e = 355\,\text{N/mm}^2$) hat eine vorhandene Spannung von $142\,\text{N/mm}^2$. Wie groß ist die Sicherheit gegen Fließen?'
+    richtig: 2.5
+    toleranz: 0.01
+    erklaerung: '$S_F = \dfrac{R_e}{\sigma_{vorh}} = \dfrac{355}{142} = 2{,}5$'
+
+  - typ: zahl
+    frage: 'Welche zulässige Spannung ergibt sich für S235 ($R_e = 235\,\text{N/mm}^2$) bei einer erforderlichen Sicherheit von 1,5?'
+    richtig: 156.7
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_{zul} = \dfrac{R_e}{S_{erf}} = \dfrac{235}{1{,}5} = 156{,}7\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Welche Schubfließgrenze $\tau_F = f_\tau \cdot R_e$ ergibt sich für einen Stahl mit $R_e = 355\,\text{N/mm}^2$?'
+    richtig: 205.9
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\tau_F = 0{,}58 \cdot 355\,\text{N/mm}^2 = 205{,}9\,\text{N/mm}^2$'
+
+  - typ: einfachauswahl
+    frage: Was ist zu tun, wenn der Sicherheitsnachweis negativ ausfällt?
+    antworten:
+      - Geometrie bzw. Werkstoff ändern und neu berechnen
+      - die erforderliche Sicherheit verringern
+      - das Bauteil trotzdem fertigen
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Die vorhandene Sicherheit muss kleiner sein als die erforderliche Sicherheit.
+    richtig: false
+    erklaerung: 'Es muss gelten $S_{vorh} \ge S_{erf}$.'

@@ -1,0 +1,44 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wie viele Scherflächen hat ein Bolzen, der eine Lasche in einer Gabel hält?
+    antworten:
+      - '2'
+      - '1'
+      - '4'
+    richtig: 0
+    erklaerung: Der Bolzen würde links und rechts der Lasche abgeschert – zweischnittig.
+
+  - typ: zahl
+    frage: 'Ein Niet mit $d = 8\,\text{mm}$ verbindet zwei Bleche (einschnittig) und überträgt $F = 3\,\text{kN}$. Wie groß ist die Abscherspannung?'
+    richtig: 59.68
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: |
+      $S = \dfrac{\pi}{4} \cdot 8^2\,\text{mm}^2 = 50{,}27\,\text{mm}^2$
+
+      $\tau_a = \dfrac{F}{n \cdot S} = \dfrac{3000\,\text{N}}{1 \cdot 50{,}27\,\text{mm}^2} = 59{,}7\,\text{N/mm}^2$
+
+  - typ: zahl
+    frage: 'In ein Blech mit $s = 3\,\text{mm}$ und $\tau_{aB} = 400\,\text{N/mm}^2$ wird ein Loch mit $d = 10\,\text{mm}$ gestanzt. Welche Schneidkraft ist nötig?'
+    richtig: 37.7
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: |
+      $S = d \cdot \pi \cdot s = 10 \cdot \pi \cdot 3\,\text{mm}^2 = 94{,}25\,\text{mm}^2$
+
+      $F = \tau_{aB} \cdot S = 400 \cdot 94{,}25\,\text{N} = 37\,699\,\text{N} \approx 37{,}7\,\text{kN}$
+
+  - typ: mehrfachauswahl
+    frage: Bei welchen Bauteilen tritt typischerweise Abscherbeanspruchung auf?
+    antworten:
+      - Niet
+      - Passfeder
+      - Bolzen
+      - Zugstange
+    richtig: [0, 1, 2]
+    erklaerung: Die Zugstange wird auf Zug beansprucht.
+
+  - typ: wahrfalsch
+    frage: Bei gleicher Kraft und gleichem Durchmesser ist die Abscherspannung in einem zweischnittigen Bolzen halb so groß wie in einem einschnittigen.
+    richtig: true

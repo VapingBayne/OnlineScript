@@ -1,0 +1,52 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Die Spannung schwankt zwischen $\sigma_o = 200\,\text{N/mm}^2$ und $\sigma_u = 50\,\text{N/mm}^2$. Wie groß ist die Mittelspannung?'
+    richtig: 125
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_m = \dfrac{\sigma_o + \sigma_u}{2} = \dfrac{200 + 50}{2} = 125\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Wie groß ist die Spannungsamplitude für $\sigma_o = 200\,\text{N/mm}^2$ und $\sigma_u = 50\,\text{N/mm}^2$?'
+    richtig: 75
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_a = \dfrac{\sigma_o - \sigma_u}{2} = \dfrac{200 - 50}{2} = 75\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Wie groß ist das Spannungsverhältnis $\kappa$ für $\sigma_o = 200\,\text{N/mm}^2$ und $\sigma_u = 50\,\text{N/mm}^2$?'
+    richtig: 0.25
+    toleranz: 0.01
+    erklaerung: '$\kappa = \dfrac{\sigma_u}{\sigma_o} = \dfrac{50}{200} = 0{,}25$ → schwellende Beanspruchung.'
+
+  - typ: zuordnung
+    frage: Ordne jedem Spannungsverhältnis den Lastfall zu.
+    paare:
+      - links: κ = 1
+        rechts: ruhend (statisch)
+      - links: κ = 0
+        rechts: rein schwellend
+      - links: κ = −1
+        rechts: rein wechselnd
+
+  - typ: einfachauswahl
+    frage: Wie wird eine Faser einer umlaufenden Achse unter Biegung beansprucht?
+    antworten:
+      - wechselnd
+      - ruhend
+      - rein schwellend
+    richtig: 0
+    erklaerung: Bei jeder Umdrehung wird die Faser einmal gezogen und einmal gedrückt.
+
+  - typ: zahl
+    frage: 'Ein Antrieb hat das Nenndrehmoment $T_n = 80\,\text{N·m}$ und den Anwendungsfaktor $K_A = 1{,}25$. Für welches Drehmoment wird die Welle ausgelegt?'
+    richtig: 100
+    toleranz: 0.01
+    einheit: N·m
+    erklaerung: '$T_{eq} = K_A \cdot T_n = 1{,}25 \cdot 80\,\text{N·m} = 100\,\text{N·m}$'
+
+  - typ: wahrfalsch
+    frage: Dynamisch beanspruchte Bauteile können auch bei Spannungen unter der Streckgrenze brechen.
+    richtig: true
+    erklaerung: Durch Ermüdung (Dauerbruch).

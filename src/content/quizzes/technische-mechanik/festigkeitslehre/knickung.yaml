@@ -1,0 +1,58 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jedem Euler-Fall die Knicklänge zu.
+    paare:
+      - links: Fall 1 – eingespannt und frei
+        rechts: s = 2 · L
+      - links: Fall 2 – beidseitig gelenkig
+        rechts: s = L
+      - links: Fall 3 – eingespannt und gelenkig
+        rechts: s ≈ 0,7 · L
+      - links: Fall 4 – beidseitig eingespannt
+        rechts: s = 0,5 · L
+
+  - typ: zahl
+    frage: 'Wie groß ist der Trägheitsradius eines Vollkreises mit $d = 40\,\text{mm}$?'
+    richtig: 10
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: 'Beim Vollkreis ist $i = \sqrt{\dfrac{I}{A}} = \dfrac{d}{4} = \dfrac{40\,\text{mm}}{4} = 10\,\text{mm}$.'
+
+  - typ: zahl
+    frage: 'Ein beidseitig gelenkig gelagerter Rundstab hat $L = 1{,}5\,\text{m}$ und $d = 30\,\text{mm}$. Wie groß ist der Schlankheitsgrad?'
+    richtig: 200
+    toleranz: 0.01
+    erklaerung: |
+      $i = \dfrac{d}{4} = 7{,}5\,\text{mm}$, $s = L = 1500\,\text{mm}$
+
+      $\lambda = \dfrac{s}{i} = \dfrac{1500\,\text{mm}}{7{,}5\,\text{mm}} = 200$
+
+  - typ: zahl
+    frage: 'Ein Stab (Fall 2) mit $E = 210\,000\,\text{N/mm}^2$, $I = 10\,000\,\text{mm}^4$ und $L = 2\,\text{m}$ – bei welcher Kraft knickt er?'
+    richtig: 5182
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_k = \dfrac{\pi^2 \cdot E \cdot I}{s^2} = \dfrac{\pi^2 \cdot 210\,000 \cdot 10\,000}{2000^2}\,\text{N} = 5182\,\text{N}$'
+
+  - typ: einfachauswahl
+    frage: Um welche Achse knickt ein Stab mit Rechteckquerschnitt aus?
+    antworten:
+      - um die Achse mit dem kleinsten Flächenträgheitsmoment
+      - um die Achse mit dem größten Flächenträgheitsmoment
+      - immer um die Längsachse
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Die Euler-Gleichung gilt auch für sehr kurze, gedrungene Stäbe.
+    richtig: false
+    erklaerung: 'Sie gilt nur im elastischen Bereich, also für $\lambda \ge \lambda_0$ (S235: etwa 105).'
+
+  - typ: einfachauswahl
+    frage: Wie viel mehr trägt ein Stab im Fall 4 (beidseitig eingespannt) als derselbe Stab im Fall 2?
+    antworten:
+      - das Vierfache
+      - das Doppelte
+      - gleich viel
+    richtig: 0
+    erklaerung: 'Die Knicklänge halbiert sich, sie geht im Quadrat ein: $(1/0{,}5)^2 = 4$.'

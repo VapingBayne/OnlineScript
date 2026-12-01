@@ -1,0 +1,49 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'An einem Handrad mit $r = 0{,}25\,\text{m}$ greift tangential $F = 400\,\text{N}$ an. Wie groß ist das Torsionsmoment?'
+    richtig: 100
+    toleranz: 0.01
+    einheit: N·m
+    erklaerung: '$M_t = F \cdot r = 400\,\text{N} \cdot 0{,}25\,\text{m} = 100\,\text{N·m}$'
+
+  - typ: zahl
+    frage: 'Eine Welle mit $d = 20\,\text{mm}$ überträgt $M_t = 50\,\text{N·m}$. Wie groß ist die Torsionsspannung?'
+    richtig: 31.83
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: |
+      $W_p = \dfrac{\pi \cdot d^3}{16} = \dfrac{\pi \cdot 20^3}{16}\,\text{mm}^3 = 1571\,\text{mm}^3$
+
+      $\tau_t = \dfrac{M_t}{W_p} = \dfrac{50\,000\,\text{N·mm}}{1571\,\text{mm}^3} = 31{,}8\,\text{N/mm}^2$
+
+  - typ: einfachauswahl
+    frage: Wie verhält sich beim Vollkreis das polare zum axialen Widerstandsmoment?
+    antworten:
+      - Es ist doppelt so groß.
+      - Es ist gleich groß.
+      - Es ist halb so groß.
+    richtig: 0
+    erklaerung: '$W_p = \dfrac{\pi d^3}{16} = 2 \cdot \dfrac{\pi d^3}{32} = 2 \cdot W_b$'
+
+  - typ: zahl
+    frage: 'Eine Welle verdreht sich um $\varphi = 0{,}05\,\text{rad}$. Wie viel Grad sind das?'
+    richtig: 2.865
+    toleranz: 0.01
+    einheit: °
+    erklaerung: '$\varphi = 0{,}05 \cdot \dfrac{180°}{\pi} = 2{,}86°$'
+
+  - typ: wahrfalsch
+    frage: Bei einer runden Welle ist die Torsionsspannung in der Wellenmitte am größten.
+    richtig: false
+    erklaerung: In der Mitte ist sie null, am Rand am größten.
+
+  - typ: zahl
+    frage: 'Eine Stahlwelle ($G = 81\,000\,\text{N/mm}^2$) mit $d = 20\,\text{mm}$ und $l = 500\,\text{mm}$ überträgt $M_t = 100\,\text{N·m}$. Wie groß ist der Verdrehwinkel in rad?'
+    richtig: 0.0393
+    toleranz: 0.01
+    einheit: rad
+    erklaerung: |
+      $I_p = \dfrac{\pi \cdot 20^4}{32}\,\text{mm}^4 = 15\,708\,\text{mm}^4$
+
+      $\varphi = \dfrac{M_t \cdot l}{G \cdot I_p} = \dfrac{100\,000 \cdot 500}{81\,000 \cdot 15\,708} = 0{,}0393\,\text{rad} \;(= 2{,}25°)$

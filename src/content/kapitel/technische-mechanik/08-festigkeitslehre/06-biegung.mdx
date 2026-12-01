@@ -1,0 +1,153 @@
+---
+titel: Biegung
+nummer: 6
+lernziele:
+  - die Spannungsverteilung bei reiner Biegung beschreiben (Zug, Druck, neutrale Faser)
+  - die Biegespannung mit dem axialen Widerstandsmoment berechnen
+  - Widerstands- und Flächenträgheitsmomente der wichtigsten Querschnitte anwenden
+  - einen Biegeträger dimensionieren
+status: entwurf
+---
+
+## Reine Biegung
+
+Betrachtet wird die **reine Biegung**:
+
+- Belastungsebene und Symmetrieebene des Querschnitts fallen zusammen,
+- die Biegemomente greifen in der Balken- bzw. Wellenachse an.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/06-biegung-01.png" beschreibung="Eingespannter Balken, am freien Ende drückt eine Kraft F nach unten, der Balken biegt sich durch. Im Querschnitt an der Einspannung ist die Spannung linear verteilt: oben Zug (+), unten Druck (−). Die Mittellinie ist die neutrale Faser." breite={420} />
+
+Der Balken wird oben **gedehnt** (Zug) und unten **gestaucht** (Druck). Dazwischen liegt eine Faser,
+die ihre Länge nicht ändert – die **neutrale Faser**. Sie geht durch den Schwerpunkt des
+Querschnitts. Die Biegespannung nimmt von der neutralen Faser nach außen **linear** zu und ist in der
+**Randfaser** am größten.
+
+## Biegemoment
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/06-biegung-02.png" beschreibung="Kragträger der Länge l mit der Kraft F am freien Ende. Darüber der Biegemomentverlauf als Dreieck: am freien Ende null, an der Einspannung am größten (M_b). An der Einspannung ist das Einspannmoment M_b eingezeichnet." breite={420} />
+
+Beim Kragträger mit einer Kraft am freien Ende ist das Biegemoment an der Einspannung am größten:
+
+$$
+M_b = F \cdot l
+$$
+
+$M_b$ … Biegemoment in N·m bzw. N·mm, $F$ … Kraft (Querkraft), $l$ … Abstand der Kraft von der
+Einspannung. Bei anderen Trägern bestimmt man das größte Biegemoment mit den Schnittgrößen aus
+Kapitel 7.
+
+## Biegespannung
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/06-biegung-03.png" beschreibung="Kragträger mit Kraft F am Ende; an der Einspannung die linear verteilte Biegespannung σ_b, oben positiv (Zug), unten negativ (Druck)." breite={420} />
+
+<Merksatz titel="Biegespannung">
+
+$$
+\sigma_{b,max} = \frac{M_b}{W_b}
+$$
+
+$\sigma_b$ … Biegespannung in N/mm² (in der Randfaser), $M_b$ … Biegemoment in N·mm,
+$W_b$ … **axiales Widerstandsmoment** in mm³
+
+</Merksatz>
+
+Achtung auf die Einheiten: Das Biegemoment wird für die Rechnung in **N·mm** umgerechnet
+($1\,\text{N·m} = 1000\,\text{N·mm}$), dann ergibt sich die Spannung direkt in N/mm².
+
+## Axiales Widerstandsmoment
+
+Das Widerstandsmoment beschreibt, wie gut ein Querschnitt einer Biegung **widersteht**. Es hängt nur
+von Form und Größe des Querschnitts ab:
+
+$$
+W_b = \frac{I_b}{e}
+$$
+
+$I_b$ … **axiales Flächenträgheitsmoment** (Flächenmoment 2. Grades) in mm⁴,
+$e$ … größter Abstand der Randfaser von der neutralen Faser in mm
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/06-biegung-04.png" beschreibung="Eingespannter Flachstab mit Breite b und Höhe h, am Ende eine Kraft F; der Stab biegt sich nach unten durch." breite={320} pruefen />
+
+<Merksatz titel="Widerstands- und Flächenträgheitsmomente (Biegung um die x-Achse)">
+
+| Querschnitt | Axiales Widerstandsmoment | Axiales Flächenträgheitsmoment |
+| --- | --- | --- |
+| Vollkreis, Durchmesser $d$ | $W = \dfrac{\pi \cdot d^3}{32}$ | $I = \dfrac{\pi \cdot d^4}{64}$ |
+| Kreisring, $d_a$ und $d_i$ | $W = \dfrac{\pi \cdot (d_a^4 - d_i^4)}{32 \cdot d_a}$ | $I = \dfrac{\pi \cdot (d_a^4 - d_i^4)}{64}$ |
+| dünnwandiges Rohr, $d_m$ und $t$ | $W \approx \dfrac{\pi \cdot d_m^2 \cdot t}{4}$ | $I \approx \dfrac{\pi \cdot d_m^3 \cdot t}{8}$ |
+| Rechteck, Breite $b$, Höhe $h$ | $W_x = \dfrac{b \cdot h^2}{6}$ | $I_x = \dfrac{b \cdot h^3}{12}$ |
+| Quadrat, Seite $a$ | $W = \dfrac{a^3}{6}$ | $I = \dfrac{a^4}{12}$ |
+| Hohlrechteck, außen $B \times H$, innen $b \times h$ | $W_x = \dfrac{B \cdot H^3 - b \cdot h^3}{6 \cdot H}$ | $I_x = \dfrac{B \cdot H^3 - b \cdot h^3}{12}$ |
+
+Dünnwandig heißt: Die Wanddicke $t$ ist klein gegenüber dem mittleren Durchmesser $d_m$.
+
+</Merksatz>
+
+Beim Rechteck um die y-Achse vertauschen $b$ und $h$ ihre Rollen: $W_y = \dfrac{h \cdot b^2}{6}$,
+$I_y = \dfrac{h \cdot b^3}{12}$.
+
+<Beispiel titel="Flachstahl hochkant oder flach?">
+
+Ein Kragträger aus Flachstahl $20 \times 40\,\text{mm}$ ist $l = 500\,\text{mm}$ lang und trägt am
+Ende $F = 1\,\text{kN}$. Wie groß ist die Biegespannung, wenn der Stab **hochkant** ($h = 40\,\text{mm}$)
+bzw. **flach** ($h = 20\,\text{mm}$) eingebaut wird?
+
+**Biegemoment** an der Einspannung:
+
+$$
+M_b = F \cdot l = 1000\,\text{N} \cdot 500\,\text{mm} = 500\,000\,\text{N·mm}
+$$
+
+**Hochkant** ($b = 20\,\text{mm}$, $h = 40\,\text{mm}$):
+
+$$
+\begin{aligned}
+W &= \frac{b \cdot h^2}{6} = \frac{20\,\text{mm} \cdot (40\,\text{mm})^2}{6} = \frac{32\,000\,\text{mm}^3}{6} = 5333\,\text{mm}^3 \\[4pt]
+\sigma_b &= \frac{M_b}{W} = \frac{500\,000\,\text{N·mm}}{5333\,\text{mm}^3} = 93{,}8\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**Flach** ($b = 40\,\text{mm}$, $h = 20\,\text{mm}$):
+
+$$
+\begin{aligned}
+W &= \frac{b \cdot h^2}{6} = \frac{40\,\text{mm} \cdot (20\,\text{mm})^2}{6} = \frac{16\,000\,\text{mm}^3}{6} = 2667\,\text{mm}^3 \\[4pt]
+\sigma_b &= \frac{M_b}{W} = \frac{500\,000\,\text{N·mm}}{2667\,\text{mm}^3} = 187{,}5\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+Derselbe Stab hält hochkant die **doppelte** Last aus – die Höhe geht im Quadrat ein.
+
+</Beispiel>
+
+<Beispiel titel="Runden Biegeträger dimensionieren">
+
+Welcher Durchmesser ist für den Kragträger oben ($M_b = 500\,000\,\text{N·mm}$) bei
+$\sigma_{b\,zul} = 120\,\text{N/mm}^2$ mindestens nötig?
+
+**Erforderliches Widerstandsmoment:**
+
+$$
+\begin{aligned}
+\frac{M_b}{W} &\le \sigma_{b\,zul} && \mid \cdot W \\
+M_b &\le \sigma_{b\,zul} \cdot W && \mid : \sigma_{b\,zul} \\
+W_{erf} &= \frac{M_b}{\sigma_{b\,zul}} = \frac{500\,000\,\text{N·mm}}{120\,\text{N/mm}^2} = 4167\,\text{mm}^3
+\end{aligned}
+$$
+
+**Durchmesser** aus $W = \dfrac{\pi \cdot d^3}{32}$:
+
+$$
+\begin{aligned}
+\frac{\pi \cdot d^3}{32} &= W_{erf} && \mid \cdot 32 \\
+\pi \cdot d^3 &= 32 \cdot W_{erf} && \mid : \pi \\
+d^3 &= \frac{32 \cdot W_{erf}}{\pi} && \mid \sqrt[3]{\phantom{x}} \\
+d_{erf} &= \sqrt[3]{\frac{32 \cdot 4167\,\text{mm}^3}{\pi}} = \sqrt[3]{42\,441\,\text{mm}^3} \\
+d_{erf} &= 34{,}9\,\text{mm}
+\end{aligned}
+$$
+
+Gewählt wird z. B. $d = 36\,\text{mm}$.
+
+</Beispiel>

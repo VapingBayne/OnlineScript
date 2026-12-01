@@ -1,0 +1,41 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wo tritt die größte Hertz'sche Pressung auf?
+    antworten:
+      - in der Mitte der Berührfläche
+      - am Rand der Berührfläche
+      - gleichmäßig über die ganze Berührfläche
+    richtig: 0
+
+  - typ: zuordnung
+    frage: Ordne jeder Berührung den Beiwert n zu.
+    paare:
+      - links: Kugel – Kugel
+        rechts: n = 6
+      - links: Kugel – Ebene
+        rechts: n = 1,5
+      - links: Zylinder – Zylinder
+        rechts: n = 1
+      - links: Zylinder – Ebene
+        rechts: n = 0,5
+
+  - typ: einfachauswahl
+    frage: Die Kraft auf eine Kugel (Punktberührung) wird verdoppelt. Um welchen Faktor steigt die Hertz'sche Pressung?
+    antworten:
+      - um etwa 1,26 (dritte Wurzel aus 2)
+      - um etwa 1,41 (Wurzel aus 2)
+      - um 2
+    richtig: 0
+    erklaerung: Bei Punktberührung steht die Kraft unter einer dritten Wurzel.
+
+  - typ: wahrfalsch
+    frage: Eine Voraussetzung der Hertz'schen Gleichungen ist, dass die Berührfläche klein gegenüber den Abmessungen der Körper ist.
+    richtig: true
+
+  - typ: zahl
+    frage: 'Ein Stahlzylinder ($R = 20\,\text{mm}$, $l = 10\,\text{mm}$) liegt auf einer ebenen Stahlplatte und wird mit $F = 2\,\text{kN}$ belastet ($E = 210\,000\,\text{N/mm}^2$, $\nu = 0{,}3$). Wie groß ist $p_{max}$?'
+    richtig: 606
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$p_{max} = \sqrt{\dfrac{0{,}5 \cdot 2000 \cdot 210\,000}{\pi \cdot 20 \cdot 10 \cdot 0{,}91}}\,\dfrac{\text{N}}{\text{mm}^2} = \sqrt{367\,300}\,\dfrac{\text{N}}{\text{mm}^2} = 606\,\dfrac{\text{N}}{\text{mm}^2}$'

@@ -1,0 +1,51 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Ein Stab mit $l = 500\,\text{mm}$ verlängert sich um $\Delta l = 0{,}5\,\text{mm}$. Wie groß ist die Dehnung $\varepsilon$ (als Dezimalzahl)?'
+    richtig: 0.001
+    toleranz: 0.01
+    erklaerung: '$\varepsilon = \dfrac{\Delta l}{l} = \dfrac{0{,}5\,\text{mm}}{500\,\text{mm}} = 0{,}001 = 0{,}1\,\%$'
+
+  - typ: zahl
+    frage: 'Ein Stahlstab ($E = 210\,000\,\text{N/mm}^2$) mit $l = 2\,\text{m}$ wird mit $\sigma = 105\,\text{N/mm}^2$ belastet. Um wie viel verlängert er sich?'
+    richtig: 1
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: |
+      $\varepsilon = \dfrac{\sigma}{E} = \dfrac{105}{210\,000} = 0{,}0005$
+
+      $\Delta l = \varepsilon \cdot l = 0{,}0005 \cdot 2000\,\text{mm} = 1\,\text{mm}$
+
+  - typ: einfachauswahl
+    frage: Was gibt der Elastizitätsmodul an?
+    antworten:
+      - wie steif ein Werkstoff ist (Spannung je Dehnung im elastischen Bereich)
+      - bei welcher Spannung der Werkstoff bricht
+      - wie stark der Werkstoff quer zur Zugrichtung schrumpft
+    richtig: 0
+    erklaerung: '$E = \dfrac{\sigma}{\varepsilon}$ – je größer $E$, desto weniger dehnt sich der Werkstoff bei gleicher Spannung.'
+
+  - typ: wahrfalsch
+    frage: Das Hooke'sche Gesetz gilt bis zum Bruch der Probe.
+    richtig: false
+    erklaerung: Es gilt nur im elastischen Bereich, also etwa bis zur Streckgrenze.
+
+  - typ: zahl
+    frage: 'Ein Rundstab mit $d = 20\,\text{mm}$ wird um $\varepsilon = 0{,}001$ gedehnt ($\nu = 0{,}3$). Um wie viel verringert sich sein Durchmesser?'
+    richtig: 0.006
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: |
+      $\varepsilon_q = -\nu \cdot \varepsilon = -0{,}3 \cdot 0{,}001 = -0{,}0003$
+
+      $\Delta d = \varepsilon_q \cdot d = -0{,}0003 \cdot 20\,\text{mm} = -0{,}006\,\text{mm}$
+
+  - typ: zuordnung
+    frage: Ordne jedem Werkstoff seinen ungefähren E-Modul zu.
+    paare:
+      - links: Stahl
+        rechts: ≈ 210 000 N/mm²
+      - links: Aluminium
+        rechts: ≈ 70 000 N/mm²
+      - links: Titan
+        rechts: ≈ 115 000 N/mm²

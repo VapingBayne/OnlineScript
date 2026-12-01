@@ -1,0 +1,37 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Ein Bolzen mit $d = 12\,\text{mm}$ liegt auf $l = 15\,\text{mm}$ Länge in einer Bohrung und überträgt $F = 9\,\text{kN}$. Wie groß ist die Flächenpressung?'
+    richtig: 50
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$p = \dfrac{F}{d \cdot l} = \dfrac{9000\,\text{N}}{12\,\text{mm} \cdot 15\,\text{mm}} = \dfrac{9000\,\text{N}}{180\,\text{mm}^2} = 50\,\text{N/mm}^2$'
+
+  - typ: einfachauswahl
+    frage: Mit welcher Fläche rechnet man die Flächenpressung zwischen Bolzen und Bohrung?
+    antworten:
+      - mit der projizierten Fläche d · l
+      - mit der halben Mantelfläche d · π · l / 2
+      - mit der Querschnittsfläche d² · π / 4
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Ein Zylinder mit $d = 20\,\text{mm}$ steht auf einer Platte und wird mit $F = 6{,}28\,\text{kN}$ belastet. Wie groß ist die Flächenpressung?'
+    richtig: 20
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$p = \dfrac{4 \cdot F}{d^2 \cdot \pi} = \dfrac{4 \cdot 6280\,\text{N}}{400\,\text{mm}^2 \cdot \pi} = 20{,}0\,\text{N/mm}^2$'
+
+  - typ: wahrfalsch
+    frage: Für die zulässige Flächenpressung ist der festere der beiden Werkstoffe maßgebend.
+    richtig: false
+    erklaerung: Maßgebend ist der schwächere Werkstoff – er wird zuerst eingedrückt.
+
+  - typ: mehrfachauswahl
+    frage: Wo tritt Flächenpressung auf?
+    antworten:
+      - an den Zahnflanken von Zahnrädern
+      - unter dem Kopf einer Schraube
+      - zwischen Bremsbelag und Bremsscheibe
+      - im Inneren einer auf Torsion belasteten Welle
+    richtig: [0, 1, 2]

@@ -1,0 +1,103 @@
+---
+titel: Zugversuch und Spannungs-Dehnungs-Diagramm
+nummer: 5
+lernziele:
+  - den Ablauf des Zugversuchs beschreiben
+  - im Spannungs-Dehnungs-Diagramm elastischen und plastischen Bereich unterscheiden
+  - Streckgrenze, 0,2-Dehngrenze, Zugfestigkeit und Bruchdehnung erklären und berechnen
+status: entwurf
+---
+
+## Wozu der Zugversuch?
+
+Um zu beurteilen, ob ein Bauteil hält, muss man wissen, wie sich der Werkstoff unter Belastung
+verhält. Dafür wird im **Zugversuch** ein genormter, glatter Probestab langsam bis zum Bruch
+gezogen. Dabei misst man laufend die Kraft $F$ und die Verlängerung $\Delta l$ und rechnet sie um in
+
+$$
+\sigma = \frac{F}{S_0} \qquad\qquad \varepsilon = \frac{\Delta l}{L_0}
+$$
+
+($S_0$ … Ausgangsquerschnitt, $L_0$ … Ausgangsmesslänge der Probe). Trägt man $\sigma$ über
+$\varepsilon$ auf, erhält man das **Spannungs-Dehnungs-Diagramm**.
+
+## Das Spannungs-Dehnungs-Diagramm
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/05-zugversuch-01.png" beschreibung="Spannungs-Dehnungs-Diagramm eines Stahls mit ausgeprägter Streckgrenze: Zuerst die steile Hooke'sche Gerade (elastische Verformung) bis R_eH, dann ein Zacken bis R_eL (Fließen), danach steigt die Kurve im plastischen Bereich bis zum Höchstwert R_m und fällt während der Einschnürung bis zum Bruch ab. Auf der Dehnungsachse sind die Lüdersdehnung A_L, die Gleichmaßdehnung A_g und die Bruchdehnung A markiert." breite={520} />
+
+1. **Elastischer Bereich (Hooke'sche Gerade):** Spannung und Dehnung sind proportional,
+   $\sigma = \varepsilon \cdot E$. Die Steigung der Geraden ist der E-Modul
+   $E = \dfrac{\Delta\sigma}{\Delta\varepsilon}$. Nach dem Entlasten geht die Probe wieder auf ihre
+   Ausgangslänge zurück.
+2. **Fließen:** Bei der **Streckgrenze** beginnt der Werkstoff plötzlich zu „fließen“ – die Dehnung
+   nimmt zu, ohne dass die Spannung steigt (Lüdersdehnung). Ab hier bleibt nach dem Entlasten eine
+   **bleibende (plastische) Verformung**.
+3. **Verfestigung:** Der Werkstoff verfestigt sich, die Spannung steigt bis zum Höchstwert, der
+   **Zugfestigkeit** $R_m$. Bis dorthin dehnt sich die Probe gleichmäßig (Gleichmaßdehnung).
+4. **Einschnürung und Bruch:** Die Probe schnürt sich an einer Stelle ein. Weil die Spannung auf den
+   Ausgangsquerschnitt $S_0$ bezogen wird, fällt die Kurve ab, bis die Probe bricht.
+
+<Merksatz titel="Kennwerte aus dem Zugversuch">
+
+| Zeichen | Bedeutung |
+| --- | --- |
+| $R_{eH}$ | obere Streckgrenze |
+| $R_{eL}$ | untere Streckgrenze |
+| $R_{p0,2}$ | 0,2-Dehngrenze (für Werkstoffe ohne ausgeprägte Streckgrenze) |
+| $R_m$ | Zugfestigkeit (höchste Spannung) |
+| $A_L$ | Lüdersdehnung |
+| $A_g$ | Gleichmaßdehnung |
+| $A$ | Bruchdehnung (bleibende Dehnung nach dem Bruch) |
+
+</Merksatz>
+
+## Werkstoffe ohne ausgeprägte Streckgrenze
+
+Viele Werkstoffe (z. B. vergütete Stähle, Aluminium) haben keinen deutlichen Fließbereich. Die
+Kurve geht stetig von der Geraden in den gekrümmten Teil über. Als Ersatz für die Streckgrenze nimmt
+man die **0,2-Dehngrenze** $R_{p0,2}$: die Spannung, bei der nach dem Entlasten eine bleibende
+Dehnung von 0,2 % zurückbleibt.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/05-zugversuch-02.png" beschreibung="Zwei Spannungs-Dehnungs-Diagramme nebeneinander: a) Stahl mit ausgeprägter Streckgrenze (R_eH, R_eL, Fließgebiet, Gleichmaßdehnung, Einschnürdehnung, Bruchdehnung); b) Stahl ohne ausgeprägte Streckgrenze, bei dem R_p0,2 mit einer um 0,2 % verschobenen Parallelen zur Hooke'schen Geraden ermittelt wird." pruefen />
+
+<Merksatz titel="Wichtig für die Berechnung">
+
+- Bauteile werden so ausgelegt, dass sie im **elastischen Bereich** bleiben. Grenze ist meist die
+  Streckgrenze $R_e$ bzw. $R_{p0,2}$ – darüber verformt sich das Bauteil bleibend.
+- Die Zugfestigkeit $R_m$ ist die Grenze gegen **Bruch**.
+
+</Merksatz>
+
+<Beispiel titel="Auswertung eines Zugversuchs">
+
+Eine Stahlprobe mit $d_0 = 10\,\text{mm}$ und $L_0 = 50\,\text{mm}$ wird geprüft. Gemessen werden:
+Kraft an der Streckgrenze $F_e = 18{,}5\,\text{kN}$, Höchstkraft $F_m = 28{,}3\,\text{kN}$, Länge
+nach dem Bruch $L_u = 62\,\text{mm}$.
+
+**Ausgangsquerschnitt:**
+
+$$
+S_0 = \frac{d_0^2 \cdot \pi}{4} = \frac{(10\,\text{mm})^2 \cdot \pi}{4} = 78{,}54\,\text{mm}^2
+$$
+
+**Streckgrenze und Zugfestigkeit:**
+
+$$
+\begin{aligned}
+R_e &= \frac{F_e}{S_0} = \frac{18\,500\,\text{N}}{78{,}54\,\text{mm}^2} = 235{,}5\,\frac{\text{N}}{\text{mm}^2} \\[4pt]
+R_m &= \frac{F_m}{S_0} = \frac{28\,300\,\text{N}}{78{,}54\,\text{mm}^2} = 360{,}3\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**Bruchdehnung:**
+
+$$
+\begin{aligned}
+A &= \frac{L_u - L_0}{L_0} = \frac{62\,\text{mm} - 50\,\text{mm}}{50\,\text{mm}} = \frac{12\,\text{mm}}{50\,\text{mm}} \\
+A &= 0{,}24 = 24\,\%
+\end{aligned}
+$$
+
+Die Werte passen zu einem Baustahl S235.
+
+</Beispiel>

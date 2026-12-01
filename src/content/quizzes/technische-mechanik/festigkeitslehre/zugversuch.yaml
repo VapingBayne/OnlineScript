@@ -1,0 +1,49 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jedem Kennwert aus dem Zugversuch seine Bedeutung zu.
+    paare:
+      - links: '$R_e$'
+        rechts: Streckgrenze
+      - links: '$R_{p0,2}$'
+        rechts: 0,2-Dehngrenze
+      - links: '$R_m$'
+        rechts: Zugfestigkeit
+      - links: '$A$'
+        rechts: Bruchdehnung
+
+  - typ: zahl
+    frage: 'Eine Probe mit $S_0 = 50\,\text{mm}^2$ erreicht eine Höchstkraft von $F_m = 21\,\text{kN}$. Wie groß ist die Zugfestigkeit?'
+    richtig: 420
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$R_m = \dfrac{F_m}{S_0} = \dfrac{21\,000\,\text{N}}{50\,\text{mm}^2} = 420\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Eine Probe mit $L_0 = 80\,\text{mm}$ ist nach dem Bruch $L_u = 100\,\text{mm}$ lang. Wie groß ist die Bruchdehnung in Prozent?'
+    richtig: 25
+    toleranz: 0.01
+    einheit: '%'
+    erklaerung: '$A = \dfrac{L_u - L_0}{L_0} = \dfrac{20\,\text{mm}}{80\,\text{mm}} = 0{,}25 = 25\,\%$'
+
+  - typ: einfachauswahl
+    frage: In welchem Bereich des Spannungs-Dehnungs-Diagramms sollen Bauteile im Betrieb bleiben?
+    antworten:
+      - im elastischen Bereich (unter der Streckgrenze)
+      - im Fließbereich
+      - zwischen Streckgrenze und Zugfestigkeit
+    richtig: 0
+    erklaerung: Darüber verformt sich das Bauteil bleibend.
+
+  - typ: wahrfalsch
+    frage: Nach dem Höchstwert R_m fällt die Kurve ab, weil sich die Probe einschnürt und die Spannung auf den Ausgangsquerschnitt bezogen wird.
+    richtig: true
+
+  - typ: einfachauswahl
+    frage: Wofür verwendet man die 0,2-Dehngrenze?
+    antworten:
+      - als Ersatz für die Streckgrenze bei Werkstoffen ohne ausgeprägte Streckgrenze
+      - als Grenze gegen Bruch
+      - zur Berechnung des E-Moduls
+    richtig: 0
+    erklaerung: Sie ist die Spannung, bei der nach dem Entlasten 0,2 % bleibende Dehnung zurückbleiben.

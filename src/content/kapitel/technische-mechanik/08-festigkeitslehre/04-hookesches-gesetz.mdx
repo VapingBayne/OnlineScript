@@ -1,0 +1,133 @@
+---
+titel: Dehnung und Hooke'sches Gesetz
+nummer: 4
+lernziele:
+  - Längenänderung und Dehnung eines Zugstabs berechnen
+  - das Hooke'sche Gesetz anwenden und den E-Modul als Werkstoffkennwert erklären
+  - die Querkontraktion mit der Poisson-Zahl berechnen
+status: entwurf
+---
+
+## Dehnung
+
+Eine äußere Kraft $F$ ruft im Stab eine Spannung $\sigma = \dfrac{F}{A}$ hervor. Gleichzeitig wird
+der Stab **länger**: Aus der Ausgangslänge $l$ wird die Länge $l_1$.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/04-hooke-01.png" beschreibung="Oben eingespannter Stab mit Ausgangslänge l und Durchmesser d. Strichliert der gedehnte Stab: länger (l₁) und schlanker (d₁). Unten greift die Normalspannung σ_x an." breite={260} pruefen />
+
+Die Längenänderung allein sagt wenig aus – ein langer Stab wird bei gleicher Spannung mehr länger als
+ein kurzer. Deshalb bezieht man sie auf die Ausgangslänge:
+
+<Merksatz titel="Längenänderung und Dehnung">
+
+$$
+\Delta l = l_1 - l \qquad\qquad \varepsilon = \frac{\Delta l}{l} = \frac{l_1 - l}{l}
+$$
+
+Die **Dehnung** $\varepsilon$ hat keine Einheit. Oft wird sie in Prozent angegeben
+($\varepsilon = 0{,}002 = 0{,}2\,\%$).
+
+</Merksatz>
+
+## Hooke'sches Gesetz
+
+Solange der Werkstoff **elastisch** bleibt (er geht nach dem Entlasten wieder auf die
+Ausgangslänge zurück), sind Spannung und Dehnung **proportional**:
+
+<Merksatz titel="Hooke'sches Gesetz">
+
+$$
+\sigma = \varepsilon \cdot E
+$$
+
+$E$ … **Elastizitätsmodul** (E-Modul) in N/mm² – ein Werkstoffkennwert. Je größer $E$, desto
+steifer ist der Werkstoff.
+
+</Merksatz>
+
+Setzt man $\sigma = \dfrac{F}{A}$ und $\varepsilon = \dfrac{\Delta l}{l}$ ein, erhält man die
+Längenänderung direkt aus der Kraft:
+
+$$
+\begin{aligned}
+\frac{F}{A} &= \frac{\Delta l}{l} \cdot E && \mid \cdot l \\
+\frac{F \cdot l}{A} &= \Delta l \cdot E && \mid : E \\
+\Delta l &= \frac{F \cdot l}{E \cdot A}
+\end{aligned}
+$$
+
+## Querkontraktion
+
+Gleichzeitig mit der Verlängerung wird der Stab **dünner**: Der Durchmesser $d$ verringert sich auf
+$d_1$. Auch diese Änderung bezieht man auf die Ausgangsgröße (**Querdehnung**). Sie ist proportional
+zur Längsdehnung, hat aber das umgekehrte Vorzeichen:
+
+<Merksatz titel="Querdehnung">
+
+$$
+\varepsilon_q = \frac{d_1 - d}{d} = -\nu \cdot \varepsilon
+$$
+
+$\nu$ … **Poisson-Zahl** (Querkontraktionszahl), ohne Einheit, für Metalle etwa 0,25 bis 0,36.
+
+</Merksatz>
+
+## Werkstoffkennwerte
+
+| Werkstoff | E-Modul $E$ in N/mm² | Dichte $\rho$ in kg/dm³ | Poisson-Zahl $\nu$ |
+| --- | --- | --- | --- |
+| Stahl | 190 000 … 210 000 | 7,85 | 0,30 |
+| Aluminium und Al-Legierungen | 70 000 … 75 000 | 2,7 | 0,33 |
+| Titan und Ti-Legierungen | 110 000 … 125 000 | 4,5 | 0,36 |
+| Grauguss | 80 000 … 120 000 | 7,2 | 0,25 |
+
+Für Stahl rechnet man meist mit $E = 210\,000\,\text{N/mm}^2$.
+
+<Beispiel titel="Zugstab aus Stahl">
+
+Ein Stahlstab mit $d = 10\,\text{mm}$ und $l = 2\,\text{m}$ wird mit $F = 12\,\text{kN}$ gezogen
+($E = 210\,000\,\text{N/mm}^2$, $\nu = 0{,}3$). Wie stark verlängert er sich, und wie stark wird er
+dünner?
+
+**Spannung:**
+
+$$
+\begin{aligned}
+A &= \frac{d^2 \cdot \pi}{4} = \frac{(10\,\text{mm})^2 \cdot \pi}{4} = 78{,}54\,\text{mm}^2 \\[4pt]
+\sigma &= \frac{F}{A} = \frac{12\,000\,\text{N}}{78{,}54\,\text{mm}^2} = 152{,}8\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**Dehnung** aus dem Hooke'schen Gesetz:
+
+$$
+\begin{aligned}
+\sigma &= \varepsilon \cdot E && \mid : E \\
+\varepsilon &= \frac{\sigma}{E} = \frac{152{,}8\,\text{N/mm}^2}{210\,000\,\text{N/mm}^2} \\
+\varepsilon &= 0{,}000\,728 = 0{,}0728\,\%
+\end{aligned}
+$$
+
+**Längenänderung:**
+
+$$
+\begin{aligned}
+\varepsilon &= \frac{\Delta l}{l} && \mid \cdot l \\
+\Delta l &= \varepsilon \cdot l = 0{,}000\,728 \cdot 2000\,\text{mm} \\
+\Delta l &= 1{,}46\,\text{mm}
+\end{aligned}
+$$
+
+**Querkontraktion:**
+
+$$
+\begin{aligned}
+\varepsilon_q &= -\nu \cdot \varepsilon = -0{,}3 \cdot 0{,}000\,728 = -0{,}000\,218 \\
+\Delta d &= \varepsilon_q \cdot d = -0{,}000\,218 \cdot 10\,\text{mm} \\
+\Delta d &= -0{,}002\,2\,\text{mm}
+\end{aligned}
+$$
+
+Der Stab wird also um 1,46 mm länger, aber nur um gut 2 Tausendstel Millimeter dünner.
+
+</Beispiel>

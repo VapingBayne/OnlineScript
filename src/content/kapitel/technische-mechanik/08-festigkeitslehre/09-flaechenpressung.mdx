@@ -1,0 +1,103 @@
+---
+titel: Flächenpressung
+nummer: 9
+lernziele:
+  - erklären, wo Flächenpressung auftritt
+  - die Flächenpressung an ebenen und gewölbten Berührflächen berechnen
+  - mit der projizierten Fläche rechnen
+status: entwurf
+---
+
+## Modifizierte Druckbeanspruchungen
+
+Neben dem einfachen Druck im Stab gibt es Sonderfälle der Druckbeanspruchung, die eigens berechnet
+werden:
+
+- **Flächenpressung** – zwei Bauteile werden flächig gegeneinander gedrückt,
+- **Hertz'sche Pressung** – gekrümmte Körper berühren sich nur in einem Punkt oder einer Linie,
+- **Knicken** – schlanke Stäbe weichen seitlich aus,
+- **Beulen** – dünne Wände oder Platten wölben sich unter Druck (wird hier nicht behandelt).
+
+## Flächenpressung
+
+Werden zwei Körper mit einer Kraft gegeneinander gedrückt, entsteht in der Berührfläche eine
+Druckbeanspruchung – die **Flächenpressung** $p$. Sie tritt zum Beispiel auf
+
+- an den Zahnflanken von Zahnrädern,
+- zwischen Bolzenkopf und Auflage,
+- zwischen Bremsbelag und Bremsscheibe,
+- unter dem Kopf einer Schraube,
+- zwischen Rad und Schiene bei Eisenbahnen und Kranbahnen,
+- zwischen Wälzkörper und Laufbahn von Wälzlagern,
+- bei Pressverbänden (kraftschlüssig gefügte Bauteile).
+
+<Merksatz titel="Flächenpressung">
+
+$$
+p = \frac{F}{A} \le p_{zul}
+$$
+
+$p$ in N/mm² (= MPa), $A$ … Berührfläche. Die zulässige Flächenpressung $p_{zul}$ steht in
+Werkstofftabellen (grober Richtwert: $p_{zul} \approx 0{,}25 \cdot R_m$); der **schwächere** der
+beiden Werkstoffe ist maßgebend.
+
+</Merksatz>
+
+Die Formel sieht aus wie die für die Druckspannung – der Unterschied: Bei der Flächenpressung geht es
+um die **Berührfläche** zwischen zwei Bauteilen, nicht um den Querschnitt im Inneren.
+
+### Ebene Berührfläche
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/09-flaechenpressung-01.png" beschreibung="Ein Zylinder steht auf einer Platte und wird mit der Kraft F nach unten gedrückt. Die kreisförmige Berührfläche A ist blau markiert, darunter die gleichmäßig verteilte Flächenpressung p." breite={340} />
+
+$$
+p = \frac{F}{A} = \frac{4 \cdot F}{d^2 \cdot \pi}
+$$
+
+### Gewölbte Berührfläche – projizierte Fläche
+
+Liegt ein Bolzen in einer Bohrung, ist die Pressung über den Umfang nicht gleichmäßig verteilt. Man
+rechnet vereinfacht mit der **projizierten Fläche** $A_p$ – der Fläche, die man sieht, wenn man in
+Kraftrichtung auf die Berührfläche schaut. Bei einem Bolzen ist das ein Rechteck:
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/09-flaechenpressung-02.png" beschreibung="Ein Bolzen mit Durchmesser d liegt auf der Länge l in einer halbrunden Mulde, von oben drückt F. Darunter die projizierte Fläche A_p als Rechteck mit den Seiten d und l." breite={300} />
+
+$$
+p = \frac{F}{A_p} = \frac{F}{d \cdot l}
+$$
+
+<Beispiel titel="Bolzen in einer Lasche">
+
+Der Bolzen aus dem Abscher-Beispiel ($d = 10\,\text{mm}$, $F = 10\,\text{kN}$) liegt in einer
+Lasche mit der Dicke $l = 12\,\text{mm}$. Wie groß ist die Flächenpressung in der Bohrung?
+
+$$
+\begin{aligned}
+A_p &= d \cdot l = 10\,\text{mm} \cdot 12\,\text{mm} = 120\,\text{mm}^2 \\[4pt]
+p &= \frac{F}{A_p} = \frac{10\,000\,\text{N}}{120\,\text{mm}^2} = 83{,}3\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+</Beispiel>
+
+<Beispiel titel="Erforderliche Auflagefläche">
+
+Eine Stütze überträgt $F = 50\,\text{kN}$ auf ein Fundament mit $p_{zul} = 4\,\text{N/mm}^2$
+(Beton). Welchen Durchmesser muss die runde Fußplatte mindestens haben?
+
+$$
+\begin{aligned}
+\frac{F}{A} &\le p_{zul} && \mid \cdot A \\
+F &\le p_{zul} \cdot A && \mid : p_{zul} \\
+A_{erf} &= \frac{F}{p_{zul}} = \frac{50\,000\,\text{N}}{4\,\text{N/mm}^2} = 12\,500\,\text{mm}^2
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+d_{erf} &= \sqrt{\frac{4 \cdot A_{erf}}{\pi}} = \sqrt{\frac{4 \cdot 12\,500\,\text{mm}^2}{\pi}} = \sqrt{15\,915\,\text{mm}^2} \\
+d_{erf} &= 126\,\text{mm}
+\end{aligned}
+$$
+
+</Beispiel>

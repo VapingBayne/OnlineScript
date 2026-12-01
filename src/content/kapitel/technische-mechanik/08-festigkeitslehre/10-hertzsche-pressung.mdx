@@ -1,0 +1,96 @@
+---
+titel: Hertz'sche Pressung
+nummer: 10
+lernziele:
+  - erklären, was die Hertz'sche Pressung beschreibt und wo sie auftritt
+  - Punkt- und Linienberührung unterscheiden
+  - die größte Pressung bei Punkt- und Linienberührung berechnen
+status: entwurf
+---
+
+## Berührung gekrümmter Körper
+
+Berühren sich zwei **gekrümmte** Körper – eine Kugel und ihre Laufbahn, zwei Zahnflanken, ein Rad
+und die Schiene –, dann ist die Berührfläche im unbelasteten Zustand nur ein **Punkt** oder eine
+**Linie**. Erst unter Last verformen sich die Körper elastisch und es entsteht eine kleine
+Berührfläche (eine Ellipse bzw. ein schmaler Streifen).
+
+Unter der **Hertz'schen Pressung** $p_{max}$ versteht man die größte Spannung, die in der **Mitte**
+dieser Berührfläche entsteht.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/10-hertz-01.png" beschreibung="Zwei gewölbte Körper mit E₁, ν₁ und E₂, ν₂ berühren sich. Die Berührfläche ist eine Ellipse mit den Halbachsen a und b. Die Pressung ist über die Ellipse halbelliptisch verteilt und in der Mitte am größten (p_max)." breite={260} />
+
+- Die Spannungen sind auf den Berührbereich **konzentriert**; außerhalb klingen sie rasch ab.
+- Sie hängen nicht von der Form der Körper außerhalb der Berührzone ab.
+
+Voraussetzungen für die Hertz'schen Gleichungen:
+
+- homogene, isotrope Werkstoffe mit linear-elastischem Verhalten,
+- die Berührfläche ist klein gegenüber den Abmessungen der Körper,
+- keine Reibung, also keine Schubspannungen in der Berührfläche.
+
+## Punktberührung
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/10-hertz-02.png" beschreibung="Zwei Kugeln liegen übereinander und werden von oben und unten mit der Kraft F zusammengedrückt; sie berühren sich in einem Punkt." breite={140} />
+
+Für zwei Körper aus **gleichem Werkstoff** ($E$, $\nu$) gilt:
+
+<Merksatz titel="Punktberührung (Kugel)">
+
+$$
+p_{max} = \frac{1}{\pi} \cdot \sqrt[3]{\frac{n \cdot F \cdot E^2}{R^2 \cdot (1 - \nu^2)^2}}
+$$
+
+$R$ … Kugelradius; $n = 6$ für Kugel – Kugel (gleiche Radien), $n = 1{,}5$ für Kugel – Ebene
+
+</Merksatz>
+
+## Linienberührung
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/10-hertz-03.png" beschreibung="Zwei Zylinder liegen mit parallelen Achsen übereinander und werden mit der Streckenlast F zusammengedrückt; sie berühren sich entlang einer Linie." breite={200} />
+
+<Merksatz titel="Linienberührung (Zylinder)">
+
+$$
+p_{max} = \sqrt{\frac{n \cdot F \cdot E}{\pi \cdot R \cdot l \cdot (1 - \nu^2)}}
+$$
+
+$R$ … Zylinderradius, $l$ … tragende Länge; $n = 1$ für Zylinder – Zylinder (gleiche Radien),
+$n = 0{,}5$ für Zylinder – Ebene
+
+</Merksatz>
+
+Beachte: Bei Punktberührung steht eine **dritte** Wurzel, bei Linienberührung eine **Quadratwurzel**.
+Verdoppelt man die Kraft, steigt die Pressung bei Punktberührung nur um den Faktor
+$\sqrt[3]{2} \approx 1{,}26$, bei Linienberührung um $\sqrt{2} \approx 1{,}41$.
+
+<Beispiel titel="Kugel und Zylinder auf einer ebenen Stahlplatte">
+
+Alle Teile sind aus Stahl ($E = 210\,000\,\text{N/mm}^2$, $\nu = 0{,}3$, also
+$1 - \nu^2 = 0{,}91$).
+
+**a) Kugel** mit $R = 5\,\text{mm}$, $F = 500\,\text{N}$ ($n = 1{,}5$):
+
+$$
+\begin{aligned}
+p_{max} &= \frac{1}{\pi} \cdot \sqrt[3]{\frac{1{,}5 \cdot 500\,\text{N} \cdot (210\,000\,\text{N/mm}^2)^2}{(5\,\text{mm})^2 \cdot 0{,}91^2}} \\[4pt]
+&= \frac{1}{\pi} \cdot \sqrt[3]{\frac{3{,}308 \cdot 10^{13}}{20{,}70}\,\frac{\text{N}^3}{\text{mm}^6}} \\[4pt]
+&= \frac{1}{\pi} \cdot \sqrt[3]{1{,}598 \cdot 10^{12}}\,\frac{\text{N}}{\text{mm}^2} = \frac{11\,690}{\pi}\,\frac{\text{N}}{\text{mm}^2} \\[4pt]
+p_{max} &= 3721\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**b) Zylinder** mit $R = 10\,\text{mm}$, $l = 20\,\text{mm}$, $F = 5\,\text{kN}$ ($n = 0{,}5$):
+
+$$
+\begin{aligned}
+p_{max} &= \sqrt{\frac{0{,}5 \cdot 5000\,\text{N} \cdot 210\,000\,\text{N/mm}^2}{\pi \cdot 10\,\text{mm} \cdot 20\,\text{mm} \cdot 0{,}91}} \\[4pt]
+&= \sqrt{\frac{5{,}25 \cdot 10^{8}}{571{,}8}\,\frac{\text{N}^2}{\text{mm}^4}} = \sqrt{918\,200\,\frac{\text{N}^2}{\text{mm}^4}} \\[4pt]
+p_{max} &= 958\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+Obwohl die Kugel nur ein Zehntel der Kraft trägt, ist die Pressung fast viermal so groß – deshalb
+brauchen Kugellager besonders harte Laufbahnen.
+
+</Beispiel>

@@ -1,0 +1,125 @@
+---
+titel: Bauteilauslegung und Sicherheitsnachweis
+nummer: 14
+lernziele:
+  - Dimensionierung und Festigkeitsnachweis unterscheiden
+  - den Ablauf einer Bauteilauslegung beschreiben
+  - Werkstoffkennwerte für die jeweilige Beanspruchungsart auswählen
+  - die vorhandene Sicherheit berechnen und beurteilen
+status: entwurf
+---
+
+## Dimensionierung und Festigkeitsnachweis
+
+Im Verlauf einer Konstruktion unterscheidet man zwei Schritte:
+
+<Merksatz titel="Zwei Schritte">
+
+- **Dimensionierung** in der **Entwurfsphase:** Die Abmessungen der Bauteile werden grob berechnet.
+  Bekannt sind die Lasten bzw. die zulässigen Verformungen aus der Aufgabenstellung (oder aus
+  Versuchen). Das Ergebnis hängt stark vom gewählten Werkstoff ab und ist die Grundlage für die
+  weitere Konstruktion.
+- **Festigkeitsnachweis** (Sicherheitsnachweis) in der **Ausarbeitungsphase:** Die Gestaltung ist
+  abgeschlossen, alle Zeichnungen liegen vor. Für die gefährdeten Bauteile wird nachgewiesen, dass
+  sie unter Berücksichtigung aller Einflüsse eine ausreichende **Festigkeit** (gegen Fließen und
+  Bruch) bzw. eine ausreichende **Lebensdauer** besitzen.
+
+</Merksatz>
+
+## Ablauf einer Bauteilauslegung
+
+Am Beispiel einer Welle, die ein Torsionsmoment $M_t$ weiterleiten soll:
+
+1. **Funktion:** Torsionsmoment $M_t$ einleiten und weiterleiten.
+2. **Lösungsprinzip:** technisches Modell aus der Technischen Mechanik – ein Stab, der an beiden
+   Enden mit $M_t$ belastet ist.
+3. **Entwurf:** Werkstoff wählen, den Wellendurchmesser $d_{min}$ überschlägig berechnen und
+   festlegen.
+4. **Gestaltung:** Momenteneinleitung (z. B. über eine Passfeder), Übergangsradien, Weiterleitung
+   (z. B. über eine Keilwelle), Lager und andere Maschinenelemente, Normen und Richtlinien.
+5. **Sicherheitsnachweis:** Für alle gefährdeten Querschnitte (Absätze, Nuten, Bohrungen) die
+   Spannungen berechnen und den Werkstoffkennwerten gegenüberstellen.
+   - Nachweis **positiv:** vollständige Ausarbeitung als technische Zeichnung.
+   - Nachweis **negativ:** Geometrie bzw. Werkstoff ändern und neu berechnen.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/14-bauteilauslegung-02.png" beschreibung="Gestaltete Welle mit Passfedernut links, Absätzen und Keilwellenprofil rechts. Die gefährdeten Querschnitte sind mit A, B, C, D und E markiert." breite={360} pruefen />
+
+## Ablauf eines Sicherheitsnachweises
+
+Beim Sicherheitsnachweis stellt man die **Beanspruchung** (welche Spannung ist vorhanden?) der
+**Beanspruchbarkeit** (welche Spannung hält das Bauteil aus?) gegenüber.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/14-bauteilauslegung-01.png" beschreibung="Ablaufschema: Links die Beanspruchung – Querschnitt festlegen, Belastungsanalyse, geometrische Daten ermitteln, vorhandene Spannungen (ggf. Vergleichsspannung) berechnen. Rechts die Beanspruchbarkeit – Festigkeitskennwerte des Werkstoffs und Konstruktionskennwerte ergeben die Bauteilfestigkeit. Beide Seiten münden in die vorhandene Sicherheit = Bauteilfestigkeit / vorhandene Spannung, die mit der erforderlichen Mindestsicherheit verglichen wird." breite={560} />
+
+<Merksatz titel="Sicherheit">
+
+$$
+S_{vorh} = \frac{\text{Bauteilfestigkeit}}{\text{vorhandene Spannung}} \ge S_{erf}
+$$
+
+Gegen **Fließen** setzt man die Streckgrenze ein, gegen **Bruch** die Zugfestigkeit:
+
+$$
+S_F = \frac{R_e}{\sigma_{vorh}} \qquad\qquad S_B = \frac{R_m}{\sigma_{vorh}}
+$$
+
+</Merksatz>
+
+Umgekehrt erhält man daraus die **zulässige Spannung** für die Dimensionierung:
+$\sigma_{zul} = \dfrac{R_e}{S_{erf}}$.
+
+## Werkstoffkennwerte je Beanspruchungsart
+
+Die Kennwerte aus dem Zugversuch gelten für Zug. Für die anderen Beanspruchungsarten werden sie mit
+Faktoren umgerechnet (statische Beanspruchung, Stahl):
+
+| Beanspruchung | Kennwert gegen Verformung (Fließen) | Kennwert gegen Bruch |
+| --- | --- | --- |
+| Zug | $R_e$ bzw. $R_{p0,2}$ | $R_m$ |
+| Druck | $\sigma_{dF} = f_\sigma \cdot R_e$ | $\sigma_{dB} = f_\sigma \cdot R_m$ |
+| Biegung | $\sigma_{bF} \approx (1 \ldots 1{,}3) \cdot R_e$ | $\sigma_{bB} \approx R_m$ |
+| Torsion | $\tau_{tF} \approx (1 \ldots 1{,}2) \cdot f_\tau \cdot R_e$ | $\tau_{tB} \approx f_\tau \cdot R_m$ |
+| Schub (Abscheren) | $\tau_{sF} = f_\tau \cdot R_e$ | $\tau_{sB} = f_\tau \cdot R_m$ |
+
+Für Stahl ist $f_\sigma = 1$ und $f_\tau = 0{,}58$ (für Gusseisen gelten andere Werte, siehe
+Tabellenbuch). Der Faktor $0{,}58 \approx \dfrac{1}{\sqrt{3}}$ kommt aus der GEH.
+
+<Beispiel titel="Sicherheitsnachweis für die Getriebewelle">
+
+Die Welle aus dem Kapitel Torsion ($d = 30\,\text{mm}$, $M_t = 200\,\text{N·m}$,
+$\tau_t = 37{,}7\,\text{N/mm}^2$) ist aus S235 ($R_e = 235\,\text{N/mm}^2$). Gefordert ist eine
+Sicherheit gegen Fließen von $S_{erf} = 1{,}5$. Hält die Welle?
+
+**Bauteilfestigkeit** gegen Fließen bei Torsion (vorsichtig mit dem Faktor 1 gerechnet):
+
+$$
+\tau_{tF} = f_\tau \cdot R_e = 0{,}58 \cdot 235\,\frac{\text{N}}{\text{mm}^2} = 136{,}3\,\frac{\text{N}}{\text{mm}^2}
+$$
+
+**Vorhandene Sicherheit:**
+
+$$
+S_F = \frac{\tau_{tF}}{\tau_t} = \frac{136{,}3\,\text{N/mm}^2}{37{,}7\,\text{N/mm}^2} = 3{,}6
+$$
+
+$S_F = 3{,}6 \ge S_{erf} = 1{,}5$ → der Nachweis ist **erfüllt**.
+
+</Beispiel>
+
+<Beispiel titel="Sicherheit mit Vergleichsspannung">
+
+Für die Welle unter Biegung und Torsion aus dem vorigen Kapitel ($\sigma_v = 75{,}9\,\text{N/mm}^2$
+nach GEH) aus S235:
+
+$$
+S_F = \frac{R_e}{\sigma_v} = \frac{235\,\text{N/mm}^2}{75{,}9\,\text{N/mm}^2} = 3{,}1
+$$
+
+Bei der Vergleichsspannung wird direkt mit dem Kennwert aus dem Zugversuch verglichen – genau dafür
+wurde sie eingeführt.
+
+</Beispiel>
+
+Bei **dynamischer** Beanspruchung verwendet man statt $R_e$ bzw. $R_m$ die Dauerfestigkeitswerte des
+Werkstoffs (z. B. die Wechselfestigkeit) und berücksichtigt Kerben, Oberfläche und Bauteilgröße –
+das wird in Maschinenelemente vertieft.
