@@ -11,6 +11,7 @@
     "check": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
+    "abbildungen": "node scripts/abbildungen-pruefen.mjs",
     "astro": "astro"
   },
   "dependencies": {
