@@ -1,0 +1,41 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Grundaufgabe der Festigkeitslehre die passende Frage zu.
+    paare:
+      - links: Spannungsnachweis
+        rechts: Hält das Bauteil der Belastung stand?
+      - links: Verformungsnachweis
+        rechts: Verformt sich das Bauteil zu stark?
+      - links: Dimensionierung
+        rechts: Welche Abmessungen sind erforderlich?
+
+  - typ: einfachauswahl
+    frage: Was sind innere Kräfte?
+    antworten:
+      - Kräfte im Werkstoff, die dem Bruch und der Verformung entgegenwirken
+      - die Lagerkräfte eines Bauteils
+      - die Gewichtskraft des Bauteils
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Es genügt, wenn eine Welle nicht bricht – wie stark sie sich verformt, spielt keine Rolle.
+    richtig: false
+    erklaerung: Zu starke Durchbiegung oder Verdrehung kann das Getriebe klemmen lassen oder zu starkem Verschleiß führen.
+
+  - typ: einfachauswahl
+    frage: Was muss man zuerst bestimmen, um die inneren Kräfte eines Bauteils zu kennen?
+    antworten:
+      - die Schnittgrößen
+      - die Härte des Werkstoffs
+      - die Oberflächenrauheit
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Welche der folgenden Kräfte sind äußere Kräfte an einer Getriebewelle?
+    antworten:
+      - Zahnkräfte
+      - Lagerkräfte
+      - Gewichtskraft
+      - die Kräfte zwischen den Werkstoffteilchen im Querschnitt
+    richtig: [0, 1, 2]

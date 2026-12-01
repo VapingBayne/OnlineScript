@@ -1,0 +1,53 @@
+bestehensgrenze: 0.7
+mischen: true
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Belastungsart die Spannung zu, die sie hervorruft.
+    paare:
+      - links: Zug
+        rechts: gleichmäßig verteilte Normalspannung (positiv)
+      - links: Biegung
+        rechts: linear verteilte Normalspannung
+      - links: Abscheren
+        rechts: Schubspannung durch die Querkraft
+      - links: Torsion
+        rechts: Schubspannung durch ein Drehmoment um die Längsachse
+
+  - typ: zuordnung
+    frage: Ordne jedem Bauteil seine typische Hauptbelastung zu.
+    paare:
+      - links: Getriebewelle
+        rechts: Torsion
+      - links: Niet
+        rechts: Abscheren
+      - links: Kranträger
+        rechts: Biegung
+      - links: Zugstange
+        rechts: Zug
+
+  - typ: einfachauswahl
+    frage: Welche zusätzliche Gefahr besteht bei schlanken Druckstäben?
+    antworten:
+      - Knickung (seitliches Ausknicken)
+      - Torsion
+      - Abscheren
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Eine Zugstange soll $F = 24\,\text{kN}$ übertragen, $\sigma_{z\,zul} = 160\,\text{N/mm}^2$. Welche Querschnittsfläche ist mindestens nötig?'
+    richtig: 150
+    toleranz: 0.01
+    einheit: mm²
+    erklaerung: '$A_{erf} = \dfrac{F}{\sigma_{z\,zul}} = \dfrac{24\,000\,\text{N}}{160\,\text{N/mm}^2} = 150\,\text{mm}^2$'
+
+  - typ: zahl
+    frage: 'Welcher Durchmesser ergibt sich für eine runde Zugstange mit $A_{erf} = 150\,\text{mm}^2$ (ungerundet)?'
+    richtig: 13.82
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: '$d = \sqrt{\dfrac{4 \cdot A}{\pi}} = \sqrt{\dfrac{4 \cdot 150\,\text{mm}^2}{\pi}} = \sqrt{191{,}0\,\text{mm}^2} = 13{,}8\,\text{mm}$ – gewählt wird der nächstgrößere Normdurchmesser.'
+
+  - typ: wahrfalsch
+    frage: Bei reiner Biegung ist die Normalspannung gleichmäßig über den Querschnitt verteilt.
+    richtig: false
+    erklaerung: Sie ist linear verteilt – auf einer Seite Zug, auf der anderen Druck, dazwischen eine spannungsfreie Faser.

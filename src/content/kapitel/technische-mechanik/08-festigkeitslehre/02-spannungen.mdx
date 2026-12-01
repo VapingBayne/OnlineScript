@@ -1,0 +1,91 @@
+---
+titel: Spannungen
+nummer: 2
+lernziele:
+  - erklären, warum die Schnittgrößen allein für die Festigkeit nicht ausreichen
+  - den Begriff Spannung als Kraft pro Fläche erklären
+  - Normal- und Schubspannung unterscheiden und den Schnittgrößen zuordnen
+  - Spannungen in N/mm² berechnen
+status: entwurf
+---
+
+## Ausgangslage: die Schnittgrößen
+
+Mit den Schnittgrößen werden die Kräfte und Momente im Inneren eines Bauteils an beliebigen Stellen
+sichtbar gemacht und berechnet. Die Schnittgrößen $F_N$, $F_Q$ und $M_B$ sind aber **nur die
+Resultierenden** der Belastungen, die über die Schnittfläche **verteilt** sind. Wie groß die
+Belastung an einer bestimmten Stelle des Querschnitts ist, sagen sie nicht.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/02-spannungen-01.png" beschreibung="Links: Balkenstück mit F_Az und F_Ay, an der Schnittfläche im Schwerpunkt S die Schnittgrößen F_N, F_Q und M_B. Rechts: dasselbe Balkenstück, an der Schnittfläche statt der Schnittgrößen die über die Fläche verteilten Spannungen σ." breite={480} />
+
+Die Verteilung und Größe dieser Belastungen zu ermitteln und daraus Bauteile zu dimensionieren, ist
+das Ziel der Festigkeitslehre.
+
+## Der Begriff Spannung
+
+Kräfte werden in einem Bauteil nicht entlang einer Linie übertragen, sondern **verteilen sich** über
+den Querschnitt. Diese Flächenbelastung heißt **Spannung**. Sie ist umso größer, je größer die Kraft
+ist, die durch eine bestimmte Fläche geleitet wird – also je größer die **Kraft pro Flächeneinheit**
+ist.
+
+<Merksatz titel="Spannung">
+
+$$
+\sigma = \frac{F}{A}
+$$
+
+Einheit: $\dfrac{\text{N}}{\text{m}^2}$, in der Festigkeitslehre üblich: $\dfrac{\text{N}}{\text{mm}^2}$
+($1\,\dfrac{\text{N}}{\text{mm}^2} = 1\,\text{MPa}$)
+
+</Merksatz>
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/02-spannungen-02.png" beschreibung="Würfelförmiges Bauteilstück: Eine äußere Kraft F = 300 N zieht schräg; an der Schnittfläche verteilt sich die innere Kraft F_N = 300 N auf viele Flächenstücke von 1 mm², auf jedes wirkt eine Spannung in N/mm²." pruefen />
+
+<Beispiel titel="Zugstab">
+
+Ein Rundstab mit $d = 10\,\text{mm}$ wird mit $F = 12\,\text{kN}$ gezogen.
+
+$$
+\begin{aligned}
+A &= \frac{d^2 \cdot \pi}{4} = \frac{(10\,\text{mm})^2 \cdot \pi}{4} = 78{,}54\,\text{mm}^2 \\[4pt]
+\sigma &= \frac{F}{A} = \frac{12\,000\,\text{N}}{78{,}54\,\text{mm}^2} = 152{,}8\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+Auf jeden Quadratmillimeter des Querschnitts entfallen also rund 153 N.
+
+</Beispiel>
+
+## Normalspannung und Schubspannung
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/02-spannungen-03.png" beschreibung="Oben: Normalspannung σ = F_N/A, die Spannungspfeile stehen senkrecht auf der Querschnittsfläche, F_N wirkt senkrecht zum Schnitt. Unten: Schubspannung τ = F_q/A, die Spannungspfeile liegen in der Querschnittsfläche, F_q wirkt parallel zum Schnitt." pruefen />
+
+<Merksatz titel="Zwei Arten von Spannungen">
+
+- **Normalspannungen** $\sigma$ stehen **senkrecht** auf der Querschnittsfläche. Sie werden von der
+  **Normalkraft** $F_N$ (und vom Biegemoment $M_B$) hervorgerufen. Zugspannungen sind **positiv**,
+  Druckspannungen **negativ**.
+- **Schubspannungen** $\tau$ liegen **in** der Querschnittsfläche. Sie werden von der
+  **Querkraft** $F_Q$ (und von einem Torsionsmoment) hervorgerufen. Ihr Vorzeichen richtet sich
+  nach dem Koordinatensystem.
+
+</Merksatz>
+
+Umgekehrt sind die Schnittgrößen $F_N$, $F_Q$ und $M_B$ die **Resultierenden** der Normal- und
+Schubspannungen in der Querschnittsfläche.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/08-festigkeitslehre/02-spannungen-04.png" beschreibung="Ein Bauteil wird mit einer schrägen Kraft F belastet und geschnitten; an der Schnittfläche wirken F_N, F_Q und M_B. Diese sind gleichwertig mit einer linear verteilten Normalspannung σ_N plus einer Schubspannung τ in der Schnittfläche." pruefen />
+
+Wie die Spannungen $\sigma$ und $\tau$ über den Querschnitt verteilt sind, hängt von der **Art der
+Belastung** ab – das wird bei den einzelnen Belastungsarten genauer untersucht.
+
+Die Spannung hat – wie die Kraft – eine **Richtung**: Sie zeigt in dieselbe Richtung wie die Kraft,
+die sie hervorruft.
+
+<Merksatz titel="Wichtig">
+
+Bei statisch bestimmten Bauteilen hängen die Spannungen **nur von der Belastung und der Geometrie**
+ab, **nicht vom Werkstoff**. Ob das Bauteil die Spannung aushält, entscheidet dann der Werkstoff
+(zulässige Spannung).
+
+</Merksatz>

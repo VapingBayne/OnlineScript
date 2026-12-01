@@ -1,0 +1,120 @@
+---
+titel: Belastungsarten
+nummer: 3
+lernziele:
+  - die Grundbelastungsarten Zug, Druck, Biegung, Abscheren und Torsion unterscheiden
+  - jeder Belastungsart die Schnittgröße und die Spannungsart zuordnen
+  - die Spannungsverteilung im Querschnitt beschreiben
+  - Zug- und Druckspannungen berechnen und einen Zugstab dimensionieren
+status: entwurf
+---
+
+Je nachdem, welche Schnittgröße in einem Bauteil wirkt, unterscheidet man verschiedene
+**Belastungsarten** (Beanspruchungsarten).
+
+## Zug
+
+Die äußeren Kräfte ziehen **in Richtung der Stabachse**. Sie versuchen, die beiden Schnittufer
+voneinander zu entfernen – der Stab wird **verlängert** (gedehnt).
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/03-belastungsarten-01.png" beschreibung="Zugstab: Oben zieht an beiden Enden eine Kraft F nach außen. Mitte: linkes Teilstück mit F und der Normalkraft F_N am Schnitt. Unten: an der Schnittfläche A ist die Normalspannung σ_N gleichmäßig verteilt." breite={360} />
+
+Die innere Kraft $F_N$ steht senkrecht auf der Schnittfläche. Es entsteht eine **Zugspannung**
+$\sigma_z$, die bei reinem Zug **gleichmäßig** über den Querschnitt verteilt ist:
+
+$$
+\sigma_z = \frac{F_N}{A}
+$$
+
+## Druck
+
+Die äußeren Kräfte drücken **in Richtung der Stabachse**. Sie versuchen, die Schnittufer einander
+näherzubringen – der Stab wird **verkürzt**.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/03-belastungsarten-02.png" beschreibung="Druckstab: Oben drückt an beiden Enden eine Kraft F nach innen. Mitte: linkes Teilstück mit F und der Normalkraft F_N am Schnitt. Unten: an der Schnittfläche A ist die Normalspannung σ_N gleichmäßig verteilt und zeigt in den Querschnitt hinein." breite={360} />
+
+Es entsteht eine **Druckspannung** $\sigma_d$, die bei reinem Druck ebenfalls **gleichmäßig**
+verteilt ist:
+
+$$
+\sigma_d = \frac{F_N}{A}
+$$
+
+Bei **schlanken** Stäben besteht die Gefahr des **Ausknickens** – das ist ein Sonderfall
+(Knickung), der eigens berechnet werden muss.
+
+<Beispiel titel="Zugstab dimensionieren">
+
+Eine Zugstange soll $F = 20\,\text{kN}$ übertragen. Die zulässige Spannung des Werkstoffs ist
+$\sigma_{z\,zul} = 120\,\text{N/mm}^2$. Welcher Durchmesser ist mindestens nötig?
+
+$$
+\begin{aligned}
+\frac{F}{A} &\le \sigma_{z\,zul} && \mid \cdot A \\
+F &\le \sigma_{z\,zul} \cdot A && \mid : \sigma_{z\,zul} \\
+A &\ge \frac{F}{\sigma_{z\,zul}} \\
+A_{erf} &= \frac{20\,000\,\text{N}}{120\,\text{N/mm}^2} = 166{,}7\,\text{mm}^2
+\end{aligned}
+$$
+
+Aus $A = \dfrac{d^2 \cdot \pi}{4}$ den Durchmesser berechnen:
+
+$$
+\begin{aligned}
+\frac{d^2 \cdot \pi}{4} &= A_{erf} && \mid \cdot 4 \\
+d^2 \cdot \pi &= 4 \cdot A_{erf} && \mid : \pi \\
+d^2 &= \frac{4 \cdot A_{erf}}{\pi} && \mid \sqrt{\phantom{x}} \\
+d_{erf} &= \sqrt{\frac{4 \cdot A_{erf}}{\pi}} = \sqrt{\frac{4 \cdot 166{,}7\,\text{mm}^2}{\pi}} = \sqrt{212{,}2\,\text{mm}^2} \\
+d_{erf} &= 14{,}6\,\text{mm}
+\end{aligned}
+$$
+
+Gewählt wird der nächstgrößere Normdurchmesser, z. B. $d = 16\,\text{mm}$.
+
+</Beispiel>
+
+## Biegung
+
+Wirkt an einer Stelle $z$ ein **Biegemoment** $M_B$, entstehen auf der Schnittfläche
+**Normalspannungen** $\sigma_b$. Sie stehen senkrecht auf der Fläche, sind aber **nicht gleichmäßig**
+verteilt: Sie ändern sich **linear** über den Querschnitt – auf der einen Seite Zug, auf der anderen
+Druck, dazwischen liegt eine spannungsfreie Faser (mehr dazu später).
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/03-belastungsarten-03.png" beschreibung="Biegebalken: Oben wirkt an beiden Enden ein Moment M. Mitte: linkes Teilstück mit M und dem Biegemoment M_B am Schnitt. Unten: an der Schnittfläche A ist die Biegespannung σ_B linear verteilt – auf der einen Seite Zug, auf der anderen Druck." breite={360} />
+
+Beispiele: Biegeträger im Stahlhoch- und Kranbau, Wellen, Achsen, Spindeln von Arbeitsmaschinen.
+
+## Abscheren (Schub)
+
+Wirkt an einer Stelle $z$ eine **Querkraft** $F_Q$, entstehen **Schubspannungen** $\tau$ in der
+Schnittebene. Sie haben die Richtung der Querkraft. Sie sind **nicht gleichmäßig** verteilt – die
+Verteilung hängt von der Form des Querschnitts ab.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/03-belastungsarten-04.png" beschreibung="Balken mit Kraft F und den Auflagerkräften F_Ay und F_By. Darunter das linke Teilstück mit F_Ay und der Querkraft F_Q am Schnitt; unten die Schubspannung τ in der Schnittfläche, deren Verteilung über die Höhe parabelförmig ist (in der Mitte am größten)." breite={300} />
+
+Beispiele: Niete, Schrauben, Bolzen, Schweißnähte, Scherschneiden.
+
+## Torsion (Verdrehung)
+
+Ein **Drehmoment um die Längsachse** eines Bauteils verursacht eine **Torsionsbelastung**: Die
+Schnittufer werden gegeneinander verdreht. Das Torsionsmoment bewirkt **Schubspannungen** $\tau$ in
+der Schnittfläche. Auch ihre Verteilung hängt von der Form des Querschnitts ab – beim Kreisquerschnitt
+sind sie in der Mitte null und am Rand am größten.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/03-belastungsarten-05.png" beschreibung="Oben: eingespannter Zylinder, am freien Ende wirkt ein Kräftepaar F – F, also ein Drehmoment M um die Längsachse. Unten: an der Schnittfläche wirken Schubspannungen τ, die von der Mitte nach außen linear zunehmen." breite={300} />
+
+Beispiele: Getriebewellen, Schraubenfedern, Schrauben beim Anziehen, Kurbelwellen.
+
+## Übersicht
+
+<Merksatz titel="Belastungsarten">
+
+| Belastungsart | Schnittgröße | Spannung | Verteilung im Querschnitt |
+| --- | --- | --- | --- |
+| Zug | $F_N \gt 0$ | Normalspannung $\sigma_z$ | gleichmäßig |
+| Druck | $F_N \lt 0$ | Normalspannung $\sigma_d$ | gleichmäßig |
+| Biegung | $M_B$ | Normalspannung $\sigma_b$ | linear |
+| Abscheren | $F_Q$ | Schubspannung $\tau$ | abhängig von der Querschnittsform |
+| Torsion | Torsionsmoment $M_t$ | Schubspannung $\tau_t$ | abhängig von der Querschnittsform |
+
+</Merksatz>
