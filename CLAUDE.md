@@ -48,6 +48,10 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
   - JSXGraph – Geometrie, Kräfte, Diagramme (Technische Mechanik)
   - SVG/Canvas mit Svelte – Animationen (Maschinenelemente)
   - Pyodide – Python im Browser (Angewandte Informatik), nur bei Bedarf lazy laden
+- **Suche:** Pagefind – statischer Volltextindex, wird in `astro:build:done` nach `dist/pagefind/`
+  geschrieben (Integration in `astro.config.mjs`), indiziert nur Elemente mit `data-pagefind-body`
+  (Theorieseiten der Unterkapitel). Suchseite `/suche/`, Suchfeld im Header. Im Dev-Modus wird der
+  Index des letzten Builds ausgeliefert.
 - **Phase 2:** Supabase (Postgres, Auth, Row Level Security), Region EU (Frankfurt); lokal über Supabase CLI + Docker
 - **Phase 3:** Stripe Billing (lokal im Testmodus, Webhooks über `stripe listen`)
 - **Hosting (später):** Netlify oder Cloudflare Pages; Astro-Ausgabe statisch, einzelne Seiten ab

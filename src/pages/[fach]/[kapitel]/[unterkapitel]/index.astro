@@ -40,11 +40,11 @@ const { vorher, nachher } = nachbarn(
   unterkapitel={u.slug}
   krumen={krumen(fach, kapitel, u)}
 >
-  <article>
-    <header>
-      <p class="ueberzeile"><a href={kapitelPfad(kapitel.fach, kapitel.slug)}>Kapitel {kapitel.eintrag.data.nummer}: {kapitel.eintrag.data.titel}</a></p>
-      <h1><span class="nr">{u.nummer}</span> {d.titel}</h1>
-      <p class="meta leise">
+  <article data-pagefind-body data-pagefind-filter={`fach:${fach.data.kurztitel ?? fach.data.titel}`}>
+    <header data-pagefind-meta={`kapitel:Kapitel ${kapitel.eintrag.data.nummer}: ${kapitel.eintrag.data.titel}`}>
+      <p class="ueberzeile" data-pagefind-ignore><a href={kapitelPfad(kapitel.fach, kapitel.slug)}>Kapitel {kapitel.eintrag.data.nummer}: {kapitel.eintrag.data.titel}</a></p>
+      <h1 data-pagefind-meta="title"><span class="nr">{u.nummer}</span> {d.titel}</h1>
+      <p class="meta leise" data-pagefind-ignore>
         <span>{kapitel.eintrag.data.jahrgang}. Jahrgang</span>
         {kapitel.eintrag.data.lehrplanbezug && <span>{kapitel.eintrag.data.lehrplanbezug}</span>}
         {d.dauer_min && <span>ca. {d.dauer_min} min</span>}
