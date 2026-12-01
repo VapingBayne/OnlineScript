@@ -1,0 +1,38 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: mehrfachauswahl
+    frage: Welche Annahmen gelten für ein ideales Fachwerk?
+    antworten:
+      - Die Stäbe sind an den Knoten gelenkig verbunden.
+      - Belastet wird nur in den Knoten.
+      - Die Stäbe übertragen nur Zug- oder Druckkräfte.
+      - Die Stäbe übertragen auch Biegemomente.
+    richtig: [0, 1, 2]
+
+  - typ: wahrfalsch
+    frage: Die Stabkräfte sind äußere Kräfte des Fachwerks.
+    richtig: false
+    erklaerung: Stabkräfte sind innere Kräfte. Sie werden erst durch einen gedachten Schnitt sichtbar.
+
+  - typ: zahl
+    frage: 'Ein Fachwerk hat $k = 7$ Knoten. Wie viele Stäbe braucht es, damit es innerlich statisch bestimmt ist?'
+    richtig: 11
+    toleranz: 0
+    erklaerung: '$s = 2 \cdot k - 3 = 2 \cdot 7 - 3 = 11$'
+
+  - typ: einfachauswahl
+    frage: 'Ein Fachwerk hat $k = 5$ Knoten und $s = 8$ Stäbe. Was gilt?'
+    antworten:
+      - Es ist statisch unbestimmt.
+      - Es ist statisch bestimmt.
+      - Es ist beweglich.
+    richtig: 0
+    erklaerung: '$2k - 3 = 7 \lt 8 = s$ – es gibt einen Stab mehr als nötig.'
+
+  - typ: einfachauswahl
+    frage: Warum gilt die Formel $s = 2k - 3$?
+    antworten:
+      - 'Jeder Knoten liefert 2 Gleichungen; unbekannt sind die $s$ Stabkräfte und 3 Auflagerkräfte.'
+      - 'Jeder Stab liefert 2 Gleichungen, jedes Lager 3.'
+      - Sie ist eine reine Erfahrungsformel.
+    richtig: 0

@@ -1,0 +1,44 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wie viele Stäbe werden bei einem Ritterschnitt geschnitten?
+    antworten:
+      - genau drei
+      - genau zwei
+      - beliebig viele
+    richtig: 0
+    erklaerung: Für den abgeschnittenen Teil gibt es drei Gleichgewichtsbedingungen – also drei Unbekannte.
+
+  - typ: wahrfalsch
+    frage: Die drei geschnittenen Stäbe dürfen sich in einem Punkt schneiden.
+    richtig: false
+    erklaerung: Dann liefert die Momentengleichung um diesen Punkt keine Information.
+
+  - typ: einfachauswahl
+    frage: Welche Gleichgewichtsbedingungen gelten für den abgeschnittenen Fachwerksteil?
+    antworten:
+      - '$\sum F_x = 0$, $\sum F_y = 0$ und $\sum M = 0$ (allgemeines Kräftesystem)'
+      - 'nur $\sum F_x = 0$ und $\sum F_y = 0$'
+      - 'nur $\sum M = 0$'
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Wo legt man den Momentenbezugspunkt am geschicktesten hin?
+    antworten:
+      - in den Schnittpunkt von zwei der drei geschnittenen Stäbe
+      - in den Schwerpunkt des abgeschnittenen Teils
+      - an ein beliebiges Auflager
+    richtig: 0
+    erklaerung: Dann kommt in der Momentengleichung nur eine unbekannte Stabkraft vor.
+
+  - typ: mehrfachauswahl
+    frage: Wann ist der Ritterschnitt besonders nützlich?
+    antworten:
+      - wenn nur einzelne Stabkräfte gesucht sind
+      - wenn an keinem Knoten nur zwei Stabkräfte unbekannt sind
+      - wenn das Fachwerk statisch unbestimmt ist
+    richtig: [0, 1]
+
+  - typ: wahrfalsch
+    frage: Bei einem Fachwerkträger auf zwei Lagern mit Lasten von oben ist der Obergurt meist gedrückt und der Untergurt gezogen.
+    richtig: true

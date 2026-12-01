@@ -1,0 +1,65 @@
+---
+titel: Nullstäbe
+nummer: 4
+lernziele:
+  - erklären, was ein Nullstab ist und wozu er dient
+  - Nullstäbe mit den Knotenregeln erkennen
+  - begründen, warum ein Nullstab bei anderer Belastung Kräfte übertragen kann
+status: entwurf
+---
+
+In vielen Fachwerken gibt es Stäbe, die bei der gegebenen Belastung **keine Kraft** übertragen
+(das Eigengewicht wird vernachlässigt). Solche Stäbe heißen **Nullstäbe**.
+
+Nullstäbe sind trotzdem nicht überflüssig: Sie **versteifen** das Fachwerk und können bei
+**geänderter Belastung** sehr wohl Kräfte übertragen – dann sind sie keine Nullstäbe mehr.
+
+Die Berechnung wird einfacher, wenn man Nullstäbe **gleich zu Beginn** erkennt und kennzeichnet.
+
+<Abbildung src="/bilder/technische-mechanik/06-fachwerke/04-nullstaebe-01.png" beschreibung="Zwei Fachwerkträger mit Festlager A und Loslager B; die Nullstäbe sind mit zwei kleinen Querstrichen gekennzeichnet. Oben greifen F_1, F_2 und F_3 an den oberen Knoten an, unten F_1, F_2 und F_3 an anderen Knoten – je nach Belastung sind andere Stäbe Nullstäbe." breite={480} />
+
+## Nullstäbe erkennen
+
+Die folgenden Regeln folgen direkt aus dem Knotengleichgewicht $\sum F_x = 0$, $\sum F_y = 0$:
+
+<Merksatz titel="Regel 1">
+
+Treffen sich an einem **unbelasteten** Knoten **zwei Stäbe**, die **nicht auf einer Geraden**
+liegen, so sind **beide** Stäbe Nullstäbe.
+
+</Merksatz>
+
+*Begründung:* Legt man die x-Achse in Richtung des einen Stabes, hat nur der andere Stab eine
+Komponente in y-Richtung. Aus $\sum F_y = 0$ folgt, dass seine Kraft null ist – und damit aus
+$\sum F_x = 0$ auch die Kraft im ersten Stab.
+
+<Merksatz titel="Regel 2">
+
+Treffen sich an einem **unbelasteten** Knoten **drei Stäbe**, von denen **zwei auf einer
+Geraden** liegen, so ist der **dritte** Stab ein Nullstab.
+
+</Merksatz>
+
+*Begründung:* Legt man die x-Achse in Richtung der beiden Stäbe auf der Geraden, hat nur der
+dritte Stab eine y-Komponente. Aus $\sum F_y = 0$ folgt, dass er keine Kraft überträgt.
+
+<Merksatz titel="Regel 3">
+
+Treffen sich an einem Knoten **zwei Stäbe** und greift eine **äußere Kraft in Richtung eines
+der beiden Stäbe** an, so ist der **andere** Stab ein Nullstab.
+
+</Merksatz>
+
+Wichtig: Als „äußere Kraft“ zählen auch die **Auflagerkräfte**. Ein Knoten mit Lager ist also
+nicht unbelastet.
+
+<Beispiel titel="Vorgehen">
+
+1. Alle Knoten durchgehen und die Regeln anwenden.
+2. Gefundene Nullstäbe kennzeichnen (z. B. mit zwei Querstrichen wie in der Abbildung).
+3. Die Nullstäbe gedanklich entfernen und die Knoten erneut prüfen – oft ergeben sich dadurch
+   **weitere** Nullstäbe.
+4. Erst dann die übrigen Stabkräfte mit dem Knotenschnittverfahren oder dem Ritterschnitt
+   berechnen.
+
+</Beispiel>

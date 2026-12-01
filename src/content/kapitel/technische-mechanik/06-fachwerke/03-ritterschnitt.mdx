@@ -1,0 +1,115 @@
+---
+titel: Ritterschnitt
+nummer: 3
+lernziele:
+  - erklären, wann der Ritterschnitt verwendet wird
+  - einen gültigen Ritterschnitt durch drei Stäbe legen
+  - die drei Gleichgewichtsbedingungen am abgeschnittenen Fachwerksteil aufstellen
+  - einzelne Stabkräfte ohne Berechnung des ganzen Fachwerks bestimmen
+status: entwurf
+---
+
+Oft braucht man nur **bestimmte** Stabkräfte, ohne das ganze Fachwerk Knoten für Knoten zu
+berechnen. Dafür gibt es das Schnittverfahren nach **Ritter** (Ritterschnitt). Bei manchen
+Fachwerken kann man mit dem Knotenschnittverfahren auch gar nicht beginnen, weil an jedem Knoten
+mehr als zwei Stabkräfte unbekannt sind – auch dann hilft der Ritterschnitt. Diese Schnitte sind
+manchmal schwer zu erkennen und mitunter recht trickreich.
+
+## Prinzip
+
+Beim Ritterschnitt wird das Fachwerk in **zwei Teile** zerlegt.
+
+<Merksatz titel="Ritterschnitt">
+
+- Es werden **genau drei Stäbe** geschnitten.
+- Die drei Stäbe dürfen sich **nicht in einem Punkt** schneiden.
+- Anstelle der Stäbe werden die **Stabkräfte** (als Zugkräfte) eingesetzt.
+- Der abgeschnittene Teil ist ein **allgemeines Kräftesystem**: Es gelten
+  $\sum F_x = 0$, $\sum F_y = 0$ und $\sum M = 0$.
+
+</Merksatz>
+
+Mit drei Gleichungen lassen sich genau drei unbekannte Stabkräfte berechnen. Schneiden sich die
+drei Stäbe in einem Punkt, liefert die Momentengleichung um diesen Punkt keine Information – dann
+funktioniert es nicht.
+
+## Ablauf der Berechnung
+
+1. Auflagerkräfte berechnen.
+2. Fachwerk mit einem Ritterschnitt in zwei Teile zerlegen (drei Stäbe, die sich nicht in einem
+   Punkt schneiden).
+3. Für einen der beiden Teile $\sum F_x = 0$, $\sum F_y = 0$ und $\sum M = 0$ ansetzen.
+4. Gleichungen lösen – das ergibt die drei geschnittenen Stabkräfte.
+5. Mit dem Knotenschnittverfahren fortsetzen.
+
+<Merksatz titel="Tipp">
+
+Den **Momentenbezugspunkt** wählt man im Schnittpunkt von zwei der drei geschnittenen Stäbe.
+Dann kommt in der Momentengleichung nur **eine** unbekannte Stabkraft vor.
+
+</Merksatz>
+
+<Abbildung src="/bilder/technische-mechanik/06-fachwerke/03-ritterschnitt-01.png" beschreibung="Fachwerkträger mit den Knoten I bis VIII und den Stäben 1 bis 13, Festlager in I, Loslager in VIII; Kräfte F_1 in V und F_2 in VII. Der Ritterschnitt trennt die Stäbe 10, 9 und 8. Darunter der rechte, abgeschnittene Teil mit den Knoten VI, VII und VIII: Stabkräfte F_S10 und F_S8 waagrecht nach links, F_S9 unter dem Winkel α nach links oben, Kraft F_2 unter dem Winkel β in VII, Auflagerkraft F_VIII nach oben; Feldbreite a, Höhe b." breite={520} />
+
+Für den rechten Teil gilt:
+
+$$
+\begin{aligned}
+\textstyle\sum F_x = 0&: \quad -F_{S10} - F_{S9} \cdot \cos\alpha - F_{S8} - F_2 \cdot \cos\beta = 0 \\
+\textstyle\sum F_y = 0&: \quad F_{S9} \cdot \sin\alpha - F_2 \cdot \sin\beta + F_{VIII} = 0 \\
+\textstyle\sum M_{VI} = 0&: \quad F_{S10} \cdot b + F_2 \cdot \cos\beta \cdot b + F_{VIII} \cdot a = 0
+\end{aligned}
+$$
+
+Der Momentenbezugspunkt VI liegt im Schnittpunkt der Stäbe 8 und 9. In der Momentengleichung
+bleibt daher nur $F_{S10}$ übrig.
+
+<Beispiel titel="Ritterschnitt mit Zahlen">
+
+Gegeben: $a = b = 2\,\text{m}$ (also $\alpha = 45°$), $F_2 = 10\,\text{kN}$, $\beta = 60°$. Die
+Auflagerkraft wurde bereits berechnet: $F_{VIII} = 12\,\text{kN}$.
+
+**Stab 10** aus $\sum M_{VI} = 0$:
+
+$$
+\begin{aligned}
+F_{S10} \cdot b + F_2 \cdot \cos\beta \cdot b + F_{VIII} \cdot a &= 0 && \mid - F_2 \cdot \cos\beta \cdot b - F_{VIII} \cdot a \\
+F_{S10} \cdot b &= -F_2 \cdot \cos\beta \cdot b - F_{VIII} \cdot a && \mid : b \\
+F_{S10} &= -F_2 \cdot \cos\beta - F_{VIII} \cdot \frac{a}{b} \\
+&= -10\,\text{kN} \cdot 0{,}5 - 12\,\text{kN} \cdot \frac{2\,\text{m}}{2\,\text{m}} \\
+&= -5\,\text{kN} - 12\,\text{kN} \\
+F_{S10} &= -17\,\text{kN} \quad (\text{Druck})
+\end{aligned}
+$$
+
+**Stab 9** aus $\sum F_y = 0$:
+
+$$
+\begin{aligned}
+F_{S9} \cdot \sin\alpha - F_2 \cdot \sin\beta + F_{VIII} &= 0 && \mid + F_2 \cdot \sin\beta - F_{VIII} \\
+F_{S9} \cdot \sin\alpha &= F_2 \cdot \sin\beta - F_{VIII} && \mid : \sin\alpha \\
+F_{S9} &= \frac{F_2 \cdot \sin\beta - F_{VIII}}{\sin\alpha} \\
+&= \frac{10\,\text{kN} \cdot 0{,}866 - 12\,\text{kN}}{0{,}7071} \\
+&= \frac{8{,}66\,\text{kN} - 12\,\text{kN}}{0{,}7071} = \frac{-3{,}34\,\text{kN}}{0{,}7071} \\
+F_{S9} &= -4{,}72\,\text{kN} \quad (\text{Druck})
+\end{aligned}
+$$
+
+**Stab 8** aus $\sum F_x = 0$:
+
+$$
+\begin{aligned}
+-F_{S10} - F_{S9} \cdot \cos\alpha - F_{S8} - F_2 \cdot \cos\beta &= 0 && \mid + F_{S8} \\
+F_{S8} &= -F_{S10} - F_{S9} \cdot \cos\alpha - F_2 \cdot \cos\beta \\
+&= -(-17\,\text{kN}) - (-4{,}72\,\text{kN}) \cdot 0{,}7071 - 10\,\text{kN} \cdot 0{,}5 \\
+&= 17\,\text{kN} + 3{,}34\,\text{kN} - 5\,\text{kN} \\
+F_{S8} &= 15{,}34\,\text{kN} \quad (\text{Zug})
+\end{aligned}
+$$
+
+Typisch für einen Fachwerkträger: Der **Obergurt** (Stab 10) ist gedrückt, der **Untergurt**
+(Stab 8) gezogen.
+
+</Beispiel>
+
+Die übrigen Stabkräfte können nun mit dem Knotenschnittverfahren ermittelt werden.

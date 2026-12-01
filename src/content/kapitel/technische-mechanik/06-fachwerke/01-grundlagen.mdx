@@ -1,0 +1,84 @@
+---
+titel: Grundlagen der Fachwerke
+nummer: 1
+lernziele:
+  - erklären, was ein Fachwerk ist
+  - die Merkmale eines idealen Fachwerks nennen
+  - äußere Kräfte und Stabkräfte (innere Kräfte) unterscheiden
+  - mit der Formel s = 2k − 3 prüfen, ob ein Fachwerk innerlich statisch bestimmt ist
+status: entwurf
+---
+
+## Einfache, ebene Fachwerke
+
+Ein **Fachwerk** ist eine Konstruktion aus (meist) geraden Profilstäben, die in sich **nicht
+verschiebbar** ist. Fachwerke findet man bei Brücken, Hallendächern, Kränen und Strommasten.
+Ein Fachwerk ist ein Sonderfall eines **Mehrkörpersystems**.
+
+## Merkmale idealer Fachwerke
+
+<Abbildung src="/bilder/technische-mechanik/06-fachwerke/01-grundlagen-01.png" beschreibung="Fachwerkträger mit Festlager A und Loslager B. Oben greift eine Kraft F mitten an einem Stab an; darunter dasselbe Fachwerk, bei dem die Belastung durch die Knotenlasten F_1 und F_2 ersetzt ist." breite={480} />
+
+Für die Berechnung trifft man folgende Annahmen:
+
+- Die Stäbe sind an den **Knoten gelenkig** (reibungsfrei) verbunden.
+- Das Fachwerk wird **nur in den Knoten** belastet. Greift eine Last zwischen zwei Knoten an,
+  verteilt man sie auf die beiden Knoten (siehe Abbildung).
+- Ein Stab verbindet immer **nur zwei Knoten** – auch wenn mehrere Knoten auf einer Geraden liegen.
+- Ein Stab überträgt **nur Zug- oder Druckkräfte** (Kräfte in Richtung der Stabachse).
+
+Diese Annahmen vereinfachen die Wirklichkeit, erleichtern die Berechnung aber sehr. Die
+dadurch entstehenden Fehler sind meist gering.
+
+<Merksatz titel="Äußere und innere Kräfte">
+
+- Die Lasten und die Stütz- bzw. Auflagerkräfte sind **äußere Kräfte**.
+- Die **Stabkräfte** sind **innere Kräfte**. Sie werden erst sichtbar (zu äußeren Kräften), wenn
+  man das Fachwerk gedanklich durchschneidet und den abgeschnittenen Teil freimacht.
+
+</Merksatz>
+
+## Statisch bestimmtes Fachwerk
+
+Ein Fachwerk muss **äußerlich** und **innerlich** statisch bestimmt und stabil sein.
+
+**Äußerlich statisch bestimmt** ist ein Fachwerk, wenn sich die Auflagerkräfte aus den drei
+Gleichgewichtsbedingungen $\sum F_x = 0$, $\sum F_y = 0$ und $\sum M = 0$ berechnen lassen –
+zum Beispiel mit einem Festlager und einem Loslager.
+
+<Merksatz titel="Innerlich statisch bestimmt">
+
+$$
+s = 2 \cdot k - 3
+$$
+
+$s$ … Anzahl der Stäbe, $k$ … Anzahl der Knoten (einschließlich der Auflagerknoten)
+
+</Merksatz>
+
+Woher kommt die Formel? Jeder Knoten ist ein **zentrales Kräftesystem** mit zwei
+Gleichgewichtsbedingungen. Bei $k$ Knoten stehen also $2k$ Gleichungen zur Verfügung. Unbekannt
+sind die $s$ Stabkräfte und die 3 Auflagerkräfte:
+
+$$
+\begin{aligned}
+s + 3 &= 2 \cdot k && \mid - 3 \\
+s &= 2 \cdot k - 3
+\end{aligned}
+$$
+
+- $s \lt 2k - 3$: Das Fachwerk ist **beweglich** (kein starres Tragwerk).
+- $s \gt 2k - 3$: Das Fachwerk ist **statisch unbestimmt** – die Stabkräfte lassen sich mit den
+  Mitteln der Statik allein nicht berechnen.
+
+<Beispiel titel="Fachwerk aus der Abbildung">
+
+Das Fachwerk oben hat $s = 9$ Stäbe und $k = 6$ Knoten:
+
+$$
+2 \cdot k - 3 = 2 \cdot 6 - 3 = 9 = s
+$$
+
+Das Fachwerk ist innerlich statisch bestimmt.
+
+</Beispiel>

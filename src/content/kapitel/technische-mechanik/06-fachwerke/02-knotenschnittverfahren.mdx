@@ -1,0 +1,121 @@
+---
+titel: Knotenschnittverfahren
+nummer: 2
+lernziele:
+  - das Knotenschnittverfahren erklären
+  - Stabkräfte am Knoten als Zugkräfte ansetzen
+  - die Gleichgewichtsbedingungen an einem Knoten aufstellen und lösen
+  - aus dem Vorzeichen erkennen, ob ein Stab auf Zug oder Druck beansprucht wird
+status: entwurf
+---
+
+Fachwerke sind in sich starre Körper. Deshalb berechnet man **zuerst die Auflagerkräfte** – so wie
+bei einem Balken. Danach beginnt die Berechnung der Stabkräfte an einem Knoten, an dem **nur zwei
+unbekannte** Stabkräfte angreifen.
+
+## Prinzip
+
+Man denkt sich um jeden Knoten einen **runden Schnitt**. Ist das ganze Fachwerk im Gleichgewicht,
+muss auch jeder Teil – also jeder einzelne Knoten – im Gleichgewicht sein. Am Schnitt werden die
+Stäbe durch ihre **Stabkräfte** ersetzt.
+
+<Merksatz titel="Knotenschnittverfahren">
+
+- Jeder Knoten ist ein **zentrales Kräftesystem**. Pro Knoten gibt es zwei Gleichungen:
+  $\sum F_x = 0$ und $\sum F_y = 0$ (vektoriell: $\sum \vec F = 0$).
+- Alle Stabkräfte werden als **Zugkräfte** angesetzt – der Pfeil zeigt vom Knoten **weg**.
+- Ein **positives** Ergebnis bedeutet **Zug**, ein **negatives** Ergebnis **Druck**.
+
+</Merksatz>
+
+## Ablauf der Berechnung
+
+1. Auflagerkräfte berechnen.
+2. Knotenschnitt an einem Knoten mit **nur zwei** unbekannten Stabkräften durchführen.
+3. Gleichgewichtsbedingungen $\sum F_x = 0$ und $\sum F_y = 0$ ansetzen und lösen.
+4. Weiter zum nächsten Knoten, an dem nur noch zwei Stabkräfte unbekannt sind.
+
+<Abbildung src="/bilder/technische-mechanik/06-fachwerke/02-knotenschnittverfahren-01.png" beschreibung="Dreieckiges Fachwerk aus drei Stäben: Knoten I links (Festlager) und II rechts (Loslager) sind durch Stab 1 verbunden, Stab 3 führt unter dem Winkel α von I zum oberen Knoten III, Stab 2 unter dem Winkel β von II nach III. In III greift die waagrechte Kraft F an. Rechts der freigemachte Knoten III mit F und den Stabkräften F_S3 und F_S2, die vom Knoten weg zeigen." breite={520} />
+
+Am Knoten III greifen die bekannte Kraft $F$ und die unbekannten Stabkräfte $F_{S2}$ und $F_{S3}$ an:
+
+$$
+\begin{aligned}
+\textstyle\sum F_x = 0&: \quad F + F_{S2} \cdot \cos\beta - F_{S3} \cdot \cos\alpha = 0 \\
+\textstyle\sum F_y = 0&: \quad -F_{S2} \cdot \sin\beta - F_{S3} \cdot \sin\alpha = 0
+\end{aligned}
+$$
+
+Daraus lassen sich $F_{S2}$ und $F_{S3}$ berechnen. Die Berechnung wird am Knoten I oder II
+fortgesetzt.
+
+<Beispiel titel="Dreieckfachwerk">
+
+Für das Fachwerk oben gilt $\alpha = \beta = 45°$, Stützweite $l = 4\,\text{m}$ (Knoten III liegt
+also $2\,\text{m}$ über der Mitte), $F = 10\,\text{kN}$.
+
+**1. Auflagerkräfte** (I Festlager, II Loslager):
+
+$$
+\begin{aligned}
+\textstyle\sum M_{I} = 0: \quad F_{II} \cdot 4\,\text{m} - F \cdot 2\,\text{m} &= 0 && \mid + F \cdot 2\,\text{m} \\
+F_{II} \cdot 4\,\text{m} &= 10\,\text{kN} \cdot 2\,\text{m} && \mid : 4\,\text{m} \\
+F_{II} &= 5\,\text{kN} \ (\uparrow)
+\end{aligned}
+$$
+
+Aus $\sum F_x = 0$ und $\sum F_y = 0$ folgt $F_{Ix} = 10\,\text{kN}\ (\leftarrow)$ und
+$F_{Iy} = 5\,\text{kN}\ (\downarrow)$.
+
+**2. Knoten III** – aus $\sum F_y = 0$ mit $\sin 45° = \cos 45°$:
+
+$$
+\begin{aligned}
+-F_{S2} \cdot \sin 45° - F_{S3} \cdot \sin 45° &= 0 && \mid : (-\sin 45°) \\
+F_{S2} + F_{S3} &= 0 && \mid - F_{S3} \\
+F_{S2} &= -F_{S3}
+\end{aligned}
+$$
+
+In $\sum F_x = 0$ einsetzen:
+
+$$
+\begin{aligned}
+F + F_{S2} \cdot \cos 45° - F_{S3} \cdot \cos 45° &= 0 && \mid F_{S2} = -F_{S3} \\
+F - F_{S3} \cdot \cos 45° - F_{S3} \cdot \cos 45° &= 0 && \mid \text{zusammenfassen} \\
+F - 2 \cdot F_{S3} \cdot \cos 45° &= 0 && \mid + 2 \cdot F_{S3} \cdot \cos 45° \\
+F &= 2 \cdot F_{S3} \cdot \cos 45° && \mid : (2 \cdot \cos 45°) \\
+F_{S3} &= \frac{F}{2 \cdot \cos 45°} = \frac{10\,\text{kN}}{2 \cdot 0{,}7071} = \frac{10\,\text{kN}}{1{,}414} \\
+F_{S3} &= 7{,}07\,\text{kN} \quad (\text{Zug})
+\end{aligned}
+$$
+
+$$
+F_{S2} = -F_{S3} = -7{,}07\,\text{kN} \quad (\text{Druck})
+$$
+
+**3. Knoten II** – hier wirken $F_{II}$, $F_{S2}$ (zeigt zum Knoten III, also nach links oben)
+und $F_{S1}$ (zeigt nach links):
+
+$$
+\begin{aligned}
+\textstyle\sum F_x = 0: \quad -F_{S2} \cdot \cos 45° - F_{S1} &= 0 && \mid + F_{S1} \\
+F_{S1} &= -F_{S2} \cdot \cos 45° \\
+&= -(-7{,}07\,\text{kN}) \cdot 0{,}7071 \\
+F_{S1} &= 5\,\text{kN} \quad (\text{Zug})
+\end{aligned}
+$$
+
+**Kontrolle am Knoten II** mit $\sum F_y = 0$:
+
+$$
+F_{S2} \cdot \sin 45° + F_{II} = -7{,}07\,\text{kN} \cdot 0{,}7071 + 5\,\text{kN} = 0 \ \checkmark
+$$
+
+</Beispiel>
+
+## Grenzen des Verfahrens
+
+Bei großen Fachwerken wird die schrittweise Berechnung Knoten für Knoten recht aufwendig. Dafür
+gibt es andere Verfahren – grafisch den **Cremona-Plan**, rechnerisch Verfahren mit **Matrizen**.
+Braucht man nur **einzelne** Stabkräfte, verwendet man den **Ritterschnitt** (siehe 6.3).

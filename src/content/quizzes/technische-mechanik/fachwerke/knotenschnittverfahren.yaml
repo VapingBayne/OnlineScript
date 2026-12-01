@@ -1,0 +1,45 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Welches Kräftesystem liegt an einem freigeschnittenen Knoten vor?
+    antworten:
+      - ein zentrales Kräftesystem
+      - ein allgemeines Kräftesystem
+      - ein Kräftepaar
+    richtig: 0
+    erklaerung: 'Alle Stabkräfte gehen durch den Knotenpunkt – es gibt nur $\sum F_x = 0$ und $\sum F_y = 0$.'
+
+  - typ: einfachauswahl
+    frage: An welchem Knoten beginnt man die Berechnung?
+    antworten:
+      - an einem Knoten mit nur zwei unbekannten Stabkräften
+      - immer am linken Auflager
+      - am Knoten mit den meisten Stäben
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Ergibt die Rechnung für eine Stabkraft einen negativen Wert, ist der Stab ein Druckstab.
+    richtig: true
+    erklaerung: Alle Stabkräfte werden als Zugkräfte (vom Knoten weg) angesetzt. Negativ heißt Druck.
+
+  - typ: zuordnung
+    frage: Bringe den Ablauf in die richtige Reihenfolge.
+    paare:
+      - links: 1. Schritt
+        rechts: Auflagerkräfte berechnen
+      - links: 2. Schritt
+        rechts: Knoten mit zwei Unbekannten freischneiden
+      - links: 3. Schritt
+        rechts: ΣFx = 0 und ΣFy = 0 lösen
+      - links: 4. Schritt
+        rechts: zum nächsten Knoten weitergehen
+
+  - typ: zahl
+    frage: 'An der Spitze eines symmetrischen Dreieckfachwerks greift eine senkrechte Last $F = 12\,\text{kN}$ nach unten an. Beide Stäbe sind um $30°$ gegen die Waagrechte geneigt. Wie groß ist die Stabkraft in einem der beiden Stäbe (mit Vorzeichen)?'
+    richtig: -12
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: |
+      Aus Symmetrie ist $F_{S1} = F_{S2} = F_S$. $\sum F_y = 0$: $-F - 2 \cdot F_S \cdot \sin 30° = 0$
+
+      $F_S = -\dfrac{F}{2 \cdot \sin 30°} = -\dfrac{12\,\text{kN}}{2 \cdot 0{,}5} = -12\,\text{kN}$ (Druck)

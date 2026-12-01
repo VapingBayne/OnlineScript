@@ -1,0 +1,36 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Was ist ein Nullstab?
+    antworten:
+      - ein Stab, der bei der gegebenen Belastung keine Kraft überträgt
+      - ein Stab ohne Masse
+      - ein Stab, der entfernt werden kann, ohne dass sich etwas ändert
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Nullstäbe können bei einer anderen Belastung Kräfte übertragen.
+    richtig: true
+    erklaerung: Sie versteifen das Fachwerk und sind deshalb nicht überflüssig.
+
+  - typ: einfachauswahl
+    frage: An einem unbelasteten Knoten treffen sich zwei Stäbe, die nicht auf einer Geraden liegen. Was gilt?
+    antworten:
+      - Beide Stäbe sind Nullstäbe.
+      - Nur der kürzere Stab ist ein Nullstab.
+      - Keiner der beiden ist ein Nullstab.
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: An einem unbelasteten Knoten treffen sich drei Stäbe, zwei davon liegen auf einer Geraden. Was gilt?
+    antworten:
+      - Der dritte Stab ist ein Nullstab.
+      - Alle drei sind Nullstäbe.
+      - Die beiden Stäbe auf der Geraden sind Nullstäbe.
+    richtig: 0
+    erklaerung: 'Nur der dritte Stab hat eine Komponente quer zur Geraden – aus $\sum F = 0$ in dieser Richtung folgt, dass er keine Kraft überträgt.'
+
+  - typ: wahrfalsch
+    frage: Ein Knoten mit einem Auflager gilt als unbelasteter Knoten.
+    richtig: false
+    erklaerung: Auflagerkräfte sind äußere Kräfte.
