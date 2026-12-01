@@ -1,0 +1,55 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Schraubenart ihren Hauptzweck zu.
+    paare:
+      - links: Bewegungsschraube
+        rechts: Drehbewegung in eine Längsbewegung umsetzen
+      - links: Befestigungsschraube
+        rechts: Bauteile dauerhaft verbinden, ohne sich von selbst zu lösen
+
+  - typ: einfachauswahl
+    frage: Welchem mechanischen Modell entspricht ein abgewickelter Gewindegang?
+    antworten:
+      - einer schiefen Ebene
+      - einem Hebel
+      - einem Keil mit zwei Reibflächen
+      - einer Rolle
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Ein Gewinde hat den Flankendurchmesser $d_2 = 18\,\text{mm}$ und die Steigung $P = 4\,\text{mm}$. Wie groß ist der Steigungswinkel $\alpha$?'
+    richtig: 4.05
+    toleranz: 0.01
+    einheit: °
+    erklaerung: '$\tan\alpha = \dfrac{P}{d_2 \cdot \pi} = \dfrac{4\,\text{mm}}{18\,\text{mm} \cdot \pi} = 0{,}0707 \quad\rightarrow\quad \alpha = 4{,}05°$'
+
+  - typ: einfachauswahl
+    frage: Wann ist eine Schraube selbsthemmend?
+    antworten:
+      - 'wenn der Steigungswinkel kleiner als der Reibungswinkel ist ($\alpha \lt \rho_0$)'
+      - 'wenn der Steigungswinkel größer als der Reibungswinkel ist ($\alpha \gt \rho_0$)'
+      - wenn sie mehrgängig ist
+    richtig: 0
+    erklaerung: Dann bleibt die Last stehen, und die Schraube muss auch zum Lösen gedreht werden.
+
+  - typ: zahl
+    frage: 'Wie groß ist die scheinbare Reibungszahl $\mu''$ eines metrischen ISO-Gewindes ($\beta = 60°$) bei $\mu = 0{,}15$?'
+    richtig: 0.1732
+    toleranz: 0.01
+    erklaerung: '$\mu'' = \dfrac{\mu}{\cos\frac{\beta}{2}} = \dfrac{0{,}15}{\cos 30°} = \dfrac{0{,}15}{0{,}866} = 0{,}173$'
+
+  - typ: zahl
+    frage: 'Eine Hubspindel ($d_2 = 20\,\text{mm}$) hebt $F = 5\,\text{kN}$. Es gilt $\alpha + \rho'' = 10°$. Wie groß ist das Moment zum Heben in Nm?'
+    richtig: 8.82
+    toleranz: 0.01
+    einheit: Nm
+    erklaerung: |
+      $M = F \cdot \dfrac{d_2}{2} \cdot \tan(\alpha + \rho') = 5000\,\text{N} \cdot 10\,\text{mm} \cdot \tan 10°$
+
+      $M = 50\,000\,\text{Nmm} \cdot 0{,}176 = 8816\,\text{Nmm} = 8{,}82\,\text{Nm}$
+
+  - typ: wahrfalsch
+    frage: Beim Anziehen einer Befestigungsschraube muss nur das Reibungsmoment im Gewinde überwunden werden.
+    richtig: false
+    erklaerung: 'Dazu kommt das Reibungsmoment $M_{Ra} = F \cdot \mu_a \cdot r_a$ an der Kopf- bzw. Mutterauflage – oft fast die Hälfte des Anzugsmoments.'

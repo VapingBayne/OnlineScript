@@ -1,0 +1,63 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jedem Beispiel den passenden Fall der Seilreibung zu.
+    paare:
+      - links: Schiffstau um einen Poller
+        rechts: Rolle und Seil stehen still
+      - links: Abseilen einer Last über einen Balken
+        rechts: Rolle fest, Seil rutscht
+      - links: Riementrieb
+        rechts: Rolle und Seil bewegen sich gemeinsam
+
+  - typ: zahl
+    frage: 'Ein Seil umschlingt eine Rolle um $180°$. Wie groß ist der Umschlingungswinkel im Bogenmaß?'
+    richtig: 3.1416
+    toleranz: 0.01
+    einheit: rad
+    erklaerung: '$\alpha = 180° \cdot \dfrac{\pi}{180°} = \pi = 3{,}14\,\text{rad}$'
+
+  - typ: einfachauswahl
+    frage: Welche Seilkraft ist nach Euler-Eytelwein die größere?
+    antworten:
+      - die Kraft, die in Richtung der Bewegungstendenz des Seils zeigt
+      - immer die Kraft am längeren Seilende
+      - die Kraft auf der Seite mit dem größeren Rollenradius
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Eine Last $F_2 = 200\,\text{N}$ soll über eine feste Rolle ($\alpha = 180°$, $\mu_0 = 0{,}2$) gehoben werden. Wie groß ist die nötige Zugkraft $F_1$?'
+    richtig: 374.9
+    toleranz: 0.01
+    einheit: N
+    erklaerung: |
+      Beim Heben zeigt $F_1$ in Richtung der Bewegung, also ist $F_1$ die größere Kraft:
+
+      $F_1 = F_2 \cdot e^{\mu_0 \alpha} = 200\,\text{N} \cdot e^{0{,}2 \cdot \pi} = 200\,\text{N} \cdot e^{0{,}628} = 200\,\text{N} \cdot 1{,}874 = 374{,}9\,\text{N}$
+
+  - typ: zahl
+    frage: 'Ein Tau ist dreimal um einen Poller gewickelt ($\alpha = 1080°$), $\mu_0 = 0{,}25$. Das Schiff zieht mit $10\,\text{kN}$. Mit welcher Kraft muss man halten?'
+    richtig: 89.8
+    toleranz: 0.01
+    einheit: N
+    erklaerung: |
+      $\alpha = 1080° \cdot \dfrac{\pi}{180°} = 6\pi = 18{,}85\,\text{rad}$, $\;e^{0{,}25 \cdot 18{,}85} = e^{4{,}712} = 111{,}3$
+
+      $F_2 = \dfrac{F_1}{e^{\mu_0 \alpha}} = \dfrac{10\,000\,\text{N}}{111{,}3} = 89{,}8\,\text{N}$
+
+  - typ: wahrfalsch
+    frage: Bei einer dickeren Rolle ist die Wirkung der Seilreibung größer, weil die Berührungsfläche größer ist.
+    richtig: false
+    erklaerung: Die Euler-Eytelwein'sche Formel ist unabhängig vom Radius. Es zählen nur Reibungszahl und Umschlingungswinkel.
+
+  - typ: zahl
+    frage: 'Bandbremse: Handkraft $F = 150\,\text{N}$ im Abstand $a + b = 400\,\text{mm}$ vom Drehpunkt, Bandende am Hebel bei $a = 80\,\text{mm}$. Wie groß ist die Bandkraft $F_2$ am Hebel?'
+    richtig: 750
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$\sum M_A = 0$: $F_2 \cdot a = F \cdot (a + b)$, also $F_2 = 150\,\text{N} \cdot \dfrac{400\,\text{mm}}{80\,\text{mm}} = 750\,\text{N}$'
+
+  - typ: wahrfalsch
+    frage: Bei der einfachen Bandbremse ist das Bremsmoment unabhängig von der Drehrichtung der Trommel.
+    richtig: false
+    erklaerung: 'Bei umgekehrter Drehrichtung gilt $M_{Br} = r \cdot F_2 \cdot (1 - e^{-\mu\alpha})$ statt $r \cdot F_2 \cdot (e^{\mu\alpha} - 1)$ – das ist viel weniger.'

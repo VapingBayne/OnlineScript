@@ -155,3 +155,60 @@ export function keilZustand(k: Keil, F: number): 'heben' | 'ruhe' | 'sinken' {
   if (F < k.Floesen) return 'sinken';
   return 'ruhe';
 }
+
+// ---------------------------------------------------------------- Seilreibung
+
+/**
+ * Euler-Eytelwein: Verhältnis der Seilkräfte F_groß / F_klein = e^(µ·α).
+ * α ist der Umschlingungswinkel in Grad (wird ins Bogenmaß umgerechnet).
+ */
+export function seilreibungsFaktor(mu: number, umschlingungGrad: number): number {
+  if (!(mu >= 0) || !(umschlingungGrad >= 0)) {
+    throw new RangeError('Reibungszahl und Umschlingungswinkel dürfen nicht negativ sein.');
+  }
+  return Math.exp(mu * bogen(umschlingungGrad));
+}
+
+export interface Seilreibung {
+  /** Umschlingungswinkel im Bogenmaß */
+  alpha: number;
+  /** e^(µ·α) */
+  faktor: number;
+  /** größte Kraft, mit der man am anderen Seilende ziehen kann, ohne dass das Seil rutscht */
+  Fmax: number;
+  /** kleinste Kraft am anderen Seilende, die gerade noch hält */
+  Fmin: number;
+}
+
+/**
+ * Grenzen der Seilkraft am anderen Ende, wenn an einem Ende die Kraft F wirkt.
+ * Zwischen Fmin = F·e^(−µα) und Fmax = F·e^(µα) bleibt das Seil in Ruhe.
+ */
+export function seilreibung(F: number, mu: number, umschlingungGrad: number): Seilreibung {
+  const faktor = seilreibungsFaktor(mu, umschlingungGrad);
+  return { alpha: bogen(umschlingungGrad), faktor, Fmax: F * faktor, Fmin: F / faktor };
+}
+
+export interface Bandbremse {
+  /** Kraft im Bandende am Hebel (lose Seite) */
+  F2: number;
+  /** Kraft im Bandende am Festpunkt (gespannte Seite) */
+  F1: number;
+  /** Bremsmoment */
+  MBr: number;
+  /** Bremsmoment bei umgekehrter Drehrichtung */
+  MBrUmgekehrt: number;
+}
+
+/**
+ * Einfache Bandbremse: Hebelkraft F im Abstand a + b vom Drehpunkt A,
+ * Bandende am Hebel im Abstand a, Trommelradius r.
+ * Einheiten frei wählbar, aber einheitlich (z. B. N und m → Nm).
+ */
+export function bandbremse(F: number, a: number, b: number, r: number, mu: number, umschlingungGrad: number): Bandbremse {
+  if (!(a > 0)) throw new RangeError('Der Hebelarm a muss größer als 0 sein.');
+  const faktor = seilreibungsFaktor(mu, umschlingungGrad);
+  const F2 = (F * (a + b)) / a;
+  const F1 = F2 * faktor;
+  return { F2, F1, MBr: r * (F1 - F2), MBrUmgekehrt: r * F2 * (1 - 1 / faktor) };
+}

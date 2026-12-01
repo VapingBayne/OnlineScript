@@ -1,0 +1,273 @@
+---
+titel: Bewegungs- und Befestigungsschrauben
+nummer: 6
+lernziele:
+  - den Gewindegang als abgewickelte schiefe Ebene erkennen
+  - Steigungswinkel und Reibungswinkel einer Schraube berechnen
+  - das Moment zum Heben und Senken einer Last (Anziehen und Lösen) berechnen
+  - entscheiden, ob eine Schraube selbsthemmend ist
+  - den Einfluss des Flankenwinkels bei Spitz- und Trapezgewinde berücksichtigen
+  - das gesamte Anzugsmoment einer Befestigungsschraube berechnen
+status: entwurf
+---
+
+Schrauben werden auf zwei Arten verwendet:
+
+- **Bewegungsschrauben** setzen eine Drehbewegung in eine Längsbewegung um, z. B. die Leitspindel
+  einer Drehmaschine oder eine Schraubenpresse. Mit einem kleinen Drehmoment entstehen große
+  axiale Kräfte.
+- **Befestigungsschrauben** sollen sich unter Belastung **nicht von selbst lösen**. Sie müssen
+  also **selbsthemmend** sein.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/06-schrauben-01.png" beschreibung="Gewindearten: Spitzgewinde, Flachgewinde und mehrgängiges Flachgewinde." pruefen />
+
+## Der Gewindegang als schiefe Ebene
+
+Wickelt man einen Gewindegang ab, erhält man eine **schiefe Ebene**: Auf einer Umdrehung
+(Umfang $d_2 \cdot \pi$) steigt der Gang um die **Steigung** $P$. Das Heben oder Senken einer Last
+mit einer Bewegungsschraube und das Anziehen oder Lösen einer Befestigungsschraube werden deshalb
+genauso berechnet wie das Verschieben eines Körpers auf der schiefen Ebene (siehe 5.3).
+
+Die Schraube ist zwar ein räumliches System, die Kräfte und Momente lassen sich aber wie in
+einem ebenen System ermitteln.
+
+<Merksatz titel="Steigungswinkel">
+
+$$
+\tan\alpha = \frac{P}{d_2 \cdot \pi}
+$$
+
+$d_2$ … Flankendurchmesser, $P$ … Steigung (bei eingängigem Gewinde gleich der Teilung)
+
+</Merksatz>
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/06-schrauben-02.png" beschreibung="Flachgewinde beim Heben: Schraube mit Flankendurchmesser d_2, Steigung h, Steigungswinkel α; am Gewindegang wirken F_N und F_R (Reibungswinkel ρ_0). Krafteck aus F, F_U, F_N und F_R mit dem Winkel α + ρ_0. Abgewickelter Gewindegang als Dreieck mit Grundlinie d_2·π und Höhe h, tan α = h/(d_2·π). Unten: die am Umfang verteilten Umfangskräfte ΔF_U ergeben das Moment M = d_2/2 · F_U." pruefen />
+
+Am Flankendurchmesser greift die **Umfangskraft** $F_U$ an. Alle kleinen Umfangskräfte
+$\Delta F_U$ haben denselben Hebelarm $\dfrac{d_2}{2}$, daher gilt für das Moment
+
+$$
+M = \sum \frac{d_2}{2} \cdot \Delta F_U = \frac{d_2}{2} \cdot \sum \Delta F_U = \frac{d_2}{2} \cdot F_U
+$$
+
+## Flachgewinde mit Selbsthemmung (α &lt; ρ₀)
+
+Selbsthemmende Befestigungs- und Bewegungsschrauben haben einen **Steigungswinkel, der kleiner
+als der Reibungswinkel** ist: $\alpha \lt \rho_0$.
+
+### Heben einer Last – Anziehen einer Schraube
+
+Die Last $F$ wird gehoben (bzw. die Schraube angezogen). Aus dem Krafteck liest man ab:
+
+$$
+F_U = F \cdot \tan(\alpha + \rho_0)
+$$
+
+Damit wird das Moment:
+
+$$
+\begin{aligned}
+M &= \frac{d_2}{2} \cdot F_U \\
+M &= F \cdot \frac{d_2}{2} \cdot \tan(\alpha + \rho_0)
+\end{aligned}
+$$
+
+Ist die Bewegung bereits im Gang, rechnet man mit dem Gleitreibungswinkel $\rho$ statt mit $\rho_0$:
+
+$$
+M = F \cdot \frac{d_2}{2} \cdot \tan(\alpha + \rho)
+$$
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/06-schrauben-03.png" beschreibung="Flachgewinde beim Senken mit Selbsthemmung (α kleiner als ρ_0): Bewegungstendenz nach unten, das Moment M wirkt in die Gegenrichtung. Krafteck aus F, F_U, F_N und F_R mit dem Winkel ρ_0 − α." pruefen />
+
+### Senken einer Last – Lösen einer Schraube
+
+Beim Senken (Lösen) kehrt die Reibungskraft ihre Richtung um. Weil die Schraube selbsthemmend ist,
+muss man auch zum Senken ein Moment aufbringen:
+
+$$
+M = F \cdot \frac{d_2}{2} \cdot \tan(\rho_0 - \alpha)
+\quad\text{bzw.}\quad
+M = F \cdot \frac{d_2}{2} \cdot \tan(\rho - \alpha)
+$$
+
+## Flachgewinde ohne Selbsthemmung (α &gt; ρ₀)
+
+Bewegungsschrauben mit großer Steigung (z. B. mehrgängige Gewinde) sind **nicht selbsthemmend**:
+$\alpha \gt \rho_0$.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/06-schrauben-04.png" beschreibung="Flachgewinde ohne Selbsthemmung beim Heben: Krafteck aus F, F_U, F_N und F_R mit dem Winkel α + ρ_0." pruefen />
+
+**Heben:** wie bei der selbsthemmenden Schraube
+
+$$
+M = F \cdot \frac{d_2}{2} \cdot \tan(\alpha + \rho_0)
+\quad\text{bzw.}\quad
+M = F \cdot \frac{d_2}{2} \cdot \tan(\alpha + \rho)
+$$
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/06-schrauben-05.png" beschreibung="Flachgewinde ohne Selbsthemmung beim Senken: Krafteck aus F, F_U, F_N und F_R mit dem Winkel α − ρ_0." pruefen />
+
+**Senken:** Die Last würde von selbst nach unten laufen. Das Moment $M$ ist jetzt ein
+**Haltemoment**, das die Last bremst:
+
+$$
+M = F \cdot \frac{d_2}{2} \cdot \tan(\alpha - \rho_0)
+\quad\text{bzw.}\quad
+M = F \cdot \frac{d_2}{2} \cdot \tan(\alpha - \rho)
+$$
+
+<Merksatz titel="Selbsthemmung bei Schrauben">
+
+- $\alpha \lt \rho_0$: Die Schraube ist **selbsthemmend** – sie bleibt unter Last stehen und
+  muss auch zum Lösen gedreht werden (Befestigungsschrauben).
+- $\alpha \gt \rho_0$: Die Schraube ist **nicht selbsthemmend** – die Last dreht die Schraube von
+  selbst zurück, wenn man sie nicht hält.
+
+</Merksatz>
+
+## Spitz- und Trapezgewinde
+
+Bei Spitz- und Trapezgewinden sind die Gewindeflanken schräg. Die Normalkräfte $\Delta F_N$ sind
+um den halben **Flankenwinkel** $\dfrac{\beta}{2}$ gegen die Schraubenachse geneigt. In Richtung der
+Achse wirkt daher nur die Komponente $\Delta F_N \cdot \cos\dfrac{\beta}{2}$ – für dieselbe axiale
+Kraft ist eine größere Normalkraft und damit eine größere Reibungskraft nötig.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/06-schrauben-06.png" beschreibung="Gewindeprofile im Schnitt: Flachgewinde mit ΔF_N parallel zur Achse; Trapez- und Spitzgewinde mit Flankenwinkel β, die Normalkraft ΔF_N ist um β/2 geneigt." pruefen />
+
+Das berücksichtigt man, indem man in den Formeln statt $\mu$ die **scheinbare Reibungszahl**
+$\mu'$ und statt $\rho$ den **scheinbaren Reibungswinkel** $\rho'$ verwendet:
+
+<Merksatz titel="Spitz- und Trapezgewinde">
+
+$$
+\mu' = \frac{\mu}{\cos\dfrac{\beta}{2}}
+\qquad
+\rho' = \arctan \mu'
+$$
+
+Metrisches ISO-Gewinde: $\beta = 60°$, Trapezgewinde: $\beta = 30°$
+
+</Merksatz>
+
+<Beispiel titel="Hubspindel mit Trapezgewinde">
+
+Eine Hubspindel mit Trapezgewinde Tr 24 × 5 ($d_2 = 21{,}5\,\text{mm}$, $P = 5\,\text{mm}$,
+$\beta = 30°$) hebt eine Last $F = 10\,\text{kN}$. Die Reibungszahl im Gewinde ist $\mu = 0{,}1$.
+Gesucht sind die Momente zum Heben und zum Senken. Ist die Spindel selbsthemmend?
+
+**Steigungswinkel:**
+
+$$
+\begin{aligned}
+\tan\alpha &= \frac{P}{d_2 \cdot \pi} = \frac{5\,\text{mm}}{21{,}5\,\text{mm} \cdot \pi} = 0{,}0740 \\
+\alpha &= \arctan 0{,}0740 = 4{,}23°
+\end{aligned}
+$$
+
+**Scheinbarer Reibungswinkel:**
+
+$$
+\begin{aligned}
+\mu' &= \frac{\mu}{\cos\dfrac{\beta}{2}} = \frac{0{,}1}{\cos 15°} = \frac{0{,}1}{0{,}966} = 0{,}1035 \\
+\rho' &= \arctan 0{,}1035 = 5{,}91°
+\end{aligned}
+$$
+
+Da $\alpha = 4{,}23° \lt \rho' = 5{,}91°$ ist, ist die Spindel **selbsthemmend**.
+
+**Heben:**
+
+$$
+\begin{aligned}
+M &= F \cdot \frac{d_2}{2} \cdot \tan(\alpha + \rho') \\
+&= 10\,000\,\text{N} \cdot 10{,}75\,\text{mm} \cdot \tan(4{,}23° + 5{,}91°) \\
+&= 107\,500\,\text{Nmm} \cdot \tan 10{,}14° \\
+&= 107\,500\,\text{Nmm} \cdot 0{,}179 \\
+&= 19\,234\,\text{Nmm} \approx 19{,}2\,\text{Nm}
+\end{aligned}
+$$
+
+**Senken:**
+
+$$
+\begin{aligned}
+M &= F \cdot \frac{d_2}{2} \cdot \tan(\rho' - \alpha) \\
+&= 107\,500\,\text{Nmm} \cdot \tan(5{,}91° - 4{,}23°) \\
+&= 107\,500\,\text{Nmm} \cdot \tan 1{,}68° \\
+&= 107\,500\,\text{Nmm} \cdot 0{,}0293 \\
+&= 3\,147\,\text{Nmm} \approx 3{,}1\,\text{Nm}
+\end{aligned}
+$$
+
+</Beispiel>
+
+## Anzugsmoment von Befestigungsschrauben
+
+Beim Anziehen einer Befestigungsschraube muss neben dem Reibungsmoment im Gewinde auch das
+**Reibungsmoment** $M_{Ra}$ zwischen **Schraubenkopf (oder Mutter) und Unterlage** überwunden werden.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/06-schrauben-07.png" beschreibung="Mutter auf einer Unterlage: Vorspannkraft F, an der Auflagefläche wirkt die Reibungskraft F_Ra im mittleren Radius r_a; Flankendurchmesser d_2." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/06-schrauben-08.png" beschreibung="Sechskantschraube mit Mutter: Vorspannkraft F (je F/2 links und rechts), Gewindemoment M, Reibungsmoment M_Ra an der Mutterauflage und gesamtes Anzugsmoment M_A." pruefen />
+
+$$
+\begin{aligned}
+M_A &= M + M_{Ra} \\
+M &= F \cdot \frac{d_2}{2} \cdot \tan(\alpha + \rho') \\
+M_{Ra} &= F_{Ra} \cdot r_a = F \cdot \mu_a \cdot r_a
+\end{aligned}
+$$
+
+$\mu_a$ … Reibungszahl an der Kopf- bzw. Mutterauflage, $r_a$ … mittlerer Reibradius der
+Auflagefläche. Ist $r_a$ nicht gegeben, kann man als brauchbare Näherung $r_a \approx 0{,}7 \cdot d$
+annehmen ($d$ … Nenndurchmesser des Gewindes).
+
+<Merksatz titel="Gesamtes Anzugsmoment">
+
+$$
+M_A = F \cdot \left[\frac{d_2}{2} \cdot \tan(\alpha + \rho') + \mu_a \cdot r_a\right]
+$$
+
+</Merksatz>
+
+<Beispiel titel="Anzugsmoment einer Schraube M10">
+
+Eine Schraube M10 ($d_2 = 9{,}026\,\text{mm}$, $P = 1{,}5\,\text{mm}$, $\beta = 60°$) soll mit
+$F = 15\,\text{kN}$ vorgespannt werden. Reibungszahlen: Gewinde $\mu = 0{,}12$,
+Kopfauflage $\mu_a = 0{,}12$, $r_a \approx 0{,}7 \cdot 10\,\text{mm} = 7\,\text{mm}$.
+
+$$
+\begin{aligned}
+\tan\alpha &= \frac{1{,}5\,\text{mm}}{9{,}026\,\text{mm} \cdot \pi} = 0{,}0529 \\
+\alpha &= 3{,}03° \\[4pt]
+\mu' &= \frac{0{,}12}{\cos 30°} = \frac{0{,}12}{0{,}866} = 0{,}1386 \\
+\rho' &= \arctan 0{,}1386 = 7{,}89°
+\end{aligned}
+$$
+
+Gewindemoment und Reibungsmoment der Kopfauflage:
+
+$$
+\begin{aligned}
+M &= 15\,000\,\text{N} \cdot 4{,}513\,\text{mm} \cdot \tan(3{,}03° + 7{,}89°) \\
+&= 67\,695\,\text{Nmm} \cdot 0{,}193 \\
+&= 13\,057\,\text{Nmm} \\[4pt]
+M_{Ra} &= 15\,000\,\text{N} \cdot 0{,}12 \cdot 7\,\text{mm} \\
+&= 12\,600\,\text{Nmm}
+\end{aligned}
+$$
+
+Gesamtes Anzugsmoment:
+
+$$
+\begin{aligned}
+M_A &= M + M_{Ra} \\
+&= 13\,057\,\text{Nmm} + 12\,600\,\text{Nmm} \\
+&= 25\,657\,\text{Nmm} \approx 25{,}7\,\text{Nm}
+\end{aligned}
+$$
+
+Fast die Hälfte des Anzugsmoments wird an der Kopfauflage „verbraucht“.
+
+</Beispiel>

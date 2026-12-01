@@ -1,0 +1,50 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wodurch entsteht der Rollwiderstand?
+    antworten:
+      - 'Rollkörper und Unterlage verformen sich; die Normalkraft greift um $f$ vor dem Mittelpunkt an.'
+      - Die Oberflächen haften wie bei der Haftreibung aneinander.
+      - Durch den Luftwiderstand des Rollkörpers.
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Wie lautet die Rollreibungskraft?
+    antworten:
+      - '$F_R = \dfrac{f}{r} \cdot F_N$'
+      - '$F_R = \dfrac{r}{f} \cdot F_N$'
+      - '$F_R = f \cdot r \cdot F_N$'
+    richtig: 0
+    erklaerung: 'Aus $\sum M_M = 0$: $F_N \cdot f - F_R \cdot r = 0$.'
+
+  - typ: zahl
+    frage: 'Ein Kranrad ($r = 400\,\text{mm}$) trägt $F_N = 50\,\text{kN}$, der Hebelarm des Rollwiderstands ist $f = 0{,}8\,\text{mm}$. Wie groß ist die Rollreibungskraft?'
+    richtig: 100
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$F_R = \dfrac{f}{r} \cdot F_N = \dfrac{0{,}8\,\text{mm}}{400\,\text{mm}} \cdot 50\,000\,\text{N} = 0{,}002 \cdot 50\,000\,\text{N} = 100\,\text{N}$'
+
+  - typ: wahrfalsch
+    frage: Ein Rad mit größerem Radius hat bei sonst gleichen Bedingungen einen kleineren Rollwiderstand.
+    richtig: true
+    erklaerung: '$r$ steht im Nenner von $F_R = \frac{f}{r} \cdot F_N$.'
+
+  - typ: mehrfachauswahl
+    frage: Was verringert den Rollwiderstand?
+    antworten:
+      - harte Werkstoffe für Rad und Unterlage
+      - hart aufgepumpte Reifen
+      - kleine Raddurchmesser
+      - weiche, nachgiebige Unterlage
+    richtig: [0, 1]
+    erklaerung: Harte Körper verformen sich wenig (kleines $f$). Kleine Räder und weiche Unterlagen erhöhen den Rollwiderstand.
+
+  - typ: zuordnung
+    frage: Ordne jeder Paarung den ungefähren Rollwiderstandskoeffizienten zu.
+    paare:
+      - links: Eisenbahnrad auf Schiene
+        rechts: '0,001'
+      - links: Pkw-Reifen auf Asphalt
+        rechts: '0,013'
+      - links: Pkw-Reifen auf Sand
+        rechts: '0,2'

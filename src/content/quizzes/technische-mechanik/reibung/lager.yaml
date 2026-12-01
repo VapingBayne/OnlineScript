@@ -1,0 +1,46 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Lagerart die Richtung der Lagerkraft zu.
+    paare:
+      - links: Tragzapfen (Radiallager)
+        rechts: Kraft quer zur Wellenachse
+      - links: Spurzapfen (Axiallager)
+        rechts: Kraft in Richtung der Wellenachse
+
+  - typ: einfachauswahl
+    frage: Wie lautet das Reibungsmoment am Tragzapfen?
+    antworten:
+      - '$M_R = \mu_L \cdot r \cdot F$'
+      - '$M_R = \frac{2}{3} \cdot \mu_L \cdot r \cdot F$'
+      - '$M_R = \mu_L \cdot F$'
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Ein Wellenzapfen mit $d = 80\,\text{mm}$ wird mit $F = 10\,\text{kN}$ belastet, $\mu_L = 0{,}02$. Wie groß ist das Reibungsmoment?'
+    richtig: 8
+    toleranz: 0.01
+    einheit: Nm
+    erklaerung: '$M_R = \mu_L \cdot r \cdot F = 0{,}02 \cdot 0{,}04\,\text{m} \cdot 10\,000\,\text{N} = 8\,\text{Nm}$ – Achtung: Radius, nicht Durchmesser!'
+
+  - typ: zahl
+    frage: 'Ein Spurzapfen mit $r = 30\,\text{mm}$ trägt $F = 6\,\text{kN}$, $\mu_L = 0{,}1$. Wie groß ist das Reibungsmoment?'
+    richtig: 12
+    toleranz: 0.01
+    einheit: Nm
+    erklaerung: '$M_R = \frac{2}{3} \cdot \mu_L \cdot r \cdot F = \frac{2}{3} \cdot 0{,}1 \cdot 0{,}03\,\text{m} \cdot 6000\,\text{N} = \frac{2}{3} \cdot 18\,\text{Nm} = 12\,\text{Nm}$'
+
+  - typ: zuordnung
+    frage: Ordne jedem Reibungszustand im Gleitlager den passenden Bereich der Lagerreibungszahl zu.
+    paare:
+      - links: Anlaufreibung
+        rechts: '0,1 … 0,25'
+      - links: Mischreibung
+        rechts: '0,01 … 0,1'
+      - links: Flüssigkeitsreibung
+        rechts: '0,002 … 0,01'
+
+  - typ: wahrfalsch
+    frage: In Wälzlagern ist der Reibungswiderstand meist kleiner als in Gleitlagern.
+    richtig: true
+    erklaerung: Rollreibung ist kleiner als Gleitreibung.

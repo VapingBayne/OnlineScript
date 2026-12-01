@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keil, keilZustand, reibungsfaecher, reibungswinkel, schiefeEbene } from './reibung';
+import { bandbremse, keil, keilZustand, reibungsfaecher, reibungswinkel, schiefeEbene, seilreibung, seilreibungsFaktor } from './reibung';
 
 describe('reibungswinkel', () => {
   it('tan ρ = µ', () => {
@@ -85,5 +85,44 @@ describe('keil', () => {
   it('Wirkungsgrad liegt zwischen 0 und 1', () => {
     expect(k.eta).toBeGreaterThan(0);
     expect(k.eta).toBeLessThan(1);
+  });
+});
+
+describe('seilreibung', () => {
+  it('ohne Umschlingung oder ohne Reibung sind beide Seilkräfte gleich', () => {
+    expect(seilreibungsFaktor(0.3, 0)).toBe(1);
+    expect(seilreibungsFaktor(0, 180)).toBe(1);
+  });
+
+  it('Poller mit zwei Windungen (α = 720°, µ = 0,3)', () => {
+    const s = seilreibung(5000, 0.3, 720);
+    expect(s.faktor).toBeCloseTo(43.376, 2);
+    expect(s.Fmin).toBeCloseTo(115.27, 1);
+    expect(s.Fmax).toBeCloseTo(216881, -1);
+  });
+
+  it('Heben und Senken über eine feste Rolle (α = 135°, µ = 0,25)', () => {
+    const s = seilreibung(1000, 0.25, 135);
+    expect(s.Fmax).toBeCloseTo(1802.3, 1);
+    expect(s.Fmin).toBeCloseTo(554.85, 1);
+  });
+
+  it('lehnt negative Werte ab', () => {
+    expect(() => seilreibungsFaktor(-0.1, 90)).toThrow(RangeError);
+  });
+});
+
+describe('bandbremse', () => {
+  it('berechnet Bandkräfte und Bremsmoment', () => {
+    const bb = bandbremse(200, 0.1, 0.4, 0.15, 0.3, 270);
+    expect(bb.F2).toBeCloseTo(1000);
+    expect(bb.F1).toBeCloseTo(4111.2, 1);
+    expect(bb.MBr).toBeCloseTo(466.68, 1);
+    expect(bb.MBrUmgekehrt).toBeCloseTo(113.51, 1);
+  });
+
+  it('bei umgekehrter Drehrichtung ist das Bremsmoment kleiner', () => {
+    const bb = bandbremse(100, 0.2, 0.5, 0.2, 0.25, 200);
+    expect(bb.MBrUmgekehrt).toBeLessThan(bb.MBr);
   });
 });

@@ -1,0 +1,103 @@
+---
+titel: Rollreibung
+nummer: 9
+lernziele:
+  - die Entstehung des Rollwiderstands durch Verformung erklären
+  - den Hebelarm des Rollwiderstands und den Rollwiderstandskoeffizienten erklären
+  - die Rollreibungskraft berechnen
+  - den Einfluss von Radius und Werkstoff auf den Rollwiderstand begründen
+status: entwurf
+---
+
+## Entstehung des Rollwiderstands
+
+Um die Rollreibung zu verstehen, muss man kurz die Theorie der **starren Körper verlassen**:
+Sowohl die Unterlage als auch der Rollkörper **verformen** sich an der Berührungsstelle.
+
+- Im **Ruhezustand** ist die Verformung symmetrisch.
+- Beim **Rollen** ist sie einseitig – vor der Rolle stärker als dahinter.
+
+Dadurch verschiebt sich der Angriffspunkt der Normalkraft $F_N$ und der Reibungskraft $F_R$ um die
+Strecke $f$ **vor den Mittelpunkt** des Rollkörpers. Das bewirkt den Rollwiderstand.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/09-rollreibung-01.png" beschreibung="Rolle auf einer Unterlage: in Ruhe symmetrische Druckverteilung unter dem Mittelpunkt; beim Rollen einseitige Verformung, die Normalkraft F_N wandert um f vor den Mittelpunkt; Kräfte F_G, F, F_R, F_N und deren Resultierende F_E." pruefen />
+
+Für die Gleichgewichtsbedingungen rechnet man wieder mit **starren Körpern** – die Verformungen
+sind so klein, dass diese Vereinfachung gerechtfertigt ist.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/09-rollreibung-02.png" beschreibung="Starre Rolle mit Radius r auf starrer Unterlage: im Mittelpunkt M greifen F_G und die Zugkraft F an; die Normalkraft F_N greift um f vor dem Berührungspunkt an, die Reibungskraft F_R wirkt am Berührungspunkt nach hinten; F_E ist die Resultierende aus F_N und F_R." pruefen />
+
+## Berechnung
+
+Gleichgewicht an der Rolle (Momente um den Mittelpunkt M):
+
+$$
+\begin{aligned}
+\textstyle\sum F_x = 0&: \quad F - F_R = 0 \\
+\textstyle\sum F_y = 0&: \quad F_N - F_G = 0 \\
+\textstyle\sum M_M = 0&: \quad F_N \cdot f - F_R \cdot r = 0
+\end{aligned}
+$$
+
+Die Momentengleichung nach $F_R$ umformen:
+
+$$
+\begin{aligned}
+F_N \cdot f - F_R \cdot r &= 0 && \mid + F_R \cdot r \\
+F_N \cdot f &= F_R \cdot r && \mid : r \\
+F_R &= \frac{f}{r} \cdot F_N
+\end{aligned}
+$$
+
+<Merksatz titel="Rollreibung">
+
+$$
+F_R = \frac{f}{r} \cdot F_N = c_R \cdot F_N
+\qquad\text{mit}\qquad
+c_R = \frac{f}{r}
+$$
+
+$f$ … Hebelarm des Rollwiderstands, $r$ … Radius des Rollkörpers,
+$c_R$ … Rollwiderstandskoeffizient
+
+</Merksatz>
+
+Die Form der Gleichung ist ähnlich wie beim Coulomb'schen Reibungsgesetz $F_R = \mu \cdot F_N$.
+
+| Rollkörper und Unterlage | $c_R$ (Richtwerte) |
+| --- | --- |
+| Eisenbahnrad auf Schiene | $0{,}001 \ldots 0{,}002$ |
+| Fahrradreifen auf Asphalt | $0{,}002 \ldots 0{,}01$ |
+| Pkw-Reifen auf Asphalt | $0{,}011 \ldots 0{,}015$ |
+| Pkw-Reifen auf Sand | $0{,}15 \ldots 0{,}3$ |
+
+Aus $c_R$ lässt sich bei gegebenem Radius der Hebelarm $f = c_R \cdot r$ berechnen.
+
+<Merksatz titel="Was beeinflusst den Rollwiderstand?">
+
+- **Weiche** Rollkörper und Unterlagen verformen sich stark: großes $f$, große Reibungskraft.
+  Harte Werkstoffe (Stahl auf Stahl) haben einen kleinen Rollwiderstand.
+- **Große Radien** verringern die Rollreibung, weil $r$ im Nenner steht.
+
+Deshalb haben Rennräder große, hart aufgepumpte Reifen, und Eisenbahnräder rollen viel leichter
+als Autoreifen.
+
+</Merksatz>
+
+<Beispiel titel="Güterwagen">
+
+Ein Eisenbahnrad mit $r = 0{,}5\,\text{m}$ trägt $F_N = 100\,\text{kN}$. Der Hebelarm des
+Rollwiderstands ist $f = 0{,}5\,\text{mm}$.
+
+$$
+\begin{aligned}
+c_R &= \frac{f}{r} = \frac{0{,}5\,\text{mm}}{500\,\text{mm}} = 0{,}001 \\
+F_R &= c_R \cdot F_N = 0{,}001 \cdot 100\,000\,\text{N} = 100\,\text{N}
+\end{aligned}
+$$
+
+Um eine Last von 100 kN rollend zu bewegen, genügen also 100 N. Zum Vergleich: Ein Pkw mit
+$F_N = 12\,\text{kN}$ und $c_R = 0{,}013$ hat einen Rollwiderstand von
+$0{,}013 \cdot 12\,000\,\text{N} = 156\,\text{N}$.
+
+</Beispiel>

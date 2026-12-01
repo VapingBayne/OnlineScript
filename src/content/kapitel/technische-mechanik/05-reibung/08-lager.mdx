@@ -1,0 +1,109 @@
+---
+titel: Lagerreibung
+nummer: 8
+lernziele:
+  - Trag- und Spurzapfen unterscheiden
+  - das Reibungsmoment in einem Radiallager (Tragzapfen) berechnen
+  - das Reibungsmoment in einem Axiallager (Spurzapfen) berechnen
+  - typische Lagerreibungszahlen den Reibungszuständen zuordnen
+status: entwurf
+---
+
+Dreht sich eine belastete Welle in einem Gleitlager, entstehen zwischen Zapfen und Lagerschale
+Reibungskräfte. Sie bewirken ein **Reibungsmoment** $M_R$, das vom Antriebsmoment $M$ überwunden
+werden muss.
+
+## Tragzapfenreibung (Quer- oder Radiallager)
+
+Beim **Tragzapfen** wirkt die Lagerkraft $F$ quer zur Welle. Die Reibungskräfte $\Delta F_R$ wirken
+tangential am Umfang des Zapfens, die Normalkräfte $\Delta F_N$ sind ebenfalls über den Umfang
+verteilt. Modellhaft fasst man sie zu **einer** Reibungskraft $F_R$ und **einer** Normalkraft
+$F_N$ zusammen.
+
+<Abbildung src="/bilder/technische-mechanik/05-reibung/08-lager-01.png" beschreibung="Tragzapfen im Lager, belastet mit F, Antriebsmoment M, Radius r. Von links: Zapfen in der Lagerschale mit Drehrichtung; am Umfang verteilte Normalkräfte ΔF_N und Reibungskräfte ΔF_R; Näherung mit einer Normalkraft F_N und einer Reibungskraft F_R; tatsächliche Kräftesituation mit der Resultierenden F_E unter dem Reibungswinkel ρ_0." />
+
+Alle Reibungskräfte haben den Hebelarm $r$, deshalb gilt:
+
+$$
+\begin{aligned}
+M_R &= \sum r \cdot \Delta F_R \\
+&= r \cdot F_R
+\end{aligned}
+$$
+
+<Merksatz titel="Reibungsmoment am Tragzapfen">
+
+$$
+M_R = \mu_L \cdot r \cdot F
+$$
+
+$\mu_L$ … Lagerreibungszahl (experimentell bestimmt), $r$ … Zapfenradius, $F$ … Lagerkraft
+
+</Merksatz>
+
+| Reibungszustand | Lagerreibungszahl |
+| --- | --- |
+| Anlaufreibung | $\mu_{L0} = 0{,}1 \ldots 0{,}25$ |
+| Mischreibung | $\mu_L = 0{,}01 \ldots 0{,}1$ |
+| Flüssigkeitsreibung | $\mu_L = 0{,}002 \ldots 0{,}01$ |
+
+Die tatsächliche Kräfteverteilung im Lager ist wesentlich komplizierter (Abbildung ganz rechts).
+Für die Praxis ist die Näherung aber bestens geeignet.
+
+In **Wälzlagern** ist der Reibungswiderstand geringer als in Gleitlagern, weil die Rollreibung
+kleiner ist als die Gleitreibung (siehe 5.9).
+
+<Beispiel titel="Gleitlager einer Welle">
+
+Ein Wellenzapfen mit $d = 60\,\text{mm}$ wird mit $F = 8\,\text{kN}$ belastet. Das Lager läuft
+im Mischreibungsgebiet mit $\mu_L = 0{,}05$.
+
+$$
+\begin{aligned}
+M_R &= \mu_L \cdot r \cdot F \\
+&= 0{,}05 \cdot 0{,}03\,\text{m} \cdot 8000\,\text{N} \\
+&= 12\,\text{Nm}
+\end{aligned}
+$$
+
+</Beispiel>
+
+## Spurzapfenreibung (Axiallager)
+
+Beim **Spurzapfen** wirkt die Kraft $F$ in Richtung der Wellenachse. Die Reibungskräfte
+$\Delta F_R$ wirken tangential an der Stirnfläche des Zapfens.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/08-lager-02.png" beschreibung="Spurzapfen im Axiallager: Welle mit Axialkraft F und Antriebsmoment M; gleichmäßige Flächenpressung p an der Stirnfläche; Draufsicht mit Radius r und den nach außen linear zunehmenden Reibungskräften ΔF_R." pruefen />
+
+Nimmt man an, dass der Druck gleichmäßig über die Stirnfläche verteilt ist, ist jedes kleine
+Flächenstück gleich stark belastet. Die Teilflächen weiter außen haben aber einen größeren
+Hebelarm – das Reibungsmoment wächst **linear mit dem Radius**. Insgesamt ergibt sich:
+
+<Merksatz titel="Reibungsmoment am Spurzapfen">
+
+$$
+M_R = \frac{2}{3} \cdot \mu_L \cdot r \cdot F
+$$
+
+$\mu_L$ … Spurzapfen-Reibungszahl, $\mu_L = 0{,}06 \ldots 0{,}15$
+
+</Merksatz>
+
+Der Faktor $\dfrac{2}{3}$ bedeutet: Man kann so rechnen, als würde die gesamte Reibungskraft
+$\mu_L \cdot F$ im Abstand $\dfrac{2}{3}\,r$ von der Achse angreifen.
+
+<Beispiel titel="Axiallager">
+
+Eine senkrechte Welle drückt mit $F = 5\,\text{kN}$ auf ein Spurlager mit dem Zapfenradius
+$r = 40\,\text{mm}$, $\mu_L = 0{,}1$.
+
+$$
+\begin{aligned}
+M_R &= \frac{2}{3} \cdot \mu_L \cdot r \cdot F \\
+&= \frac{2}{3} \cdot 0{,}1 \cdot 0{,}04\,\text{m} \cdot 5000\,\text{N} \\
+&= \frac{2}{3} \cdot 20\,\text{Nm} \\
+&= 13{,}3\,\text{Nm}
+\end{aligned}
+$$
+
+</Beispiel>
