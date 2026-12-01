@@ -1,0 +1,80 @@
+---
+titel: Werkstoffverhalten – Hooke und Zugversuch
+nummer: 2
+lernziele:
+  - das Hooke'sche Gesetz anwenden
+  - Streckgrenze, 0,2-Dehngrenze und Zugfestigkeit im Spannungs-Dehnungs-Diagramm zeigen
+  - Festigkeitsklassen von Schrauben entschlüsseln
+status: entwurf
+---
+
+## Hooke'sches Gesetz
+
+Unter Zug wird ein Stab länger. Die auf die Ausgangslänge bezogene Verlängerung heißt **Dehnung**
+$\varepsilon = \dfrac{\Delta l}{l}$. Im elastischen Bereich gilt:
+
+<Merksatz titel="Hooke'sches Gesetz">
+
+$$
+\sigma = \varepsilon \cdot E \qquad\qquad \Delta l = \frac{F \cdot l}{E \cdot A}
+$$
+
+$E$ … Elastizitätsmodul (Stahl $E \approx 210\,000\,\text{N/mm}^2$, Aluminium
+$E \approx 70\,000\,\text{N/mm}^2$)
+
+</Merksatz>
+
+Genau diese elastische Längenänderung wird bei vorgespannten **Schraubenverbindungen** genutzt
+(Kapitel 5).
+
+## Zugversuch
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/05-zugversuch-01.png" beschreibung="Spannungs-Dehnungs-Diagramm eines Stahls: Hooke'sche Gerade bis zur oberen Streckgrenze R_eH, Fließbereich bis R_eL, Anstieg bis zur Zugfestigkeit R_m, danach Einschnürung bis zum Bruch." breite={480} />
+
+| Kennwert | Bedeutung |
+| --- | --- |
+| $R_e$ | Streckgrenze – ab hier verformt sich der Werkstoff bleibend |
+| $R_{p0,2}$ | 0,2-Dehngrenze – Ersatz für $R_e$, wenn keine ausgeprägte Streckgrenze vorhanden ist |
+| $R_m$ | Zugfestigkeit – größte Spannung, Grenze gegen Bruch |
+| $A$ | Bruchdehnung – bleibende Dehnung nach dem Bruch |
+
+<Merksatz titel="Wichtig">
+
+Maschinenelemente werden so ausgelegt, dass sie im **elastischen Bereich** bleiben – also unter
+$R_e$ bzw. $R_{p0,2}$.
+
+</Merksatz>
+
+## Festigkeitsklassen von Schrauben
+
+Die Festigkeitsklasse einer Schraube (z. B. **8.8**) enthält die beiden wichtigsten Kennwerte:
+
+- erste Zahl $\cdot\, 100$ = Zugfestigkeit $R_m$ in N/mm²,
+- erste Zahl $\cdot$ zweite Zahl $\cdot\, 10$ = Streckgrenze $R_e$ in N/mm².
+
+| Festigkeitsklasse | Zugfestigkeit $R_m$ | Streckgrenze $R_e$ |
+| --- | --- | --- |
+| 8.8 | $8 \cdot 100 = 800\,\text{N/mm}^2$ | $8 \cdot 8 \cdot 10 = 640\,\text{N/mm}^2$ |
+| 10.9 | $10 \cdot 100 = 1000\,\text{N/mm}^2$ | $10 \cdot 9 \cdot 10 = 900\,\text{N/mm}^2$ |
+| 12.9 | $12 \cdot 100 = 1200\,\text{N/mm}^2$ | $12 \cdot 9 \cdot 10 = 1080\,\text{N/mm}^2$ |
+
+<Beispiel titel="Verlängerung einer Schraube">
+
+Eine Schraube (Schaft $d = 10\,\text{mm}$, Klemmlänge $l = 40\,\text{mm}$) wird mit
+$F = 20\,\text{kN}$ vorgespannt. Wie stark wird sie gedehnt?
+
+$$
+\begin{aligned}
+A &= \frac{(10\,\text{mm})^2 \cdot \pi}{4} = 78{,}54\,\text{mm}^2 \\[4pt]
+\Delta l &= \frac{F \cdot l}{E \cdot A} = \frac{20\,000\,\text{N} \cdot 40\,\text{mm}}{210\,000\,\text{N/mm}^2 \cdot 78{,}54\,\text{mm}^2} \\[4pt]
+\Delta l &= 0{,}048\,\text{mm}
+\end{aligned}
+$$
+
+Die Schraube wirkt wie eine sehr steife Feder.
+
+</Beispiel>
+
+Ausführlicher:
+[Dehnung und Hooke'sches Gesetz](../../../technische-mechanik/festigkeitslehre/hookesches-gesetz/),
+[Zugversuch](../../../technische-mechanik/festigkeitslehre/zugversuch/).

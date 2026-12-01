@@ -1,0 +1,59 @@
+---
+titel: Dynamische Beanspruchung – Wöhler, Smith, Haigh, MKJ
+nummer: 3
+lernziele:
+  - Kurzzeit-, Zeit- und Dauerfestigkeit in der Wöhlerkurve unterscheiden
+  - das Smith-Diagramm lesen
+  - den Zweck von Haigh- und MKJ-Diagramm erklären
+status: entwurf
+---
+
+## Wöhlerkurve
+
+Wechselnd beanspruchte Bauteile halten weniger aus als ruhend beanspruchte. Im **Wöhlerversuch**
+werden Proben mit unterschiedlicher Spannungsamplitude so lange belastet, bis sie brechen.
+
+<Abbildung src="/bilder/maschinenelemente/06-schweissverbindungen/03-dynamisch-01.png" beschreibung="Wöhlerkurve: Spannungsamplitude über der Zahl der Schwingspiele (logarithmisch von 10 bis 10⁹). Bei wenigen Schwingspielen Kurzzeitfestigkeit, im mittleren Bereich fällt die Kurve (Zeitfestigkeit), ab etwa 10⁶ Schwingspielen verläuft sie waagrecht (Dauerfestigkeit)." breite={480} />
+
+| Bereich | Schwingspiele (etwa) | Bedeutung |
+| --- | --- | --- |
+| Kurzzeitfestigkeit | bis $10^3$ | wenige Lastwechsel mit hoher Spannung |
+| Zeitfestigkeit | $10^3$ bis $10^6$ | das Bauteil hält eine begrenzte Zahl von Lastwechseln |
+| Dauerfestigkeit | ab etwa $10^6$ bis $5 \cdot 10^6$ | unterhalb dieser Spannung hält das Bauteil (theoretisch) unendlich viele Lastwechsel |
+
+Korrosion und Temperatur verringern die Dauerfestigkeit zusätzlich.
+
+## Smith-Diagramm
+
+Die Dauerfestigkeit hängt von der **Mittelspannung** ab. Das **Smith-Diagramm** zeigt für einen
+Werkstoff und eine Beanspruchungsart (Zug/Druck, Biegung, Torsion), welche Ober- und Unterspannung
+bei einer bestimmten Mittelspannung dauernd ertragen wird.
+
+<Abbildung src="/bilder/maschinenelemente/06-schweissverbindungen/03-dynamisch-02.png" beschreibung="Smith-Diagramm: Über der Mittelspannung σ_m sind Oberspannungs- und Unterspannungslinie aufgetragen, symmetrisch zur 45°-Linie. Bei σ_m = 0 liegt die Wechselfestigkeit ±σ_W; nach oben wird das Diagramm durch die Streckgrenze R_e begrenzt (darüber plastische Verformung), R_m liegt darüber." breite={460} />
+
+- Bei $\sigma_m = 0$ (rein wechselnd) liest man die **Wechselfestigkeit** $\sigma_W$ ab.
+- Bei $\sigma_u = 0$ (rein schwellend) die **Schwellfestigkeit**.
+- Nach oben begrenzt die **Streckgrenze** $R_e$ das Diagramm.
+- Der senkrechte Abstand zwischen Oberspannungslinie und 45°-Linie ist die ertragbare
+  Spannungsamplitude $\sigma_A$.
+
+Werkstoffkennwerte stehen im Tabellenbuch (TB 1-1).
+
+## Haigh- und MKJ-Diagramm
+
+- Im **Haigh-Diagramm** wird die ertragbare Spannungsamplitude direkt über der Mittelspannung
+  aufgetragen (das Smith-Diagramm „um die 45°-Linie gedreht“).
+- Für **Schweißnähte** verwendet man die Dauerfestigkeitsschaubilder nach
+  **Moore-Kommers-Jasper (MKJ)**. Sie zeigen die **zulässige Oberspannung** abhängig vom
+  Spannungsverhältnis $\kappa = \dfrac{\sigma_{min}}{\sigma_{max}}$ für verschiedene Nahtformen. Sie
+  enthalten bereits eine Sicherheit $S_D = 1{,}5$ und gelten ab $2 \cdot 10^6$ Lastwechseln
+  (Tabellenbuch TB 6-12).
+
+Bei Normal- und Schubspannungen gleichzeitig kann überschlägig geprüft werden:
+
+$$
+\left( \frac{\sigma_{ges}}{\sigma_{zul}} \right)^2 + \left( \frac{\tau_{ges}}{\tau_{zul}} \right)^2 \le 1
+$$
+
+Für dicke Bauteile sinkt die Dauerfestigkeit; das berücksichtigt der **Dickenbeiwert**
+$b = \left( \dfrac{10\,\text{mm}}{t_{max}} \right)^{0{,}1}$ (DVS 1612).

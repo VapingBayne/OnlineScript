@@ -1,0 +1,73 @@
+---
+titel: Gewinde und Wirkprinzip
+nummer: 1
+lernziele:
+  - die Schraubenlinie als abgewickelte schiefe Ebene erklären
+  - den Steigungswinkel berechnen
+  - Gewindearten und ihre Einsatzgebiete unterscheiden
+  - ein- und mehrgängige Gewinde unterscheiden
+status: entwurf
+---
+
+## Wirkprinzip
+
+Eine Schraubenverbindung besteht aus einem Teil mit **Außengewinde** (Schraube, Gewindestift) und
+einem Teil mit **Innengewinde** (meist Mutter). Im Gewinde herrscht **Formschluss**.
+
+Die Schraubenlinie entsteht, wenn ein Punkt auf einem drehenden Zylinder gleichzeitig parallel zur
+Achse fortschreitet. Rechtsgängige Gewinde steigen nach rechts an, linksgängige nach links.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/05-schraubenverbindungen/01-gewinde-01.png" beschreibung="Abwicklung der Schraubenlinie: Der Zylinder mit Durchmesser d wird abgerollt; aus der Schraubenlinie wird eine schräge Gerade, die über den Umfang d·π um die Steigung P ansteigt – der Winkel ist der Steigungswinkel." breite={360} pruefen />
+
+<Merksatz titel="Das Gewinde ist eine schiefe Ebene">
+
+Abgewickelt ergibt eine Gewindewindung eine **schiefe Ebene** mit der Länge $d \cdot \pi$ und der
+Höhe $P$ (Steigung = axialer Weg je Umdrehung):
+
+$$
+\tan \alpha = \frac{P}{d_2 \cdot \pi}
+$$
+
+$\alpha$ … Steigungswinkel, $d_2$ … Flankendurchmesser
+
+</Merksatz>
+
+## Gewindearten
+
+| Gewinde | Flankenwinkel | Verwendung |
+| --- | --- | --- |
+| Metrisches ISO-Gewinde (Regel-, Feingewinde) | 60° | **Befestigungsschrauben** – große Reibung, selbsthemmend |
+| Whitworth-Rohrgewinde (zylindrisch oder kegelig/dichtend) | 55° | Rohrverbindungen |
+| Trapezgewinde | 30° | **Bewegungsschrauben** (Spindeln, Pressen) |
+| Sägengewinde | 3° / 30° | große Kräfte in einer Richtung (Schraubstock, Presse) |
+| Rundgewinde | 30° | robust, unempfindlich gegen Schmutz (Kupplungen von Waggons) |
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/05-schraubenverbindungen/01-gewinde-02.png" beschreibung="Metrisches ISO-Spitzgewinde im Schnitt mit Außengewinde und Innengewinde: Nenndurchmesser d = D, Flankendurchmesser d2 = D2, Kerndurchmesser d3 und D1, Steigung P, Flankenwinkel 60°." breite={320} pruefen />
+
+## Befestigungs- und Bewegungsschrauben
+
+| | Befestigungsschrauben | Bewegungsschrauben |
+| --- | --- | --- |
+| Aufgabe | Bauteile verbinden | Drehbewegung in Längsbewegung umwandeln |
+| Steigung | klein | groß – langer Weg je Umdrehung |
+| Flankenwinkel | groß (60°) | klein (30° und weniger) |
+| Reibung | groß erwünscht (Selbsthemmung, Losdrehsicherung) | klein erwünscht (Wirkungsgrad) |
+| Beispiele | Sechskantschraube, Stiftschraube | Gewindespindel, Bügelmessschraube, Wagenheber, Kugelgewindetrieb |
+
+Beim **Kugelgewindetrieb** rollen Kugeln zwischen Spindel und Mutter – sehr geringe Reibung,
+aber keine Selbsthemmung.
+
+## Mehrgängige Gewinde
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/05-schraubenverbindungen/01-gewinde-04.png" beschreibung="Vergleich eingängiges und zweigängiges Gewinde: Beim eingängigen ist die Steigung P_h gleich der Teilung P, beim zweigängigen laufen zwei Gewindegänge parallel und die Steigung ist doppelt so groß wie die Teilung." breite={300} pruefen />
+
+Bei mehrgängigen Gewinden laufen mehrere Gewindegänge parallel. Die **Steigung** ist dann ein
+Vielfaches der **Teilung**: $P_h = n \cdot P$. So legt die Mutter je Umdrehung einen größeren Weg
+zurück. Befestigungsschrauben sind immer eingängig.
+
+<Beispiel titel="Bezeichnung Tr 32 × 18 P6">
+
+Trapezgewinde, Nenndurchmesser 32 mm, Steigung $P_h = 18\,\text{mm}$, Teilung $P = 6\,\text{mm}$.
+Gangzahl: $n = \dfrac{P_h}{P} = \dfrac{18\,\text{mm}}{6\,\text{mm}} = 3$ → dreigängig.
+
+</Beispiel>

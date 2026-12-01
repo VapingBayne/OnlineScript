@@ -1,0 +1,36 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Eine Welle hat das Maß $\varnothing 30^{+0{,}2}_{-0{,}1}$. Wie groß ist das Mindestmaß?'
+    richtig: 29.9
+    toleranz: 0.0001
+    einheit: mm
+    erklaerung: '$G_{uW} = N + ei = 30 + (-0{,}1) = 29{,}9\,\text{mm}$'
+
+  - typ: zahl
+    frage: 'Wie groß ist die Toleranz dieser Welle ($\varnothing 30^{+0{,}2}_{-0{,}1}$)?'
+    richtig: 0.3
+    toleranz: 0.001
+    einheit: mm
+    erklaerung: '$T_W = es - ei = 0{,}2 - (-0{,}1) = 0{,}3\,\text{mm}$'
+
+  - typ: einfachauswahl
+    frage: 'Welche Allgemeintoleranz gilt für ein Maß von 50 mm bei ISO 2768-m?'
+    antworten:
+      - '±0,3 mm'
+      - '±0,2 mm'
+      - '±0,5 mm'
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Wofür stehen Großbuchstaben bei Abmaßen (ES, EI)?
+    antworten:
+      - für Bohrungen (Innenmaße)
+      - für Wellen (Außenmaße)
+      - für Allgemeintoleranzen
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: '„So fein wie möglich“ ist die richtige Grundregel beim Tolerieren.'
+    richtig: false
+    erklaerung: 'Richtig ist: so grob wie möglich, so fein wie nötig – enge Toleranzen sind teuer.'

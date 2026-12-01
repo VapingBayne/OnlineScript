@@ -1,0 +1,68 @@
+---
+titel: Verbindungsarten
+nummer: 1
+lernziele:
+  - form-, kraft-, vorgespannt formschlüssige und stoffschlüssige Verbindungen unterscheiden
+  - Vor- und Nachteile der Verbindungsarten nennen
+  - die Umfangskraft aus Leistung, Drehzahl und Durchmesser berechnen
+status: entwurf
+---
+
+## Welle-Nabe-Verbindungen
+
+Zahnräder, Riemenscheiben, Kupplungen und Kettenräder sitzen mit ihrer **Nabe** (dem Bauteil mit der
+Bohrung) auf einer **Welle**. Die Welle-Nabe-Verbindung muss das **Drehmoment** übertragen – oft auch
+Axialkräfte – und soll die Nabe zentrieren.
+
+<Merksatz titel="Verbindungsarten">
+
+| Art | Wirkprinzip | Beispiele |
+| --- | --- | --- |
+| **formschlüssig** | die Formen der Teile greifen ineinander – Kraftübertragung über Normalkräfte | Passfeder, Keilwelle, Zahnwelle, Polygonwelle, Stift |
+| **vorgespannt formschlüssig** | Formschluss plus Vorspannung (Kombination mit Reibschluss) | Keilverbindung, Stirnzahnverbindung |
+| **kraftschlüssig** (reibschlüssig) | Haftreibung durch Anpressen – Coulomb'sches Reibungsgesetz | Pressverband, Klemmverbindung, Spannsatz, Kegelsitz |
+| **stoffschlüssig** | atomare bzw. molekulare Bindung | Kleben, Schweißen, Löten |
+
+</Merksatz>
+
+<Abbildung src="/bilder/maschinenelemente/09-welle-nabe-verbindungen/01-verbindungen-01.png" beschreibung="Formschluss: Zwei Teile greifen ineinander, die Kraft F wird über Normalkräfte F_N an den Berührflächen übertragen." breite={300} />
+
+## Vor- und Nachteile
+
+| Art | Vorteile | Nachteile |
+| --- | --- | --- |
+| formschlüssig | sicher gegen Lösen durch Vibration, einfache Montage und Demontage, genaue Lage | Kerbwirkung, Fertigungskosten, Verschleiß bei Spiel und wechselnder Last |
+| kraftschlüssig | einfach herzustellen, oft lösbar, keine Nut nötig | abhängig von der Reibung, hohe Vorspannung nötig, Reibkorrosion durch Mikrobewegungen |
+| stoffschlüssig | sehr hoch belastbar, wenig Platzbedarf, dicht | nicht jeder Werkstoff geeignet, Vorbehandlung nötig, meist nur zerstörend lösbar, schwer zu reparieren und zu recyceln |
+
+## Umfangskraft
+
+Für die Berechnung braucht man die Kraft am Umfang der Welle:
+
+<Merksatz titel="Leistung, Drehmoment, Umfangskraft">
+
+$$
+P = M_t \cdot \omega = 2 \cdot \pi \cdot n \cdot M_t \qquad\qquad F_u = \frac{2 \cdot K_A \cdot M_t}{d}
+$$
+
+$P$ in W, $M_t$ in N·m, $n$ in 1/s, $d$ … Wellendurchmesser, $K_A$ … Anwendungsfaktor
+
+</Merksatz>
+
+<Beispiel titel="Umfangskraft">
+
+Ein Motor mit $P = 11\,\text{kW}$ und $n = 1460\,\text{min}^{-1}$ treibt über eine Welle
+$d = 35\,\text{mm}$ ein Zahnrad an ($K_A = 1{,}25$).
+
+$$
+\begin{aligned}
+M_t &= \frac{P}{2 \cdot \pi \cdot n} = \frac{11\,000\,\text{W}}{2 \cdot \pi \cdot \frac{1460}{60}\,\text{s}^{-1}} = 71{,}9\,\text{N·m} \\[4pt]
+F_u &= \frac{2 \cdot K_A \cdot M_t}{d} = \frac{2 \cdot 1{,}25 \cdot 71\,900\,\text{N·mm}}{35\,\text{mm}} = 5136\,\text{N}
+\end{aligned}
+$$
+
+</Beispiel>
+
+Richtwerte für Nabendurchmesser und Nabenlänge stehen im Tabellenbuch (TB 12-1), z. B. für
+Passfederverbindungen mit Stahlnabe $D \approx (1{,}8 \ldots 2{,}0) \cdot d$ und
+$L \approx (1{,}1 \ldots 1{,}4) \cdot d$.

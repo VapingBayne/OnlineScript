@@ -1,0 +1,89 @@
+---
+titel: Biegung und Torsion
+nummer: 4
+lernziele:
+  - Biegespannung und Torsionsspannung berechnen
+  - axiale und polare Widerstandsmomente für Kreisquerschnitte anwenden
+  - den Mindestdurchmesser einer Achse oder Welle abschätzen
+status: entwurf
+---
+
+## Biegung
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/06-biegung-01.png" beschreibung="Eingespannter Balken mit Kraft F am Ende: oben Zug, unten Druck, dazwischen die spannungsfreie neutrale Faser." breite={380} />
+
+Die Biegespannung ist **linear** verteilt: in der neutralen Faser null, in der Randfaser am größten.
+
+<Merksatz titel="Biegespannung">
+
+$$
+\sigma_b = \frac{M_b}{W_b} \qquad\qquad \text{Kreis: } W_b = \frac{\pi \cdot d^3}{32} \approx 0{,}1 \cdot d^3
+$$
+
+</Merksatz>
+
+## Torsion
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/07-torsion-01.png" beschreibung="Welle mit Torsionsmoment M_t aus einem Kräftepaar F; die Torsionsspannung τ_t nimmt von der Mitte nach außen linear zu." breite={380} />
+
+<Merksatz titel="Torsionsspannung">
+
+$$
+\tau_t = \frac{M_t}{W_p} \qquad\qquad \text{Kreis: } W_p = \frac{\pi \cdot d^3}{16} \approx 0{,}2 \cdot d^3
+$$
+
+</Merksatz>
+
+Das Drehmoment einer Welle folgt aus Leistung und Drehzahl:
+
+$$
+P = M_t \cdot \omega = M_t \cdot 2 \cdot \pi \cdot n
+$$
+
+($n$ in 1/s; bei $n$ in 1/min durch 60 dividieren).
+
+## Mindestdurchmesser
+
+Setzt man die zulässige Spannung ein und formt nach $d$ um, erhält man den Entwurfsdurchmesser:
+
+$$
+\begin{aligned}
+\frac{M_t}{W_p} &\le \tau_{t\,zul} && \mid W_p = \frac{\pi \cdot d^3}{16} \\
+\frac{16 \cdot M_t}{\pi \cdot d^3} &\le \tau_{t\,zul} && \mid \cdot d^3 \\
+16 \cdot M_t &\le \tau_{t\,zul} \cdot \pi \cdot d^3 && \mid : (\tau_{t\,zul} \cdot \pi) \\
+d^3 &\ge \frac{16 \cdot M_t}{\pi \cdot \tau_{t\,zul}} && \mid \sqrt[3]{\phantom{x}} \\
+d &\ge \sqrt[3]{\frac{16 \cdot M_t}{\pi \cdot \tau_{t\,zul}}}
+\end{aligned}
+$$
+
+<Beispiel titel="Antriebswelle">
+
+Ein Motor mit $P = 5{,}5\,\text{kW}$ treibt bei $n = 1450\,\text{min}^{-1}$ eine Welle an
+($\tau_{t\,zul} = 30\,\text{N/mm}^2$). Welcher Durchmesser ist mindestens nötig?
+
+**Drehmoment:**
+
+$$
+\begin{aligned}
+P &= M_t \cdot 2 \cdot \pi \cdot n && \mid : (2 \cdot \pi \cdot n) \\
+M_t &= \frac{P}{2 \cdot \pi \cdot n} = \frac{5500\,\text{W}}{2 \cdot \pi \cdot \frac{1450}{60}\,\text{s}^{-1}} \\[4pt]
+M_t &= 36{,}2\,\text{N·m} = 36\,200\,\text{N·mm}
+\end{aligned}
+$$
+
+**Mindestdurchmesser:**
+
+$$
+\begin{aligned}
+d &\ge \sqrt[3]{\frac{16 \cdot 36\,200\,\text{N·mm}}{\pi \cdot 30\,\text{N/mm}^2}} = \sqrt[3]{6146\,\text{mm}^3} \\
+d &\ge 18{,}3\,\text{mm}
+\end{aligned}
+$$
+
+Gewählt z. B. $d = 20\,\text{mm}$ (wegen Passfedernut eher etwas größer).
+
+</Beispiel>
+
+Ausführlicher – mit Tabellen für Rechteck, Rohr und weitere Querschnitte:
+[Biegung](../../../technische-mechanik/festigkeitslehre/biegung/),
+[Torsion](../../../technische-mechanik/festigkeitslehre/torsion/).

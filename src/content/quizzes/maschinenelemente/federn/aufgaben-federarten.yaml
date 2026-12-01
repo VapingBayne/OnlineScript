@@ -1,0 +1,35 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Aufgabe ein Beispiel zu.
+    paare:
+      - links: Energie speichern
+        rechts: Federmotor im Uhrwerk
+      - links: Dämpfen
+        rechts: Fahrzeugfederung
+      - links: Kraftfluss gewährleisten
+        rechts: Anpressfeder in einer Kupplung
+      - links: Verschleiß ausgleichen
+        rechts: Nachstellen von Kupplungsbelägen
+
+  - typ: einfachauswahl
+    frage: Wie wird der Draht einer Schraubendruckfeder beansprucht?
+    antworten:
+      - auf Torsion
+      - auf Druck
+      - auf Biegung
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Welche Federn werden auf Biegung beansprucht?
+    antworten:
+      - Blattfeder
+      - Tellerfeder
+      - Drehstabfeder
+      - Spiralfeder
+    richtig: [0, 1, 3]
+    erklaerung: Die Drehstabfeder wird auf Torsion beansprucht.
+
+  - typ: wahrfalsch
+    frage: Gummifedern haben eine starke Dämpfung.
+    richtig: true

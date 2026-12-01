@@ -1,0 +1,44 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Was kennzeichnet das System Einheitsbohrung?
+    antworten:
+      - Alle Bohrungen erhalten ein H-Feld, die Passung entsteht über die Welle.
+      - Alle Wellen erhalten ein h-Feld.
+      - Bohrung und Welle haben immer dieselbe Toleranz.
+    richtig: 0
+
+  - typ: zuordnung
+    frage: Ordne die Passungen (Einheitsbohrung) der Passungsart zu.
+    paare:
+      - links: H7/g6
+        rechts: Spielpassung
+      - links: H7/k6
+        rechts: Übergangspassung
+      - links: H7/s6
+        rechts: Übermaßpassung
+
+  - typ: zahl
+    frage: 'Bohrung H7: $ES = +21\,\mu\text{m}$, $EI = 0$; Welle f7: $es = -20\,\mu\text{m}$, $ei = -41\,\mu\text{m}$. Wie groß ist das Höchstspiel?'
+    richtig: 62
+    toleranz: 0.001
+    einheit: µm
+    erklaerung: '$S_g = ES - ei = 21 - (-41) = 62\,\mu\text{m}$'
+
+  - typ: zahl
+    frage: 'Wie groß ist für dieselbe Passung (H7/f7) das Mindestspiel?'
+    richtig: 20
+    toleranz: 0.001
+    einheit: µm
+    erklaerung: '$S_k = EI - es = 0 - (-20) = 20\,\mu\text{m}$'
+
+  - typ: zahl
+    frage: 'Wie groß ist die Passtoleranz dieser Passung ($T_B = 21\,\mu\text{m}$, $T_W = 21\,\mu\text{m}$)?'
+    richtig: 42
+    toleranz: 0.001
+    einheit: µm
+    erklaerung: '$T_p = T_B + T_W = 21 + 21 = 42\,\mu\text{m}$ – auch $S_g - S_k = 62 - 20 = 42\,\mu\text{m}$.'
+
+  - typ: wahrfalsch
+    frage: Ist das Mindestspiel negativ und das Höchstspiel positiv, liegt eine Übergangspassung vor.
+    richtig: true

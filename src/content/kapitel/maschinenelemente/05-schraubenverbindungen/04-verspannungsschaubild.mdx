@@ -1,0 +1,122 @@
+---
+titel: Vorgespannte Schraubenverbindung
+nummer: 4
+lernziele:
+  - Nachgiebigkeit von Schraube und verspannten Teilen erklären und berechnen
+  - das Verspannungsschaubild zeichnen und deuten
+  - Zusatzkraft, Restklemmkraft und Gesamtschraubenkraft berechnen
+  - die erforderliche Montagevorspannkraft bestimmen
+status: entwurf
+---
+
+import Verspannung from '@/components/simulationen/maschinenelemente/Verspannung.svelte';
+
+## Schraube und Teile als Federn
+
+Beim Anziehen wird die Schraube **gedehnt** und die verspannten Teile werden **zusammengedrückt**.
+Beide verhalten sich wie Federn. Grundlage der Berechnung hoch beanspruchter Schraubenverbindungen
+ist die **VDI-Richtlinie 2230**.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/05-schraubenverbindungen/04-verspannung-01.png" beschreibung="Links eine Schraube mit verspannten Teilen, die Schraube ist um f_S gedehnt; rechts sind die verspannten Teile um f_P zusammengedrückt, die Vorspannkraft F_V wirkt auf Schraube und Teile." breite={320} pruefen />
+
+Nach dem Hooke'schen Gesetz verlängert sich ein Stab um $f = \dfrac{F \cdot l}{E \cdot A}$. Das
+Verhältnis von Verformung und Kraft heißt **Nachgiebigkeit**:
+
+<Merksatz titel="Nachgiebigkeit">
+
+$$
+\delta = \frac{f}{F} = \frac{l}{E \cdot A} = \frac{1}{c}
+$$
+
+$c$ … Federsteifigkeit. Die Nachgiebigkeit der Schraube setzt sich aus ihren Abschnitten zusammen
+(Kopf, Schaft, freies Gewinde, Mutter): $\delta_S = \delta_{Ko} + \delta_1 + \ldots + \delta_G + \delta_M$.
+
+</Merksatz>
+
+Die Nachgiebigkeit der **verspannten Teile** $\delta_T = \dfrac{l_k}{A_{ers} \cdot E_T}$ wird mit einem
+Ersatzquerschnitt $A_{ers}$ (Hohlzylindermodell) berechnet. Die Teile sind meist viel **steifer** als
+die Schraube: $\delta_T \lt \delta_S$.
+
+<Beispiel titel="Nachgiebigkeit eines Schaftes">
+
+Schaft $d = 10\,\text{mm}$ ($A = 78{,}54\,\text{mm}^2$), Länge $l = 40\,\text{mm}$, Stahl:
+
+$$
+\delta = \frac{l}{E \cdot A} = \frac{40\,\text{mm}}{210\,000\,\text{N/mm}^2 \cdot 78{,}54\,\text{mm}^2} = 2{,}43 \cdot 10^{-6}\,\frac{\text{mm}}{\text{N}} = 2{,}43\,\frac{\mu\text{m}}{\text{kN}}
+$$
+
+</Beispiel>
+
+## Verspannungsschaubild
+
+Trägt man die Kennlinien von Schraube und Teilen in ein Kraft-Verformungs-Diagramm ein – die der
+Teile gespiegelt –, schneiden sie sich bei der Vorspannkraft $F_V$. Kommt eine **Betriebskraft**
+$F_B$ dazu, die die Teile auseinanderziehen will, wird die Schraube weiter gedehnt und die Teile werden
+entlastet.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/05-schraubenverbindungen/04-verspannung-02.png" beschreibung="Verspannungsschaubild: Kennlinie der Schraube steigt vom Ursprung, Kennlinie der verspannten Teile fällt; im Schnittpunkt liegt die Vorspannkraft F_V. Die Betriebskraft F_B teilt sich in die Zusatzkraft der Schraube F_SA und die Entlastung der Teile F_PA, übrig bleibt die Klemmkraft." pruefen />
+
+<Merksatz titel="Kräfte in der vorgespannten Verbindung">
+
+$$
+\begin{aligned}
+\text{Kraftverhältnis} \quad \Phi &= n \cdot \frac{\delta_T}{\delta_S + \delta_T} \\
+\text{Zusatzkraft der Schraube} \quad F_{BS} &= F_B \cdot \Phi \\
+\text{Entlastung der Teile} \quad F_{BT} &= F_B \cdot (1 - \Phi) \\
+\text{Restklemmkraft} \quad F_{Kl} &= F_V - F_{BT} \\
+\text{Gesamtschraubenkraft} \quad F_{S\,ges} &= F_V + F_{BS}
+\end{aligned}
+$$
+
+$n$ … Krafteinleitungsfaktor (Lage der Krafteinleitung in den Teilen, $n \le 1$)
+
+</Merksatz>
+
+Weil $\Phi$ meist klein ist, bekommt die Schraube nur einen **kleinen Teil** der Betriebskraft zu
+spüren – der Rest entlastet die Teile. Das ist der große Vorteil der Vorspannung, besonders bei
+schwingender Belastung. Die Restklemmkraft muss aber immer **größer als null** bleiben, sonst klafft
+die Fuge.
+
+Bei **dynamischer** Betriebskraft (zwischen $F_{Bu}$ und $F_{Bo}$) wird mit der Mittelkraft gerechnet:
+$F_m = F_V + \dfrac{F_{Bo} + F_{Bu}}{2} \cdot \Phi$.
+
+## Montagevorspannkraft
+
+Beim Anziehen streut die erreichte Vorspannkraft (Reibung!), und durch **Setzen** (Einebnen der
+Rauheiten) geht ein Teil verloren. Die Montagevorspannkraft wird deshalb größer gewählt:
+
+$$
+\begin{aligned}
+F_{VM} &= k_A \cdot \left( F_{Kl} + F_B \cdot (1 - \Phi) + F_Z \right) \\[4pt]
+F_Z &= \frac{f_Z}{\delta_S} \cdot (1 - \Phi)
+\end{aligned}
+$$
+
+$k_A$ … Anziehfaktor (Streuung des Anziehverfahrens), $F_Z$ … Vorspannkraftverlust durch Setzen,
+$f_Z$ … Setzbetrag (Mittelwert etwa 0,011 mm)
+
+<Beispiel titel="Kräfte in einer Flanschverschraubung">
+
+$F_V = 20\,\text{kN}$, $F_B = 8\,\text{kN}$, $\delta_S = 3\,\mu\text{m/kN}$,
+$\delta_T = 1\,\mu\text{m/kN}$, $n = 1$:
+
+$$
+\begin{aligned}
+\Phi &= \frac{\delta_T}{\delta_S + \delta_T} = \frac{1}{3 + 1} = 0{,}25 \\
+F_{BS} &= F_B \cdot \Phi = 8\,\text{kN} \cdot 0{,}25 = 2\,\text{kN} \\
+F_{BT} &= F_B - F_{BS} = 8\,\text{kN} - 2\,\text{kN} = 6\,\text{kN} \\
+F_{Kl} &= F_V - F_{BT} = 20\,\text{kN} - 6\,\text{kN} = 14\,\text{kN} \\
+F_{S\,ges} &= F_V + F_{BS} = 20\,\text{kN} + 2\,\text{kN} = 22\,\text{kN}
+\end{aligned}
+$$
+
+Von 8 kN Betriebskraft kommen nur 2 kN zusätzlich in der Schraube an.
+
+</Beispiel>
+
+## Simulation
+
+Verändere die Nachgiebigkeiten: Je **steifer** die Teile im Vergleich zur Schraube, desto weniger
+Betriebskraft spürt die Schraube. Erhöhe die Betriebskraft, bis die Fuge klafft.
+
+<Verspannung client:visible vorspannkraft={20} betriebskraft={8} nachgiebigkeitSchraube={3} nachgiebigkeitTeile={1} />

@@ -1,0 +1,34 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Die Einzelrautiefen sind 4,0; 4,4; 3,8; 4,2 und 4,6 µm. Wie groß ist $R_z$?'
+    richtig: 4.2
+    toleranz: 0.01
+    einheit: µm
+    erklaerung: '$R_z = \frac{1}{5}(4{,}0 + 4{,}4 + 3{,}8 + 4{,}2 + 4{,}6) = \frac{21{,}0}{5} = 4{,}2\,\mu\text{m}$'
+
+  - typ: einfachauswahl
+    frage: Was ist der arithmetische Mittenrauwert Ra?
+    antworten:
+      - der Mittelwert der Abweichungen des Profils von der Mittellinie
+      - der Abstand zwischen höchstem Berg und tiefstem Tal
+      - der Mittelwert aus fünf Einzelrautiefen
+    richtig: 0
+
+  - typ: zuordnung
+    frage: Ordne die Gestaltabweichungen ihrer Ordnung zu.
+    paare:
+      - links: Formabweichung
+        rechts: 1. Ordnung
+      - links: Welligkeit
+        rechts: 2. Ordnung
+      - links: Rillen
+        rechts: 3. Ordnung
+
+  - typ: einfachauswahl
+    frage: Was bedeutet ein Oberflächensymbol mit Kreis?
+    antworten:
+      - Materialabtrag ist unzulässig.
+      - Materialabtrag ist vorgeschrieben.
+      - Jedes Verfahren ist zulässig.
+    richtig: 0

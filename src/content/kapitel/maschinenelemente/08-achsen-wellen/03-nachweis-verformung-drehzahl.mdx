@@ -1,0 +1,121 @@
+---
+titel: Nachweis, Verformung und kritische Drehzahl
+nummer: 3
+lernziele:
+  - die Nachweise gegen Fließen und gegen Dauerbruch unterscheiden
+  - Einflüsse auf die Dauerfestigkeit einer Welle nennen
+  - Verdrehwinkel und Durchbiegung beurteilen
+  - die biegekritische Drehzahl berechnen
+status: entwurf
+---
+
+## Schritte 5 und 6: Sicherheitsnachweis
+
+Nach der Gestaltung werden alle gefährdeten Querschnitte nachgerechnet:
+
+- **Sicherheit gegen Fließen** $S_F$ (statisch, mit den Höchstwerten der Belastung),
+- **Sicherheit gegen Dauerbruch** $S_D$ (dynamisch, mit den Ausschlagspannungen).
+
+Die Dauerfestigkeit eines **Bauteils** ist deutlich kleiner als die einer polierten Werkstoffprobe.
+Alle mindernden Einflüsse fasst der **Konstruktionsfaktor** $K_D$ zusammen:
+
+| Einfluss | Faktor | Wirkung |
+| --- | --- | --- |
+| Kerbwirkung | $\beta_k$ (Kerbwirkungszahl) | Absätze, Nuten, Bohrungen erhöhen die örtliche Spannung |
+| Bauteilgröße | $K_g$ | große Querschnitte sind weniger dauerfest |
+| Oberflächenrauheit | $K_{O\sigma}$, $K_{O\tau}$ | raue Oberflächen sind weniger dauerfest |
+| Oberflächenverfestigung | $K_V$ | Härten, Rollen, Kugelstrahlen erhöhen die Dauerfestigkeit |
+
+$$
+\begin{aligned}
+K_{Db} &= \left( \frac{\beta_{kb}}{K_g} + \frac{1}{K_{O\sigma}} - 1 \right) \cdot \frac{1}{K_V} \\[4pt]
+\sigma_{bGW} &= \frac{\sigma_{bW}}{K_{Db}}
+\end{aligned}
+$$
+
+Die Werte stehen im Tabellenbuch (TB 3-6 bis 3-12). Die genaue Durchführung ist Stoff des
+Tabellenbuchs und der Übungen.
+
+## Schritte 7 und 8: Formänderung
+
+Eine Welle kann fest genug, aber trotzdem **zu weich** sein – Zahnräder greifen dann schlecht,
+Lager kanten, Dichtungen werden undicht.
+
+<Merksatz titel="Verdrehwinkel">
+
+$$
+\varphi = \frac{180°}{\pi} \cdot \frac{M_t \cdot l}{G \cdot I_p} \le \varphi_{zul}
+$$
+
+Bei abgesetzten Wellen wird jeder Abschnitt getrennt berechnet: $\varphi_{ges} = \Sigma \varphi_i$.
+Übliche Grenzwerte: $\varphi_{zul} \approx 0{,}25°$ bis $0{,}5°$ je Meter Wellenlänge.
+
+</Merksatz>
+
+**Durchbiegung und Neigung:**
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/08-achsen-wellen/03-nachweis-01.png" beschreibung="Abgesetzte Welle mit Last F zwischen den Lagern A und B, darunter die Biegelinie mit der Durchbiegung f und den Neigungswinkeln α und β an den Lagern." breite={360} pruefen />
+
+Übliche Grenzwerte: Durchbiegung $f_{zul} \approx \dfrac{l}{3000 \ldots 5000}$, Neigung im Lager
+$\alpha_{zul} \approx 2' \ldots 10'$ (Winkelminuten, je nach Lagerart). Standardfälle stehen in
+TB 11-6; bei Kräften in zwei Ebenen: $f_{res} = \sqrt{f_x^2 + f_y^2}$.
+
+<Beispiel titel="Verdrehwinkel prüfen">
+
+Die Welle aus dem Entwurfsbeispiel ($M_t = 200\,\text{N·m}$) hat $d = 32\,\text{mm}$ auf
+$l = 500\,\text{mm}$ ($G = 81\,000\,\text{N/mm}^2$).
+
+$$
+\begin{aligned}
+I_p &= \frac{\pi \cdot d^4}{32} = \frac{\pi \cdot (32\,\text{mm})^4}{32} = 102\,944\,\text{mm}^4 \\[4pt]
+\varphi &= \frac{180°}{\pi} \cdot \frac{200\,000\,\text{N·mm} \cdot 500\,\text{mm}}{81\,000\,\text{N/mm}^2 \cdot 102\,944\,\text{mm}^4} \\
+\varphi &= 0{,}69°
+\end{aligned}
+$$
+
+Das sind $1{,}37°$ je Meter – deutlich mehr als $0{,}25°/\text{m}$. Die Welle ist zwar fest genug,
+aber **zu verdrehweich**. Weil $\varphi \sim 1/d^4$ ist, genügt schon eine moderate Vergrößerung des
+Durchmessers.
+
+</Beispiel>
+
+## Schritte 9 und 10: Kritische Drehzahl
+
+Jede Welle hat eine **Eigenfrequenz**. Wird sie im Takt dieser Frequenz angeregt (z. B. durch
+Unwucht bei jeder Umdrehung), kommt es zur **Resonanz** – die Schwingungen schaukeln sich auf.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/08-achsen-wellen/03-nachweis-02.png" beschreibung="Biegeschwingung: Eine Scheibe mit außermittigem Schwerpunkt S sitzt auf einer masselosen Welle. Im Stillstand ist die Welle gerade, bei Drehung biegt sie die Fliehkraft um y aus." breite={340} pruefen />
+
+<Merksatz titel="Biegekritische Drehzahl">
+
+$$
+n_k \approx k \cdot 946 \cdot \sqrt{\frac{1}{f}} \qquad (n_k \text{ in min}^{-1}, \; f \text{ in mm})
+$$
+
+$f$ … statische Durchbiegung durch das Gewicht der Scheibe, $k = 1$ für frei gelagerte umlaufende
+Wellen (Normalfall), $k = 1{,}3$ für eingespannte feststehende Achsen mit umlaufenden Scheiben.
+
+Die Betriebsdrehzahl muss deutlich **unter** (oder bei schnelllaufenden Wellen rasch **über**)
+der kritischen Drehzahl liegen.
+
+</Merksatz>
+
+Herleitung: $\omega_k = \sqrt{\dfrac{c}{m}} = \sqrt{\dfrac{g}{f}}$; mit $g = 9810\,\text{mm/s}^2$ wird
+$\omega_k = \dfrac{99}{\sqrt{f}}$ und mit $n_k = \dfrac{30}{\pi} \cdot \omega_k$ folgt die Formel.
+
+<Beispiel titel="Kritische Drehzahl">
+
+Eine Scheibe biegt ihre Welle statisch um $f = 0{,}1\,\text{mm}$ durch ($k = 1$):
+
+$$
+n_k \approx 946 \cdot \sqrt{\frac{1}{0{,}1}}\,\text{min}^{-1} = 946 \cdot 3{,}16\,\text{min}^{-1} = 2990\,\text{min}^{-1}
+$$
+
+Ein Betrieb bei 3000 min⁻¹ wäre hier gefährlich!
+
+</Beispiel>
+
+**Drehschwingungen** treten auf, wenn Drehmomentstöße (z. B. bei Kolbenmaschinen) im Takt der
+Eigenfrequenz der Drehbewegung auftreten. Für eine einseitig eingespannte Welle mit Scheibe gilt
+$\omega_k = \sqrt{\dfrac{c_t}{J}}$ mit der Drehfedersteifigkeit $c_t = \dfrac{I_p \cdot G}{l}$ und dem
+Massenträgheitsmoment $J = \frac{1}{8} \cdot m \cdot d^2$ (Vollscheibe).

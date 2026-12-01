@@ -1,0 +1,74 @@
+---
+titel: Bezeichnung, Umfangs- und Punktlast, Passungen
+nummer: 3
+lernziele:
+  - die Kurzbezeichnung eines Wälzlagers entschlüsseln
+  - Umfangslast und Punktlast unterscheiden
+  - die richtige Passung für Innen- und Außenring wählen
+status: entwurf
+---
+
+## Kurzbezeichnung
+
+Die Bezeichnung eines Wälzlagers (DIN 623) besteht aus dem **Basiszeichen**, das sich aus
+**Lagerreihe** (Lagerart + Maßreihe) und **Bohrungskennzahl** zusammensetzt, und eventuellen Vor- und
+Nachsetzzeichen (z. B. 2RS = beidseitig abgedichtet, C3 = vergrößerte Lagerluft).
+
+| Bohrungskennzahl | 00 | 01 | 02 | 03 | 04 bis 96 |
+| --- | --- | --- | --- | --- | --- |
+| Bohrungsdurchmesser $d$ | 10 mm | 12 mm | 15 mm | 17 mm | Kennzahl $\cdot\, 5$ mm |
+
+<Beispiel titel="Lagerbezeichnungen">
+
+| Bezeichnung | Bedeutung |
+| --- | --- |
+| **6206** | Rillenkugellager (6), Maßreihe 02 (Durchmesserreihe 2), Bohrung $06 \cdot 5 = 30\,\text{mm}$ |
+| **6206-2RS** | wie oben, beidseitig mit Dichtscheiben |
+| **NU 210** | Zylinderrollenlager Bauart NU, Maßreihe 02, Bohrung $10 \cdot 5 = 50\,\text{mm}$ |
+| **22316** | Pendelrollenlager (2), Maßreihe 23, Bohrung $16 \cdot 5 = 80\,\text{mm}$ |
+
+</Beispiel>
+
+Kegelrollenlager werden nach DIN ISO 355 anders bezeichnet (siehe Wälzlagerkatalog).
+
+## Umfangslast und Punktlast
+
+Für die Wahl der Passung ist entscheidend, ob die Last am Ring **umläuft** oder immer an **derselben
+Stelle** angreift.
+
+<Merksatz titel="Umfangslast – Punktlast">
+
+- **Umfangslast:** Der Ring dreht sich relativ zur Lastrichtung – die Last wandert über den ganzen
+  Umfang. Beispiel: Innenring einer Getriebewelle bei feststehender Lastrichtung.
+- **Punktlast:** Der Ring steht relativ zur Lastrichtung still – die Last wirkt immer an derselben
+  Stelle. Beispiel: Außenring im Gehäuse bei derselben Welle.
+
+**Der Ring mit Umfangslast muss fest sitzen, der Ring mit Punktlast darf lose sitzen.**
+
+</Merksatz>
+
+Ein lose sitzender Ring mit Umfangslast würde auf seinem Sitz „wandern“ und Passfläche und Ring
+beschädigen (Passungsrost).
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/10-waelzlager/03-passung-01.png" beschreibung="Tabelle der Umlaufverhältnisse: Innenring rotiert bei stehender Last (Umfangslast für den Innenring, feste Passung innen, lose außen zulässig), Außenring rotiert (z. B. Kfz-Vorderrad: Umfangslast für den Außenring) sowie Fälle mit umlaufender Last durch Unwucht." pruefen />
+
+## Passungen
+
+Bei der Passungswahl spielen eine Rolle: Umlaufverhältnisse, Höhe und Art der Belastung (gleichmäßig
+oder stoßartig), Lagerart und -größe. Empfehlungen stehen im Tabellenbuch (TB 14-8) oder im
+Wälzlagerkatalog.
+
+- Ein strammer Sitz stützt die dünnen Ringe und verhindert Rutschen – er verringert aber die
+  **Lagerluft** (Innenring wird aufgeweitet, Außenring gestaucht). Es muss genug Betriebsspiel bleiben.
+- Beim **Loslager** muss der Ring mit Punktlast axial verschiebbar sein.
+- Übliche Toleranzfelder: Welle **k6** (allgemein g … r, IT5/IT6), Gehäuse **J7** oder **K7**
+  (allgemein F … P, IT6/IT7).
+
+| Toleranzgrad | Rz für $d \le 80\,\text{mm}$ | Rz für $80 \lt d \lt 500\,\text{mm}$ |
+| --- | --- | --- |
+| IT5 | 4 µm | 6,3 µm |
+| IT6 | 6,3 µm | 10 µm |
+| IT7 | 10 µm | 16 µm |
+
+Der Rundungsradius an der Wellenschulter muss **kleiner** sein als die Kantenrundung des Lagerrings,
+damit der Ring plan anliegt.

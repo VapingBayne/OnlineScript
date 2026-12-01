@@ -1,0 +1,89 @@
+---
+titel: Oberflächen
+nummer: 5
+lernziele:
+  - die Gestaltabweichungen nach Ordnungen einteilen
+  - die Rauheitskennwerte Rz und Ra erklären und Rz berechnen
+  - Oberflächenangaben in technischen Zeichnungen lesen
+status: entwurf
+---
+
+## Gestaltabweichungen
+
+Eine geometrisch ideale Oberfläche lässt sich nicht herstellen. Alle Abweichungen der Ist-Oberfläche
+von der idealen Oberfläche heißen **Gestaltabweichungen**. Sie werden in **Ordnungen** eingeteilt:
+
+| Ordnung | Art | Beispiele für Ursachen |
+| --- | --- | --- |
+| 1. | Formabweichung (Unebenheit, Unrundheit) | Fehler in den Führungen der Maschine, Durchbiegung, falsche Einspannung, Härteverzug |
+| 2. | Welligkeit | außermittige Einspannung, Schwingungen der Maschine oder des Werkzeugs |
+| 3. | Rillen (Rauheit) | Form der Werkzeugschneide, Vorschub |
+| 4. | Riefen, Schuppen, Kuppen (Rauheit) | Vorgang der Spanbildung, Aufbauschneide |
+| 5. | Gefügestruktur | Kristallisation, Beizen, Korrosion |
+| 6. | Gitteraufbau | physikalische und chemische Vorgänge im Kristallgitter |
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/02-normen-toleranzen/05-oberflaechen-01.png" beschreibung="Tabelle der Gestaltabweichungen 1. bis 6. Ordnung mit überhöht dargestelltem Profilschnitt, Art der Abweichung und Entstehungsursache; unten die Überlagerung der Abweichungen 1. bis 4. Ordnung." pruefen />
+
+## Rauheitskennwerte
+
+### Gemittelte Rautiefe Rz
+
+Die Messstrecke $l$ wird in **fünf Einzelmessstrecken** geteilt. In jeder wird der Abstand zwischen
+höchster Spitze und tiefstem Tal gemessen (Einzelrautiefe $R_{z1} \ldots R_{z5}$). $R_z$ ist ihr
+Mittelwert:
+
+$$
+R_z = \frac{1}{5} \cdot (R_{z1} + R_{z2} + R_{z3} + R_{z4} + R_{z5})
+$$
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/02-normen-toleranzen/05-oberflaechen-02.png" beschreibung="Rauheitsprofil über der Messstrecke l, unterteilt in fünf gleich lange Einzelmessstrecken l/5; in jeder ist die Einzelrautiefe z1 bis z5 vom höchsten Berg zum tiefsten Tal eingezeichnet." breite={420} pruefen />
+
+### Arithmetischer Mittenrauwert Ra
+
+$R_a$ ist der Mittelwert aller Abweichungen des Profils von der **Mittellinie**. Anschaulich: Berge und
+Täler werden zu einem Rechteck gleicher Fläche „eingeebnet“ – dessen Höhe ist $R_a$.
+
+$$
+R_a = \frac{A_g}{l} \qquad A_g = \Sigma A_o + \Sigma A_u
+$$
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/02-normen-toleranzen/05-oberflaechen-03.png" beschreibung="Rauheitsprofil mit Mittellinie; die Flächen der Berge A_o über und der Täler A_u unter der Mittellinie sind schraffiert. Ra ist die Höhe eines Rechtecks über der Messstrecke l mit derselben Gesamtfläche A_g." breite={420} pruefen />
+
+<Beispiel titel="Rautiefe berechnen">
+
+Gemessen wurden die Einzelrautiefen 6,2 µm; 5,8 µm; 7,1 µm; 6,5 µm und 5,9 µm.
+
+$$
+\begin{aligned}
+R_z &= \frac{1}{5} \cdot (6{,}2 + 5{,}8 + 7{,}1 + 6{,}5 + 5{,}9)\,\mu\text{m} \\
+&= \frac{31{,}5\,\mu\text{m}}{5} \\
+R_z &= 6{,}3\,\mu\text{m}
+\end{aligned}
+$$
+
+</Beispiel>
+
+## Oberflächenangaben in Zeichnungen (ISO 1302)
+
+| Symbol | Bedeutung |
+| --- | --- |
+| Grundsymbol (Haken) | allein nicht aussagefähig, jedes Fertigungsverfahren zulässig |
+| Haken mit Querstrich (geschlossenes Dreieck) | Materialabtrag vorgeschrieben |
+| Haken mit Kreis | Materialabtrag unzulässig – Oberfläche bleibt im Anlieferungszustand |
+| Kreis am Knick der Bezugslinie | gilt für alle Flächen rund um die Kontur |
+
+Am Symbol werden zusätzliche Angaben an festen Positionen eingetragen:
+
+- **a** Oberflächenkenngröße mit Zahlenwert, z. B. $R_a\,1{,}6$ (in µm),
+- **b** zweite Oberflächenkenngröße,
+- **c** Fertigungsverfahren, Behandlung, Beschichtung (z. B. „geschliffen“),
+- **d** Rillenrichtung (z. B. X = gekreuzt, M = mehrere Richtungen),
+- **e** Bearbeitungszugabe in mm.
+
+<Merksatz titel="Faustregel">
+
+Je kleiner der Rauheitswert, desto feiner (und teurer) die Bearbeitung. Gleit- und Dichtflächen,
+Lagersitze und Passungen brauchen feine Oberflächen – z. B. Lauffläche eines Radialwellendichtrings
+$R_z = 1 \ldots 4\,\mu\text{m}$.
+
+</Merksatz>

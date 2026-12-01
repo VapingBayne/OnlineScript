@@ -1,0 +1,41 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Auf welcher Seite liegt die Naht, wenn das Symbol auf der Bezugs-Strichlinie steht?
+    antworten:
+      - auf der Gegenseite
+      - auf der Pfeilseite
+      - auf beiden Seiten
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: 'Was bedeutet „a5“ bei einer Kehlnaht?'
+    antworten:
+      - Nahtdicke 5 mm
+      - Schenkellänge 5 mm
+      - Nahtlänge 5 mm
+    richtig: 0
+
+  - typ: zuordnung
+    frage: Ordne die Lagen beim Nahtaufbau.
+    paare:
+      - links: erste Lage
+        rechts: Wurzellage
+      - links: oberste Lage
+        rechts: Decklage
+      - links: Lage von der Rückseite
+        rechts: Gegenlage
+
+  - typ: einfachauswahl
+    frage: Welcher Stoß ergibt einen ungestörten Kraftfluss und sollte bevorzugt werden?
+    antworten:
+      - Stumpfstoß
+      - Überlappstoß
+      - Eckstoß
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Eine Kehlnaht hat die Schenkellänge $z = 7\,\text{mm}$. Wie groß ist die Nahtdicke etwa ($a \approx 0{,}7 \cdot z$)?'
+    richtig: 4.9
+    toleranz: 0.02
+    einheit: mm

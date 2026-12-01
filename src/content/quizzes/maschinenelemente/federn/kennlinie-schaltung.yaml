@@ -1,0 +1,39 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Eine Feder wird bei 60 N um 4 mm und bei 150 N um 10 mm zusammengedrückt. Wie groß ist die Federrate?'
+    richtig: 15
+    toleranz: 0.01
+    einheit: N/mm
+    erklaerung: '$R = \dfrac{150 - 60}{10 - 4}\,\dfrac{\text{N}}{\text{mm}} = \dfrac{90}{6}\,\dfrac{\text{N}}{\text{mm}} = 15\,\text{N/mm}$'
+
+  - typ: zahl
+    frage: 'Zwei Federn mit $R_1 = 12\,\text{N/mm}$ und $R_2 = 24\,\text{N/mm}$ sind parallel geschaltet. Wie groß ist $R_{ges}$?'
+    richtig: 36
+    toleranz: 0.01
+    einheit: N/mm
+
+  - typ: zahl
+    frage: 'Dieselben Federn ($R_1 = 12\,\text{N/mm}$, $R_2 = 24\,\text{N/mm}$) in Serie. Wie groß ist $R_{ges}$?'
+    richtig: 8
+    toleranz: 0.01
+    einheit: N/mm
+    erklaerung: '$\dfrac{1}{R_{ges}} = \dfrac{1}{12} + \dfrac{1}{24} = \dfrac{2}{24} + \dfrac{1}{24} = \dfrac{3}{24}$, also $R_{ges} = 8\,\text{N/mm}$'
+
+  - typ: zuordnung
+    frage: Ordne die Kennlinie ihrem Verhalten zu.
+    paare:
+      - links: linear
+        rechts: Kraft proportional zum Weg
+      - links: progressiv
+        rechts: Feder wird härter
+      - links: degressiv
+        rechts: Feder wird weicher
+
+  - typ: einfachauswahl
+    frage: Was gilt bei einer Serienschaltung?
+    antworten:
+      - Alle Federn tragen dieselbe Kraft, die Wege addieren sich.
+      - Alle Federn haben denselben Weg, die Kräfte addieren sich.
+      - Die Federraten addieren sich.
+    richtig: 0

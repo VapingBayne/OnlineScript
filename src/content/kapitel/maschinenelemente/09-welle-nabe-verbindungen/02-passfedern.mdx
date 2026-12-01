@@ -1,0 +1,87 @@
+---
+titel: Passfederverbindungen
+nummer: 2
+lernziele:
+  - Aufbau und Formen von Passfedern beschreiben
+  - die wirksame Länge einer Passfeder bestimmen
+  - eine Passfederverbindung auf Abscheren und Flächenpressung nachrechnen
+status: entwurf
+---
+
+## Aufbau
+
+Die Passfeder (DIN 6885) ist ein rechteckiges Stahlstück, das in eine Nut der Welle und eine Nut der
+Nabe greift und das Drehmoment **formschlüssig** überträgt.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/09-welle-nabe-verbindungen/02-passfeder-01.png" beschreibung="Explosionsdarstellung einer Passfederverbindung: Welle mit Passfedernut, die Passfeder und die Nabe mit Nabennut." breite={260} pruefen />
+
+- reine **Mitnehmerverbindung** – die Seitenflächen liegen in den Nuten an, zwischen Passfederrücken
+  und Nabennutgrund ist **Spiel**,
+- nicht für stoßartige Belastung geeignet (plastische Verformung zerstört die Verbindung),
+- mit Gleitsitz sind Naben **axial verschiebbar** (Schaltgetriebe),
+- die Passfeder wird als **schwächstes Glied** ausgelegt.
+
+| Form | Ausführung | Wellennut |
+| --- | --- | --- |
+| A | rundstirnig | mit Langlochfräser (Fingerfräser) |
+| B | geradstirnig | mit Scheiben- oder Schaftfräser |
+| C | rundstirnig mit Bohrung für Halteschraube | wie Form A |
+
+## Berechnung
+
+<Abbildung src="/bilder/maschinenelemente/09-welle-nabe-verbindungen/02-passfeder-02.png" beschreibung="Passfederverbindung im Querschnitt mit Wellendurchmesser d, Passfederbreite b, Passfederhöhe h, Wellennuttiefe t1 und Nabennuttiefe t2; daneben die Längsansicht mit der Passfederlänge l." breite={420} />
+
+<Merksatz titel="Passfederberechnung">
+
+$$
+\begin{aligned}
+\text{Abscheren:} \quad \tau_a &= \frac{F_u}{b \cdot l_t \cdot n \cdot \varphi} \le \tau_{a\,zul} \\[4pt]
+\text{Flächenpressung Welle:} \quad p_W &= \frac{F_u}{t_1 \cdot l_t \cdot n \cdot \varphi} \le p_{zul} \\[4pt]
+\text{Flächenpressung Nabe:} \quad p_N &= \frac{F_u}{(h - t_1) \cdot l_t \cdot n \cdot \varphi} \le p_{zul}
+\end{aligned}
+$$
+
+$F_u = \dfrac{2 \cdot K_A \cdot M_t}{d}$, $l_t$ … wirksame (tragende) Länge, $n$ … Anzahl der Passfedern
+(höchstens 2), $\varphi$ … Traganteil ($n = 1$: $\varphi = 1$; $n = 2$: $\varphi = 0{,}75$)
+
+</Merksatz>
+
+<Merksatz titel="Wirksame Länge">
+
+- rundstirnige Passfeder (Form A): $l_t = l - b$
+- geradstirnige Passfeder (Form B): $l_t = l$
+
+</Merksatz>
+
+Meist ist die **Flächenpressung an der Nabe** maßgebend, weil $h - t_1 \lt t_1$ ist und die Nabe oft
+aus einem weicheren Werkstoff besteht. Zwei Passfedern tragen wegen ungleichmäßiger Lastaufteilung
+nur das **1,5-fache** einer einzelnen.
+
+<Beispiel titel="Passfeder nachrechnen">
+
+Welle $d = 35\,\text{mm}$, $M_t = 150\,\text{N·m}$, $K_A = 1{,}25$. Passfeder DIN 6885 Form A
+$10 \times 8 \times 45$ ($b = 10\,\text{mm}$, $h = 8\,\text{mm}$, $t_1 = 5\,\text{mm}$, $l = 45\,\text{mm}$).
+Nabe aus Stahl, $p_{zul} = 110\,\text{N/mm}^2$.
+
+**Umfangskraft und wirksame Länge:**
+
+$$
+\begin{aligned}
+F_u &= \frac{2 \cdot K_A \cdot M_t}{d} = \frac{2 \cdot 1{,}25 \cdot 150\,000\,\text{N·mm}}{35\,\text{mm}} = 10\,714\,\text{N} \\[4pt]
+l_t &= l - b = 45\,\text{mm} - 10\,\text{mm} = 35\,\text{mm}
+\end{aligned}
+$$
+
+**Spannungen** ($n = 1$, $\varphi = 1$):
+
+$$
+\begin{aligned}
+\tau_a &= \frac{F_u}{b \cdot l_t} = \frac{10\,714\,\text{N}}{10\,\text{mm} \cdot 35\,\text{mm}} = 30{,}6\,\frac{\text{N}}{\text{mm}^2} \\[4pt]
+p_W &= \frac{F_u}{t_1 \cdot l_t} = \frac{10\,714\,\text{N}}{5\,\text{mm} \cdot 35\,\text{mm}} = 61{,}2\,\frac{\text{N}}{\text{mm}^2} \\[4pt]
+p_N &= \frac{F_u}{(h - t_1) \cdot l_t} = \frac{10\,714\,\text{N}}{3\,\text{mm} \cdot 35\,\text{mm}} = 102{,}0\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+Maßgebend ist die Nabe: $p_N = 102\,\text{N/mm}^2 \le 110\,\text{N/mm}^2$ ✓
+
+</Beispiel>

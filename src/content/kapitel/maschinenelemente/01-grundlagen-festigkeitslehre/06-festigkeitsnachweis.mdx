@@ -1,0 +1,57 @@
+---
+titel: Festigkeitsnachweis und Sicherheit
+nummer: 6
+lernziele:
+  - den Ablauf einer Bauteilauslegung beschreiben
+  - zulässige Spannungen aus Werkstoffkennwerten und Sicherheit bestimmen
+  - die vorhandene Sicherheit berechnen und beurteilen
+status: entwurf
+---
+
+## Ablauf einer Bauteilauslegung
+
+1. **Funktion** festlegen (z. B. Drehmoment übertragen).
+2. **Technisches Modell** aufstellen (Freikörperbild, Lagerkräfte, Schnittgrößen).
+3. **Entwurf:** Werkstoff wählen, Abmessungen überschlägig berechnen (Dimensionierung).
+4. **Gestaltung:** Absätze, Nuten, Radien, Normteile festlegen.
+5. **Sicherheitsnachweis** für alle gefährdeten Querschnitte.
+   Fällt er negativ aus: Geometrie oder Werkstoff ändern und neu rechnen.
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/14-bauteilauslegung-01.png" beschreibung="Ablaufschema des Sicherheitsnachweises: links die Beanspruchung (vorhandene Spannungen), rechts die Beanspruchbarkeit (Bauteilfestigkeit); beide ergeben die vorhandene Sicherheit, die mit der erforderlichen Mindestsicherheit verglichen wird." breite={520} />
+
+## Sicherheit und zulässige Spannung
+
+<Merksatz titel="Sicherheit">
+
+$$
+S = \frac{\text{Bauteilfestigkeit}}{\text{vorhandene Spannung}} \ge S_{erf}
+\qquad\qquad
+\sigma_{zul} = \frac{R_e}{S_{erf}}
+$$
+
+</Merksatz>
+
+Für Schub und Torsion rechnet man bei Stahl mit $\tau_F \approx 0{,}58 \cdot R_e$.
+
+In der Praxis werden für viele Maschinenelemente **Richtwerte** für zulässige Spannungen
+verwendet, z. B. für Bolzen und Stifte (Kapitel 3) oder Niete (Kapitel 4). Diese enthalten die
+Sicherheit bereits.
+
+<Beispiel titel="Sicherheitsnachweis">
+
+Die Welle aus dem vorigen Beispiel ($\sigma_v = 60{,}8\,\text{N/mm}^2$) besteht aus E295
+($R_e = 295\,\text{N/mm}^2$). Gefordert ist $S_{erf} = 2$.
+
+$$
+S = \frac{R_e}{\sigma_v} = \frac{295\,\text{N/mm}^2}{60{,}8\,\text{N/mm}^2} = 4{,}9
+$$
+
+$S = 4{,}9 \ge 2$ → Nachweis **erfüllt**.
+
+</Beispiel>
+
+Bei dynamischer Beanspruchung werden statt $R_e$ Dauerfestigkeitswerte verwendet und Kerbwirkung,
+Oberfläche und Bauteilgröße berücksichtigt – das kommt bei Achsen und Wellen (Kapitel 8).
+
+Ausführlicher:
+[Bauteilauslegung und Sicherheitsnachweis](../../../technische-mechanik/festigkeitslehre/bauteilauslegung/).

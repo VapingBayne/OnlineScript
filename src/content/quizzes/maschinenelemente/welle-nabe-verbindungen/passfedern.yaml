@@ -1,0 +1,36 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Wie groß ist die wirksame Länge einer rundstirnigen Passfeder (Form A) mit $l = 50\,\text{mm}$ und $b = 12\,\text{mm}$?'
+    richtig: 38
+    toleranz: 0.001
+    einheit: mm
+    erklaerung: '$l_t = l - b = 50 - 12 = 38\,\text{mm}$'
+
+  - typ: zahl
+    frage: '$F_u = 9500\,\text{N}$, $h - t_1 = 3{,}3\,\text{mm}$, $l_t = 38\,\text{mm}$, eine Passfeder. Wie groß ist die Flächenpressung an der Nabe?'
+    richtig: 75.8
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$p_N = \dfrac{9500}{3{,}3 \cdot 38} = 75{,}8\,\text{N/mm}^2$'
+
+  - typ: einfachauswahl
+    frage: Welche Flächenpressung ist meist maßgebend?
+    antworten:
+      - die an der Nabe
+      - die an der Welle
+      - beide sind immer gleich
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Wie viel trägt eine Verbindung mit zwei Passfedern im Vergleich zu einer?
+    antworten:
+      - etwa das 1,5-fache
+      - das Doppelte
+      - gleich viel
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Passfederverbindungen sind besonders für stoßartige Belastungen geeignet.
+    richtig: false
+    erklaerung: Bei Stößen kann sich die Passfeder plastisch verformen.

@@ -1,0 +1,67 @@
+---
+titel: Nahtarten, Stoßarten und Zeichnungsangaben
+nummer: 2
+lernziele:
+  - die Begriffe der Nahtvorbereitung und den Nahtaufbau erklären
+  - Stumpf- und Kehlnähte sowie Stoßarten unterscheiden
+  - Schweißangaben in Fertigungszeichnungen lesen
+status: entwurf
+---
+
+## Nahtvorbereitung und Nahtaufbau
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/06-schweissverbindungen/02-naht-01.png" beschreibung="Nahtvorbereitung an einer HV-Naht mit Bezeichnungen: obere Werkstückfläche, Stirnfläche, Öffnungswinkel, Öffnungsweite, Fugenflanke, Steghöhe, Stegflanke, Stegabstand, Werkstückdicke und Beilage bzw. Unterlage." breite={380} pruefen />
+
+Dicke Nähte werden in **mehreren Lagen** aufgebaut: Wurzellage, Mittellagen, Decklage. Wird
+Kerbfreiheit gefordert (dynamische Beanspruchung), schweißt man von der Gegenseite eine **Gegenlage**.
+
+## Nahtarten
+
+| Naht | Werkstückdicke (Richtwert) | Bemerkung |
+| --- | --- | --- |
+| Bördelnaht | bis 2 mm | meist ohne Zusatzwerkstoff |
+| I-Naht | bis etwa 8 mm (einseitig) | keine Fugenvorbereitung |
+| V-Naht | 3 bis 40 mm | Öffnungswinkel 40° bis 60° |
+| Y-Naht | 5 bis 40 mm | V-Naht mit Steg |
+| U-Naht | über 12 mm | weniger Schweißgut bei großen Dicken |
+| X-Naht (Doppel-V) | über 10 mm | beidseitig, wenig Verzug |
+| HV-, K-Naht | über 10 mm | nur ein Teil wird angearbeitet (T-Stoß) |
+| Kehlnaht | – | am T-, Überlapp- und Eckstoß, ohne Fugenvorbereitung |
+
+## Stoßarten
+
+| Stoßart | Lage der Teile | geeignete Nähte |
+| --- | --- | --- |
+| Stumpfstoß | in einer Ebene stumpf gegeneinander | I-, V-, X-, Y-Naht – ungestörter Kraftfluss, bevorzugt |
+| Parallelstoß | parallel aufeinander | Kehlnaht, Flankennaht |
+| Überlappstoß | parallel, überlappend | Kehlnaht |
+| T-Stoß | rechtwinklig (T-förmig) | Kehlnaht, HV-, K-Naht |
+| Doppel-T-Stoß (Kreuzstoß) | zwei Teile rechtwinklig an ein drittes | Kehlnaht, K-Naht |
+| Schrägstoß | ein Teil schräg gegen das andere | Kehlnaht |
+| Eckstoß | zwei Teile unter beliebigem Winkel an einer Ecke | Kehlnaht, weniger belastbar |
+| Kreuzungsstoß | zwei Teile kreuzend übereinander | vereinzelt im Stahlbau |
+
+## Schweißangaben in Zeichnungen
+
+Ein Schweißstoß wird mit einem **Bezugszeichen** gekennzeichnet: **Pfeillinie** zum Stoß,
+**Bezugs-Volllinie**, dazu parallel die **Bezugs-Strichlinie**, das **Symbol** der Naht und eine
+**Gabel** für Zusatzangaben.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/06-schweissverbindungen/02-naht-02.png" beschreibung="Kehlnaht am T-Stoß mit Bezugszeichen: Je nachdem, ob das Nahtsymbol auf der Volllinie oder auf der Strichlinie steht, liegt die Naht auf der Pfeilseite oder auf der Gegenseite." breite={420} pruefen />
+
+- Steht das Symbol auf der **Volllinie**, liegt die Naht auf der **Pfeilseite**; steht es auf der
+  **Strichlinie**, auf der **Gegenseite**.
+- Die **Nahtdicke** steht links vom Symbol, die **Nahtlänge** (bei unterbrochenen Nähten) rechts.
+  Ohne Längenangabe läuft die Naht über die ganze Länge.
+- Die Pfeillinie zeigt auf das Teil, an dem die Fuge vorbereitet wird.
+- Ergänzungen wie „rundum geschweißt“ (Kreis) oder „Baustellennaht“ (Fähnchen) stehen am Knick der
+  Pfeillinie, Zusatzangaben (z. B. Elektrodentyp) in der Gabel.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/06-schweissverbindungen/02-naht-03.png" beschreibung="Bemaßung von Kehlnähten: a) a5 mit Länge 150 – Angabe der Nahtdicke a; b) z7 mit Länge 150 – Angabe der Schenkellänge z." breite={360} pruefen />
+
+<Merksatz titel="Kehlnaht: a oder z?">
+
+Bei Kehlnähten wird entweder die **Nahtdicke** $a$ (Höhe des eingeschriebenen gleichschenkeligen
+Dreiecks) oder die **Schenkellänge** $z$ angegeben: $a5$ bzw. $z7$. Es gilt $a \approx 0{,}7 \cdot z$.
+
+</Merksatz>

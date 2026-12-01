@@ -1,0 +1,35 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Eine Achse $d = 20\,\text{mm}$ wird mit $M_b = 40\,\text{N·m}$ belastet. Wie groß ist die Biegespannung (mit $W = \pi d^3/32$)?'
+    richtig: 50.9
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$W = \dfrac{\pi \cdot 20^3}{32} = 785{,}4\,\text{mm}^3$, $\sigma_b = \dfrac{40\,000}{785{,}4} = 50{,}9\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Eine Welle $d = 20\,\text{mm}$ überträgt $M_t = 40\,\text{N·m}$. Wie groß ist die Torsionsspannung?'
+    richtig: 25.5
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$W_p = \dfrac{\pi \cdot 20^3}{16} = 1571\,\text{mm}^3$, $\tau_t = \dfrac{40\,000}{1571} = 25{,}5\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Welches Drehmoment liefert ein Motor mit $P = 3\,\text{kW}$ bei $n = 1500\,\text{min}^{-1}$?'
+    richtig: 19.1
+    toleranz: 0.01
+    einheit: N·m
+    erklaerung: '$M_t = \dfrac{P}{2 \pi n} = \dfrac{3000}{2 \pi \cdot 25}\,\text{N·m} = 19{,}1\,\text{N·m}$'
+
+  - typ: einfachauswahl
+    frage: Wie ändert sich die Torsionsspannung, wenn man den Wellendurchmesser verdoppelt?
+    antworten:
+      - Sie sinkt auf ein Achtel.
+      - Sie halbiert sich.
+      - Sie sinkt auf ein Viertel.
+    richtig: 0
+    erklaerung: '$W_p \sim d^3$ – doppelter Durchmesser ergibt das Achtfache des Widerstandsmoments.'
+
+  - typ: wahrfalsch
+    frage: Beim Kreisquerschnitt ist das polare Widerstandsmoment doppelt so groß wie das axiale.
+    richtig: true

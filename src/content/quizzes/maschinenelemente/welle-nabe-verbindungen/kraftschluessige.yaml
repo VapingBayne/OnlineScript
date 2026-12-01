@@ -1,0 +1,36 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne das Fügeverfahren zu.
+    paare:
+      - links: Schrumpfsitz
+        rechts: Nabe wird erwärmt
+      - links: Dehnsitz
+        rechts: Welle wird unterkühlt
+      - links: Längspresssitz
+        rechts: axial aufgepresst
+      - links: Druckölverband
+        rechts: Nabe wird mit Öl aufgeweitet
+
+  - typ: zahl
+    frage: 'Pressverband: $d = 40\,\text{mm}$, $l = 50\,\text{mm}$, $p = 30\,\text{N/mm}^2$, $\mu = 0{,}1$. Welches Drehmoment wird übertragen (in N·m)?'
+    richtig: 377
+    toleranz: 0.01
+    einheit: N·m
+    erklaerung: '$F_R = 0{,}1 \cdot 30 \cdot \pi \cdot 40 \cdot 50 = 18\,850\,\text{N}$, $M_t = F_R \cdot 20\,\text{mm} = 377\,000\,\text{N·mm} = 377\,\text{N·m}$'
+
+  - typ: einfachauswahl
+    frage: Warum hat ein Längspresssitz nur etwa 70 % der Einpresskraft als Haftkraft?
+    antworten:
+      - Die Oberflächen werden beim Einpressen geglättet.
+      - Die Nabe kühlt ab.
+      - Das Öl in der Fuge schmiert.
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Welche Verbindung ist eine einbaufertige Einheit aus Ringen mit Kegelflächen?
+    antworten:
+      - Spannsatz
+      - Passfeder
+      - Polygonwelle
+    richtig: 0

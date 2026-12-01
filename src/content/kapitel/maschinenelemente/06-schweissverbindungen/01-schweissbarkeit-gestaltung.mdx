@@ -1,0 +1,102 @@
+---
+titel: Schweißbarkeit und Gestaltung
+nummer: 1
+lernziele:
+  - die Einflüsse auf die Schweißbarkeit eines Bauteils nennen
+  - die Schweißeignung von Werkstoffen mit dem Kohlenstoffäquivalent beurteilen
+  - Schweißpositionen benennen
+  - Regeln für schweißgerechtes Konstruieren anwenden
+status: entwurf
+---
+
+## Schweißbarkeit
+
+Ob ein Bauteil gut geschweißt werden kann, hängt von drei Dingen ab:
+
+- **Schweißeignung des Werkstoffs** (chemische Zusammensetzung, metallurgische Eigenschaften),
+- **Schweißsicherheit der Konstruktion** (Gestaltung, Beanspruchung),
+- **Schweißmöglichkeit der Fertigung** (Vorbereitung, Ausführung, Nachbehandlung).
+
+## Schweißeignung der Werkstoffe
+
+| Werkstoff | Schweißeignung |
+| --- | --- |
+| unlegierter Stahl mit C < 0,22 % | gut |
+| unlegierter Stahl mit C > 0,22 % | bedingt |
+| Automatenstahl (erhöhter P- oder S-Gehalt) | schlecht |
+| ferritische Chromstähle, austenitische Stähle | gut |
+| martensitische Stähle | bedingt |
+| Stahlguss, Gusseisen (GJL, GJS), Temperguss | gut (mit geeigneten Verfahren) |
+| Aluminiumlegierungen | mit Schutzgas meist gut; nicht bei Cu-, Pb- oder Bi-Gehalt und Druckguss |
+| Thermoplaste (PVC, PE, PP) | schweißbar |
+| Duroplaste, Elastomere | **nicht** schweißbar |
+
+Bei niedrig legierten Stählen beurteilt man die Schweißeignung mit dem **Kohlenstoffäquivalent**:
+
+<Merksatz titel="Kohlenstoffäquivalent">
+
+$$
+CE = C + \frac{Mn}{6} + \frac{Cu + Ni}{15} + \frac{Cr + Mo + V}{5} \qquad (\text{Gehalte in } \%)
+$$
+
+| CE | Schweißeignung |
+| --- | --- |
+| bis 0,45 % | gut, Vorwärmen erst bei Dicken über 30 mm |
+| 0,45 % bis 0,6 % | bedingt, Vorwärmen auf 100 bis 200 °C |
+| über 0,6 % | schlecht, Vorwärmen auf 200 bis 350 °C |
+
+</Merksatz>
+
+<Beispiel titel="Kohlenstoffäquivalent">
+
+Ein Stahl enthält 0,17 % C, 1,4 % Mn, 0,3 % Cu, 0,2 % Ni und 0,1 % Cr.
+
+$$
+\begin{aligned}
+CE &= 0{,}17 + \frac{1{,}4}{6} + \frac{0{,}3 + 0{,}2}{15} + \frac{0{,}1}{5} \\
+&= 0{,}17 + 0{,}233 + 0{,}033 + 0{,}020 \\
+CE &= 0{,}46\,\%
+\end{aligned}
+$$
+
+→ bedingt schweißbar, auf 100 bis 200 °C vorwärmen.
+
+</Beispiel>
+
+## Schweißpositionen
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/06-schweissverbindungen/01-schweiss-01.png" beschreibung="Schweißpositionen an einem Werkstück: PA Wannenposition, PB Horizontalposition, PC Querposition, PD Horizontal-Überkopf, PE Überkopf, PF Steigposition, PG Fallposition." breite={360} pruefen />
+
+| Kurzzeichen | Position |
+| --- | --- |
+| PA | Wannenposition – **stets anstreben** |
+| PB | Horizontal-Vertikal-Position |
+| PC | Querposition |
+| PD | Horizontal-Überkopf-Position |
+| PE | Überkopfposition |
+| PF | Steigposition |
+| PG | Fallposition |
+
+In Wannenposition ist die Abschmelzleistung hoch, es gibt wenige Fehler und die Naht wird schön. Bei
+großen Bauteilen muss oft in **Zwangslagen** geschweißt werden – das erfordert besonders qualifizierte
+Schweißer.
+
+## Schweißgerecht konstruieren
+
+**Werkstoffgerecht:** Schweißeignung von Grund- und Zusatzwerkstoff beachten. Gut verformbare
+Baustähle sind hochfesten, teuren Stählen oft vorzuziehen – bei Kerbwirkung bringt hohe Festigkeit
+im Dauerfestigkeitsbereich kaum Vorteile.
+
+**Beanspruchungsgerecht:**
+
+- Niet-, Guss- oder Schraubkonstruktionen **nicht nachahmen** – einfache Halbzeuge verwenden.
+- Die sicherste Naht, vor allem bei dynamischer Last, ist die **Stumpfnaht**.
+- Kraftfluss ungestört führen, Kerben und Steifigkeitssprünge vermeiden.
+- **Die beste Schweißkonstruktion ist die, bei der am wenigsten geschweißt wird.**
+- Nähte in den Spannungsschatten legen, nicht in Passflächen.
+- Nahtwurzel nicht in die Zugzone legen.
+- Kehlnähte möglichst beidseitig, bei dynamischer Last als Hohlkehlnaht.
+- Auf Torsion beanspruchte Teile als geschlossene Hohlquerschnitte (Rohr, Kasten) ausführen.
+
+**Fertigungsgerecht:** Schweißstellen zugänglich, Wannenposition, wirtschaftliches Verfahren, keine
+überzogenen Anforderungen an Bewertungsgruppe und Wärmebehandlung, Prüfbarkeit der Nähte.

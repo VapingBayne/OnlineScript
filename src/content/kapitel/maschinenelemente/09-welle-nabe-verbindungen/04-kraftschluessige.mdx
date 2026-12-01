@@ -1,0 +1,74 @@
+---
+titel: Press-, Klemm- und Spannverbindungen
+nummer: 4
+lernziele:
+  - Längs- und Querpresssitz unterscheiden
+  - Schrumpf-, Dehn- und Druckölverband erklären
+  - weitere kraftschlüssige Verbindungen und ihren Einsatz nennen
+  - das übertragbare Drehmoment aus der Reibung abschätzen
+status: entwurf
+---
+
+## Pressverbindungen
+
+Bei Press- und Schrumpfverbindungen wird eine **Übermaßpassung** gefügt. Die Nabe presst auf die Welle,
+die Reibungskraft in der Fuge überträgt Drehmoment und Axialkraft.
+
+| Vorteile | Nachteile |
+| --- | --- |
+| einfach, kostengünstig, leicht prüfbar | Verstellen nach der Montage schwierig |
+| für Wechsel- und Stoßbelastung geeignet | nicht zerstörungsfrei lösbar (außer Druckölverband) |
+| hohe Axialkräfte, selbstzentrierend, geringe Unwucht | Kerbwirkung an den Übergängen |
+
+| Fügeverfahren | Beschreibung |
+| --- | --- |
+| **Längspresssitz** | Welle und Nabe werden axial aufgepresst; Einpressfase etwa 5°; die Haftkraft beträgt nur etwa 70 % der Einpresskraft (Glättung der Oberflächen) |
+| **Querpresssitz – Schrumpfsitz** | die Nabe wird erwärmt (Ölbad, Ofen, Flamme), kraftfrei aufgeschoben und schrumpft auf |
+| **Querpresssitz – Dehnsitz** | die Welle wird unterkühlt (Trockeneis bis −72 °C, flüssiger Stickstoff −195 °C) und kraftfrei gefügt |
+| **Druckölverband** | Drucköl in der Fuge weitet die Nabe radial – Fügen und Lösen ohne Beschädigung (Schwermaschinenbau) |
+
+Querpresssitze übertragen mehr als Längspresssitze, weil die Oberflächen nicht geglättet werden. Sie
+werden für Schwungräder, Riemenscheiben, Zahnräder und Wälzlager verwendet.
+
+<Merksatz titel="Übertragbares Drehmoment (Reibschluss)">
+
+Die Fugenpressung $p$ wirkt auf die Fugenfläche $\pi \cdot d \cdot l$. Die Reibungskraft am Umfang
+erzeugt das Moment:
+
+$$
+\begin{aligned}
+F_R &= \mu \cdot p \cdot \pi \cdot d \cdot l \\
+M_t &= F_R \cdot \frac{d}{2} = \mu \cdot p \cdot \pi \cdot d \cdot l \cdot \frac{d}{2}
+\end{aligned}
+$$
+
+</Merksatz>
+
+<Beispiel titel="Schrumpfsitz">
+
+Eine Nabe sitzt auf $d = 50\,\text{mm}$ und $l = 60\,\text{mm}$ mit einer Fugenpressung
+$p = 40\,\text{N/mm}^2$, Haftreibungszahl $\mu = 0{,}12$.
+
+$$
+\begin{aligned}
+F_R &= \mu \cdot p \cdot \pi \cdot d \cdot l = 0{,}12 \cdot 40\,\frac{\text{N}}{\text{mm}^2} \cdot \pi \cdot 50\,\text{mm} \cdot 60\,\text{mm} = 45\,239\,\text{N} \\[4pt]
+M_t &= F_R \cdot \frac{d}{2} = 45\,239\,\text{N} \cdot 25\,\text{mm} = 1\,131\,000\,\text{N·mm} \approx 1131\,\text{N·m}
+\end{aligned}
+$$
+
+</Beispiel>
+
+Die Fugenpressung selbst ergibt sich aus dem Übermaß und den Abmessungen von Welle und Nabe – diese
+Berechnung steht im Tabellenbuch.
+
+## Weitere kraftschlüssige Verbindungen
+
+| Verbindung | Wirkungsweise |
+| --- | --- |
+| Klemmverbindung | eine Schraube zieht eine geschlitzte Nabe zusammen |
+| Kegelverbindung | eine Schraube zieht die kegelige Nabe auf den Wellenkegel |
+| Ringfeder-Spannverbindung | kegelige Ringe werden axial verspannt und dabei radial aufgeweitet bzw. zusammengedrückt |
+| Druckhülse | Spannschrauben richten schräg stehende Wandungen auf und verändern so die Durchmesser |
+| Spannsatz | einbaufertige Einheit aus Innen- und Außenring mit Kegelflächen – große Drehmomente, hohe Rundlaufgenauigkeit, leicht lösbar |
+| Ringspannscheiben | geschlitzte, flachkegelige Federstahlscheiben – beim axialen Spannen 5- bis 10-fache Radialkraft |
+| Gewindestift | drückt auf die Welle – nur für kleine Momente |

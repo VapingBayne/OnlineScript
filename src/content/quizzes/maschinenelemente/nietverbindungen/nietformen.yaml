@@ -1,0 +1,33 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Was für eine Verbindung ist eine Nietverbindung?
+    antworten:
+      - unlösbar, meist formschlüssig
+      - lösbar, kraftschlüssig
+      - stoffschlüssig
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Wann verwendet man Blindniete?
+    antworten:
+      - wenn die Rückseite nicht zugänglich ist
+      - bei sehr hohen Temperaturen
+      - wenn die Verbindung lösbar sein soll
+    richtig: 0
+
+  - typ: zuordnung
+    frage: Ordne die Verbindungsart der Schnittigkeit zu.
+    paare:
+      - links: Überlappungsnietung
+        rechts: einschnittig
+      - links: Doppellaschennietung
+        rechts: zweischnittig
+
+  - typ: einfachauswahl
+    frage: Welcher Blindniet erreicht fast die Scherfestigkeit eines Vollniets?
+    antworten:
+      - Blindniet mit Langbruchdorn
+      - Durchzieh-Blindniet
+      - Spreiz-Blindniet
+    richtig: 0

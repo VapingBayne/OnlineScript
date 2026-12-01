@@ -1,0 +1,33 @@
+bestehensgrenze: 0.7
+mischen: true
+fragen:
+  - typ: zuordnung
+    frage: Ordne jede Regel ihrem Gestaltungsziel zu.
+    paare:
+      - links: Abziehnuten für Wälzlager vorsehen
+        rechts: montagegerecht
+      - links: Rundungsradien an Absätzen
+        rechts: beanspruchungsgerecht
+      - links: Freistiche für Werkzeugauslauf
+        rechts: fertigungsgerecht
+
+  - typ: einfachauswahl
+    frage: Warum soll der Dichtring auf einem kleineren Durchmesser laufen als der Lagersitz?
+    antworten:
+      - damit die Dichtfläche beim Montieren des Lagers nicht beschädigt wird
+      - weil kleinere Dichtringe billiger sind
+      - damit der Dichtring mehr Reibung hat
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Konstruktive Kerben sollte man an einer Stelle zusammenlegen.
+    richtig: false
+    erklaerung: Ihre Wirkungen addieren sich – Kerben auseinanderziehen.
+
+  - typ: einfachauswahl
+    frage: Wo sollen Lager möglichst angeordnet werden?
+    antworten:
+      - nahe an der Krafteinleitung
+      - möglichst weit von der Krafteinleitung entfernt
+      - immer in der Wellenmitte
+    richtig: 0

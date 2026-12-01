@@ -1,0 +1,33 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jede Toleranz ihrer Gruppe zu.
+    paare:
+      - links: Rundheit
+        rechts: Formtoleranz
+      - links: Parallelität
+        rechts: Richtungstoleranz
+      - links: Position
+        rechts: Ortstoleranz
+      - links: Planlauf
+        rechts: Lauftoleranz
+
+  - typ: einfachauswahl
+    frage: Welche Toleranzen brauchen keinen Bezug?
+    antworten:
+      - Formtoleranzen
+      - Lagetoleranzen
+      - Lauftoleranzen
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: 'Ebenheit 0,15 bedeutet:'
+    antworten:
+      - Die Fläche muss zwischen zwei parallelen Ebenen im Abstand 0,15 mm liegen.
+      - Die Fläche muss parallel zum Bezug A liegen.
+      - Die Rauheit darf höchstens 0,15 µm betragen.
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Für die Prüfung des Rundlaufs wird das Werkstück um die Bezugsachse gedreht.
+    richtig: true

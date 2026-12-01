@@ -1,0 +1,39 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jedem Einbaufall das größte Biegemoment zu.
+    paare:
+      - links: Fall 1 – lose in Gabel und Stange
+        rechts: F · (t_S + 2·t_G) / 8
+      - links: Fall 2 – fest in der Gabel
+        rechts: F · t_S / 8
+      - links: Fall 3 – fest in der Stange
+        rechts: F · t_G / 4
+
+  - typ: zahl
+    frage: 'Einbaufall 1: $F = 8\,\text{kN}$, $t_S = 20\,\text{mm}$, $t_G = 10\,\text{mm}$. Wie groß ist $M_{b\,max}$ in N·mm?'
+    richtig: 40000
+    toleranz: 0.001
+    einheit: N·mm
+    erklaerung: '$M_b = \dfrac{8000 \cdot (20 + 2 \cdot 10)}{8} = 40\,000\,\text{N·mm}$'
+
+  - typ: einfachauswahl
+    frage: Warum wählt man für Bolzen meist einen härteren Werkstoff als für die Bauteile?
+    antworten:
+      - um Fressen und Verschleiß zu vermeiden
+      - weil harte Werkstoffe billiger sind
+      - damit der Bolzen leichter bricht
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Womit werden Bolzen gegen Verschieben gesichert?
+    antworten:
+      - Splint
+      - Sicherungsring
+      - Querstift
+      - Passfeder
+    richtig: [0, 1, 2]
+
+  - typ: wahrfalsch
+    frage: Bei gleitenden Bolzenverbindungen ist meist die Flächenpressung maßgebend.
+    richtig: true

@@ -1,0 +1,112 @@
+---
+titel: ISO-Passungen
+nummer: 3
+lernziele:
+  - Einheitsbohrung und Einheitswelle unterscheiden
+  - Spiel-, Übergangs- und Übermaßpassungen erkennen
+  - Höchst- und Mindestspiel bzw. -übermaß sowie die Passtoleranz berechnen
+  - Abmaße aus der Passungstabelle ablesen
+status: entwurf
+---
+
+import Passung from '@/components/simulationen/maschinenelemente/Passung.svelte';
+
+## Toleranzklasse
+
+Eine ISO-Toleranz wird mit **Buchstabe und Zahl** angegeben, z. B. $\varnothing 25\,\text{H7}$:
+
+- der **Buchstabe** gibt die Lage des Toleranzfeldes zur Nulllinie an (Grundabmaß),
+  Großbuchstabe = Bohrung, Kleinbuchstabe = Welle,
+- die **Zahl** ist der Toleranzgrad (IT-Grad) – je größer, desto größer die Toleranz.
+
+Eine **Passung** wird als Bruch angegeben: $\varnothing 25\,\text{H7/g6}$ (Bohrung H7, Welle g6).
+
+## Einheitsbohrung und Einheitswelle
+
+Um mit wenigen Werkzeugen (Reibahlen, Lehren) auszukommen, wählt man eines der beiden Teile fest:
+
+<Merksatz titel="Passungssysteme">
+
+- **Einheitsbohrung (H):** Alle Bohrungen erhalten ein H-Feld (unteres Abmaß $EI = 0$). Die
+  gewünschte Passung entsteht durch die Wahl des Wellen-Toleranzfeldes. **Im Maschinenbau üblich.**
+- **Einheitswelle (h):** Alle Wellen erhalten ein h-Feld (oberes Abmaß $es = 0$). Die Passung entsteht
+  über die Bohrung. Verwendet z. B. bei gezogenen Wellen, auf denen mehrere Teile sitzen.
+
+</Merksatz>
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/02-normen-toleranzen/03-passungen-02.png" beschreibung="System Einheitsbohrung: Das Toleranzfeld der Bohrung (H) liegt direkt über der Nulllinie. Die Toleranzfelder der Wellen d bis z liegen unterschiedlich weit darunter bzw. darüber – von Spiel- über Übergangs- bis zu Übermaßpassungen." pruefen />
+
+## Passungsarten
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/02-normen-toleranzen/03-passungen-03.png" beschreibung="Lage der Toleranzfelder T_B (Bohrung) und T_W (Welle) zur Nulllinie: a) Spielpassung – Bohrungsfeld liegt über dem Wellenfeld; b) Übergangspassung – die Felder überlappen; c) Übermaßpassung – Wellenfeld liegt über dem Bohrungsfeld." pruefen />
+
+<Merksatz titel="Spiel und Übermaß">
+
+$$
+\begin{aligned}
+\text{Höchstspiel} \quad S_g &= G_{oB} - G_{uW} = ES - ei \\
+\text{Mindestspiel} \quad S_k &= G_{uB} - G_{oW} = EI - es \\
+\text{Passtoleranz} \quad T_p &= T_B + T_W
+\end{aligned}
+$$
+
+Ein **negatives** Spiel ist ein **Übermaß**.
+
+</Merksatz>
+
+| Passungsart | Kennzeichen | Beispiele (Einheitsbohrung) |
+| --- | --- | --- |
+| Spielpassung | immer Spiel: $S_k \ge 0$ | H8/d9 sehr viel Spiel, H8/f7 merklich Spiel, H7/g6 kaum merkliches Spiel, H7/h6 gerade noch von Hand verschiebbar |
+| Übergangspassung | Spiel oder Übermaß möglich: $S_k \lt 0 \lt S_g$ | H7/j6 mit dem Holzhammer, H7/m6 mit dem Schlosserhammer, H7/n6 mit geringem Druck fügen |
+| Übermaßpassung | immer Übermaß: $S_g \le 0$ | H7/p6 mit Druck fügen, H7/r6 größerer Druck, H7/s6 mit Druck und Erwärmen fügen |
+
+## Passungen im Tabellenbuch
+
+Die Abmaße stehen im Tabellenbuch (Einheitsbohrung TB 2-4, Einheitswelle TB 2-5). Man sucht die
+Zeile mit dem **Nennmaßbereich** und die Spalte mit der **Toleranzklasse**.
+
+<Beispiel titel="Ø 2 H6/h5 (Spielpassung)">
+
+Aus der Tabelle (Nennmaß bis 3 mm): H6: $ES = +6\,\mu\text{m}$, $EI = 0$; h5: $es = 0$, $ei = -4\,\mu\text{m}$.
+
+$$
+\begin{aligned}
+G_{oB} &= 2{,}006\,\text{mm} & G_{uB} &= 2{,}000\,\text{mm} \\
+G_{oW} &= 2{,}000\,\text{mm} & G_{uW} &= 1{,}996\,\text{mm}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+S_g &= ES - ei = 6\,\mu\text{m} - (-4\,\mu\text{m}) = 10\,\mu\text{m} \\
+S_k &= EI - es = 0 - 0 = 0\,\mu\text{m}
+\end{aligned}
+$$
+
+$S_k = 0$: Im ungünstigsten Fall passen die Teile gerade ohne Spiel – eine Spielpassung.
+
+</Beispiel>
+
+<Beispiel titel="Ø 15 N6/h5 (Einheitswelle)">
+
+Aus der Tabelle (Nennmaß über 10 bis 18 mm): N6: $ES = -9\,\mu\text{m}$, $EI = -20\,\mu\text{m}$;
+h5: $es = 0$, $ei = -8\,\mu\text{m}$.
+
+$$
+\begin{aligned}
+S_g &= ES - ei = -9\,\mu\text{m} - (-8\,\mu\text{m}) = -1\,\mu\text{m} \\
+S_k &= EI - es = -20\,\mu\text{m} - 0 = -20\,\mu\text{m}
+\end{aligned}
+$$
+
+Beide Werte sind negativ → **Übermaßpassung** mit einem Mindestübermaß von 1 µm und einem
+Höchstübermaß von 20 µm.
+
+</Beispiel>
+
+## Simulation
+
+Wähle eine gängige Passung aus oder gib die Abmaße selbst ein. Beobachte, wie die Lage der
+Toleranzfelder die Passungsart bestimmt.
+
+<Passung client:visible nennmass={25} ES={21} EI={0} es={-7} ei={-20} />

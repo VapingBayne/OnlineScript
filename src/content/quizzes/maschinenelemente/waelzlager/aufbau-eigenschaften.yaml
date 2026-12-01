@@ -1,0 +1,40 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: mehrfachauswahl
+    frage: Aus welchen Teilen besteht ein Radial-Wälzlager?
+    antworten:
+      - Außenring
+      - Innenring
+      - Wälzkörper
+      - Käfig
+      - Passfeder
+    richtig: [0, 1, 2, 3]
+
+  - typ: einfachauswahl
+    frage: Welche Aufgabe hat der Käfig?
+    antworten:
+      - Er hält die Wälzkörper auf Abstand, damit sie nicht aneinander reiben.
+      - Er überträgt die Last.
+      - Er dichtet das Lager ab.
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Welche Vorteile haben Wälzlager gegenüber Gleitlagern?
+    antworten:
+      - niedrige Reibung beim Anlaufen
+      - genormt und leicht austauschbar
+      - unempfindlich gegen Schmutz
+      - keine Einlaufzeit
+    richtig: [0, 1, 3]
+
+  - typ: einfachauswahl
+    frage: Warum ist die Anzahl der Kugeln in einem Rillenkugellager begrenzt?
+    antworten:
+      - Der Innenring muss beim Zusammenbau exzentrisch eingeschoben werden.
+      - Mehr Kugeln würden zu viel Reibung erzeugen.
+      - Wegen der Norm.
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Wälzlagerringe bestehen meist aus gehärtetem Wälzlagerstahl wie 100Cr6.
+    richtig: true

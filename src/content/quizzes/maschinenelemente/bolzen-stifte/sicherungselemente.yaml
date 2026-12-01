@@ -1,0 +1,36 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne die Normen den Sicherungsringen zu.
+    paare:
+      - links: DIN 471
+        rechts: Sicherungsring für Wellen
+      - links: DIN 472
+        rechts: Sicherungsring für Bohrungen
+      - links: DIN 988
+        rechts: Stützscheibe
+
+  - typ: wahrfalsch
+    frage: Splinte dürfen zur Kraftübertragung verwendet werden.
+    richtig: false
+    erklaerung: Splinte und Federstecker sichern nur die Lage.
+
+  - typ: einfachauswahl
+    frage: Wann verwendet man Federstecker statt Splinten?
+    antworten:
+      - bei oft zu lösenden Bolzenverbindungen
+      - bei sehr hohen Kräften
+      - bei Wälzlagern
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Wie werden die Befestigungsschrauben eines Achshalters angeordnet?
+    antworten:
+      - parallel oder entgegengesetzt zur Belastungsrichtung, damit sie die Achskraft nicht aufnehmen
+      - quer zur Belastungsrichtung
+      - beliebig
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Sicherungsringnuten sind stark kerbwirksam.
+    richtig: true

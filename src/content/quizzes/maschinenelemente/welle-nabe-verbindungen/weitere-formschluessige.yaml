@@ -1,0 +1,32 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Verbindung ihren Hauptvorteil zu.
+    paare:
+      - links: Polygonwelle
+        rechts: nahezu keine Kerbwirkung
+      - links: Keilwelle
+        rechts: große Drehmomente, Nabe verschiebbar
+      - links: Kerbverzahnung
+        rechts: Winkellage schrittweise verstellbar
+      - links: Längsstift
+        rechts: weniger Kerbwirkung als eine Passfeder
+
+  - typ: einfachauswahl
+    frage: Warum sind Keilverbindungen nicht für hohe Drehzahlen geeignet?
+    antworten:
+      - Der Keil verschiebt die Nabe einseitig – Unwucht.
+      - Der Keil löst sich durch Fliehkraft immer.
+      - Keile sind zu schwer.
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Keilwelle mit $D = 32\,\text{mm}$ und $d = 26\,\text{mm}$. Wie groß ist der mittlere Durchmesser $d_m$?'
+    richtig: 29
+    toleranz: 0.001
+    einheit: mm
+    erklaerung: '$d_m = \dfrac{D + d}{2} = \dfrac{32 + 26}{2} = 29\,\text{mm}$'
+
+  - typ: wahrfalsch
+    frage: Keilwellen haben immer eine gerade Anzahl von Rippen.
+    richtig: true

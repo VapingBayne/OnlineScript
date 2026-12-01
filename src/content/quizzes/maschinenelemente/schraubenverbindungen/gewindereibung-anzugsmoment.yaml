@@ -1,0 +1,35 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Wie groß ist der Gewindereibwinkel $\rho''$ bei metrischem Gewinde ($\beta = 60°$) und $\mu = 0{,}12$?'
+    richtig: 7.89
+    toleranz: 0.01
+    einheit: °
+    erklaerung: '$\mu'' = \dfrac{0{,}12}{\cos 30°} = 0{,}1386$, $\rho'' = \arctan 0{,}1386 = 7{,}89°$'
+
+  - typ: zahl
+    frage: 'Auflagerreibmoment einer M8-Schraube: $F = 10\,\text{kN}$, $\mu_A = 0{,}12$, Reibradius $0{,}7 \cdot d$. Wie groß ist es in N·mm?'
+    richtig: 6720
+    toleranz: 0.01
+    einheit: N·mm
+    erklaerung: '$M_{Ra} = F \cdot 0{,}7 \cdot d \cdot \mu_A = 10\,000 \cdot 0{,}7 \cdot 8 \cdot 0{,}12 = 6720\,\text{N·mm}$'
+
+  - typ: einfachauswahl
+    frage: Warum ist die Reibung im Spitzgewinde größer als im Flachgewinde?
+    antworten:
+      - Die geneigten Flanken erhöhen die Normalkraft auf der Flanke.
+      - Spitzgewinde sind rauer.
+      - Die Steigung ist größer.
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Woraus setzt sich das Anzugsmoment einer Schraube zusammen?
+    antworten:
+      - Gewindereibmoment
+      - Auflagerreibmoment unter Kopf oder Mutter
+      - Biegemoment im Schaft
+    richtig: [0, 1]
+
+  - typ: wahrfalsch
+    frage: 'Beim Lösen einer Schraube rechnet man mit $\tan(\rho - \alpha)$.'
+    richtig: true

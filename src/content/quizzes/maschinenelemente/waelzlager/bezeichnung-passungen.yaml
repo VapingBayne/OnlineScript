@@ -1,0 +1,36 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Welchen Bohrungsdurchmesser hat das Lager 6208?'
+    richtig: 40
+    toleranz: 0.001
+    einheit: mm
+    erklaerung: 'Bohrungskennzahl 08 · 5 = 40 mm'
+
+  - typ: zahl
+    frage: 'Welchen Bohrungsdurchmesser hat das Lager 6203?'
+    richtig: 17
+    toleranz: 0.001
+    einheit: mm
+    erklaerung: 'Die Kennzahlen 00 bis 03 stehen für 10, 12, 15 und 17 mm.'
+
+  - typ: einfachauswahl
+    frage: Welcher Ring muss fest sitzen?
+    antworten:
+      - der Ring mit Umfangslast
+      - der Ring mit Punktlast
+      - immer der Außenring
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: 'Eine Welle dreht sich, die Lastrichtung steht still. Welche Last hat der Innenring?'
+    antworten:
+      - Umfangslast
+      - Punktlast
+      - keine Last
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Ein strammer Sitz vergrößert die Lagerluft.
+    richtig: false
+    erklaerung: Der Innenring wird aufgeweitet bzw. der Außenring gestaucht – die Lagerluft wird kleiner.

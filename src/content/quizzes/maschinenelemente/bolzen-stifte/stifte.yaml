@@ -1,0 +1,35 @@
+bestehensgrenze: 0.7
+mischen: true
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Stiftart ihre Besonderheit zu.
+    paare:
+      - links: Kegelstift
+        rechts: Kegel 1:50, gleicht Abnutzung aus
+      - links: Kerbstift
+        rechts: drei Kerbwulstpaare, Bohrung nur gebohrt
+      - links: Spannstift
+        rechts: geschlitzte, elastische Hülse
+      - links: Zylinderstift
+        rechts: aufgeriebene Bohrung, Toleranz m6
+
+  - typ: mehrfachauswahl
+    frage: Bei welchen Stiften muss die Bohrung aufgerieben werden?
+    antworten:
+      - Kegelstift
+      - Zylinderstift
+      - Spannstift
+      - Kerbstift
+    richtig: [0, 1]
+
+  - typ: einfachauswahl
+    frage: Wozu dient die Abflachung an Zylinderstiften mit Innengewinde?
+    antworten:
+      - Luft oder Öl kann aus dem Grundloch entweichen.
+      - Sie erleichtert das Einschlagen.
+      - Sie spart Material.
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Eine Querbohrung für einen Stift schwächt die Welle und wirkt als Kerbe.
+    richtig: true

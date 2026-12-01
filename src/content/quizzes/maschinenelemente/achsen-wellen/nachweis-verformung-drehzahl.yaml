@@ -1,0 +1,39 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Eine Scheibe biegt ihre Welle statisch um $f = 0{,}25\,\text{mm}$ durch ($k = 1$). Wie groß ist die biegekritische Drehzahl?'
+    richtig: 1892
+    toleranz: 0.01
+    einheit: 1/min
+    erklaerung: '$n_k \approx 946 \cdot \sqrt{\dfrac{1}{0{,}25}} = 946 \cdot 2 = 1892\,\text{min}^{-1}$'
+
+  - typ: mehrfachauswahl
+    frage: Welche Einflüsse verringern die Dauerfestigkeit eines Bauteils gegenüber der Werkstoffprobe?
+    antworten:
+      - Kerben
+      - große Bauteilabmessungen
+      - raue Oberfläche
+      - Oberflächenhärten
+    richtig: [0, 1, 2]
+    erklaerung: Oberflächenverfestigung (Härten, Rollen) erhöht die Dauerfestigkeit.
+
+  - typ: einfachauswahl
+    frage: Wie ändert sich der Verdrehwinkel einer Welle, wenn der Durchmesser verdoppelt wird?
+    antworten:
+      - Er sinkt auf ein Sechzehntel.
+      - Er halbiert sich.
+      - Er sinkt auf ein Achtel.
+    richtig: 0
+    erklaerung: '$\varphi \sim 1/I_p \sim 1/d^4$, $2^4 = 16$'
+
+  - typ: einfachauswahl
+    frage: Was passiert, wenn eine Welle bei ihrer kritischen Drehzahl betrieben wird?
+    antworten:
+      - Resonanz – die Schwingungen schaukeln sich auf.
+      - Die Welle läuft besonders ruhig.
+      - Die Lager werden entlastet.
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Eine Welle kann fest genug, aber trotzdem zu verdrehweich sein.
+    richtig: true

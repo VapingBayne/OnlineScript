@@ -1,0 +1,85 @@
+---
+titel: Zusammengesetzte und dynamische Beanspruchung
+nummer: 5
+lernziele:
+  - die Vergleichsspannung nach der Gestaltänderungsenergiehypothese berechnen
+  - ruhende, schwellende und wechselnde Beanspruchung unterscheiden
+  - Mittelspannung, Spannungsamplitude und Spannungsverhältnis bestimmen
+  - die äquivalente Belastung mit dem Anwendungsfaktor K_A berechnen
+status: entwurf
+---
+
+## Vergleichsspannung
+
+Wellen werden meist gleichzeitig **gebogen und verdreht**. Normal- und Schubspannungen dürfen nicht
+einfach addiert werden. Man rechnet sie in eine gleichwertige **Vergleichsspannung** um und vergleicht
+diese mit dem Kennwert aus dem Zugversuch.
+
+<Merksatz titel="Gestaltänderungsenergiehypothese (GEH)">
+
+$$
+\sigma_v = \sqrt{\sigma^2 + 3 \cdot \tau^2}
+$$
+
+Die GEH gilt für zähe Werkstoffe (Baustähle, Vergütungsstähle) und ist im Maschinenbau Standard.
+
+</Merksatz>
+
+## Dynamische Beanspruchung
+
+Die Spannung in Maschinenelementen ändert sich oft ständig – etwa in einer umlaufenden Achse. Für
+die Berechnung idealisiert man den Verlauf als Sinusschwingung zwischen **Oberspannung** $\sigma_o$
+und **Unterspannung** $\sigma_u$:
+
+$$
+\sigma_m = \frac{\sigma_o + \sigma_u}{2} \qquad
+\sigma_a = \frac{\sigma_o - \sigma_u}{2} \qquad
+\kappa = \frac{\sigma_u}{\sigma_o}
+$$
+
+| Lastfall | Spannungsverhältnis | Beispiel |
+| --- | --- | --- |
+| I – ruhend | $\kappa = 1$ | angezogene Schraube |
+| II – schwellend | $\kappa = 0$ | Zahn eines Zahnrads |
+| III – wechselnd | $\kappa = -1$ | umlaufende Achse unter Biegung |
+
+<Merksatz titel="Achtung">
+
+Dynamisch beanspruchte Bauteile können durch **Dauerbruch** (Ermüdung) versagen – schon bei
+Spannungen weit unter der Streckgrenze. Kerben (Nuten, Absätze, Bohrungen) verstärken diese Gefahr.
+
+</Merksatz>
+
+## Anwendungsfaktor
+
+Stöße und Lastspitzen erhöhen die Belastung über den Nennwert hinaus. Das berücksichtigt der
+**Anwendungsfaktor** (Betriebsfaktor) $K_A$:
+
+$$
+T_{eq} = K_A \cdot T_n \qquad\qquad F_{eq} = K_A \cdot F_n
+$$
+
+| Antrieb / getriebene Maschine | Beispiel | $K_A$ (Anhaltswert) |
+| --- | --- | --- |
+| gleichmäßig | Elektromotor treibt Förderband | 1,0 … 1,1 |
+| leichte bis mäßige Stöße | Hebezeuge, Werkzeugmaschinen | 1,25 … 1,5 |
+| starke Stöße | Brecher, Pressen, Einzylindermotor | 1,75 … 2,25 |
+
+<Beispiel titel="Welle unter Biegung und Torsion">
+
+An der gefährdeten Stelle einer Welle sind $\sigma_b = 50\,\text{N/mm}^2$ und
+$\tau_t = 20\,\text{N/mm}^2$.
+
+$$
+\begin{aligned}
+\sigma_v &= \sqrt{\sigma_b^2 + 3 \cdot \tau_t^2} = \sqrt{(50\,\text{N/mm}^2)^2 + 3 \cdot (20\,\text{N/mm}^2)^2} \\
+&= \sqrt{2500 + 1200}\,\frac{\text{N}}{\text{mm}^2} = \sqrt{3700}\,\frac{\text{N}}{\text{mm}^2} \\
+\sigma_v &= 60{,}8\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+</Beispiel>
+
+Ausführlicher:
+[Vergleichsspannung](../../../technische-mechanik/festigkeitslehre/vergleichsspannung/),
+[Dynamische Beanspruchung](../../../technische-mechanik/festigkeitslehre/dynamische-beanspruchung/).

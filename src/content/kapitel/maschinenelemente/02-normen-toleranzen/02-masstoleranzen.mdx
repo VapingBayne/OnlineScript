@@ -1,0 +1,88 @@
+---
+titel: Maßtoleranzen und Allgemeintoleranzen
+nummer: 2
+lernziele:
+  - die Arten von Toleranzen nennen
+  - Nennmaß, Grenzabmaße, Höchst- und Mindestmaß und Toleranz berechnen
+  - Allgemeintoleranzen nach ISO 2768 anwenden
+status: entwurf
+---
+
+## Warum Toleranzen?
+
+Kein Werkstück kann exakt auf das Nennmaß gefertigt werden. Damit Bauteile trotzdem funktionieren,
+zusammenpassen und austauschbar sind, legt man fest, **wie weit** die Istmaße abweichen dürfen.
+
+<Merksatz titel="Grundregel">
+
+**So grob wie möglich, so fein wie nötig!** Jede engere Toleranz macht die Fertigung teurer.
+
+</Merksatz>
+
+| Toleranzart | legt fest … |
+| --- | --- |
+| Maßtoleranz | die zulässige Abweichung vom Nennmaß |
+| Passung | das Zusammenspiel von Bohrung und Welle (Spiel oder Übermaß) |
+| Formtoleranz | die zulässige Abweichung von der idealen Form (Geradheit, Rundheit …) |
+| Lagetoleranz | die zulässige Abweichung der Lage zu einem Bezug (Parallelität, Rundlauf …) |
+| Oberflächengüte | die zulässige Rauheit der Oberfläche |
+
+## Begriffe
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/02-normen-toleranzen/02-masstoleranzen-01.png" beschreibung="Bohrung und Welle mit eingezeichnetem Nennmaß N, Höchstmaß G_o, Mindestmaß G_u, oberem und unterem Abmaß (ES, EI bzw. es, ei) und der Maßtoleranz T." pruefen />
+
+| Zeichen (Bohrung / Welle) | Bedeutung |
+| --- | --- |
+| $N$ | Nennmaß |
+| $ES$ / $es$ | oberes Abmaß |
+| $EI$ / $ei$ | unteres Abmaß |
+| $G_{oB}$ / $G_{oW}$ | Höchstmaß $= N + ES$ bzw. $N + es$ |
+| $G_{uB}$ / $G_{uW}$ | Mindestmaß $= N + EI$ bzw. $N + ei$ |
+| $T_B$ / $T_W$ | Maßtoleranz $= ES - EI$ bzw. $es - ei$ |
+
+Großbuchstaben gelten für **Bohrungen** (Innenmaße), Kleinbuchstaben für **Wellen** (Außenmaße).
+
+<Beispiel titel="Tolerierte Welle">
+
+Auf der Zeichnung steht $\varnothing 40^{+0{,}3}_{-0{,}1}$.
+
+$$
+\begin{aligned}
+G_{oW} &= N + es = 40\,\text{mm} + 0{,}3\,\text{mm} = 40{,}3\,\text{mm} \\
+G_{uW} &= N + ei = 40\,\text{mm} + (-0{,}1\,\text{mm}) = 39{,}9\,\text{mm} \\
+T_W &= es - ei = 0{,}3\,\text{mm} - (-0{,}1\,\text{mm}) = 0{,}4\,\text{mm}
+\end{aligned}
+$$
+
+Jede Welle mit einem Istmaß zwischen 39,9 mm und 40,3 mm ist in Ordnung.
+
+</Beispiel>
+
+## Allgemeintoleranzen nach ISO 2768
+
+Maße ohne eigene Toleranzangabe sind über die **Allgemeintoleranz** im Schriftfeld toleriert,
+z. B. **ISO 2768-mK**. Der Kleinbuchstabe gilt für Längenmaße, der Großbuchstabe für Form und Lage.
+
+**Grenzabmaße für Längenmaße in mm (ISO 2768-1):**
+
+| Toleranzklasse | 0,5 … 3 | über 3 … 6 | über 6 … 30 | über 30 … 120 | über 120 … 400 | über 400 … 1000 |
+| --- | --- | --- | --- | --- | --- | --- |
+| f (fein) | ±0,05 | ±0,05 | ±0,1 | ±0,15 | ±0,2 | ±0,3 |
+| m (mittel) | ±0,1 | ±0,1 | ±0,2 | ±0,3 | ±0,5 | ±0,8 |
+| c (grob) | ±0,2 | ±0,3 | ±0,5 | ±0,8 | ±1,2 | ±2 |
+| v (sehr grob) | – | ±0,5 | ±1 | ±1,5 | ±2,5 | ±4 |
+
+**Allgemeintoleranzen für Form und Lage in mm (ISO 2768-2), Auszug:**
+
+| Klasse | Geradheit/Ebenheit bis 10 | über 10 … 30 | über 30 … 100 | über 100 … 300 | Lauf |
+| --- | --- | --- | --- | --- | --- |
+| H | 0,02 | 0,05 | 0,1 | 0,2 | 0,1 |
+| K | 0,05 | 0,1 | 0,2 | 0,4 | 0,2 |
+| L | 0,1 | 0,2 | 0,4 | 0,8 | 0,5 |
+
+<Beispiel titel="Allgemeintoleranz ablesen">
+
+Ein Maß von 85 mm ohne Toleranzangabe, im Schriftfeld steht ISO 2768-m.
+Bereich „über 30 bis 120“, Klasse m: **±0,3 mm** → zulässig sind 84,7 mm bis 85,3 mm.
+
+</Beispiel>

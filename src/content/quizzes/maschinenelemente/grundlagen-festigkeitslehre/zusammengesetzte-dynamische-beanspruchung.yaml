@@ -1,0 +1,37 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'An einer Welle wirken $\sigma_b = 60\,\text{N/mm}^2$ und $\tau_t = 20\,\text{N/mm}^2$. Wie groß ist die Vergleichsspannung nach GEH?'
+    richtig: 69.3
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_v = \sqrt{60^2 + 3 \cdot 20^2} = \sqrt{3600 + 1200} = \sqrt{4800} = 69{,}3\,\text{N/mm}^2$'
+
+  - typ: zuordnung
+    frage: Ordne das Spannungsverhältnis dem Lastfall zu.
+    paare:
+      - links: κ = 1
+        rechts: ruhend
+      - links: κ = 0
+        rechts: schwellend
+      - links: κ = −1
+        rechts: wechselnd
+
+  - typ: einfachauswahl
+    frage: Wie wird eine umlaufende Achse unter einer feststehenden Last beansprucht?
+    antworten:
+      - wechselnd
+      - ruhend
+      - schwellend
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Nenndrehmoment $T_n = 120\,\text{N·m}$, $K_A = 1{,}5$. Wie groß ist das äquivalente Drehmoment?'
+    richtig: 180
+    toleranz: 0.01
+    einheit: N·m
+    erklaerung: '$T_{eq} = K_A \cdot T_n = 1{,}5 \cdot 120 = 180\,\text{N·m}$'
+
+  - typ: wahrfalsch
+    frage: Dynamisch beanspruchte Bauteile können schon unterhalb der Streckgrenze durch Dauerbruch versagen.
+    richtig: true

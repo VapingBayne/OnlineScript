@@ -1,0 +1,36 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Bemessung: $k = 1{,}1$, $K_A = 1$, $F = 20\,\text{kN}$, $\sigma_{b\,zul} = 80\,\text{N/mm}^2$. Welcher Bolzendurchmesser ergibt sich?'
+    richtig: 17.4
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: '$d \approx 1{,}1 \cdot \sqrt{\dfrac{20\,000}{80}}\,\text{mm} = 1{,}1 \cdot 15{,}81\,\text{mm} = 17{,}4\,\text{mm}$'
+
+  - typ: zahl
+    frage: 'Ein Bolzen $d = 20\,\text{mm}$ hat $M_b = 60\,000\,\text{N·mm}$. Wie groß ist die Biegespannung mit $W \approx 0{,}1 \cdot d^3$?'
+    richtig: 75
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_b = \dfrac{60\,000}{0{,}1 \cdot 8000} = 75\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Welche Flächenpressung herrscht in der Gabel bei $F = 12\,\text{kN}$, $t_G = 10\,\text{mm}$, $d = 20\,\text{mm}$?'
+    richtig: 30
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$p_G = \dfrac{F}{2 \cdot t_G \cdot d} = \dfrac{12\,000}{2 \cdot 10 \cdot 20} = 30\,\text{N/mm}^2$'
+
+  - typ: einfachauswahl
+    frage: Wozu dient der Faktor 4/3 bei der Schubspannung im Bolzen?
+    antworten:
+      - Die Schubspannung ist in der Mitte des Kreisquerschnitts am größten.
+      - Er berücksichtigt den Anwendungsfaktor.
+      - Er berücksichtigt die zwei Scherflächen.
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Zulässige Biegespannung für einen Normbolzen ($R_m = 400\,\text{N/mm}^2$) bei schwellender Last ($0{,}2 \cdot R_m$)?'
+    richtig: 80
+    toleranz: 0.001
+    einheit: N/mm²

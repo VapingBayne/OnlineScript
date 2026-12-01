@@ -1,0 +1,37 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Was unterscheidet eine Welle von einer Achse?
+    antworten:
+      - Die Welle überträgt ein Drehmoment, die Achse nicht.
+      - Die Achse dreht sich immer, die Welle nie.
+      - Die Welle ist immer hohl.
+    richtig: 0
+
+  - typ: zuordnung
+    frage: Ordne die Achsart ihrer Beanspruchung zu.
+    paare:
+      - links: feststehende Achse
+        rechts: Biegung ruhend oder schwellend
+      - links: umlaufende Achse
+        rechts: Biegung wechselnd
+
+  - typ: einfachauswahl
+    frage: Welches Beispiel ist eine umlaufende Achse?
+    antworten:
+      - Radsatz eines Schienenfahrzeugs
+      - Seilrollenachse in einem Kran
+      - Getriebewelle
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Welche Vorteile hat eine Hohlwelle?
+    antworten:
+      - geringeres Gewicht
+      - höhere Eigenfrequenz
+      - einfachere Fertigung als eine Vollwelle
+    richtig: [0, 1]
+
+  - typ: wahrfalsch
+    frage: Biegsame Wellen dürfen in beiden Drehrichtungen betrieben werden.
+    richtig: false

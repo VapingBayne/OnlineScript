@@ -1,0 +1,37 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne die Aufgaben den Lagern einer Fest-Los-Lagerung zu.
+    paare:
+      - links: Festlager
+        rechts: Radial- und Axialkräfte
+      - links: Loslager
+        rechts: nur Radialkräfte
+
+  - typ: einfachauswahl
+    frage: Wann verwendet man die O-Anordnung?
+    antworten:
+      - wenn die Radialkraft außerhalb der Lager angreift (fliegende Lagerung)
+      - wenn die Radialkraft zwischen den Lagern angreift
+      - nur bei Axiallagern
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Warum wird bei einer Fest-Los-Lagerung ein Lager axial verschiebbar eingebaut?
+    antworten:
+      - damit Wärmedehnungen und Toleranzen die Lager nicht verspannen
+      - damit die Welle leichter montiert werden kann
+      - damit die Welle axial schwingen kann
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Welche Lager verwendet man für angestellte Lagerungen?
+    antworten:
+      - Kegelrollenlager
+      - Schrägkugellager
+      - Zylinderrollenlager NU
+    richtig: [0, 1]
+
+  - typ: wahrfalsch
+    frage: Bei der schwimmenden Lagerung hat die Welle ein definiertes Axialspiel.
+    richtig: true

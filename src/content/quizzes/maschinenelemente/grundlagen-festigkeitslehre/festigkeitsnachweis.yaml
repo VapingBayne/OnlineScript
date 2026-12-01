@@ -1,0 +1,26 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Ein Bauteil aus S355 ($R_e = 355\,\text{N/mm}^2$) hat $\sigma_v = 118\,\text{N/mm}^2$. Wie groß ist die Sicherheit gegen Fließen?'
+    richtig: 3.01
+    toleranz: 0.01
+    erklaerung: '$S = \dfrac{355}{118} = 3{,}0$'
+
+  - typ: zahl
+    frage: 'Welche zulässige Spannung ergibt sich für $R_e = 295\,\text{N/mm}^2$ und $S_{erf} = 2{,}5$?'
+    richtig: 118
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_{zul} = \dfrac{R_e}{S_{erf}} = \dfrac{295}{2{,}5} = 118\,\text{N/mm}^2$'
+
+  - typ: einfachauswahl
+    frage: Was ist zu tun, wenn der Sicherheitsnachweis negativ ausfällt?
+    antworten:
+      - Geometrie oder Werkstoff ändern und neu berechnen
+      - die geforderte Sicherheit verkleinern
+      - das Bauteil trotzdem fertigen
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Für Schub und Torsion rechnet man bei Stahl mit etwa 58 % der Streckgrenze.
+    richtig: true

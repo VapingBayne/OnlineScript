@@ -1,0 +1,31 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne die Dichtung ihrer Gruppe zu.
+    paare:
+      - links: O-Ring im Deckel
+        rechts: statische Dichtung
+      - links: Radialwellendichtring
+        rechts: dynamische Berührungsdichtung
+      - links: Labyrinthdichtung
+        rechts: berührungsfreie Dichtung
+
+  - typ: mehrfachauswahl
+    frage: Welche Aufgaben haben Dichtungen?
+    antworten:
+      - Austritt von Schmierstoff verhindern
+      - Eindringen von Staub und Wasser verhindern
+      - Drehmoment übertragen
+    richtig: [0, 1]
+
+  - typ: einfachauswahl
+    frage: Welchen Nachteil haben Berührungsdichtungen?
+    antworten:
+      - Reibung, Erwärmung und Verschleiß
+      - Sie dichten nicht gegen Flüssigkeiten.
+      - Sie sind nur für ruhende Teile geeignet.
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Berührungsfreie Dichtungen dichten zuverlässig gegen Überdruck.
+    richtig: false

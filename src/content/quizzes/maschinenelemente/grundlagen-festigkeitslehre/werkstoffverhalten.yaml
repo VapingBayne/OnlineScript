@@ -1,0 +1,34 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Welche Streckgrenze hat eine Schraube der Festigkeitsklasse 10.9?'
+    richtig: 900
+    toleranz: 0.001
+    einheit: N/mm²
+    erklaerung: '$R_e = 10 \cdot 9 \cdot 10 = 900\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Welche Zugfestigkeit hat eine Schraube der Festigkeitsklasse 8.8?'
+    richtig: 800
+    toleranz: 0.001
+    einheit: N/mm²
+    erklaerung: '$R_m = 8 \cdot 100 = 800\,\text{N/mm}^2$'
+
+  - typ: einfachauswahl
+    frage: Bis zu welcher Spannung sollen Maschinenelemente im Betrieb höchstens beansprucht werden?
+    antworten:
+      - unter der Streckgrenze (elastischer Bereich)
+      - bis zur Zugfestigkeit
+      - bis zum Bruch
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Ein Stahlstab ($E = 210\,000\,\text{N/mm}^2$, $A = 100\,\text{mm}^2$, $l = 500\,\text{mm}$) wird mit $F = 21\,\text{kN}$ gezogen. Um wie viel verlängert er sich?'
+    richtig: 0.5
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: '$\Delta l = \dfrac{F \cdot l}{E \cdot A} = \dfrac{21\,000 \cdot 500}{210\,000 \cdot 100}\,\text{mm} = 0{,}5\,\text{mm}$'
+
+  - typ: wahrfalsch
+    frage: Die 0,2-Dehngrenze ersetzt die Streckgrenze bei Werkstoffen ohne ausgeprägte Streckgrenze.
+    richtig: true

@@ -1,0 +1,37 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Ein Gewinde hat $d_2 = 10{,}86\,\text{mm}$ und $P = 1{,}75\,\text{mm}$ (M12). Wie groß ist der Steigungswinkel?'
+    richtig: 2.94
+    toleranz: 0.01
+    einheit: °
+    erklaerung: '$\tan \alpha = \dfrac{1{,}75}{10{,}86 \cdot \pi} = 0{,}0513$, $\alpha = 2{,}94°$'
+
+  - typ: zuordnung
+    frage: Ordne jedem Gewinde seinen Flankenwinkel zu.
+    paare:
+      - links: Metrisches ISO-Gewinde
+        rechts: 60°
+      - links: Whitworth-Rohrgewinde
+        rechts: 55°
+      - links: Trapezgewinde
+        rechts: 30°
+
+  - typ: einfachauswahl
+    frage: Welche Eigenschaft ist bei Befestigungsschrauben erwünscht?
+    antworten:
+      - große Gewindereibung (Selbsthemmung)
+      - große Steigung
+      - geringe Reibung
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Wie viele Gänge hat das Gewinde Tr 40 × 14 P7?'
+    richtig: 2
+    toleranz: 0.001
+    erklaerung: '$n = \dfrac{P_h}{P} = \dfrac{14}{7} = 2$'
+
+  - typ: wahrfalsch
+    frage: Kugelgewindetriebe sind selbsthemmend.
+    richtig: false
+    erklaerung: Wegen der sehr geringen Rollreibung sind sie nicht selbsthemmend.

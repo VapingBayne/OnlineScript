@@ -1,0 +1,40 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Nachgiebigkeiten $\delta_S = 4\,\mu\text{m/kN}$ und $\delta_T = 1\,\mu\text{m/kN}$, $n = 1$. Wie groß ist das Kraftverhältnis $\Phi$?'
+    richtig: 0.2
+    toleranz: 0.01
+    erklaerung: '$\Phi = \dfrac{\delta_T}{\delta_S + \delta_T} = \dfrac{1}{5} = 0{,}2$'
+
+  - typ: zahl
+    frage: 'Mit $\Phi = 0{,}2$ wirkt eine Betriebskraft $F_B = 10\,\text{kN}$. Wie groß ist die Zusatzkraft der Schraube?'
+    richtig: 2
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_{BS} = F_B \cdot \Phi = 10 \cdot 0{,}2 = 2\,\text{kN}$'
+
+  - typ: zahl
+    frage: 'Vorspannkraft $F_V = 15\,\text{kN}$, $F_B = 10\,\text{kN}$, $\Phi = 0{,}2$. Wie groß ist die Restklemmkraft?'
+    richtig: 7
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_{BT} = 10 \cdot 0{,}8 = 8\,\text{kN}$, $F_{Kl} = 15 - 8 = 7\,\text{kN}$'
+
+  - typ: zahl
+    frage: 'Wie groß ist in diesem Fall die Gesamtschraubenkraft?'
+    richtig: 17
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$F_{S\,ges} = F_V + F_{BS} = 15 + 2 = 17\,\text{kN}$'
+
+  - typ: einfachauswahl
+    frage: Was passiert, wenn die Restklemmkraft null wird?
+    antworten:
+      - Die Fuge klafft, die Schraube trägt die ganze Betriebskraft.
+      - Die Schraube wird entlastet.
+      - Nichts – das ist der Normalfall.
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Je steifer die verspannten Teile im Vergleich zur Schraube sind, desto weniger Betriebskraft spürt die Schraube.
+    richtig: true

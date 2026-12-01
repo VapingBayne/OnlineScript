@@ -1,0 +1,78 @@
+---
+titel: Spannungen und Belastungsarten
+nummer: 1
+lernziele:
+  - erklären, warum Maschinenelemente berechnet werden müssen
+  - den Begriff Spannung als Kraft pro Fläche anwenden
+  - Normal- und Schubspannungen den Belastungsarten zuordnen
+status: entwurf
+---
+
+## Warum Festigkeitslehre?
+
+Jedes Maschinenelement – Schraube, Bolzen, Welle, Passfeder – muss die Kräfte, die auf es wirken,
+**sicher aushalten**. Es darf weder brechen noch sich bleibend verformen. Um das zu prüfen oder um
+die nötigen Abmessungen festzulegen, braucht man die Grundlagen der Festigkeitslehre.
+
+Im Konstruktionsablauf unterscheidet man zwei Schritte:
+
+- **Dimensionierung** (Entwurfsphase): Die Abmessungen werden grob berechnet.
+- **Festigkeitsnachweis** (Ausarbeitungsphase): Für das fertig gestaltete Bauteil wird nachgewiesen,
+  dass es ausreichend sicher ist.
+
+<Merksatz titel="Ausführlicher">
+
+Dieses Kapitel ist ein kompakter Einstieg. Alle Themen werden in
+[Technische Mechanik, Kapitel 8 Festigkeitslehre](../../../technische-mechanik/festigkeitslehre/einfuehrung/)
+ausführlicher behandelt.
+
+</Merksatz>
+
+## Spannung
+
+Eine Kraft wird nicht in einem Punkt, sondern **über den ganzen Querschnitt verteilt** übertragen.
+Die Belastung pro Flächeneinheit heißt **Spannung**:
+
+<Merksatz titel="Spannung">
+
+$$
+\sigma = \frac{F}{A} \qquad \text{in } \frac{\text{N}}{\text{mm}^2} = \text{MPa}
+$$
+
+</Merksatz>
+
+- **Normalspannungen** $\sigma$ stehen **senkrecht** auf der Schnittfläche (Zug, Druck, Biegung).
+- **Schubspannungen** (Tangentialspannungen) $\tau$ liegen **in** der Schnittfläche (Abscheren,
+  Torsion).
+
+<Beispiel titel="Zugstange">
+
+Eine Zugstange mit $d = 12\,\text{mm}$ überträgt $F = 15\,\text{kN}$.
+
+$$
+\begin{aligned}
+A &= \frac{d^2 \cdot \pi}{4} = \frac{(12\,\text{mm})^2 \cdot \pi}{4} = 113{,}1\,\text{mm}^2 \\[4pt]
+\sigma &= \frac{F}{A} = \frac{15\,000\,\text{N}}{113{,}1\,\text{mm}^2} = 132{,}6\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+</Beispiel>
+
+## Belastungsarten
+
+<Merksatz titel="Einzelbeanspruchungen">
+
+| Belastungsart | Spannung | Formel | typisches Maschinenelement |
+| --- | --- | --- | --- |
+| Zug | Normalspannung | $\sigma_z = \dfrac{F}{A}$ | Schraube, Zugstange |
+| Druck | Normalspannung | $\sigma_d = \dfrac{F}{A}$ | Stütze, Kolbenstange |
+| Biegung | Normalspannung | $\sigma_b = \dfrac{M_b}{W_b}$ | Achse, Bolzen |
+| Abscheren | Schubspannung | $\tau_a = \dfrac{F}{n \cdot A}$ | Niet, Stift, Passfeder |
+| Torsion | Schubspannung | $\tau_t = \dfrac{M_t}{W_p}$ | Welle |
+
+</Merksatz>
+
+Dazu kommen **modifizierte Druckbeanspruchungen**: Flächenpressung (Bolzen in Bohrung, Passfeder),
+Hertz'sche Pressung (Wälzlager, Zahnräder), Knicken (schlanke Druckstäbe) und Beulen (dünne Wände).
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/03-belastungsarten-03.png" beschreibung="Biegebalken: An beiden Enden wirkt ein Moment M. Am Schnitt ist die Biegespannung linear verteilt – auf der einen Seite Zug, auf der anderen Druck." breite={320} />

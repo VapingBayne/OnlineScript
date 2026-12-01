@@ -1,0 +1,33 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Womit werden Wälzlager in der Regel geschmiert?
+    antworten:
+      - mit Fett
+      - mit Öl
+      - mit Graphit
+    richtig: 0
+
+  - typ: zuordnung
+    frage: Ordne das Schmierverfahren der Anwendung zu.
+    paare:
+      - links: Ölnebelschmierung
+        rechts: schnelllaufende Werkzeugmaschinenspindeln
+      - links: Tauchschmierung
+        rechts: Getriebe
+      - links: Feststoffschmierung
+        rechts: Vakuum und extreme Temperaturen
+
+  - typ: mehrfachauswahl
+    frage: Woraus besteht ein Schmierfett?
+    antworten:
+      - Grundöl
+      - Verdicker (z. B. Lithiumseife)
+      - Additive
+      - Wasser
+    richtig: [0, 1, 2]
+
+  - typ: wahrfalsch
+    frage: Bei der Tauchschmierung soll das Lager vollständig im Öl eintauchen.
+    richtig: false
+    erklaerung: Vollständiges Eintauchen führt zu Schaumbildung und schneller Ölalterung.

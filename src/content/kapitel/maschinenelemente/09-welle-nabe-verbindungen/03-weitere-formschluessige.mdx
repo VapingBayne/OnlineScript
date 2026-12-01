@@ -1,0 +1,74 @@
+---
+titel: Keil-, Keilwellen-, Zahnwellen-, Polygon- und Stiftverbindungen
+nummer: 3
+lernziele:
+  - weitere form- und vorgespannt formschlüssige Welle-Nabe-Verbindungen unterscheiden
+  - Einsatzgebiete und Vor- und Nachteile zuordnen
+  - die Flächenpressung einer Keilwellenverbindung abschätzen
+status: entwurf
+---
+
+## Keilverbindung (vorgespannt formschlüssig)
+
+Ein Keil mit der Neigung **1 : 100** wird in die Nut eingetrieben (DIN 6886, 6887). Welle und Nabe
+werden dadurch verspannt – Form- und Reibschluss wirken zusammen.
+
+- Vorteile: wiederverwendbar, sichere Drehmomentübertragung, platzsparend,
+- Nachteil: Die Nabe wird einseitig verschoben (Exzentrizität) – **nicht für hohe Drehzahlen**.
+
+## Keilwellenverbindung
+
+Die Welle hat mehrere **gerade** Längsrippen („Keile“), die Nabe die passenden Nuten
+(DIN ISO 14 leichte und mittlere Reihe, DIN 5464 schwere Reihe). Eigentlich wirken sie wie mehrere
+Passfedern.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/09-welle-nabe-verbindungen/03-formschluss-01.png" beschreibung="Keilwelle mit geraden Längsrippen und die passende Keilnabe eines Zahnrads." breite={300} pruefen />
+
+- für hoch beanspruchte Mitnehmerverbindungen, z. B. Schaltgetriebewellen,
+- gerade Anzahl von Rippen – das Drehmoment wird gleichmäßig über den Umfang verteilt,
+- Naben bei geeigneter Passung **axial verschiebbar**,
+- Zentrierung meist über den Innendurchmesser (Innenzentrierung) oder über die Flanken,
+- große, stoß- und wechselnde Drehmomente übertragbar; Herstellung aufwendig.
+
+Eine Berechnung ist bei normalen Nabenabmessungen nicht nötig. Nur bei sehr kurzen Naben prüft man
+die Flächenpressung an den Rippenflanken:
+
+<Merksatz titel="Keilwelle – Flächenpressung">
+
+$$
+p_m \approx \frac{2 \cdot K_A \cdot T_{nenn}}{d_m \cdot L \cdot h' \cdot 0{,}75 \cdot n} \le p_{zul}
+$$
+
+$d_m = \dfrac{D + d}{2}$ … mittlerer Durchmesser, $h' \approx 0{,}4 \cdot (D - d)$ … tragende
+Flankenhöhe, $L$ … Nabenlänge, $n$ … Anzahl der Rippen ($D$, $d$ aus TB 12-3a)
+
+</Merksatz>
+
+## Zahnwellenverbindungen
+
+Statt weniger breiter Rippen hat die Welle viele **feine Zähne**:
+
+- **Kerbverzahnung** (DIN 5481): Querschnitt weniger geschwächt, größere Drehmomente bei gleichem
+  Durchmesser; die Winkellage lässt sich von Zahn zu Zahn verstellen. Für selten gelöste Verbindungen,
+  z. B. Drehstabfedern im Kfz.
+- **Evolventenverzahnung** (DIN 5480): zusätzlich höhere Positioniergenauigkeit, z. B. in
+  Lamellenkupplungen.
+
+Die Berechnung erfolgt ähnlich wie bei Keilwellen.
+
+## Polygonwellenverbindung
+
+Die Welle hat einen Querschnitt in Form eines „runden Dreiecks“ (Gleichdick) oder Quadrats
+(DIN 32711, 32712).
+
+| Vorteile | Nachteile |
+| --- | --- |
+| nahezu keine Kerbwirkung | hohe örtliche Flächenpressung |
+| selbstzentrierend, ruhiger Lauf | Sprengkräfte auf die Nabe |
+| hohe Drehmomente, raumsparend, gut für Leichtbau | teure Fertigung (Schleifen, Räumen) |
+
+## Stiftverbindung
+
+Ein **Längsstift** sitzt halb in der Welle und halb in der Nabe. Der runde Querschnitt ergibt einen
+größeren Kerbradius als eine Passfeder – also **weniger Kerbwirkung**. Einfach herzustellen, aber
+nur für kleinere Drehmomente und oft als Positionierelement verwendet.

@@ -1,0 +1,35 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Wie groß ist die tragende Länge einer nicht umlaufenden Kehlnaht mit $l = 80\,\text{mm}$ und $a = 5\,\text{mm}$?'
+    richtig: 70
+    toleranz: 0.001
+    einheit: mm
+    erklaerung: '$l_{tragend} = l - 2 \cdot a = 80 - 10 = 70\,\text{mm}$'
+
+  - typ: zahl
+    frage: 'Zwei Kehlnähte $a = 5\,\text{mm}$, tragende Länge je $70\,\text{mm}$, übertragen $F = 42\,\text{kN}$. Wie groß ist die Spannung?'
+    richtig: 60
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$A = 2 \cdot 5 \cdot 70 = 700\,\text{mm}^2$, $\sigma = \dfrac{42\,000}{700} = 60\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Zulässige Spannung: $R_e = 235\,\text{N/mm}^2$, Kehlnaht $v_1 = 0{,}8$, geprüft $v_2 = 1{,}0$, $S_F = 1{,}5$?'
+    richtig: 125.3
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_{zul} = \dfrac{235 \cdot 0{,}8 \cdot 1{,}0}{1{,}5} = 125{,}3\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Wie groß darf die Kehlnahtdicke höchstens sein, wenn das dünnere Blech 8 mm dick ist?'
+    richtig: 5.6
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: '$a_{max} \le 0{,}7 \cdot s_{min} = 0{,}7 \cdot 8 = 5{,}6\,\text{mm}$'
+
+  - typ: zahl
+    frage: 'Rechnerischer Durchmesser eines Schweißpunkts bei $t_{min} = 1\,\text{mm}$ ($d = 5 \cdot \sqrt{t_{min}}$)?'
+    richtig: 5
+    toleranz: 0.001
+    einheit: mm

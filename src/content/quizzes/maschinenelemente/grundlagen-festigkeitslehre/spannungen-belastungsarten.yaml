@@ -1,0 +1,41 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Ein Rundstab mit $d = 10\,\text{mm}$ wird mit $F = 8\,\text{kN}$ gezogen. Wie groß ist die Zugspannung?'
+    richtig: 101.9
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$A = \dfrac{\pi \cdot 10^2}{4} = 78{,}54\,\text{mm}^2$, $\sigma = \dfrac{8000\,\text{N}}{78{,}54\,\text{mm}^2} = 101{,}9\,\text{N/mm}^2$'
+
+  - typ: zuordnung
+    frage: Ordne jedem Maschinenelement seine typische Hauptbeanspruchung zu.
+    paare:
+      - links: Welle
+        rechts: Torsion
+      - links: Niet
+        rechts: Abscheren
+      - links: Achse
+        rechts: Biegung
+      - links: Zugstange
+        rechts: Zug
+
+  - typ: mehrfachauswahl
+    frage: Welche Belastungsarten erzeugen Schubspannungen?
+    antworten:
+      - Abscheren
+      - Torsion
+      - Biegung
+      - Zug
+    richtig: [0, 1]
+
+  - typ: einfachauswahl
+    frage: Was unterscheidet den Festigkeitsnachweis von der Dimensionierung?
+    antworten:
+      - Beim Nachweis wird ein fertig gestaltetes Bauteil auf ausreichende Sicherheit geprüft.
+      - Beim Nachweis werden die Abmessungen grob festgelegt.
+      - Es gibt keinen Unterschied.
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Hertz'sche Pressung und Knicken sind modifizierte Druckbeanspruchungen.
+    richtig: true

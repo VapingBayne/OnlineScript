@@ -1,0 +1,66 @@
+---
+titel: Bolzenverbindungen
+nummer: 1
+lernziele:
+  - Merkmale und Einsatzgebiete von Bolzenverbindungen nennen
+  - genormte Bolzenformen unterscheiden
+  - die drei Einbaufälle und ihre Biegemomente erklären
+status: entwurf
+---
+
+## Merkmale
+
+- einfache und kostengünstige Verbindungen, für **lose und feste** Verbindungen,
+- für Gelenke, Lagerungen, Führungen, Zentrierungen und Halterungen,
+- als **Brechbolzen** in Sicherheitskupplungen (Schutz gegen Überlastung).
+
+Bolzen müssen durch **Sicherungselemente** (Splinte, Sicherungsringe, Querstifte) gegen Verschieben
+oder Verdrehen gesichert werden.
+
+Für Bolzen wählt man meist einen **härteren** Werkstoff als für die Bauteile, um Fressen und
+Verschleiß zu vermeiden. Normbolzen bestehen aus Automatenstahl (125 bis 245 HV), hoch belastete
+Gelenkbolzen aus Vergütungs- oder Einsatzstahl – wärmebehandelt und geschliffen.
+
+**Beanspruchungen:** Biegung (bei nicht gleitenden Verbindungen maßgebend), Schub und
+Flächenpressung (bei gleitenden Verbindungen maßgebend).
+
+## Genormte Bolzen
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/03-bolzen-stifte/01-bolzen-01.png" beschreibung="Genormte Bolzenformen: a) Bolzen ohne Kopf, b) Bolzen ohne Kopf mit Splintlöchern, c) Bolzen mit Kopf und Splintloch, d) Bolzen mit Kopf und Gewindezapfen." pruefen />
+
+- **Bolzen ohne Kopf** (DIN EN 22340): vorwiegend als Gelenkbolzen, z. B. für Stangenverbindungen.
+- **Bolzen mit Kopf** (DIN EN 22341, DIN 1445): mit Gewindezapfen als festsitzende Lager- und
+  Achsbolzen, z. B. für Seil- und Laufrollen.
+
+## Einbaufälle
+
+Der Bolzen in einer Gabel mit Stange ist ein **Biegeträger**. Wie groß das Biegemoment wird, hängt
+davon ab, wo der Bolzen **fest** (Übermaßpassung) und wo er **lose** (Spielpassung) sitzt.
+Vereinfachend nimmt man eine gleichmäßige Pressung über die Bolzenlänge an.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/03-bolzen-stifte/01-bolzen-02.png" beschreibung="Bolzenverbindung im Schnitt: Gabel mit den Wangendicken t_G, dazwischen die Stange mit der Dicke t_S, Stangenkraft F; die Gabelwangen stützen je mit F/2." breite={340} pruefen />
+
+<Merksatz titel="Größtes Biegemoment">
+
+| Einbaufall | Sitz des Bolzens | Modell | $M_{b\,max}$ |
+| --- | --- | --- | --- |
+| 1 | lose in Gabel **und** Stange | frei aufliegender Träger mit Streckenlasten | $\dfrac{F \cdot (t_S + 2 \cdot t_G)}{8}$ |
+| 2 | fest in der **Gabel**, lose in der Stange | beidseitig eingespannter Träger | $\dfrac{F \cdot t_S}{8}$ |
+| 3 | fest in der **Stange**, lose in der Gabel | Kragträger (mittig eingespannt) | $\dfrac{F \cdot t_G}{4}$ |
+
+</Merksatz>
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/03-bolzen-stifte/01-bolzen-03.png" beschreibung="Einbaufall 1: Bolzen als frei aufliegender Träger mit Streckenlasten (1), Querkraftfläche (2) und Momentenfläche (3) mit dem größten Biegemoment in der Mitte." breite={300} pruefen />
+
+Ein Vergleich zeigt: Durch **Einspannen** des Bolzens lässt sich die Biegebeanspruchung stark
+verringern – vorausgesetzt, die Bauteile sind steif und die Sitze sehr fest.
+
+<Merksatz titel="Gabel oder Stange einpressen?">
+
+- Ist die **Festigkeit** entscheidend: in die **Gabel** einpressen (Fall 2) – die Gabel stützt
+  den Bolzen auf beiden Seiten. Das Biegemoment ist kleiner als bei Fall 3, sobald die Gabelwangen
+  dicker als die halbe Stange sind ($t_G \gt t_S/2$), und die Stange kann sich frei drehen.
+- Ist die **einfache Montage** entscheidend: in die **Stange** einpressen (Fall 3) – nur eine
+  Passbohrung nötig, und die nicht abgestützte Gabelseite federt nicht.
+
+</Merksatz>

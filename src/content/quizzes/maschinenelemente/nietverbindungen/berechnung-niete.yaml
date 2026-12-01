@@ -1,0 +1,36 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Drei Niete (Nietloch $d = 11\,\text{mm}$), einschnittig, übertragen $F = 24\,\text{kN}$. Wie groß ist die Abscherspannung?'
+    richtig: 84.2
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$A = \dfrac{\pi \cdot 11^2}{4} = 95{,}03\,\text{mm}^2$, $\tau_a = \dfrac{24\,000}{3 \cdot 1 \cdot 95{,}03} = 84{,}2\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Wie groß ist der Lochleibungsdruck für dieselbe Verbindung bei $t_{min} = 6\,\text{mm}$?'
+    richtig: 121.2
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\sigma_l = \dfrac{24\,000}{3 \cdot 11 \cdot 6} = 121{,}2\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Welcher Rohnietdurchmesser ergibt sich nach der Faustformel für $t = 5\,\text{mm}$?'
+    richtig: 13.8
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: '$d_1 \approx \sqrt{50 \cdot 5} - 2 = 15{,}8 - 2 = 13{,}8\,\text{mm}$'
+
+  - typ: einfachauswahl
+    frage: Wie verändert sich die Abscherspannung, wenn man von einschnittig auf zweischnittig wechselt?
+    antworten:
+      - Sie halbiert sich.
+      - Sie verdoppelt sich.
+      - Sie bleibt gleich.
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Zulässige Abscherspannung bei statischer Last: $R_m = 360\,\text{N/mm}^2$, $S = 2$ ($0{,}6 \cdot R_m / S$)?'
+    richtig: 108
+    toleranz: 0.001
+    einheit: N/mm²

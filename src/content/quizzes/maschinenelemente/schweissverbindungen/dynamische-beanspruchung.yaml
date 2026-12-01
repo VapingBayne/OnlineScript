@@ -1,0 +1,31 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne die Bereiche der Wöhlerkurve zu.
+    paare:
+      - links: bis etwa 10³ Schwingspiele
+        rechts: Kurzzeitfestigkeit
+      - links: 10³ bis 10⁶ Schwingspiele
+        rechts: Zeitfestigkeit
+      - links: ab etwa 10⁶ Schwingspiele
+        rechts: Dauerfestigkeit
+
+  - typ: einfachauswahl
+    frage: Welches Diagramm verwendet man für die Dauerfestigkeit von Schweißnähten?
+    antworten:
+      - MKJ-Diagramm (Moore-Kommers-Jasper)
+      - Spannungs-Dehnungs-Diagramm
+      - Verspannungsschaubild
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Was liest man im Smith-Diagramm bei der Mittelspannung null ab?
+    antworten:
+      - die Wechselfestigkeit
+      - die Zugfestigkeit
+      - die Streckgrenze
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Korrosion verringert die Dauerfestigkeit.
+    richtig: true

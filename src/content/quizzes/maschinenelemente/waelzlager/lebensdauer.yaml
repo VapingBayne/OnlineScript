@@ -1,0 +1,45 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Ein Kugellager hat $C = 30\,\text{kN}$ und $P = 3\,\text{kN}$. Wie groß ist $L_{10}$ in Millionen Umdrehungen?'
+    richtig: 1000
+    toleranz: 0.001
+    erklaerung: '$L_{10} = \left( \dfrac{30}{3} \right)^3 = 10^3 = 1000$'
+
+  - typ: zahl
+    frage: 'Wie viele Stunden sind das bei $n = 2000\,\text{min}^{-1}$?'
+    richtig: 8333
+    toleranz: 0.01
+    einheit: h
+    erklaerung: '$L_{10h} = \dfrac{1000 \cdot 10^6}{60 \cdot 2000} = 8333\,\text{h}$'
+
+  - typ: zahl
+    frage: '$F_r = 4\,\text{kN}$, $F_a = 1{,}5\,\text{kN}$, $X = 0{,}56$, $Y = 1{,}6$. Wie groß ist die äquivalente Lagerbelastung?'
+    richtig: 4.64
+    toleranz: 0.01
+    einheit: kN
+    erklaerung: '$P = 0{,}56 \cdot 4 + 1{,}6 \cdot 1{,}5 = 2{,}24 + 2{,}4 = 4{,}64\,\text{kN}$'
+
+  - typ: einfachauswahl
+    frage: Wie ändert sich die Lebensdauer eines Kugellagers bei doppelter Belastung?
+    antworten:
+      - Sie sinkt auf ein Achtel.
+      - Sie halbiert sich.
+      - Sie sinkt auf ein Viertel.
+    richtig: 0
+
+  - typ: zuordnung
+    frage: Ordne den Lebensdauerexponenten zu.
+    paare:
+      - links: Kugellager
+        rechts: p = 3
+      - links: Rollenlager
+        rechts: p = 10/3
+
+  - typ: einfachauswahl
+    frage: 'Was bedeutet „L10“?'
+    antworten:
+      - 90 % der Lager erreichen diese Lebensdauer oder mehr.
+      - 10 % der Lager erreichen diese Lebensdauer.
+      - die Lebensdauer in 10 Jahren
+    richtig: 0

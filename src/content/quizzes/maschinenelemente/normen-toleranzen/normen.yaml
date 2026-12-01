@@ -1,0 +1,41 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: mehrfachauswahl
+    frage: Welche Vorteile bringt die Normung?
+    antworten:
+      - wirtschaftliche Fertigung in großen Stückzahlen
+      - einfache Ersatzteilbeschaffung
+      - kleinere Lagerbestände
+      - jedes Bauteil ist ein Einzelstück
+    richtig: [0, 1, 2]
+
+  - typ: zuordnung
+    frage: Ordne die Kurzzeichen zu.
+    paare:
+      - links: DIN
+        rechts: Deutsches Institut für Normung
+      - links: EN
+        rechts: Europäische Norm
+      - links: ISO
+        rechts: Internationale Norm
+      - links: ÖNORM M
+        rechts: österreichische Norm für Maschinenbau
+
+  - typ: einfachauswahl
+    frage: 'Was bedeutet „M12 × 50“ in der Bezeichnung „Sechskantschraube ISO 4014 – M12 × 50 – 8.8“?'
+    antworten:
+      - metrisches Gewinde 12 mm, Nennlänge 50 mm
+      - Schlüsselweite 12 mm, Kopfhöhe 50 mm
+      - Festigkeit 12, Länge 50 cm
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Ein Kerbstift ist mit „ISO 8740 – 5 × 30 – St“ bezeichnet. Wie lang ist er?'
+    richtig: 30
+    toleranz: 0.001
+    einheit: mm
+
+  - typ: wahrfalsch
+    frage: Normen sind nur unverbindliche Empfehlungen ohne rechtliche Bedeutung.
+    richtig: false
+    erklaerung: Normen sind verbindliche Regelungen im Geschäftsleben und Rechtswesen.

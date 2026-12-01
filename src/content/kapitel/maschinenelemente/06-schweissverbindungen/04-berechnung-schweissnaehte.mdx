@@ -1,0 +1,133 @@
+---
+titel: Berechnung von Schweißverbindungen
+nummer: 4
+lernziele:
+  - die tragende Nahtlänge und die Nahtfläche bestimmen
+  - Spannungen in Stumpf- und Kehlnähten berechnen
+  - die zulässige Spannung mit den Beiwerten v₁ und v₂ bestimmen
+  - Mindest- und Höchstnahtdicke von Kehlnähten festlegen
+status: entwurf
+---
+
+## Voraussetzungen
+
+- Art, Richtung und zeitlicher Verlauf der Belastung müssen bekannt sein.
+- Zusatzbeanspruchungen durch Verformungen berücksichtigen oder durch steife Anschlüsse vermeiden.
+- Eigenspannungen verringern die Tragfähigkeit – durch Gestaltung oder Glühen abbauen.
+- **Tragende Nahtlänge:** An den Nahtenden entstehen Fehler (Krater). Wird die Naht nicht umlaufend
+  ausgeführt, rechnet man mit $l_{tragend} = l - 2 \cdot a$. Mit Auslaufblechen kann die volle
+  Länge eingesetzt werden.
+
+## Spannungen in Nähten
+
+Als Nahtfläche gilt $A = \Sigma (a \cdot l)$ – die Nahtdicke $a$ mal der tragenden Nahtlänge, bei
+Stumpfnähten ist $a$ die Blechdicke $s$.
+
+| Belastung | Spannung | Nahtfläche / Widerstandsmoment |
+| --- | --- | --- |
+| Zug/Druck | $\sigma = \dfrac{F}{A}$ | $A = \Sigma (a \cdot l)$ |
+| Schub | $\tau = \dfrac{F_q}{A}$ | nur die Nähte in Kraftrichtung |
+| Biegung | $\sigma_b = \dfrac{M_b}{W_b}$ | Rechtecknaht hochkant: $W_b = \dfrac{a \cdot l^2}{6}$ |
+| Torsion (Rundnaht) | $\tau_t = \dfrac{T}{W_p}$ | $W_p = \dfrac{\pi}{16} \cdot \dfrac{(d + 2a)^4 - d^4}{d + 2a}$ |
+
+Treten Normal- und Schubspannungen gemeinsam auf, wird eine **Vergleichsspannung** gebildet (für
+Schweißnähte nach der Normalspannungshypothese):
+
+$$
+\sigma_v = \frac{1}{2} \cdot \left( \sigma + \sqrt{\sigma^2 + 4 \cdot \tau^2} \right)
+$$
+
+## Zulässige Spannung
+
+Schweißverbindungen versagen entweder in der Naht oder im Anschlussquerschnitt des Bauteils.
+
+<Merksatz titel="Zulässige Spannung">
+
+$$
+\sigma_v \le \sigma_{zul} = \frac{\sigma_F \cdot v_1 \cdot v_2}{S_F}
+$$
+
+$\sigma_F$ … Festigkeitswert des Bauteils (z. B. $R_e$), $S_F$ … Sicherheit
+
+</Merksatz>
+
+| Nahtform | Belastung | $v_1$ |
+| --- | --- | --- |
+| Stumpfnaht | Zug/Druck | 1,0 |
+| Stumpfnaht | Schub | 0,8 |
+| Kehlnaht | Zug/Druck, Biegung, Schub | 0,8 |
+
+| Nahtgüte | $v_2$ |
+| --- | --- |
+| nachgewiesen (geprüft) | 0,8 … 1,0 |
+| nicht nachgewiesen | 0,5 |
+
+## Nahtdicke von Kehlnähten
+
+<Merksatz titel="Vordimensionierung">
+
+$$
+\begin{aligned}
+a_{min} &\ge \sqrt{s_{max}} - 0{,}5 \quad (\text{mindestens } 3\,\text{mm}) \\
+a_{max} &\le 0{,}7 \cdot s_{min}
+\end{aligned}
+$$
+
+$s$ … Blechdicken in mm
+
+</Merksatz>
+
+<Beispiel titel="Angeschweißte Zuglasche">
+
+Eine Lasche ($s = 10\,\text{mm}$) aus S235 ($R_e = 235\,\text{N/mm}^2$) wird mit zwei Kehlnähten
+$a = 4\,\text{mm}$, $l = 100\,\text{mm}$ (nicht umlaufend) an ein 12 mm dickes Blech geschweißt und
+mit $F = 50\,\text{kN}$ auf Zug belastet. Nahtgüte nicht nachgewiesen, $S_F = 1{,}5$.
+
+**Nahtdicke prüfen:**
+
+$$
+\begin{aligned}
+a_{min} &\ge \sqrt{12} - 0{,}5 = 2{,}96\,\text{mm} \;\rightarrow\; 3\,\text{mm} \\
+a_{max} &\le 0{,}7 \cdot 10\,\text{mm} = 7\,\text{mm}
+\end{aligned}
+$$
+
+$a = 4\,\text{mm}$ liegt dazwischen ✓
+
+**Spannung in der Naht:**
+
+$$
+\begin{aligned}
+l_{tragend} &= l - 2 \cdot a = 100\,\text{mm} - 2 \cdot 4\,\text{mm} = 92\,\text{mm} \\
+A &= 2 \cdot a \cdot l_{tragend} = 2 \cdot 4\,\text{mm} \cdot 92\,\text{mm} = 736\,\text{mm}^2 \\
+\sigma &= \frac{F}{A} = \frac{50\,000\,\text{N}}{736\,\text{mm}^2} = 67{,}9\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**Zulässige Spannung:**
+
+$$
+\sigma_{zul} = \frac{R_e \cdot v_1 \cdot v_2}{S_F} = \frac{235\,\text{N/mm}^2 \cdot 0{,}8 \cdot 0{,}5}{1{,}5} = 62{,}7\,\frac{\text{N}}{\text{mm}^2}
+$$
+
+$\sigma = 67{,}9\,\text{N/mm}^2 \gt 62{,}7\,\text{N/mm}^2$ → **nicht erfüllt!** Abhilfe: Naht prüfen
+lassen ($v_2 = 0{,}8$ ergibt $\sigma_{zul} = 100\,\text{N/mm}^2$) oder $a = 5\,\text{mm}$ wählen.
+
+</Beispiel>
+
+## Punktschweißverbindungen
+
+Bei ruhend belasteten Punktschweißungen rechnet man wie bei Nieten: Der Schweißpunkt ist ein auf
+Abscheren und Lochleibung beanspruchter „Bolzen“ mit dem rechnerischen Durchmesser
+$d = 5 \cdot \sqrt{t_{min}}$ ($t_{min}$ … dünneres Blech in mm).
+
+$$
+\begin{aligned}
+\tau_w &= \frac{F}{n \cdot A \cdot m} \le \tau_{w\,zul} = \frac{R_e}{\sqrt{3} \cdot \gamma_M} \\[4pt]
+\sigma_{wl} &= \frac{F}{n \cdot d \cdot t_{min}} \le \sigma_{wl\,zul}
+\end{aligned}
+$$
+
+mit $\sigma_{wl\,zul} = \dfrac{1{,}8 \cdot R_e}{\gamma_M}$ (einschnittig) bzw.
+$\dfrac{2{,}5 \cdot R_e}{\gamma_M}$ (zweischnittig), $\gamma_M = 1{,}1$ (Teilsicherheitsbeiwert),
+$n$ … Anzahl der Schweißpunkte, $m$ … Schnittigkeit.

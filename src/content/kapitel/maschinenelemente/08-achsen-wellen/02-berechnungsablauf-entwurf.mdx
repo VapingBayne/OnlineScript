@@ -1,0 +1,107 @@
+---
+titel: Berechnungsablauf und Entwurfsberechnung
+nummer: 2
+lernziele:
+  - den Ablauf der Wellenberechnung in Schritten beschreiben
+  - das resultierende Biegemoment aus zwei Ebenen berechnen
+  - gefährdete Querschnitte erkennen
+  - den Mindestdurchmesser für Biegung, Torsion und beides berechnen
+status: entwurf
+---
+
+## Ablauf der Berechnung
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/08-achsen-wellen/02-berechnung-01.png" beschreibung="Ablaufplan der Wellenberechnung: 1 Beanspruchungsverlauf feststellen, 2 höchstbeanspruchten Querschnitt erkennen, 3 Entwurfsberechnung, 4 konstruktive Gestaltung, 5 und 6 gefährdete Querschnitte nachprüfen und Sicherheit beurteilen, 7 und 8 Formänderung prüfen, 9 und 10 kritische Drehzahl prüfen – bei negativem Ergebnis jeweils konstruktive Änderung." breite={260} pruefen />
+
+| Schritt | Inhalt |
+| --- | --- |
+| 1 | Beanspruchungsverlauf feststellen (Lagerkräfte, $M_b$, $T$) |
+| 2 | gefährdete Querschnitte erkennen |
+| 3 | Entwurfsberechnung → Mindestdurchmesser |
+| 4 | konstruktive Gestaltung |
+| 5, 6 | gefährdete Querschnitte nachprüfen (Sicherheit gegen Fließen und Dauerbruch) |
+| 7, 8 | Formänderung prüfen (Verdrehwinkel, Durchbiegung, Neigung) |
+| 9, 10 | kritische Drehzahl prüfen |
+
+## Schritt 1: Beanspruchungsverlauf
+
+Mit den Gleichgewichtsbedingungen werden zuerst die Lagerkräfte, dann die Verläufe von Biegemoment,
+Torsionsmoment, Quer- und Längskraft bestimmt (siehe
+[Schnittgrößen](../../../technische-mechanik/schnittgroessen/einzelkraefte/)).
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/08-achsen-wellen/02-berechnung-02.png" beschreibung="Fliegend gelagerte Riemenscheibe: Prinzipskizze, Freikörperbild mit Riemenkraft und Lagerkräften A und B, darunter die Verläufe von Torsionsmoment, Axialkraft, Querkraft und Biegemoment mit dem Maximum am Lager A." breite={300} pruefen />
+
+Liegen die Kräfte nicht in einer Ebene, zerlegt man sie in zwei zueinander senkrechte Ebenen ($x$ und
+$y$), berechnet die Biegemomente getrennt und setzt sie zusammen:
+
+$$
+M_{b\,res} = \sqrt{M_{bx}^2 + M_{by}^2}
+$$
+
+## Schritt 2: Gefährdete Querschnitte
+
+Gefährdet sind Stellen mit
+
+- hoher Beanspruchung (großes Biege- oder Torsionsmoment),
+- verkleinertem Querschnitt (Nuten, Einstiche),
+- **Kerbwirkung** (Absätze, Passfedernuten, Querbohrungen, Sicherungsringnuten).
+
+## Schritt 3: Entwurfsberechnung
+
+<Merksatz titel="Mindestdurchmesser">
+
+| Beanspruchung | Mindestdurchmesser |
+| --- | --- |
+| Achse – nur Biegung | $d_{min} \ge \sqrt[3]{\dfrac{32 \cdot M_b}{\pi \cdot \sigma_{b\,zul}}}$ |
+| Welle – nur Torsion | $d_{min} \ge \sqrt[3]{\dfrac{16 \cdot M_t}{\pi \cdot \tau_{t\,zul}}}$ |
+| Welle – Biegung und Torsion | $M_v = \sqrt{M_b^2 + 0{,}75 \cdot (\alpha_0 \cdot M_t)^2}$, dann $d_{min} \ge \sqrt[3]{\dfrac{32 \cdot M_v}{\pi \cdot \sigma_{b\,zul}}}$ |
+
+</Merksatz>
+
+Das **Anstrengungsverhältnis** $\alpha_0$ berücksichtigt, dass Biegung und Torsion unterschiedlich
+dynamisch wirken:
+
+| Lastfälle | $\alpha_0$ |
+| --- | --- |
+| Torsion ruhend oder schwellend, Biegung wechselnd (häufigster Fall) | $\approx 0{,}7$ |
+| Torsion und Biegung im gleichen Lastfall | $\approx 1$ |
+| Torsion wechselnd, Biegung ruhend oder schwellend | $\approx 1{,}5$ |
+
+Für die Entwurfsberechnung: $\sigma_{b\,zul} = \dfrac{\sigma_{bW}}{S_D}$ mit $S_D \approx 4$ und der
+Biegewechselfestigkeit $\sigma_{bW}$ aus TB 1-1. Die hohe Sicherheit deckt Kerben ab, die im Entwurf
+noch nicht bekannt sind.
+
+<Abbildung src="/bilder/maschinenelemente/08-achsen-wellen/02-berechnung-03.png" beschreibung="Wellenquerschnitt mit Passfedernut: Der tragende Kreis hat den Durchmesser d_min, die Nuttiefe t1 kommt dazu – der Wellendurchmesser ist d_min + t1." breite={220} />
+
+Der errechnete $d_{min}$ ist der **kleinste** Durchmesser im gefährdeten Querschnitt – bei einer
+Passfedernut kommt die Nuttiefe $t_1$ noch dazu.
+
+<Beispiel titel="Entwurf einer Getriebewelle">
+
+An der gefährdeten Stelle wirken $M_b = 150\,\text{N·m}$ (umlaufend → wechselnd) und
+$M_t = 200\,\text{N·m}$ (schwellend). Werkstoff mit $\sigma_{bW} = 240\,\text{N/mm}^2$, $S_D = 4$.
+
+**Zulässige Spannung und Vergleichsmoment** ($\alpha_0 = 0{,}7$):
+
+$$
+\begin{aligned}
+\sigma_{b\,zul} &= \frac{\sigma_{bW}}{S_D} = \frac{240\,\text{N/mm}^2}{4} = 60\,\frac{\text{N}}{\text{mm}^2} \\[4pt]
+M_v &= \sqrt{M_b^2 + 0{,}75 \cdot (\alpha_0 \cdot M_t)^2} \\
+&= \sqrt{(150\,\text{N·m})^2 + 0{,}75 \cdot (0{,}7 \cdot 200\,\text{N·m})^2} \\
+&= \sqrt{22\,500 + 14\,700}\,\text{N·m} = \sqrt{37\,200}\,\text{N·m} \\
+M_v &= 192{,}9\,\text{N·m} = 192\,900\,\text{N·mm}
+\end{aligned}
+$$
+
+**Mindestdurchmesser:**
+
+$$
+\begin{aligned}
+d_{min} &\ge \sqrt[3]{\frac{32 \cdot M_v}{\pi \cdot \sigma_{b\,zul}}} = \sqrt[3]{\frac{32 \cdot 192\,900\,\text{N·mm}}{\pi \cdot 60\,\text{N/mm}^2}} = \sqrt[3]{32\,750\,\text{mm}^3} \\
+d_{min} &\ge 32\,\text{mm}
+\end{aligned}
+$$
+
+Mit Passfedernut ($t_1 = 5\,\text{mm}$): gewählt $d = 38\,\text{mm}$ (oder 40 mm).
+
+</Beispiel>

@@ -1,0 +1,40 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wohin zeigt die Dichtlippe eines Radialwellendichtrings?
+    antworten:
+      - zum abzudichtenden Medium
+      - immer nach außen
+      - immer zum Lager
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Was drückt die Dichtlippe an die Welle?
+    antworten:
+      - eine Schlauchfeder (Zugfeder)
+      - der Öldruck
+      - eine Tellerfeder
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Welche Anforderungen gelten für die Lauffläche eines Radialwellendichtrings?
+    antworten:
+      - drallfrei geschliffen
+      - Rz etwa 1 bis 4 µm
+      - gehärtet (über 45 HRC)
+      - möglichst rau für gute Haftung
+    richtig: [0, 1, 2]
+
+  - typ: zahl
+    frage: 'Bis zu welcher Gleitgeschwindigkeit sind Filzringe etwa geeignet?'
+    richtig: 4
+    toleranz: 0.001
+    einheit: m/s
+
+  - typ: einfachauswahl
+    frage: Welche berührungsfreie Dichtung ist am wirksamsten gegen Fettaustritt?
+    antworten:
+      - Labyrinthdichtung
+      - einfache Spaltdichtung
+      - Filzring
+    richtig: 0

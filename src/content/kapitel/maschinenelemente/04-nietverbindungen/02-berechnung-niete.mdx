@@ -1,0 +1,96 @@
+---
+titel: Berechnung von Nietverbindungen
+nummer: 2
+lernziele:
+  - Rohnietdurchmesser und Nietlänge abschätzen
+  - Abscherspannung und Lochleibungsdruck berechnen
+  - zulässige Spannungen bestimmen und den Nachweis führen
+status: entwurf
+---
+
+## Abmessungen
+
+Die Berechnung von Nietverbindungen kann sehr aufwendig sein. Oft verwendet man Erfahrungswerte.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/04-nietverbindungen/02-niet-01.png" beschreibung="Nietverbindung im Schnitt mit Klemmlänge Σt, Nietlänge l und Überstand für den Schließkopf: a) Halbrundkopf als Schließkopf, b) Senkkopf als Schließkopf." breite={360} pruefen />
+
+| Größe | Richtwert |
+| --- | --- |
+| Rohnietdurchmesser | $d_1 \approx \sqrt{50 \cdot t} - 2\,\text{mm}$ ($t$ … Blechdicke in mm) |
+| Nietlochdurchmesser (Stahlbau, $d_1 \ge 12\,\text{mm}$) | $d = d_1 + 1\,\text{mm}$ |
+| Nietlänge | $l = \Sigma t + l_{ü}$ |
+| Überstand Halbrundkopf | $l_{ü} \approx (\tfrac{4}{3} \ldots \tfrac{7}{4}) \cdot d$ |
+| Überstand Senkkopf | $l_{ü} \approx (0{,}6 \ldots 1{,}0) \cdot d$ |
+
+## Beanspruchung
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/04-nietverbindungen/02-niet-02.png" beschreibung="Einschnittige Nietverbindung unter Zugkraft F: Der Niet drückt gegen die Lochwand – der Lochleibungsdruck σ_l ist eingezeichnet." breite={320} pruefen />
+
+Ein Niet wird auf **Abscheren** und auf **Lochleibung** (Flächenpressung zwischen Niet und
+Lochwand) beansprucht. Für den Lochleibungsdruck rechnet man mit der projizierten Fläche $d \cdot t$.
+
+<Merksatz titel="Nietberechnung">
+
+$$
+\begin{aligned}
+\tau_a &= \frac{F}{n \cdot m \cdot A} \le \tau_{a\,zul} && A = \frac{\pi \cdot d^2}{4} \\[4pt]
+\sigma_l &= \frac{F}{n \cdot d \cdot t_{min}} \le \sigma_{l\,zul}
+\end{aligned}
+$$
+
+$n$ … Anzahl der kraftübertragenden Niete, $m$ … Schnittigkeit, $d$ … Nietlochdurchmesser,
+$t_{min}$ … kleinste Summe der Bauteildicken, die in eine Richtung drücken
+(zweischnittig: kleinerer Wert von $t_1$ oder $2 \cdot t_2$)
+
+</Merksatz>
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/04-nietverbindungen/02-niet-03.png" beschreibung="Schematische Verformung einer einschnittigen Nietverbindung unter Last: Die Bleche verschieben sich gegeneinander, der Niet wird schräg gestellt und abgeschert." breite={300} pruefen />
+
+**Richtwerte für zulässige Beanspruchungen** ($S$ … gewählte Sicherheit, $\sigma_{W\,zul}$ für
+gelochte Bauteile aus S235 und S355 aus dem Tabellenbuch TB 7-6):
+
+| Beanspruchung | Lochleibungsdruck $\sigma_{l\,zul}$ | Abscherspannung $\tau_{a\,zul}$ |
+| --- | --- | --- |
+| statisch | $1{,}5 \cdot R_m / S$ | $0{,}6 \cdot R_m / S$ |
+| schwellend | $1{,}66 \cdot \sigma_{W\,zul}$ | $1{,}66 \cdot \sigma_{W\,zul}$ |
+| wechselnd, einschnittig | $1{,}5 \cdot \sigma_{W\,zul}$ | $0{,}6 \cdot \sigma_{W\,zul}$ |
+| wechselnd, zweischnittig | $2{,}0 \cdot \sigma_{W\,zul}$ | $0{,}8 \cdot \sigma_{W\,zul}$ |
+
+<Beispiel titel="Überlappungsnietung">
+
+Zwei Bleche aus S235 ($R_m = 360\,\text{N/mm}^2$) mit je $t = 8\,\text{mm}$ werden mit zwei Nieten
+überlappt verbunden und statisch mit $F = 30\,\text{kN}$ belastet ($S = 2$).
+
+**Nietdurchmesser:**
+
+$$
+d_1 \approx \sqrt{50 \cdot t} - 2\,\text{mm} = \sqrt{50 \cdot 8}\,\text{mm} - 2\,\text{mm} = 20\,\text{mm} - 2\,\text{mm} = 18\,\text{mm}
+$$
+
+Gewählt $d_1 = 16\,\text{mm}$, Nietloch $d = 17\,\text{mm}$.
+
+**Zulässige Spannungen:**
+
+$$
+\begin{aligned}
+\tau_{a\,zul} &= \frac{0{,}6 \cdot R_m}{S} = \frac{0{,}6 \cdot 360\,\text{N/mm}^2}{2} = 108\,\frac{\text{N}}{\text{mm}^2} \\[4pt]
+\sigma_{l\,zul} &= \frac{1{,}5 \cdot R_m}{S} = \frac{1{,}5 \cdot 360\,\text{N/mm}^2}{2} = 270\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**Abscheren** ($n = 2$, $m = 1$):
+
+$$
+\begin{aligned}
+A &= \frac{\pi \cdot (17\,\text{mm})^2}{4} = 227{,}0\,\text{mm}^2 \\[4pt]
+\tau_a &= \frac{F}{n \cdot m \cdot A} = \frac{30\,000\,\text{N}}{2 \cdot 1 \cdot 227{,}0\,\text{mm}^2} = 66{,}1\,\frac{\text{N}}{\text{mm}^2} \le 108\,\frac{\text{N}}{\text{mm}^2} \;✓
+\end{aligned}
+$$
+
+**Lochleibung:**
+
+$$
+\sigma_l = \frac{F}{n \cdot d \cdot t_{min}} = \frac{30\,000\,\text{N}}{2 \cdot 17\,\text{mm} \cdot 8\,\text{mm}} = 110{,}3\,\frac{\text{N}}{\text{mm}^2} \le 270\,\frac{\text{N}}{\text{mm}^2} \;✓
+$$
+
+</Beispiel>

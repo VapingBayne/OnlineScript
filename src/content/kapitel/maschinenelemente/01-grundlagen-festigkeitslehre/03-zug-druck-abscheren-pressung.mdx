@@ -1,0 +1,83 @@
+---
+titel: Zug, Druck, Abscheren und Flächenpressung
+nummer: 3
+lernziele:
+  - Zug-, Druck- und Abscherspannungen berechnen
+  - die Schnittigkeit einer Verbindung bestimmen
+  - die Flächenpressung mit der projizierten Fläche berechnen
+status: entwurf
+---
+
+## Zug und Druck
+
+$$
+\sigma_z = \frac{F}{A} \qquad\qquad \sigma_d = \frac{F}{A}
+$$
+
+Die Spannung ist gleichmäßig über den Querschnitt verteilt. Bei schlanken Druckstäben besteht
+zusätzlich **Knickgefahr** (siehe
+[Knickung](../../../technische-mechanik/festigkeitslehre/knickung/)).
+
+## Abscheren
+
+Bei formschlüssigen Verbindungen – Niete, Bolzen, Stifte, Passfedern – versuchen zwei Kräfte das
+Verbindungselement in einer Ebene zu durchtrennen.
+
+<Merksatz titel="Abscherspannung">
+
+$$
+\tau_a = \frac{F}{n \cdot S}
+$$
+
+$S$ … Scherfläche, $n$ … **Schnittigkeit** (Anzahl der Scherflächen)
+
+</Merksatz>
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/08-abscheren-02.png" beschreibung="Bolzen in einem Gabelkopf: Die Lasche wird nach oben, die Gabel nach unten gezogen. Der Bolzen wird in zwei Ebenen abgeschert (zweischnittig)." breite={180} />
+
+| Verbindung | Scherfläche $S$ | Schnittigkeit $n$ |
+| --- | --- | --- |
+| Niet (zwei überlappende Bleche) | $\dfrac{\pi}{4} \cdot d^2$ | 1 |
+| Bolzen im Gabelkopf | $\dfrac{\pi}{4} \cdot d^2$ | 2 |
+| Stempel beim Lochen | $d \cdot \pi \cdot s$ | 1 |
+
+## Flächenpressung
+
+Werden zwei Bauteile gegeneinander gedrückt, entsteht in der Berührfläche die **Flächenpressung**.
+Bei gewölbten Flächen (Bolzen in Bohrung) rechnet man mit der **projizierten Fläche**:
+
+<Merksatz titel="Flächenpressung">
+
+$$
+p = \frac{F}{A} \le p_{zul} \qquad\qquad \text{Bolzen: } p = \frac{F}{d \cdot l}
+$$
+
+</Merksatz>
+
+<Abbildung src="/bilder/technische-mechanik/08-festigkeitslehre/09-flaechenpressung-02.png" beschreibung="Bolzen mit Durchmesser d auf der Länge l in einer Mulde, darunter die projizierte Fläche als Rechteck d mal l." breite={260} />
+
+<Beispiel titel="Bolzen im Gabelkopf">
+
+Ein Bolzen $d = 12\,\text{mm}$ überträgt $F = 9\,\text{kN}$. Die Lasche ist $l = 15\,\text{mm}$ dick.
+
+**Abscheren** (zweischnittig):
+
+$$
+\begin{aligned}
+S &= \frac{\pi}{4} \cdot (12\,\text{mm})^2 = 113{,}1\,\text{mm}^2 \\[4pt]
+\tau_a &= \frac{F}{n \cdot S} = \frac{9000\,\text{N}}{2 \cdot 113{,}1\,\text{mm}^2} = 39{,}8\,\frac{\text{N}}{\text{mm}^2}
+\end{aligned}
+$$
+
+**Flächenpressung** in der Lasche:
+
+$$
+p = \frac{F}{d \cdot l} = \frac{9000\,\text{N}}{12\,\text{mm} \cdot 15\,\text{mm}} = 50\,\frac{\text{N}}{\text{mm}^2}
+$$
+
+</Beispiel>
+
+Ausführlicher:
+[Abscheren](../../../technische-mechanik/festigkeitslehre/abscheren/),
+[Flächenpressung](../../../technische-mechanik/festigkeitslehre/flaechenpressung/),
+[Hertz'sche Pressung](../../../technische-mechanik/festigkeitslehre/hertzsche-pressung/).

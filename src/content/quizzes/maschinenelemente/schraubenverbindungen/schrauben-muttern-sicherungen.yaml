@@ -1,0 +1,45 @@
+bestehensgrenze: 0.7
+mischen: true
+fragen:
+  - typ: zuordnung
+    frage: Ordne jeder Schraube ihren Einsatzzweck zu.
+    paare:
+      - links: Dehnschraube
+        rechts: hohe Vorspannung, elastischer Schaft
+      - links: Passschraube
+        rechts: nimmt Querkräfte auf
+      - links: Stiftschraube
+        rechts: schont das Innengewinde bei häufigem Lösen
+      - links: Blechschraube
+        rechts: formt das Gewinde selbst
+
+  - typ: zuordnung
+    frage: Ordne die Sicherungen ihrem Zweck zu.
+    paare:
+      - links: Setzsicherung
+        rechts: erhält die Vorspannkraft
+      - links: Losdrehsicherung
+        rechts: verhindert selbsttätiges Losdrehen
+      - links: Verliersicherung
+        rechts: verhindert das Auseinanderfallen
+
+  - typ: wahrfalsch
+    frage: Federringe sind bei Schrauben ab Festigkeitsklasse 8.8 wirksam.
+    richtig: false
+    erklaerung: Bei großen Vorspannkräften federn sie nicht mehr – sie sind unwirksam.
+
+  - typ: einfachauswahl
+    frage: Welcher Gewindegang einer Mutter ist am stärksten belastet?
+    antworten:
+      - der erste tragende Gang
+      - der mittlere Gang
+      - alle gleich
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Was ist die wichtigste Maßnahme gegen das Lösen einer Schraubenverbindung?
+    antworten:
+      - eine ausreichend hohe Vorspannkraft
+      - ein Federring
+      - eine Schlitzschraube
+    richtig: 0

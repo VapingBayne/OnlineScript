@@ -1,0 +1,38 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: Wie viele Scherflächen hat ein Bolzen in einem Gabelkopf?
+    antworten:
+      - '2'
+      - '1'
+      - '3'
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Ein zweischnittiger Bolzen $d = 10\,\text{mm}$ überträgt $F = 6\,\text{kN}$. Wie groß ist die Abscherspannung?'
+    richtig: 38.2
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$\tau_a = \dfrac{F}{n \cdot S} = \dfrac{6000\,\text{N}}{2 \cdot 78{,}54\,\text{mm}^2} = 38{,}2\,\text{N/mm}^2$'
+
+  - typ: zahl
+    frage: 'Ein Bolzen $d = 8\,\text{mm}$ liegt auf $l = 10\,\text{mm}$ in einer Lasche und überträgt $F = 4\,\text{kN}$. Wie groß ist die Flächenpressung?'
+    richtig: 50
+    toleranz: 0.01
+    einheit: N/mm²
+    erklaerung: '$p = \dfrac{F}{d \cdot l} = \dfrac{4000\,\text{N}}{8\,\text{mm} \cdot 10\,\text{mm}} = 50\,\text{N/mm}^2$'
+
+  - typ: einfachauswahl
+    frage: Mit welcher Fläche rechnet man die Flächenpressung zwischen Bolzen und Bohrung?
+    antworten:
+      - mit der projizierten Fläche d · l
+      - mit der Querschnittsfläche des Bolzens
+      - mit der Mantelfläche d · π · l
+    richtig: 0
+
+  - typ: zahl
+    frage: 'Welche Kraft braucht ein Stempel, um ein Loch $d = 10\,\text{mm}$ in ein Blech $s = 1\,\text{mm}$ mit $\tau_{aB} = 300\,\text{N/mm}^2$ zu stanzen?'
+    richtig: 9425
+    toleranz: 0.01
+    einheit: N
+    erklaerung: '$S = d \cdot \pi \cdot s = 31{,}42\,\text{mm}^2$, $F = \tau_{aB} \cdot S = 300 \cdot 31{,}42\,\text{N} = 9425\,\text{N}$'

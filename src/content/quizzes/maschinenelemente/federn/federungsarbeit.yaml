@@ -1,0 +1,28 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Eine Feder mit $R = 10\,\text{N/mm}$ wird um $s = 20\,\text{mm}$ zusammengedrückt. Wie groß ist die Federungsarbeit in N·mm?'
+    richtig: 2000
+    toleranz: 0.01
+    einheit: N·mm
+    erklaerung: '$W = \dfrac{R \cdot s^2}{2} = \dfrac{10 \cdot 400}{2} = 2000\,\text{N·mm} = 2\,\text{J}$'
+
+  - typ: einfachauswahl
+    frage: Was entspricht der Federungsarbeit im Federdiagramm?
+    antworten:
+      - die Fläche unter der Kennlinie
+      - die Steigung der Kennlinie
+      - der größte Federweg
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Womit lässt sich die Dämpfung einer Metallfeder erhöhen?
+    antworten:
+      - durch äußere Reibung, z. B. mehrlagige Blattfedern oder Ringfedern
+      - durch einen anderen Stahl mit mehr innerer Reibung
+      - durch eine größere Federrate
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Der Federwirkungsgrad einer Feder mit Reibung ist kleiner als 1.
+    richtig: true

@@ -1,0 +1,72 @@
+---
+titel: Federungsarbeit und Dämpfung
+nummer: 3
+lernziele:
+  - die Federungsarbeit als Fläche unter der Kennlinie berechnen
+  - Federwirkungsgrad und Dämpfungsfaktor erklären
+status: entwurf
+---
+
+## Federungsarbeit
+
+Wird eine Feder mit der Kraft $F$ um den Weg $s$ verformt, wird **Federungsarbeit** $W$ verrichtet
+und in der Feder gespeichert. Sie entspricht der **Fläche unter der Kennlinie**.
+
+<Merksatz titel="Federungsarbeit">
+
+Gerade Kennlinie (Dreiecksfläche):
+
+$$
+W = \frac{F \cdot s}{2} = \frac{R \cdot s^2}{2} \qquad\qquad W_\varphi = \frac{T \cdot \varphi}{2} = \frac{R_\varphi \cdot \varphi^2}{2}
+$$
+
+Gekrümmte Kennlinie (abschnittsweise aufsummieren):
+
+$$
+W \approx \sum \Delta F \cdot \Delta s
+$$
+
+</Merksatz>
+
+<Beispiel titel="Gespeicherte Energie">
+
+Eine Feder mit $R = 20\,\text{N/mm}$ wird um $s = 30\,\text{mm}$ zusammengedrückt.
+
+$$
+\begin{aligned}
+F &= R \cdot s = 20\,\frac{\text{N}}{\text{mm}} \cdot 30\,\text{mm} = 600\,\text{N} \\[4pt]
+W &= \frac{F \cdot s}{2} = \frac{600\,\text{N} \cdot 30\,\text{mm}}{2} = 9000\,\text{N·mm} = 9\,\text{J}
+\end{aligned}
+$$
+
+</Beispiel>
+
+## Reibung, Wirkungsgrad und Dämpfung
+
+Bei manchen Federn (Blattfedern mit mehreren Lagen, Ringfedern, Tellerfederpakete) reiben die
+Teile aneinander. Dann liegt die Kennlinie beim **Entlasten** unter der beim **Belasten** – es
+entsteht eine **Hysterese**. Die eingeschlossene Fläche ist die **Reibungsarbeit** $W_R$, die in
+Wärme umgewandelt wird.
+
+<Abbildung src="/bilder-pruefen/maschinenelemente/07-federn/03-arbeit-01.png" beschreibung="Kraft-Weg-Diagramm mit Hysterese: Belastungskurve oben, Entlastungskurve unten, dazwischen die Mittellinie K; die Fläche zwischen den Kurven ist die Reibungsarbeit, die Fläche unter der Entlastungskurve die verfügbare Arbeit." breite={300} pruefen />
+
+<Merksatz titel="Wirkungsgrad und Dämpfung">
+
+$$
+\eta_F = \frac{W_E}{W_B} \lt 1 \qquad\qquad \psi = \frac{W_R}{W}
+$$
+
+$W_B$ … beim Belasten aufgenommene Arbeit, $W_E$ … beim Entlasten verfügbare Arbeit,
+$\psi$ … Dämpfungsfaktor, $W$ … Federungsarbeit einer verlustlosen Feder (Fläche unter der Mittellinie)
+
+</Merksatz>
+
+| Feder | Dämpfungsfaktor $\psi$ |
+| --- | --- |
+| Metallfeder, nur innere Reibung | $\approx 0$ |
+| Metallfedern mit Reibung zwischen den Teilen | 0 … 0,4 |
+| Ringfedern | $\approx 0{,}7$ |
+| Gummifedern | bis über 1 |
+
+Die **innere** Reibung hängt nur vom Werkstoff ab. Mehr Dämpfung erreicht man über **äußere**
+Reibung, z. B. mit mehrlagigen Blattfedern, Ringfedern oder Tellerfederpaketen.

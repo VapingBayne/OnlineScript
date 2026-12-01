@@ -1,0 +1,123 @@
+---
+titel: Gewindereibung und Anzugsmoment
+nummer: 3
+lernziele:
+  - Heben und Senken einer Last am Gewinde als schiefe Ebene beschreiben
+  - das Gewindereibmoment für Flach-, Trapez- und Spitzgewinde berechnen
+  - das Anzugsmoment einer Befestigungsschraube berechnen
+status: entwurf
+---
+
+## Flachgewinde
+
+Das Heben bzw. Senken einer Last mit einer Schraube entspricht dem Hinauf- bzw. Hinabschieben eines
+Körpers auf der schiefen Ebene mit dem Steigungswinkel $\alpha$.
+
+<Abbildung src="/bilder/maschinenelemente/05-schraubenverbindungen/03-gewindereibung-01.png" beschreibung="Krafteck für das Heben: Längskraft F senkrecht, Umfangskraft F_U waagrecht, die Ersatzkraft F_E aus Normalkraft und Reibungskraft ist um den Reibungswinkel ρ gegen die Normale geneigt; zwischen F und F_E liegt der Winkel ρ + α." breite={240} />
+
+Aus dem Krafteck folgt die nötige **Umfangskraft**:
+
+**Heben:**
+
+$$
+\begin{aligned}
+\tan(\rho + \alpha) &= \frac{F_U}{F} && \mid \cdot F \\
+F_U &= F \cdot \tan(\rho + \alpha)
+\end{aligned}
+$$
+
+**Senken:**
+
+$$
+\begin{aligned}
+\tan(\rho - \alpha) &= \frac{F_U}{F} && \mid \cdot F \\
+F_U &= F \cdot \tan(\rho - \alpha)
+\end{aligned}
+$$
+
+<Abbildung src="/bilder/maschinenelemente/05-schraubenverbindungen/03-gewindereibung-02.png" beschreibung="Krafteck für das Senken: Die Ersatzkraft F_E ist um ρ − α gegen die Längskraft F geneigt, die nötige Umfangskraft F_U ist entsprechend kleiner." breite={200} />
+
+Die Umfangskraft greift am Flankenradius $r_2 = d_2/2$ an. Daraus das **Gewindereibmoment**:
+
+<Merksatz titel="Gewindereibmoment">
+
+$$
+M_{RG} = F \cdot \tan(\rho \pm \alpha) \cdot \frac{d_2}{2} \qquad + \text{ Heben (Anziehen)}, \; - \text{ Senken (Lösen)}
+$$
+
+mit $\tan \rho = \mu$ (Reibungswinkel aus der Reibungszahl).
+
+</Merksatz>
+
+## Trapez- und Spitzgewinde
+
+Bei geneigten Flanken (Flankenwinkel $\beta$) ist die Normalkraft auf der Flanke größer:
+$F_N' = \dfrac{F_N}{\cos(\beta/2)}$. Die Reibung wirkt so, als wäre die Reibungszahl größer:
+
+$$
+\mu' = \frac{\mu}{\cos\frac{\beta}{2}} \qquad\qquad \rho' = \arctan \mu'
+$$
+
+Im Gewindereibmoment wird dann $\rho'$ statt $\rho$ verwendet.
+
+## Anzugsmoment
+
+Beim Anziehen einer Befestigungsschraube muss außer der Gewindereibung auch die Reibung unter dem
+Kopf bzw. der Mutter überwunden werden (**Auflagerreibmoment**). Als wirksamer Reibradius wird
+näherungsweise $0{,}7 \cdot d$ angenommen.
+
+<Merksatz titel="Anzugsmoment">
+
+$$
+M_A = F \cdot \left( \tan(\rho' + \alpha) \cdot \frac{d_2}{2} + 0{,}7 \cdot d \cdot \mu_A \right)
+$$
+
+$F$ … Vorspannkraft, $\mu_A$ … Reibungszahl in der Kopfauflage
+
+</Merksatz>
+
+<Beispiel titel="Anzugsmoment einer M10-Schraube">
+
+Eine Schraube M10 ($d_2 = 9{,}026\,\text{mm}$, $P = 1{,}5\,\text{mm}$) soll mit
+$F_V = 20\,\text{kN}$ vorgespannt werden. $\mu = \mu_A = 0{,}14$.
+
+**Steigungswinkel und Reibungswinkel:**
+
+$$
+\begin{aligned}
+\tan \alpha &= \frac{P}{d_2 \cdot \pi} = \frac{1{,}5\,\text{mm}}{9{,}026\,\text{mm} \cdot \pi} = 0{,}0529 \\
+\alpha &= 3{,}03° \\[4pt]
+\mu' &= \frac{\mu}{\cos 30°} = \frac{0{,}14}{0{,}866} = 0{,}162 \\
+\rho' &= \arctan 0{,}162 = 9{,}18°
+\end{aligned}
+$$
+
+**Gewindereibmoment:**
+
+$$
+\begin{aligned}
+M_{RG} &= F \cdot \tan(\rho' + \alpha) \cdot \frac{d_2}{2} \\
+&= 20\,000\,\text{N} \cdot \tan(12{,}21°) \cdot 4{,}513\,\text{mm} \\
+&= 20\,000\,\text{N} \cdot 0{,}2164 \cdot 4{,}513\,\text{mm} \\
+M_{RG} &= 19\,530\,\text{N·mm}
+\end{aligned}
+$$
+
+**Auflagerreibmoment:**
+
+$$
+M_{Ra} = F \cdot 0{,}7 \cdot d \cdot \mu_A = 20\,000\,\text{N} \cdot 0{,}7 \cdot 10\,\text{mm} \cdot 0{,}14 = 19\,600\,\text{N·mm}
+$$
+
+**Anzugsmoment:**
+
+$$
+M_A = M_{RG} + M_{Ra} = 19\,530\,\text{N·mm} + 19\,600\,\text{N·mm} = 39\,130\,\text{N·mm} \approx 39\,\text{N·m}
+$$
+
+Etwa die Hälfte des Moments wird allein für die Reibung unter dem Kopf gebraucht!
+
+</Beispiel>
+
+Mehr zur Reibung an Schrauben (Selbsthemmung, Bewegungsschrauben) steht in
+[Technische Mechanik – Bewegungs- und Befestigungsschrauben](../../../technische-mechanik/reibung/schrauben/).

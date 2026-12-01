@@ -1,0 +1,42 @@
+bestehensgrenze: 0.7
+mischen: true
+fragen:
+  - typ: zuordnung
+    frage: Ordne jedem Lager seine Besonderheit zu.
+    paare:
+      - links: Zylinderrollenlager NU
+        rechts: ideales Loslager
+      - links: Pendelkugellager
+        rechts: gleicht Schiefstellung aus
+      - links: Nadellager
+        rechts: sehr kleiner radialer Bauraum
+      - links: Kegelrollenlager
+        rechts: hohe Radial- und einseitige Axialkräfte
+
+  - typ: einfachauswahl
+    frage: Welches Lager ist das häufigste im Maschinenbau?
+    antworten:
+      - Rillenkugellager
+      - Pendelrollenlager
+      - Axial-Rillenkugellager
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Warum sind Rollenlager höher belastbar als Kugellager?
+    antworten:
+      - Linienberührung statt Punktberührung
+      - weil Rollen härter sind
+      - weil sie mehr Schmierstoff brauchen
+    richtig: 0
+
+  - typ: einfachauswahl
+    frage: Was gibt die dynamische Tragzahl C an?
+    antworten:
+      - die Belastung für eine Lebensdauer von einer Million Umdrehungen
+      - die höchste zulässige Drehzahl
+      - die Last, die ein stehendes Lager ohne Verformung erträgt
+    richtig: 0
+
+  - typ: wahrfalsch
+    frage: Axiallager nehmen vorwiegend axiale Kräfte auf.
+    richtig: true

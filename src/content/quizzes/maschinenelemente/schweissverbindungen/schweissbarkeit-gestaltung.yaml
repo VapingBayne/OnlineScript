@@ -1,0 +1,37 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zahl
+    frage: 'Ein Stahl hat 0,15 % C, 1,2 % Mn und keine weiteren Legierungselemente. Wie groß ist das Kohlenstoffäquivalent in %?'
+    richtig: 0.35
+    toleranz: 0.01
+    einheit: '%'
+    erklaerung: '$CE = 0{,}15 + \dfrac{1{,}2}{6} = 0{,}15 + 0{,}20 = 0{,}35\,\%$ → gut schweißbar'
+
+  - typ: einfachauswahl
+    frage: Welche Schweißposition sollte stets angestrebt werden?
+    antworten:
+      - PA – Wannenposition
+      - PE – Überkopfposition
+      - PF – Steigposition
+    richtig: 0
+
+  - typ: mehrfachauswahl
+    frage: Welche Werkstoffe sind nicht schweißbar?
+    antworten:
+      - Duroplaste
+      - Elastomere
+      - Thermoplaste
+      - Baustahl S235
+    richtig: [0, 1]
+
+  - typ: wahrfalsch
+    frage: Die beste Schweißkonstruktion ist die, bei der am wenigsten geschweißt wird.
+    richtig: true
+
+  - typ: einfachauswahl
+    frage: Welche Naht ist bei dynamischer Belastung die sicherste?
+    antworten:
+      - Stumpfnaht
+      - einseitige Kehlnaht
+      - Punktschweißung
+    richtig: 0

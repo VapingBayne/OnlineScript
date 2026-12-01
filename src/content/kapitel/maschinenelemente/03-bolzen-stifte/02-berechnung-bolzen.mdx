@@ -1,0 +1,117 @@
+---
+titel: Berechnung von Bolzenverbindungen
+nummer: 2
+lernziele:
+  - den Bolzendurchmesser mit der Bemessungsgleichung abschätzen
+  - Biegespannung, Schubspannung und Flächenpressung am Bolzen nachrechnen
+  - zulässige Spannungen aus Richtwerten bestimmen
+status: entwurf
+---
+
+## Bemessung (Entwurf)
+
+Für günstige Abmessungen von Stangenkopf und Gabelwangen gelten die Richtwerte:
+
+| Richtwert | $t_S/d$ | $t_G/d$ |
+| --- | --- | --- |
+| nicht gleitende Flächen | 1,0 | 0,5 |
+| gleitende Flächen | 1,6 | 0,6 |
+
+Setzt man diese in die Momentengleichungen ein und formt die Biegegleichung nach $d$ um, erhält man:
+
+<Merksatz titel="Bemessungsgleichung">
+
+$$
+d \approx k \cdot \sqrt{\frac{K_A \cdot F_{nenn}}{\sigma_{b\,zul}}}
+$$
+
+$F_{nenn}$ … Stangenkraft, $K_A$ … Anwendungsfaktor (stoßartige Belastung),
+$k$ … Einspannfaktor: Fall 1: 1,6 (1,9); Fall 2: 1,1 (1,4); Fall 3: 1,1 (1,2)
+– Klammerwerte für Gleitverbindungen
+
+</Merksatz>
+
+## Nachrechnung
+
+<Merksatz titel="Spannungen am Bolzen">
+
+$$
+\begin{aligned}
+\sigma_b &= \frac{K_A \cdot M_{b\,nenn}}{0{,}1 \cdot d^3} \le \sigma_{b\,zul} \\[4pt]
+\tau_{a\,max} &= \frac{4}{3} \cdot \frac{K_A \cdot F_{nenn}}{2 \cdot A_S} \le \tau_{a\,zul} \\[4pt]
+p_{Stange} &= \frac{K_A \cdot F}{t_S \cdot d} \le p_{zul} \\[4pt]
+p_{Gabel} &= \frac{K_A \cdot F}{2 \cdot t_G \cdot d} \le p_{zul}
+\end{aligned}
+$$
+
+Der Faktor $\frac{4}{3}$ berücksichtigt, dass die Schubspannung im Kreisquerschnitt in der Mitte am
+größten ist. Der Bolzen ist zweischnittig ($2 \cdot A_S$).
+
+</Merksatz>
+
+**Richtwerte für zulässige Spannungen** (nicht gehärtete Normbolzen, $R_m \approx 400\,\text{N/mm}^2$):
+
+| Belastung | Biegung | Schub | Flächenpressung |
+| --- | --- | --- | --- |
+| ruhend | $0{,}3 \cdot R_m$ | $0{,}2 \cdot R_m$ | $0{,}35 \cdot R_m$ |
+| schwellend | $0{,}2 \cdot R_m$ | $0{,}15 \cdot R_m$ | $0{,}25 \cdot R_m$ |
+| wechselnd | $0{,}15 \cdot R_m$ | $0{,}1 \cdot R_m$ | $0{,}25 \cdot R_m$ |
+
+Bei der Flächenpressung ist der **schwächere** Werkstoff maßgebend; für Gleitsitze (geschmiert) gelten
+deutlich kleinere Werte (etwa 5 bis 16 N/mm², je nach Werkstoffpaarung). Als Lagerwerkstoff dient
+der Stangenkopf selbst, eine Sinterbuchse oder eine Trockengleitlagerbuchse.
+
+<Beispiel titel="Gelenkbolzen auslegen">
+
+Eine Stange überträgt ruhend $F_{nenn} = 10\,\text{kN}$, $K_A = 1{,}2$. Der Bolzen sitzt lose
+(Einbaufall 1, nicht gleitend), Normbolzen mit $R_m = 400\,\text{N/mm}^2$.
+
+**Zulässige Spannungen:**
+$\sigma_{b\,zul} = 0{,}3 \cdot 400 = 120\,\text{N/mm}^2$,
+$\tau_{a\,zul} = 0{,}2 \cdot 400 = 80\,\text{N/mm}^2$,
+$p_{zul} = 0{,}35 \cdot 400 = 140\,\text{N/mm}^2$.
+
+**Entwurf:**
+
+$$
+\begin{aligned}
+d &\approx k \cdot \sqrt{\frac{K_A \cdot F_{nenn}}{\sigma_{b\,zul}}} = 1{,}6 \cdot \sqrt{\frac{1{,}2 \cdot 10\,000\,\text{N}}{120\,\text{N/mm}^2}} \\
+&= 1{,}6 \cdot \sqrt{100\,\text{mm}^2} \\
+d &= 16\,\text{mm}
+\end{aligned}
+$$
+
+Damit $t_S = 1{,}0 \cdot d = 16\,\text{mm}$ und $t_G = 0{,}5 \cdot d = 8\,\text{mm}$.
+
+**Biegung** ($K_A \cdot F = 12\,000\,\text{N}$):
+
+$$
+\begin{aligned}
+M_b &= \frac{F \cdot (t_S + 2 \cdot t_G)}{8} = \frac{12\,000\,\text{N} \cdot (16 + 2 \cdot 8)\,\text{mm}}{8} = 48\,000\,\text{N·mm} \\[4pt]
+\sigma_b &= \frac{M_b}{0{,}1 \cdot d^3} = \frac{48\,000\,\text{N·mm}}{0{,}1 \cdot (16\,\text{mm})^3} = \frac{48\,000\,\text{N·mm}}{409{,}6\,\text{mm}^3} \\
+\sigma_b &= 117{,}2\,\frac{\text{N}}{\text{mm}^2} \le 120\,\frac{\text{N}}{\text{mm}^2} \;✓
+\end{aligned}
+$$
+
+**Schub:**
+
+$$
+\begin{aligned}
+A_S &= \frac{\pi \cdot (16\,\text{mm})^2}{4} = 201{,}1\,\text{mm}^2 \\[4pt]
+\tau_{a\,max} &= \frac{4}{3} \cdot \frac{12\,000\,\text{N}}{2 \cdot 201{,}1\,\text{mm}^2} = 39{,}8\,\frac{\text{N}}{\text{mm}^2} \le 80\,\frac{\text{N}}{\text{mm}^2} \;✓
+\end{aligned}
+$$
+
+**Flächenpressung:**
+
+$$
+\begin{aligned}
+p_{Stange} &= \frac{12\,000\,\text{N}}{16\,\text{mm} \cdot 16\,\text{mm}} = 46{,}9\,\frac{\text{N}}{\text{mm}^2} \\[4pt]
+p_{Gabel} &= \frac{12\,000\,\text{N}}{2 \cdot 8\,\text{mm} \cdot 16\,\text{mm}} = 46{,}9\,\frac{\text{N}}{\text{mm}^2} \le 140\,\frac{\text{N}}{\text{mm}^2} \;✓
+\end{aligned}
+$$
+
+Maßgebend ist hier die **Biegung**. Würde man den Bolzen in die Gabel einpressen (Fall 2), sänke
+das Biegemoment auf $\frac{12\,000 \cdot 16}{8} = 24\,000\,\text{N·mm}$ – also auf die Hälfte.
+
+</Beispiel>
