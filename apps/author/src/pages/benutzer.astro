@@ -1,0 +1,100 @@
+---
+/**
+ * Benutzerverwaltung (nur Admin): neue Konten als Autor freischalten, Rollen ändern.
+ * Die E-Mail-Adressen stehen nur im Auth-System; sie werden serverseitig mit dem geheimen
+ * Schlüssel gelesen, nachdem geprüft wurde, dass der Aufrufer Admin ist.
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import { datum } from '../lib/anzeige';
+import { istAdmin, type Rolle } from '../lib/auth';
+import { dienstClient } from '../lib/supabase';
+
+const { db, profil } = Astro.locals;
+if (!istAdmin(profil)) return Astro.redirect('/');
+
+let meldung: { art: 'erfolg' | 'fehler'; text: string } | null = null;
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const ziel = String(form.get('profil'));
+  const rolle = String(form.get('rolle')) as Rolle;
+  if (ziel === profil!.id) meldung = { art: 'fehler', text: 'Die eigene Rolle kannst du hier nicht ändern.' };
+  else if (!['admin', 'autor', 'nutzer'].includes(rolle)) meldung = { art: 'fehler', text: 'Unbekannte Rolle.' };
+  else {
+    const { error } = await db.rpc('setze_rolle', { p_profil: ziel, p_rolle: rolle });
+    meldung = error ? { art: 'fehler', text: error.message } : { art: 'erfolg', text: 'Rolle geändert.' };
+  }
+}
+
+const { data: profile } = await db.from('profile').select('id, anzeigename, rolle, bedingungen_version, erstellt_am').order('erstellt_am', { ascending: false });
+const emails = new Map<string, { email: string; bestaetigt: boolean; zuletzt: string | null }>();
+try {
+  const { data } = await dienstClient().auth.admin.listUsers({ perPage: 1000 });
+  for (const u of data?.users ?? []) emails.set(u.id, { email: u.email ?? '', bestaetigt: !!u.email_confirmed_at, zuletzt: u.last_sign_in_at ?? null });
+} catch {
+  // ohne geheimen Schlüssel: nur Namen anzeigen
+}
+const ROLLEN: { wert: Rolle; label: string }[] = [
+  { wert: 'nutzer', label: 'nicht freigeschaltet' },
+  { wert: 'autor', label: 'Autor/in' },
+  { wert: 'admin', label: 'Admin' },
+];
+const wartend = (profile ?? []).filter((p) => p.rolle === 'nutzer').length;
+---
+
+<AppLayout titel="Benutzer">
+  <h1>Benutzer</h1>
+  {meldung && <p class={`meldung ${meldung.art}`}>{meldung.text}</p>}
+  {wartend > 0 && <p class="meldung warnung">{wartend} Konto/Konten warten auf Freischaltung.</p>}
+  <div class="tabellen-rahmen">
+    <table class="tabelle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>E-Mail</th>
+          <th>Bedingungen</th>
+          <th>angelegt / zuletzt angemeldet</th>
+          <th>Rolle</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          (profile ?? []).map((p) => {
+            const e = emails.get(p.id);
+            return (
+              <tr>
+                <td>{p.anzeigename}</td>
+                <td>
+                  {e?.email ?? '–'}
+                  {e && !e.bestaetigt && <span class="status status-eingereicht">nicht bestätigt</span>}
+                </td>
+                <td>{p.bedingungen_version ?? '–'}</td>
+                <td>
+                  {datum(p.erstellt_am)}
+                  <br />
+                  <span class="leise">{datum(e?.zuletzt)}</span>
+                </td>
+                <td>
+                  {p.id === profil!.id ? (
+                    'Admin (du)'
+                  ) : (
+                    <form method="post" class="knopfleiste">
+                      <input type="hidden" name="profil" value={p.id} />
+                      <select name="rolle" aria-label={`Rolle von ${p.anzeigename}`}>
+                        {ROLLEN.map((r) => (
+                          <option value={r.wert} selected={r.wert === p.rolle}>
+                            {r.label}
+                          </option>
+                        ))}
+                      </select>
+                      <button type="submit">Ändern</button>
+                    </form>
+                  )}
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</AppLayout>

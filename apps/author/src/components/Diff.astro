@@ -1,0 +1,35 @@
+---
+/** Zeilenweiser Vergleich zweier Texte (rot = entfernt, grün = neu) */
+import { zeilenDiff } from '@core/lib/diff';
+
+interface Props {
+  alt: string;
+  neu: string;
+}
+const { alt, neu } = Astro.props;
+const zeilen = zeilenDiff(alt, neu);
+---
+
+<pre class="diff">{zeilen.map((z) => <span class={z.art}>{z.art === 'neu' ? '+ ' : z.art === 'weg' ? '− ' : '  '}{z.text}{'\n'}</span>)}</pre>
+
+<style>
+  .diff {
+    font-family: var(--schrift-mono);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--flaeche);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+    margin: 0.25rem 0 0;
+  }
+  .neu {
+    background: var(--erfolg-flaeche);
+    color: var(--erfolg);
+  }
+  .weg {
+    background: var(--fehler-flaeche);
+    color: var(--fehler);
+    text-decoration: line-through;
+  }
+</style>

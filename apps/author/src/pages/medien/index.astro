@@ -1,0 +1,135 @@
+---
+/** Eigene Medien: hochladen, Beschreibung ändern, als gelöscht markieren (der Nachweis bleibt) */
+import AppLayout from '../../layouts/AppLayout.astro';
+import { datum } from '../../lib/anzeige';
+import { hochladen, istBild, medienUrl, uploadPruefen } from '../../lib/medien';
+import { istAdmin } from '../../lib/auth';
+
+const { db, profil } = Astro.locals;
+const alle = istAdmin(profil) && Astro.url.searchParams.get('alle') === '1';
+const q = Astro.url.searchParams.get('q')?.trim() ?? '';
+let meldung: { art: 'erfolg' | 'fehler'; text: string } | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  if (aktion === 'hochladen') {
+    const daten = {
+      datei: form.get('datei') as File,
+      alt: String(form.get('alt') ?? ''),
+      urheber: String(form.get('urheber') ?? ''),
+      rechteBestaetigt: form.get('rechte') === 'ja',
+      pruefen: form.get('pruefen') === 'ja',
+    };
+    const fehler = uploadPruefen(daten);
+    if (fehler) meldung = { art: 'fehler', text: fehler };
+    else {
+      try {
+        await hochladen(db, profil!.id, daten);
+        meldung = { art: 'erfolg', text: 'Hochgeladen.' };
+      } catch (e) {
+        meldung = { art: 'fehler', text: (e as Error).message };
+      }
+    }
+  } else if (aktion === 'alt') {
+    const alt = String(form.get('alt') ?? '').trim();
+    const { error } = alt.length < 5 ? { error: { message: 'Mindestens 5 Zeichen.' } } : await db.from('medien').update({ alt }).eq('id', String(form.get('id')));
+    meldung = error ? { art: 'fehler', text: error.message } : { art: 'erfolg', text: 'Beschreibung gespeichert.' };
+  } else if (aktion === 'loeschen') {
+    const { error } = await db.from('medien').update({ geloescht_am: new Date().toISOString() }).eq('id', String(form.get('id')));
+    meldung = error ? { art: 'fehler', text: error.message } : { art: 'erfolg', text: 'Als gelöscht markiert.' };
+  }
+}
+
+let abfrage = db
+  .from('medien')
+  .select('id, alt, urheber, mime_typ, groesse_bytes, pruefen, bucket, hochgeladen_am')
+  .is('geloescht_am', null)
+  .order('hochgeladen_am', { ascending: false })
+  .limit(200);
+if (!alle) abfrage = abfrage.eq('hochgeladen_von', profil!.id);
+if (q) abfrage = abfrage.ilike('alt', `%${q}%`);
+const { data: medien } = await abfrage;
+const kb = (n: number | null) => (n ? `${new Intl.NumberFormat('de-AT', { maximumFractionDigits: 0 }).format(n / 1024)} kB` : '');
+---
+
+<AppLayout titel="Medien" breit>
+  <h1>Medien</h1>
+  {meldung && <p class={`meldung ${meldung.art}`}>{meldung.text}</p>}
+
+  <details open={(medien ?? []).length === 0}>
+    <summary><strong>Neue Datei hochladen</strong></summary>
+    <form method="post" enctype="multipart/form-data" class="formular">
+      <input type="hidden" name="aktion" value="hochladen" />
+      <label>Datei (Bild oder PDF, max. 20 MB) <input type="file" name="datei" required accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,application/pdf" /></label>
+      <label>Was ist zu sehen? (Alternativtext) <input type="text" name="alt" required minlength="5" /></label>
+      <label>Urheber (optional) <input type="text" name="urheber" /></label>
+      <label class="checkbox"><input type="checkbox" name="rechte" value="ja" required /> Ich habe die Datei selbst erstellt oder besitze die Rechte, sie hier zu veröffentlichen.</label>
+      <label class="checkbox"><input type="checkbox" name="pruefen" value="ja" /> Unsicher (z. B. aus einem Buch) – nur intern anzeigen, nie veröffentlichen.</label>
+      <div><button type="submit" class="primaer">Hochladen</button></div>
+    </form>
+  </details>
+
+  <form class="filter" method="get">
+    <label>Suche <input type="search" name="q" value={q} /></label>
+    {istAdmin(profil) && <label class="checkbox"><input type="checkbox" name="alle" value="1" checked={alle} /> alle Benutzer</label>}
+    <button type="submit">Filtern</button>
+  </form>
+
+  <ul class="medien">
+    {
+      (medien ?? []).map((m) => (
+        <li class="karte">
+          <a href={medienUrl(m.id)} target="_blank" rel="noopener" class="bild">
+            {istBild(m.mime_typ) ? <img src={medienUrl(m.id)} alt={m.alt} loading="lazy" /> : <span>📄 PDF</span>}
+          </a>
+          <form method="post" class="formular">
+            <input type="hidden" name="aktion" value="alt" />
+            <input type="hidden" name="id" value={m.id} />
+            <input type="text" name="alt" value={m.alt} aria-label="Beschreibung" />
+            <button type="submit">Speichern</button>
+          </form>
+          <p class="hinweis">
+            {datum(m.hochgeladen_am)} · {kb(m.groesse_bytes)} · {m.bucket === 'oeffentlich' ? 'veröffentlicht' : 'privat'}
+            {m.pruefen && <strong class="pruefen"> · Urheberrecht prüfen</strong>}
+          </p>
+          <form method="post" onsubmit="return confirm('Datei als gelöscht markieren? Sie wird nirgends mehr angezeigt.')">
+            <input type="hidden" name="aktion" value="loeschen" />
+            <input type="hidden" name="id" value={m.id} />
+            <button type="submit" class="link-knopf">löschen</button>
+          </form>
+        </li>
+      ))
+    }
+  </ul>
+</AppLayout>
+
+<style>
+  .medien {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
+  .medien .karte {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  .bild {
+    display: grid;
+    place-items: center;
+    height: 9rem;
+    background: #fff;
+    border-radius: var(--radius);
+  }
+  .bild img {
+    max-width: 100%;
+    max-height: 9rem;
+    object-fit: contain;
+  }
+  .pruefen {
+    color: var(--fehler);
+  }
+</style>

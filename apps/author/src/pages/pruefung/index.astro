@@ -1,0 +1,82 @@
+---
+/** Warteschlange des Admins: eingereichte Bausteine und Aufgaben */
+import AppLayout from '../../layouts/AppLayout.astro';
+import { datum } from '../../lib/anzeige';
+import { istAdmin } from '../../lib/auth';
+
+const { db, profil } = Astro.locals;
+if (!istAdmin(profil)) return Astro.redirect('/');
+
+const [bausteine, aufgaben, protokoll] = await Promise.all([
+  db
+    .from('bausteine')
+    .select('id, titel, veroeffentlichte_version_id, eigentuemer:profile!bausteine_eigentuemer_id_fkey(anzeigename)')
+    .eq('status', 'eingereicht')
+    .order('geaendert_am'),
+  db
+    .from('aufgaben')
+    .select('id, slug, veroeffentlichte_version_id, version:aufgabe_versionen!aufgaben_aktuelle_version_fk(inhalt), eigentuemer:profile!aufgaben_eigentuemer_id_fkey(anzeigename)')
+    .eq('status', 'eingereicht')
+    .order('geaendert_am'),
+  db.from('freigabe_protokoll').select('objekt_id, kommentar, am').eq('aktion', 'eingereicht').order('am', { ascending: false }).limit(500),
+]);
+const einreichung = new Map<string, { kommentar: string | null; am: string }>();
+for (const p of protokoll.data ?? []) if (!einreichung.has(p.objekt_id)) einreichung.set(p.objekt_id, p);
+
+const liste = [
+  ...(bausteine.data ?? []).map((b) => ({
+    typ: 'baustein' as const,
+    id: b.id,
+    titel: b.titel,
+    neu: !b.veroeffentlichte_version_id,
+    von: (b.eigentuemer as { anzeigename: string } | null)?.anzeigename ?? '–',
+  })),
+  ...(aufgaben.data ?? []).map((a) => ({
+    typ: 'aufgabe' as const,
+    id: a.id,
+    titel: ((a.version as { inhalt: { titel?: string } } | null)?.inhalt.titel ?? a.slug) as string,
+    neu: !a.veroeffentlichte_version_id,
+    von: (a.eigentuemer as { anzeigename: string } | null)?.anzeigename ?? '–',
+  })),
+].sort((x, y) => (einreichung.get(x.id)?.am ?? '').localeCompare(einreichung.get(y.id)?.am ?? ''));
+---
+
+<AppLayout titel="Prüfung">
+  <h1>Prüfung</h1>
+  <p class="leise">
+    Fachliche und didaktische Prüfung (Formeln, Rechenwege, Verständlichkeit). Die Rechte an den Inhalten bleiben bei den
+    Autoren.
+  </p>
+  {
+    liste.length === 0 ? (
+      <p class="meldung info">Nichts zu prüfen.</p>
+    ) : (
+      <table class="tabelle">
+        <thead>
+          <tr>
+            <th>Inhalt</th>
+            <th>Art</th>
+            <th>von</th>
+            <th>eingereicht</th>
+            <th>Nachricht</th>
+          </tr>
+        </thead>
+        <tbody>
+          {liste.map((e) => (
+            <tr>
+              <td>
+                <a href={`/pruefung/${e.typ}/${e.id}`}>{e.titel}</a>
+              </td>
+              <td>
+                {e.typ === 'baustein' ? 'Baustein' : 'Aufgabe'} · {e.neu ? 'neu' : 'Änderung'}
+              </td>
+              <td>{e.von}</td>
+              <td>{datum(einreichung.get(e.id)?.am)}</td>
+              <td>{einreichung.get(e.id)?.kommentar ?? ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+</AppLayout>

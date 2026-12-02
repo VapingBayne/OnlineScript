@@ -1,0 +1,262 @@
+---
+/**
+ * Prüfung eines eingereichten Bausteins: Änderungen gegenüber der veröffentlichten Version,
+ * dann freigeben (veröffentlichen) oder mit Kommentar zurückweisen.
+ */
+import AppLayout from '../../../layouts/AppLayout.astro';
+import StatusMarke from '../../../components/StatusMarke.astro';
+import Diff from '../../../components/Diff.astro';
+import { ladeBaustein, maengel, medienIn } from '../../../lib/bausteine';
+import { medienVeroeffentlichen, neubauAnstossen } from '../../../lib/freigabe';
+import { datum, type Status } from '../../../lib/anzeige';
+import { istAdmin } from '../../../lib/auth';
+import { blockDiff } from '@core/lib/diff';
+import type { Block } from '@core/schemas/bloecke';
+
+const { db, profil } = Astro.locals;
+if (!istAdmin(profil)) return Astro.redirect('/');
+const id = Astro.params.id!;
+let meldungen: { art: 'erfolg' | 'fehler' | 'info' | 'warnung'; text: string }[] = [];
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  const kommentar = String(form.get('kommentar') ?? '').trim();
+  const b = await ladeBaustein(db, id);
+  if (!b) return new Response('Nicht gefunden', { status: 404 });
+  try {
+    if (aktion === 'freigeben') {
+      const fehlt = maengel(b);
+      if (fehlt.length) throw new Error(`Freigabe nicht möglich: ${fehlt.join(' ')}`);
+      // zuerst die Dateien (kann bei einem Fehler gefahrlos wiederholt werden), dann einordnen, dann freigeben
+      const m = await medienVeroeffentlichen(db, medienIn(b.version!.bloecke));
+      const abschnitt = String(form.get('abschnitt') ?? '');
+      if (abschnitt && !b.eintraege.some((e) => e.abschnitt.id === abschnitt)) {
+        const { data: letzte } = await db.from('kurs_eintraege').select('nummer').eq('abschnitt_id', abschnitt).order('nummer', { ascending: false }).limit(1);
+        const { error } = await db.from('kurs_eintraege').insert({ abschnitt_id: abschnitt, baustein_id: id, nummer: (letzte?.[0]?.nummer ?? 0) + 1 });
+        if (error) throw new Error(`Einordnen fehlgeschlagen: ${error.message}`);
+      }
+      const { error } = await db.rpc('inhalt_freigeben', { p_typ: 'baustein', p_id: id, p_kommentar: kommentar || undefined });
+      if (error) throw new Error(error.message);
+      meldungen.push({ art: 'erfolg', text: `Freigegeben (Version ${b.version!.nummer}).${m.veroeffentlicht ? ` ${m.veroeffentlicht} Datei(en) veröffentlicht.` : ''}` });
+      if (m.pruefen) meldungen.push({ art: 'warnung', text: `${m.pruefen} Bild(er) mit „Urheberrecht prüfen“ bleiben privat – auf der Lernseite erscheint dort ein Platzhalter.` });
+      meldungen.push({ art: 'info', text: await neubauAnstossen(`Baustein „${b.titel}“ freigegeben`) });
+    } else if (aktion === 'zurueckweisen') {
+      if (!kommentar) throw new Error('Bitte einen Kommentar für den Autor angeben – was soll geändert werden?');
+      const { error } = await db.rpc('inhalt_zurueckweisen', { p_typ: 'baustein', p_id: id, p_kommentar: kommentar });
+      if (error) throw new Error(error.message);
+      meldungen.push({ art: 'info', text: 'Zurückgewiesen – der Autor sieht deinen Kommentar.' });
+    } else if (aktion === 'sperren') {
+      if (!kommentar) throw new Error('Bitte einen Grund für die Sperre angeben.');
+      const { error } = await db.rpc('inhalt_sperren', { p_typ: 'baustein', p_id: id, p_kommentar: kommentar });
+      if (error) throw new Error(error.message);
+      meldungen.push({ art: 'warnung', text: 'Gesperrt – der Baustein ist nicht mehr veröffentlicht.' });
+      meldungen.push({ art: 'info', text: await neubauAnstossen(`Baustein „${b.titel}“ gesperrt`) });
+    }
+  } catch (e) {
+    meldungen.push({ art: 'fehler', text: (e as Error).message });
+  }
+}
+
+const b = await ladeBaustein(db, id);
+if (!b) return new Response('Nicht gefunden', { status: 404 });
+const { data: veroeffentlicht } = b.veroeffentlichte_version_id
+  ? await db.from('baustein_versionen').select('nummer, bloecke, quiz, erstellt_am').eq('id', b.veroeffentlichte_version_id).single()
+  : { data: null };
+const { data: protokoll } = await db
+  .from('freigabe_protokoll')
+  .select('aktion, kommentar, am')
+  .eq('objekt_typ', 'baustein')
+  .eq('objekt_id', id)
+  .order('am', { ascending: false })
+  .limit(10);
+
+const alt = (veroeffentlicht?.bloecke ?? []) as Block[];
+const neu = (b.version?.bloecke ?? []) as Block[];
+const aenderungen = blockDiff(alt, neu);
+const anzahl = aenderungen.filter((a) => a.art !== 'gleich').length;
+
+/** lesbarer Text eines Blocks für den Vergleich */
+function blockText(x: Block | undefined): string {
+  if (!x) return '';
+  switch (x.typ) {
+    case 'text':
+    case 'tabelle':
+      return x.markdown;
+    case 'merksatz':
+      return `${x.titel ? `[${x.titel}]\n` : ''}${x.markdown}`;
+    case 'beispiel':
+      return [`[Beispiel${x.titel ? `: ${x.titel}` : ''}]`, ...x.inhalt.map((u) => (u.typ === 'abbildung' ? `(Abbildung ${u.medium ?? 'Platzhalter'}: ${u.beschreibung})` : u.markdown))].join('\n');
+    case 'abbildung':
+      return `Bild: ${x.medium ?? 'Platzhalter'}\nBeschreibung: ${x.beschreibung}${x.breite ? `\nBreite: ${x.breite}` : ''}${x.pruefen ? '\nUrheberrecht prüfen' : ''}`;
+    case 'simulation':
+      return `${x.name}\n${Object.entries(x.props).map(([k, v]) => `${k} = ${v}`).join('\n')}`;
+    case 'download':
+      return `${x.titel}\nDatei: ${x.medium}`;
+  }
+}
+const quizAlt = veroeffentlicht?.quiz ? JSON.stringify(veroeffentlicht.quiz, null, 2) : '';
+const quizNeu = b.version?.quiz ? JSON.stringify(b.version.quiz, null, 2) : '';
+const fehlt = maengel(b);
+const imOffiziellenKurs = b.eintraege.some((e) => e.abschnitt.kurs.offiziell);
+const { data: abschnitte } = imOffiziellenKurs
+  ? { data: [] }
+  : await db.from('kurs_abschnitte').select('id, nummer, titel, kurs:kurse!inner(titel, offiziell)').eq('kurs.offiziell', true).order('nummer');
+const LABEL = { neu: 'neu', weg: 'entfernt', geaendert: 'geändert', gleich: 'unverändert' } as const;
+const pruefenBilder = neu.flatMap((x) => (x.typ === 'abbildung' ? [x] : x.typ === 'beispiel' ? x.inhalt.filter((u) => u.typ === 'abbildung') : [])).filter((x) => x.pruefen).length;
+---
+
+<AppLayout titel={`Prüfung: ${b.titel}`} breit>
+  <p class="leise"><a href="/pruefung">Prüfung</a> ›</p>
+  <div class="kopfzeile">
+    <div>
+      <h1>{b.titel}</h1>
+      <p class="leise">
+        <StatusMarke status={b.status as Status} /> · von {b.eigentuemerName} · Version {b.version?.nummer}
+        {veroeffentlicht ? <> (online: Version {veroeffentlicht.nummer})</> : <> · erstmalige Veröffentlichung</>}
+      </p>
+    </div>
+    <div class="knopfleiste">
+      <a class="knopf" href={`/bausteine/${id}/vorschau`} target="_blank" rel="noopener">Vorschau eingereicht ↗</a>
+      {b.veroeffentlichte_version_id && <a class="knopf" href={`/bausteine/${id}/vorschau?version=${b.veroeffentlichte_version_id}`} target="_blank" rel="noopener">Vorschau online ↗</a>}
+      <a class="knopf" href={`/bausteine/${id}`}>Im Editor öffnen</a>
+    </div>
+  </div>
+  {meldungen.map((m) => <p class={`meldung ${m.art}`}>{m.text}</p>)}
+
+  <section class="karten">
+    <div class="karte">
+      <h2>Lernziele</h2>
+      {b.lernziele.length ? <ul>{b.lernziele.map((z) => <li>{z}</li>)}</ul> : <p class="leise">keine</p>}
+    </div>
+    <div class="karte">
+      <h2>Einordnung</h2>
+      <p>Fach: {b.fach ?? '–'}<br />Schulstufen: {b.schulstufen.join(', ') || '–'}<br />Schultypen: {b.schultypen.join(', ') || '–'}<br />Schlagworte: {b.schlagworte.join(', ') || '–'}</p>
+    </div>
+    <div class="karte">
+      <h2>Verlauf</h2>
+      <ul>{(protokoll ?? []).map((p) => <li>{datum(p.am)}: {p.aktion}{p.kommentar && <> – „{p.kommentar}“</>}</li>)}</ul>
+    </div>
+  </section>
+
+  <h2>Änderungen am Inhalt ({anzahl})</h2>
+  {anzahl === 0 && <p class="leise">Der Inhalt ist gleich wie die veröffentlichte Version (evtl. nur Metadaten geändert).</p>}
+  {
+    aenderungen.map((a, i) =>
+      a.art === 'gleich' ? null : (
+        <details class={`aenderung ${a.art}`} open>
+          <summary>
+            Block {i + 1}: {(a.neu ?? a.alt)!.typ} – {LABEL[a.art]}
+          </summary>
+          <Diff alt={blockText(a.alt)} neu={blockText(a.neu)} />
+        </details>
+      ),
+    )
+  }
+  {
+    quizAlt !== quizNeu && (
+      <details class="aenderung geaendert">
+        <summary>Quiz geändert</summary>
+        <Diff alt={quizAlt} neu={quizNeu} />
+      </details>
+    )
+  }
+
+  <h2>Entscheidung</h2>
+  {fehlt.length > 0 && <p class="meldung fehler">Vor der Freigabe fehlt noch: {fehlt.join(' ')}</p>}
+  {pruefenBilder > 0 && <p class="meldung warnung">{pruefenBilder} Bild(er) sind als „Urheberrecht prüfen“ markiert und werden nicht veröffentlicht.</p>}
+  {
+    b.status === 'eingereicht' ? (
+      <div class="entscheidung">
+        <form method="post" class="formular karte">
+          <h3>Freigeben</h3>
+          {!imOffiziellenKurs && (abschnitte ?? []).length > 0 && (
+            <label>
+              In einen offiziellen Kurs einordnen (sonst nur über eigene Kurse erreichbar)
+              <select name="abschnitt">
+                <option value="">– nicht einordnen –</option>
+                {(abschnitte as unknown as { id: string; nummer: number; titel: string; kurs: { titel: string } }[]).map((a) => (
+                  <option value={a.id}>
+                    {a.kurs.titel} › {a.nummer}. {a.titel}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label>
+            Kommentar (optional)
+            <input type="text" name="kommentar" />
+          </label>
+          <input type="hidden" name="aktion" value="freigeben" />
+          <div>
+            <button type="submit" class="primaer" disabled={fehlt.length > 0}>
+              Freigeben und veröffentlichen
+            </button>
+          </div>
+        </form>
+        <form method="post" class="formular karte">
+          <h3>Zurückweisen</h3>
+          <label>
+            Was soll der Autor ändern? (Pflicht)
+            <textarea name="kommentar" rows="3" required />
+          </label>
+          <input type="hidden" name="aktion" value="zurueckweisen" />
+          <div>
+            <button type="submit">Zurückweisen</button>
+          </div>
+        </form>
+      </div>
+    ) : (
+      <p class="meldung info">Der Baustein ist nicht (mehr) eingereicht.</p>
+    )
+  }
+  {
+    b.status !== 'gesperrt' && (
+      <details>
+        <summary>Sperren (z. B. nach Meldung einer Rechtsverletzung)</summary>
+        <form method="post" class="formular">
+          <label>
+            Grund (Pflicht)
+            <input type="text" name="kommentar" required />
+          </label>
+          <input type="hidden" name="aktion" value="sperren" />
+          <div>
+            <button type="submit" class="gefahr">
+              Sofort sperren
+            </button>
+          </div>
+        </form>
+      </details>
+    )
+  }
+</AppLayout>
+
+<style>
+  .aenderung {
+    border-left: 4px solid var(--rand);
+    padding: 0.25rem 0.75rem;
+    margin: 0.5rem 0;
+  }
+  .aenderung.neu {
+    border-color: var(--erfolg);
+  }
+  .aenderung.weg {
+    border-color: var(--fehler);
+  }
+  .aenderung.geaendert {
+    border-color: var(--merksatz-rand);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .entscheidung {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .karte h3 {
+    margin: 0;
+  }
+</style>
