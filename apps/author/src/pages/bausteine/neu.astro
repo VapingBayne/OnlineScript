@@ -1,0 +1,110 @@
+---
+/** Neuen Baustein anlegen (leere erste Version), optional gleich in einen eigenen Kursabschnitt einordnen */
+import AppLayout from '../../layouts/AppLayout.astro';
+import { zuSlug } from '../../lib/anzeige';
+import { ladeStammdaten } from '../../lib/stammdaten';
+import { istAdmin } from '../../lib/auth';
+
+const { db, profil } = Astro.locals;
+const stammdaten = await ladeStammdaten(db);
+
+// Abschnitte von Kursen, die der Lehrer bearbeiten darf
+let kursAbfrage = db
+  .from('kurs_abschnitte')
+  .select('id, nummer, titel, kurs:kurse!inner(id, titel, eigentuemer_id, reihenfolge)')
+  .order('nummer');
+if (!istAdmin(profil)) kursAbfrage = kursAbfrage.eq('kurs.eigentuemer_id', profil!.id);
+const { data: abschnitte } = await kursAbfrage;
+const vorauswahl = Astro.url.searchParams.get('abschnitt') ?? '';
+
+let fehler = '';
+let werte = { titel: '', slug: '', fach: '', abschnitt: vorauswahl };
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  werte = {
+    titel: String(form.get('titel') ?? '').trim(),
+    slug: zuSlug(String(form.get('slug') ?? '') || String(form.get('titel') ?? '')),
+    fach: String(form.get('fach') ?? ''),
+    abschnitt: String(form.get('abschnitt') ?? ''),
+  };
+  if (werte.titel.length < 2) fehler = 'Bitte einen Titel angeben.';
+  else if (!werte.slug) fehler = 'Der Titel braucht Buchstaben oder Ziffern.';
+  else {
+    const { data: b, error } = await db
+      .from('bausteine')
+      .insert({ titel: werte.titel, slug: werte.slug, fach: werte.fach || null, eigentuemer_id: profil!.id })
+      .select('id')
+      .single();
+    if (error || !b) fehler = error?.message ?? 'Anlegen fehlgeschlagen.';
+    else {
+      await db.from('baustein_versionen').insert({ baustein_id: b.id, bloecke: [], autor_id: profil!.id, nummer: 0 });
+      if (werte.abschnitt) {
+        const { data: letzte } = await db
+          .from('kurs_eintraege')
+          .select('nummer')
+          .eq('abschnitt_id', werte.abschnitt)
+          .order('nummer', { ascending: false })
+          .limit(1);
+        const { error: e2 } = await db
+          .from('kurs_eintraege')
+          .insert({ abschnitt_id: werte.abschnitt, baustein_id: b.id, nummer: (letzte?.[0]?.nummer ?? 0) + 1 });
+        if (e2) return Astro.redirect(`/bausteine/${b.id}?hinweis=${encodeURIComponent('Angelegt, aber nicht eingeordnet: ' + e2.message)}`);
+      }
+      return Astro.redirect(`/bausteine/${b.id}`);
+    }
+  }
+}
+type Abschnitt = { id: string; nummer: number; titel: string; kurs: { id: string; titel: string; reihenfolge: number } };
+const nachKurs = new Map<string, Abschnitt[]>();
+for (const a of (abschnitte ?? []) as unknown as Abschnitt[]) {
+  nachKurs.set(a.kurs.titel, [...(nachKurs.get(a.kurs.titel) ?? []), a]);
+}
+---
+
+<AppLayout titel="Neuer Baustein">
+  <h1>Neuer Baustein</h1>
+  <p class="leise">
+    Ein Baustein ist eine Lerneinheit (eine Seite mit Theorie, Simulationen, Quiz und Übungen). Inhalte und Metadaten
+    trägst du danach im Editor ein.
+  </p>
+  {fehler && <p class="meldung fehler" role="alert">{fehler}</p>}
+  <form method="post" class="formular">
+    <label>
+      Titel
+      <input type="text" name="titel" required minlength="2" value={werte.titel} autofocus />
+    </label>
+    <label>
+      Kurzname für die Adresse (optional)
+      <input type="text" name="slug" value={werte.slug} pattern="[a-z0-9\-]*" placeholder="wird aus dem Titel gebildet" />
+      <span class="hinweis">Kleinbuchstaben, Ziffern, Bindestriche – z. B. „auflagerreaktionen“.</span>
+    </label>
+    <label>
+      Fach
+      <select name="fach">
+        <option value="">– bitte wählen –</option>
+        {stammdaten.faecher.map((f) => <option value={f.slug} selected={f.slug === werte.fach}>{f.titel}</option>)}
+      </select>
+    </label>
+    {
+      nachKurs.size > 0 && (
+        <label>
+          In einen Kurs einordnen (optional)
+          <select name="abschnitt">
+            <option value="">– nicht einordnen –</option>
+            {[...nachKurs].map(([kurs, liste]) => (
+              <optgroup label={kurs}>
+                {liste.map((a) => (
+                  <option value={a.id} selected={a.id === werte.abschnitt}>
+                    {a.nummer}. {a.titel}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      )
+    }
+    <div><button type="submit" class="primaer">Anlegen und bearbeiten</button></div>
+  </form>
+</AppLayout>

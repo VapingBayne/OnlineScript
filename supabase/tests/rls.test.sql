@@ -229,6 +229,19 @@ select throws_ok(
   '42501', null, 'Autorin: kann eine Sperre nicht selbst aufheben'
 );
 
+-- ----------------------------------------------------------------- Anlegen mit RETURNING (Autoren-App)
+select pg_temp.als('00000000-0000-4000-8000-000000000002');
+select lives_ok(
+  $$ insert into public.bausteine (slug, titel, eigentuemer_id)
+     values ('returning-test', 'Anlegen mit Rückgabe', '00000000-0000-4000-8000-000000000002') returning id $$,
+  'Autorin: neuer Baustein ist sofort lesbar (insert … returning)'
+);
+select lives_ok(
+  $$ insert into public.aufgaben (slug, schwierigkeit, eigentuemer_id)
+     values ('returning-test', 1, '00000000-0000-4000-8000-000000000002') returning id $$,
+  'Autorin: neue Aufgabe ist sofort lesbar (insert … returning)'
+);
+
 select pg_temp.system();
 select * from finish();
 rollback;

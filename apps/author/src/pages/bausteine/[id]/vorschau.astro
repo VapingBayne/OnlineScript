@@ -1,0 +1,99 @@
+---
+/**
+ * Vorschau eines Bausteins genau wie auf der Lernseite (gleiche Block-Komponenten, Styles,
+ * Simulationen). Ohne ?version= die aktuelle (zuletzt gespeicherte) Version.
+ */
+import 'katex/dist/katex.min.css';
+import '@core/styles/global.css';
+import '@core/styles/simulation.css';
+import Bloecke from '@core/components/blocks/Bloecke.astro';
+import Quiz from '@core/components/quiz/Quiz.svelte';
+import type { Block } from '@core/schemas/bloecke';
+import { quizSchema } from '@core/schemas/inhalte';
+import { medienUrl } from '../../../lib/medien';
+import { quizVorbereiten } from '../../../lib/quiz';
+import { datum } from '../../../lib/anzeige';
+
+const { db } = Astro.locals;
+const id = Astro.params.id!;
+const { data: b } = await db.from('bausteine').select('titel, lernziele, aktuelle_version_id, fach').eq('id', id).maybeSingle();
+if (!b) return new Response('Nicht gefunden', { status: 404 });
+const versionId = Astro.url.searchParams.get('version') ?? b.aktuelle_version_id;
+const { data: v } = versionId
+  ? await db.from('baustein_versionen').select('nummer, bloecke, quiz, erstellt_am').eq('id', versionId).eq('baustein_id', id).maybeSingle()
+  : { data: null };
+const { data: fach } = b.fach ? await db.from('faecher').select('farbe').eq('slug', b.fach).maybeSingle() : { data: null };
+const quiz = v?.quiz ? quizSchema.safeParse(v.quiz) : null;
+const fragen = quiz?.success ? await quizVorbereiten(quiz.data) : [];
+---
+
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Vorschau: {b.titel}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body style={fach?.farbe ? `--fach-farbe: ${fach.farbe}` : undefined}>
+    <p class="vorschau-hinweis" role="note">
+      Vorschau{v && <> – Version {v.nummer} vom {datum(v.erstellt_am)}</>}. So erscheint der Baustein auf der Lernseite.
+      Bilder mit „Urheberrecht prüfen“ sind nur hier sichtbar.
+    </p>
+    <main class="inhalt">
+      <article>
+        <h1>{b.titel}</h1>
+        {
+          b.lernziele.length > 0 && (
+            <section class="kasten">
+              <h2>Lernziele</h2>
+              <p>Nach diesem Abschnitt kannst du …</p>
+              <ul>
+                {b.lernziele.map((z) => (
+                  <li>{z}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {v ? <Bloecke bloecke={v.bloecke as Block[]} medienUrl={medienUrl} intern /> : <p>Noch kein Inhalt gespeichert.</p>}
+      </article>
+      {
+        fragen.length > 0 && quiz?.success && (
+          <section>
+            <h2>Quiz</h2>
+            <Quiz client:visible fragen={fragen} bestehensgrenze={quiz.data.bestehensgrenze} mischen={quiz.data.mischen} />
+          </section>
+        )
+      }
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    background: var(--hintergrund);
+    color: var(--text);
+    font-family: var(--schrift);
+  }
+  .inhalt {
+    max-width: var(--breite);
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+  }
+  .vorschau-hinweis {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background: var(--warnung-flaeche);
+    color: var(--warnung);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .kasten {
+    background: var(--hinweis-flaeche);
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+  }
+</style>

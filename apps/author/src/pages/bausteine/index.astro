@@ -1,0 +1,142 @@
+---
+/** Bibliothek: alle Bausteine, die der Lehrer sehen darf (freigegebene + eigene), mit Filtern */
+import AppLayout from '../../layouts/AppLayout.astro';
+import StatusMarke from '../../components/StatusMarke.astro';
+import { datum, type Status } from '../../lib/anzeige';
+import { SCHULSTUFEN, ladeStammdaten } from '../../lib/stammdaten';
+
+const { db, profil } = Astro.locals;
+const p = Astro.url.searchParams;
+const q = p.get('q')?.trim() ?? '';
+const fach = p.get('fach') ?? '';
+const stufe = Number(p.get('stufe')) || 0;
+const schultyp = p.get('schultyp') ?? '';
+const status = p.get('status') ?? '';
+const eigene = p.get('eigene') === '1';
+const seite = Math.max(1, Number(p.get('seite')) || 1);
+const PRO_SEITE = 50;
+
+const stammdaten = await ladeStammdaten(db);
+
+let abfrage = db
+  .from('bausteine')
+  .select(
+    'id, titel, fach, status, schulstufen, schultypen, veroeffentlichte_version_id, geaendert_am, eigentuemer:profile!bausteine_eigentuemer_id_fkey(anzeigename), kurs_eintraege(nummer, abschnitt:kurs_abschnitte(nummer, titel, kurs:kurse(kurztitel, titel)))',
+    { count: 'exact' },
+  )
+  .order('geaendert_am', { ascending: false })
+  .range((seite - 1) * PRO_SEITE, seite * PRO_SEITE - 1);
+if (q) abfrage = abfrage.or(`titel.ilike.%${q.replace(/[%,()]/g, ' ')}%,schlagworte.cs.{${q.replace(/[{},"]/g, ' ')}}`);
+if (fach) abfrage = abfrage.eq('fach', fach);
+if (stufe) abfrage = abfrage.contains('schulstufen', [stufe]);
+if (schultyp) abfrage = abfrage.contains('schultypen', [schultyp]);
+if (status) abfrage = abfrage.eq('status', status as Status);
+if (eigene) abfrage = abfrage.eq('eigentuemer_id', profil!.id);
+const { data, count, error } = await abfrage;
+
+type Eintrag = { nummer: number; abschnitt: { nummer: number; titel: string; kurs: { kurztitel: string | null; titel: string } | null } | null };
+const ort = (e: Eintrag[]) =>
+  e
+    .map((x) => (x.abschnitt ? `${x.abschnitt.kurs?.kurztitel ?? x.abschnitt.kurs?.titel ?? ''} ${x.abschnitt.nummer}.${x.nummer}` : ''))
+    .filter(Boolean)
+    .join(', ');
+const fachTitel = new Map(stammdaten.faecher.map((f) => [f.slug, f.titel]));
+const seiten = Math.ceil((count ?? 0) / PRO_SEITE);
+const seitenLink = (n: number) => {
+  const u = new URL(Astro.url);
+  u.searchParams.set('seite', String(n));
+  return u.pathname + u.search;
+};
+---
+
+<AppLayout titel="Bausteine" breit>
+  <div class="kopfzeile">
+    <h1>Bausteine</h1>
+    <a class="knopf primaer" href="/bausteine/neu">+ Neuer Baustein</a>
+  </div>
+
+  <form class="filter" method="get" role="search">
+    <label>Suche <input type="search" name="q" value={q} placeholder="Titel oder Schlagwort" /></label>
+    <label
+      >Fach
+      <select name="fach">
+        <option value="">alle</option>
+        {stammdaten.faecher.map((f) => <option value={f.slug} selected={f.slug === fach}>{f.titel}</option>)}
+      </select>
+    </label>
+    <label
+      >Schulstufe
+      <select name="stufe">
+        <option value="">alle</option>
+        {SCHULSTUFEN.map((s) => <option value={s} selected={s === stufe}>{s}.</option>)}
+      </select>
+    </label>
+    <label
+      >Schultyp
+      <select name="schultyp">
+        <option value="">alle</option>
+        {stammdaten.schultypen.map((s) => <option value={s.slug} selected={s.slug === schultyp}>{s.titel}</option>)}
+      </select>
+    </label>
+    <label
+      >Status
+      <select name="status">
+        <option value="">alle</option>
+        <option value="entwurf" selected={status === 'entwurf'}>Entwurf</option>
+        <option value="eingereicht" selected={status === 'eingereicht'}>eingereicht</option>
+        <option value="freigegeben" selected={status === 'freigegeben'}>freigegeben</option>
+        <option value="gesperrt" selected={status === 'gesperrt'}>gesperrt</option>
+      </select>
+    </label>
+    <label class="checkbox"><input type="checkbox" name="eigene" value="1" checked={eigene} /> nur meine</label>
+    <button type="submit">Filtern</button>
+  </form>
+
+  {error && <p class="meldung fehler">{error.message}</p>}
+  <p class="leise">{count ?? 0} Bausteine</p>
+  <div class="tabellen-rahmen">
+    <table class="tabelle">
+      <thead>
+        <tr>
+          <th>Titel</th>
+          <th>Fach</th>
+          <th>Im Kurs</th>
+          <th>Stufen</th>
+          <th>Status</th>
+          <th>Eigentümer</th>
+          <th>geändert</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          (data ?? []).map((b) => (
+            <tr>
+              <td>
+                <a href={`/bausteine/${b.id}`}>{b.titel}</a>
+              </td>
+              <td>{b.fach ? fachTitel.get(b.fach) ?? b.fach : '–'}</td>
+              <td>{ort(b.kurs_eintraege as Eintrag[]) || '–'}</td>
+              <td>{b.schulstufen.length ? b.schulstufen.join(', ') : '–'}</td>
+              <td>
+                <StatusMarke status={b.status as Status} veroeffentlicht={!!b.veroeffentlichte_version_id} />
+              </td>
+              <td>{(b.eigentuemer as { anzeigename: string } | null)?.anzeigename ?? '–'}</td>
+              <td>{datum(b.geaendert_am)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  {
+    seiten > 1 && (
+      <nav class="knopfleiste" aria-label="Seiten">
+        {seite > 1 && <a class="knopf" href={seitenLink(seite - 1)}>← zurück</a>}
+        <span>
+          Seite {seite} von {seiten}
+        </span>
+        {seite < seiten && <a class="knopf" href={seitenLink(seite + 1)}>weiter →</a>}
+      </nav>
+    )
+  }
+</AppLayout>

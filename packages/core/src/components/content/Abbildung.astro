@@ -21,10 +21,12 @@ interface Props {
   pruefen?: boolean;
   /** maximale Breite in px (optional, z. B. für kleine Skizzen) */
   breite?: number;
+  /** „pruefen“-Bilder trotzdem zeigen (Entwicklungsmodus, interne Vorschau der Autoren-App) */
+  intern?: boolean;
 }
 
-const { beschreibung, unterschrift, src, pruefen = false, breite } = Astro.props;
-const anzeigen = src && (!pruefen || import.meta.env.DEV);
+const { beschreibung, unterschrift, src, pruefen = false, breite, intern = import.meta.env.DEV } = Astro.props;
+const anzeigen = src && (!pruefen || intern);
 const stil = breite ? `max-width: min(100%, ${breite}px)` : undefined;
 ---
 

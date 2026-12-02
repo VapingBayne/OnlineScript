@@ -1,0 +1,363 @@
+---
+/**
+ * Baustein bearbeiten: Inhalt + Quiz (Editor), Metadaten, Verlauf; einreichen zur Prüfung.
+ */
+import AppLayout from '../../../layouts/AppLayout.astro';
+import StatusMarke from '../../../components/StatusMarke.astro';
+import BausteinEditor from '../../../components/editor/BausteinEditor.svelte';
+import { ladeBaustein, ladeMedienListe, maengel } from '../../../lib/bausteine';
+import { datum, kommaListe, zeilen, zuSlug, type Status } from '../../../lib/anzeige';
+import { SCHULSTUFEN, ladeStammdaten } from '../../../lib/stammdaten';
+import { istAdmin } from '../../../lib/auth';
+import type { EditorBlock, EditorQuiz } from '../../../components/editor/typen';
+
+const { db, profil } = Astro.locals;
+const id = Astro.params.id!;
+const tab = Astro.url.searchParams.get('tab') ?? 'inhalt';
+let meldung: { art: 'erfolg' | 'fehler' | 'info'; text: string } | null = null;
+const hinweis = Astro.url.searchParams.get('hinweis');
+if (hinweis) meldung = { art: 'info', text: hinweis };
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  if (aktion === 'metadaten') {
+    const titel = String(form.get('titel') ?? '').trim();
+    const dauer = Number(form.get('dauer_min')) || null;
+    const schwierigkeit = Number(form.get('schwierigkeit')) || null;
+    const { error } = await db
+      .from('bausteine')
+      .update({
+        titel,
+        slug: zuSlug(String(form.get('slug') ?? '') || titel),
+        fach: String(form.get('fach') ?? '') || null,
+        lernziele: zeilen(form.get('lernziele')),
+        dauer_min: dauer,
+        schulstufen: form.getAll('schulstufen').map(Number).filter((n) => n >= 1 && n <= 13),
+        schultypen: form.getAll('schultypen').map(String),
+        schlagworte: kommaListe(form.get('schlagworte')),
+        lehrplanbezug: String(form.get('lehrplanbezug') ?? '').trim() || null,
+        schwierigkeit,
+        quelle: String(form.get('quelle') ?? '').trim() || null,
+      })
+      .eq('id', id);
+    meldung = error
+      ? { art: 'fehler', text: error.code === '23505' ? 'Diesen Kurznamen gibt es in einem Kursabschnitt schon.' : error.message }
+      : { art: 'erfolg', text: 'Metadaten gespeichert.' };
+  } else if (aktion === 'einreichen') {
+    const b = await ladeBaustein(db, id);
+    const fehlt = b ? maengel(b) : ['Baustein nicht gefunden.'];
+    if (fehlt.length) meldung = { art: 'fehler', text: `Einreichen noch nicht möglich: ${fehlt.join(' ')}` };
+    else {
+      const { error } = await db.rpc('inhalt_einreichen', {
+        p_typ: 'baustein',
+        p_id: id,
+        p_kommentar: String(form.get('kommentar') ?? '').trim() || undefined,
+      });
+      meldung = error ? { art: 'fehler', text: error.message } : { art: 'erfolg', text: 'Zur Prüfung eingereicht. Du bekommst hier eine Rückmeldung.' };
+    }
+  } else if (aktion === 'zurueckziehen') {
+    const { error } = await db.from('bausteine').update({ status: 'entwurf' }).eq('id', id).eq('status', 'eingereicht');
+    meldung = error ? { art: 'fehler', text: error.message } : { art: 'info', text: 'Einreichung zurückgezogen.' };
+  } else if (aktion === 'wiederherstellen') {
+    const versionId = String(form.get('version'));
+    const { data: alt } = await db.from('baustein_versionen').select('nummer, bloecke, quiz').eq('id', versionId).eq('baustein_id', id).single();
+    if (!alt) meldung = { art: 'fehler', text: 'Version nicht gefunden.' };
+    else {
+      const { error } = await db.from('baustein_versionen').insert({
+        baustein_id: id,
+        bloecke: alt.bloecke,
+        quiz: alt.quiz,
+        autor_id: profil!.id,
+        kommentar: `Version ${alt.nummer} wiederhergestellt`,
+        nummer: 0,
+      });
+      meldung = error ? { art: 'fehler', text: error.message } : { art: 'erfolg', text: `Version ${alt.nummer} ist wieder die aktuelle Version.` };
+    }
+  } else if (aktion === 'loeschen') {
+    const { error } = await db.from('bausteine').delete().eq('id', id);
+    if (!error) return Astro.redirect('/bausteine?eigene=1');
+    meldung = {
+      art: 'fehler',
+      text: error.code === '23503' ? 'Der Baustein ist noch in einem Kurs eingeordnet – zuerst dort entfernen.' : error.message,
+    };
+  }
+}
+
+const b = await ladeBaustein(db, id);
+if (!b) return new Response('Baustein nicht gefunden oder keine Berechtigung.', { status: 404 });
+
+const [stammdaten, medien, protokoll, versionen] = await Promise.all([
+  ladeStammdaten(db),
+  tab === 'inhalt' ? ladeMedienListe(db) : Promise.resolve([]),
+  db.from('freigabe_protokoll').select('aktion, kommentar, am, von').eq('objekt_typ', 'baustein').eq('objekt_id', id).order('am', { ascending: false }).limit(20),
+  tab === 'verlauf'
+    ? db.from('baustein_versionen').select('id, nummer, kommentar, erstellt_am, autor:profile(anzeigename)').eq('baustein_id', id).order('nummer', { ascending: false })
+    : Promise.resolve({ data: [] }),
+]);
+
+const schreibgeschuetzt = !b.darfBearbeiten || b.status === 'gesperrt';
+const fehlt = maengel(b);
+const letzteRueckweisung = (protokoll.data ?? []).find((p) => p.aktion === 'zurueckgewiesen');
+const zuletztEingereicht = (protokoll.data ?? []).find((p) => p.aktion === 'eingereicht');
+const offeneRueckmeldung =
+  b.status === 'entwurf' && letzteRueckweisung && (!zuletztEingereicht || zuletztEingereicht.am < letzteRueckweisung.am) ? letzteRueckweisung : null;
+const AKTION: Record<string, string> = { eingereicht: 'eingereicht', freigegeben: 'freigegeben', zurueckgewiesen: 'zurückgewiesen', gesperrt: 'gesperrt' };
+const tabs = [
+  { id: 'inhalt', label: 'Inhalt & Quiz' },
+  { id: 'metadaten', label: 'Metadaten' },
+  { id: 'verlauf', label: 'Verlauf' },
+];
+---
+
+<AppLayout titel={b.titel} breit>
+  <p class="leise"><a href="/bausteine">Bausteine</a> ›</p>
+  <div class="kopfzeile">
+    <div>
+      <h1>{b.titel}</h1>
+      <p class="leise">
+        <StatusMarke status={b.status as Status} veroeffentlicht={!!b.veroeffentlichte_version_id} />
+        {b.version && <> · Version {b.version.nummer} vom {datum(b.version.erstellt_am)}</>}
+        · von {b.eigentuemerName}
+        {b.eintraege.map((e) => <> · {e.abschnitt.kurs.titel} › {e.abschnitt.nummer}.{e.nummer}</>)}
+      </p>
+    </div>
+    <div class="knopfleiste">
+      <a class="knopf" href={`/bausteine/${id}/vorschau`} target="_blank" rel="noopener">Vorschau ↗</a>
+      {
+        b.darfBearbeiten && b.status === 'entwurf' && (
+          <form method="post" class="knopfleiste">
+            <input type="hidden" name="aktion" value="einreichen" />
+            <input type="text" name="kommentar" placeholder="Nachricht an die Prüfung (optional)" aria-label="Nachricht an die Prüfung" />
+            <button type="submit" class="primaer" disabled={fehlt.length > 0} title={fehlt.join(' ')}>
+              Zur Prüfung einreichen
+            </button>
+          </form>
+        )
+      }
+      {
+        b.darfBearbeiten && b.status === 'eingereicht' && (
+          <form method="post">
+            <input type="hidden" name="aktion" value="zurueckziehen" />
+            <button type="submit">Einreichung zurückziehen</button>
+          </form>
+        )
+      }
+      {istAdmin(profil) && b.status === 'eingereicht' && <a class="knopf primaer" href={`/pruefung/baustein/${id}`}>Prüfen</a>}
+    </div>
+  </div>
+
+  {meldung && <p class={`meldung ${meldung.art}`} role={meldung.art === 'fehler' ? 'alert' : 'status'}>{meldung.text}</p>}
+  {
+    offeneRueckmeldung && (
+      <p class="meldung warnung">
+        <strong>Rückmeldung aus der Prüfung ({datum(offeneRueckmeldung.am)}):</strong> {offeneRueckmeldung.kommentar}
+      </p>
+    )
+  }
+  {b.status === 'entwurf' && fehlt.length > 0 && b.darfBearbeiten && <p class="meldung info">Vor dem Einreichen noch: {fehlt.join(' ')}</p>}
+  {b.status === 'gesperrt' && <p class="meldung fehler">Dieser Baustein ist gesperrt und kann nicht bearbeitet werden.</p>}
+  {!b.darfBearbeiten && <p class="meldung info">Du kannst diesen Baustein ansehen, aber nicht bearbeiten. Du kannst ihn in eigene Kurse aufnehmen.</p>}
+
+  <nav class="tabs knopfleiste" aria-label="Bereiche">
+    {
+      tabs.map((t) => (
+        <a class:list={['knopf', { primaer: tab === t.id }]} href={`?tab=${t.id}`} aria-current={tab === t.id ? 'page' : undefined}>
+          {t.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    tab === 'inhalt' && (
+      <BausteinEditor
+        client:load
+        bausteinId={id}
+        startBloecke={(b.version?.bloecke ?? []) as EditorBlock[]}
+        startQuiz={(b.version?.quiz ?? null) as EditorQuiz | null}
+        startMedien={medien}
+        {schreibgeschuetzt}
+        eingereicht={b.status === 'eingereicht'}
+      />
+    )
+  }
+
+  {
+    tab === 'metadaten' && (
+      <form method="post" class="formular metadaten">
+        <input type="hidden" name="aktion" value="metadaten" />
+        <fieldset disabled={schreibgeschuetzt}>
+          <legend>Allgemein</legend>
+          <div class="formular">
+            <label>
+              Titel
+              <input type="text" name="titel" value={b.titel} required minlength="2" />
+            </label>
+            <label>
+              Kurzname für die Adresse
+              <input type="text" name="slug" value={b.slug} pattern="[a-z0-9\-]+" required />
+              <span class="hinweis">Ändert die Adresse auf der Lernseite – nach der Veröffentlichung nur mit gutem Grund ändern.</span>
+            </label>
+            <label>
+              Fach
+              <select name="fach">
+                <option value="">– bitte wählen –</option>
+                {stammdaten.faecher.map((f) => (
+                  <option value={f.slug} selected={f.slug === b.fach}>
+                    {f.titel}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Lernziele (eines pro Zeile)
+              <textarea name="lernziele" rows="4">{b.lernziele.join('\n')}</textarea>
+            </label>
+            <label>
+              Dauer in Minuten (optional)
+              <input type="number" name="dauer_min" min="1" max="1000" value={b.dauer_min ?? ''} />
+            </label>
+            <label>
+              Schwierigkeit
+              <select name="schwierigkeit">
+                <option value="">–</option>
+                <option value="1" selected={b.schwierigkeit === 1}>leicht</option>
+                <option value="2" selected={b.schwierigkeit === 2}>mittel</option>
+                <option value="3" selected={b.schwierigkeit === 3}>schwer</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset disabled={schreibgeschuetzt}>
+          <legend>Einordnung im Schulsystem</legend>
+          <div class="formular">
+            <div class="feld">
+              Schulstufen
+              <div class="stufen">
+                {SCHULSTUFEN.map((s) => (
+                  <label class="checkbox">
+                    <input type="checkbox" name="schulstufen" value={s} checked={b.schulstufen.includes(s)} />
+                    {s}.
+                  </label>
+                ))}
+              </div>
+              <span class="hinweis">1.–4. Volksschule, 5.–8. Sekundarstufe I, 9.–13. Sekundarstufe II (HTL: 1. Jahrgang = 9. Schulstufe)</span>
+            </div>
+            <div class="feld">
+              Schultypen
+              <div class="schultypen">
+                {stammdaten.schultypen.map((s) => (
+                  <label class="checkbox">
+                    <input type="checkbox" name="schultypen" value={s.slug} checked={b.schultypen.includes(s.slug)} />
+                    {s.titel}
+                  </label>
+                ))}
+              </div>
+            </div>
+            <label>
+              Schlagworte (durch Komma getrennt)
+              <input type="text" name="schlagworte" value={b.schlagworte.join(', ')} placeholder="z. B. Statik, Lager, Gleichgewicht" />
+            </label>
+            <label>
+              Lehrplanbezug (optional)
+              <input type="text" name="lehrplanbezug" value={b.lehrplanbezug ?? ''} />
+            </label>
+            <label>
+              Quelle (intern, nicht öffentlich)
+              <input type="text" name="quelle" value={b.quelle ?? ''} placeholder="z. B. eigenes Skript 2024" />
+            </label>
+          </div>
+        </fieldset>
+        {!schreibgeschuetzt && <div><button type="submit" class="primaer">Metadaten speichern</button></div>}
+      </form>
+    )
+  }
+
+  {
+    tab === 'verlauf' && (
+      <section>
+        <h2>Versionen</h2>
+        <table class="tabelle">
+          <thead>
+            <tr>
+              <th>Nr.</th>
+              <th>gespeichert</th>
+              <th>von</th>
+              <th>Kommentar</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {(versionen.data ?? []).map((v) => (
+              <tr>
+                <td>
+                  {v.nummer}
+                  {v.id === b.veroeffentlichte_version_id && <span class="status status-freigegeben">online</span>}
+                  {v.id === b.aktuelle_version_id && <span class="status">aktuell</span>}
+                </td>
+                <td>{datum(v.erstellt_am)}</td>
+                <td>{(v.autor as { anzeigename: string } | null)?.anzeigename ?? '–'}</td>
+                <td>{v.kommentar ?? ''}</td>
+                <td class="knopfleiste">
+                  <a href={`/bausteine/${id}/vorschau?version=${v.id}`} target="_blank" rel="noopener">
+                    ansehen
+                  </a>
+                  {!schreibgeschuetzt && v.id !== b.aktuelle_version_id && (
+                    <form method="post">
+                      <input type="hidden" name="aktion" value="wiederherstellen" />
+                      <input type="hidden" name="version" value={v.id} />
+                      <button type="submit" class="link-knopf">
+                        wiederherstellen
+                      </button>
+                    </form>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2>Prüfung</h2>
+        {(protokoll.data ?? []).length === 0 ? (
+          <p class="leise">Noch nicht eingereicht.</p>
+        ) : (
+          <ul>
+            {(protokoll.data ?? []).map((p) => (
+              <li>
+                {datum(p.am)}: {AKTION[p.aktion]}
+                {p.kommentar && <> – „{p.kommentar}“</>}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {b.darfBearbeiten && !b.veroeffentlichte_version_id && b.eigentuemer_id === profil!.id && (
+          <form method="post" onsubmit="return confirm('Baustein endgültig löschen?')">
+            <h2>Löschen</h2>
+            <input type="hidden" name="aktion" value="loeschen" />
+            <button type="submit" class="gefahr">
+              Baustein löschen
+            </button>
+          </form>
+        )}
+      </section>
+    )
+  }
+</AppLayout>
+
+<style>
+  .tabs {
+    margin: 0.5rem 0 1rem;
+  }
+  .metadaten fieldset {
+    margin-bottom: 1rem;
+  }
+  .stufen,
+  .schultypen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-weight: 400;
+  }
+</style>

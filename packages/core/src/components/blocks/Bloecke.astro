@@ -19,9 +19,11 @@ interface Props {
   bloecke: readonly Block[];
   /** löst eine Medien-ID in eine URL auf (Standard: medium ist bereits ein Pfad in public/) */
   medienUrl?: (medium: string) => string;
+  /** „pruefen“-Bilder mit Warnhinweis zeigen (interne Vorschau); Standard: nur im Entwicklungsmodus */
+  intern?: boolean;
 }
 
-const { bloecke, medienUrl = (m: string) => m } = Astro.props;
+const { bloecke, medienUrl = (m: string) => m, intern = import.meta.env.DEV } = Astro.props;
 
 // nacheinander (nicht parallel), damit die Überschriften-IDs in Lesereihenfolge vergeben werden
 const slugger = neuerSlugger();
@@ -35,6 +37,7 @@ const abbildungProps = (b: Extract<Unterblock, { typ: 'abbildung' }>) => ({
   src: b.medium ? medienUrl(b.medium) : undefined,
   breite: b.breite,
   pruefen: b.pruefen,
+  intern,
 });
 ---
 
