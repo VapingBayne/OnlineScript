@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 365" width="800" height="365" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Freimachen einer Schubkarre, die mit dem Rad in einer Mauerecke steht und mit den Griffen an der Wand lehnt: links die Lageskizze, rechts die freigemachte Schubkarre mit F_A (Wand, waagrecht), F_C (Mauerkante, waagrecht), F_B (Boden, senkrecht) und der Gewichtskraft F_G.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="800" height="365" fill="#fff"/>
+<path d="M10,230 L80,230 L80,300 L314,300 L314,40 L336,40 L336,318 L10,318 Z" fill="url(#h)" stroke="#111" stroke-width="1.4"/><line x1="120" y1="262" x2="310" y2="80" stroke="#333" stroke-width="5" stroke-linecap="round"/><polygon points="136.1,235.5 222.8,152.5 169.2,111 100.9,162.6" fill="#cfd6de" stroke="#111" stroke-width="1.6"/><circle cx="120" cy="262" r="38" fill="#dfe6ee" stroke="#111" stroke-width="1.6"/><circle cx="120" cy="262" r="5" fill="#fff" stroke="#111" stroke-width="1.4"/><line class="kr" x1="157.5" y1="143.8" x2="157.5" y2="203.8"/><text x="123.5" y="149.8" class="kf frei" >F<tspan class="s" dy="4">G</tspan></text><text x="290" y="66" class="f" >A</text><text x="64" y="252" class="f" >C</text><text x="130" y="290" class="f frei" >B</text><path d="M368,175 h24 M368,185 h24" stroke="#111" stroke-width="2"/><line x1="530" y1="262" x2="720" y2="80" stroke="#333" stroke-width="5" stroke-linecap="round"/><polygon points="546.1,235.5 632.8,152.5 579.2,111 510.9,162.6" fill="#cfd6de" stroke="#111" stroke-width="1.6"/><circle cx="530" cy="262" r="38" fill="#dfe6ee" stroke="#111" stroke-width="1.6"/><circle cx="530" cy="262" r="5" fill="#fff" stroke="#111" stroke-width="1.4"/><line class="kr" x1="567.5" y1="143.8" x2="567.5" y2="203.8"/><text x="533.5" y="149.8" class="kf frei" >F<tspan class="s" dy="4">G</tspan></text><text x="700" y="66" class="f" >A</text><text x="474" y="252" class="f" >C</text><text x="540" y="290" class="f frei" >B</text><line class="kr" x1="782" y1="80" x2="723" y2="80"/><text x="760" y="70" class="kf" >F<tspan class="s" dy="4">A</tspan></text><line class="kr" x1="432" y1="262" x2="489" y2="262"/><text x="432" y="252" class="kf" >F<tspan class="s" dy="4">C</tspan></text><line class="kr" x1="530" y1="356" x2="530" y2="303"/><text x="538" y="348" class="kf" >F<tspan class="s" dy="4">B</tspan></text>
+</svg>
