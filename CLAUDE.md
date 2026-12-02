@@ -48,6 +48,15 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
 - Veröffentlichen nur nach Prüfung durch den Admin (`entwurf → eingereicht → freigegeben`).
 - Bis die Migration abgeschlossen ist, bleiben die Dateien in `src/content/` die Quelle; danach werden
   Inhalte nur noch über die Autoren-App (bzw. das Migrationsskript) geändert.
+- **Selbst betreibbar:** Alles muss auf einem eigenen Server laufen. Supabase self-hosted (Docker Compose),
+  Autoren-App mit `@astrojs/node`, Lernseite statisch über Caddy, Build-Dienst für den Neubau nach Freigabe.
+  Kein Hoster-spezifischer Code (keine Netlify-/Cloudflare-Funktionen); Konfiguration in `betrieb/`.
+- **Bausteine und Kurse:** Ein Baustein (bisher Unterkapitel) ist eine wiederverwendbare Lerneinheit.
+  Kurse sind Zusammenstellungen von Bausteinen. Jeder Lehrer kann eigene Kurse bauen; die bisherigen
+  Fächer werden offizielle Kurse. Klassen und Kurszuweisung folgen in Phase 3.
+- **Metadaten** an Bausteinen und Aufgaben (österreichisches Schulsystem): Schulstufe 1–13, Schultyp
+  (Volksschule, Mittelschule, AHS-Unterstufe/-Oberstufe, PTS, Berufsschule, HTL, HAK, HLW, BAfEP,
+  Fachschule …, erweiterbare Tabelle), Fach, Schlagworte, Lehrplanbezug, Dauer, Schwierigkeit.
 
 ---
 
@@ -266,26 +275,41 @@ Quizzes und Übungen behalten ihre bisherigen Felder (eigene Tabellen, versionie
 
 ```
 profile(id = auth.users.id, anzeigename, rolle_global)          -- admin | autor | nutzer
-fach_autoren(fach_id, profil_id)                                 -- wer in welchem Fach schreiben darf
-faecher(id, slug, titel, beschreibung, reihenfolge, farbe)
-kapitel(id, fach_id, slug, nummer, titel, jahrgang, lehrplanbezug, beschreibung)
-unterkapitel(id, kapitel_id, slug, nummer, titel, lernziele text[], dauer_min,
-             status, veroeffentlichte_version_id)                -- entwurf | eingereicht | freigegeben
-unterkapitel_versionen(id, unterkapitel_id, bloecke jsonb, autor_id, kommentar, erstellt_am)
-quizzes(id, unterkapitel_id, ...) / uebungen(id, unterkapitel_id, ...)   -- analog versioniert
+faecher(id, slug, titel, farbe)                                  -- Metadatum, z. B. maschinenelemente, deutsch
+schultypen(id, slug, titel, land, schulstufe_von, schulstufe_bis, reihenfolge)  -- AT vorbelegt, erweiterbar
+
+-- Bausteine: wiederverwendbare Lerneinheiten (bisher Unterkapitel)
+bausteine(id, slug, titel, fach_id, lernziele text[], dauer_min,
+          schulstufen int[], schultypen text[], schlagworte text[], lehrplanbezug, schwierigkeit,
+          eigentuemer_id, status, veroeffentlichte_version_id)    -- entwurf | eingereicht | freigegeben
+baustein_versionen(id, baustein_id, bloecke jsonb, quiz jsonb, autor_id, kommentar, erstellt_am)
+
+-- Aufgabenpool (Übungsbeispiele einzeln, mit denselben Metadaten)
+aufgaben(id, baustein_id null, titel, angabe, ergebnis, loesungsweg, bild_medium, schwierigkeit,
+         schulstufen int[], schultypen text[], schlagworte text[], eigentuemer_id, status)
+
+-- Kurse: Zusammenstellung von Bausteinen durch Lehrer (offizielle Kurse = bisherige Fächer)
+kurse(id, slug, titel, beschreibung, fach_id, schulstufen int[], schultypen text[],
+      eigentuemer_id, sichtbarkeit, status)                     -- privat | schule | oeffentlich
+kurs_abschnitte(id, kurs_id, nummer, titel, jahrgang)            -- bisher Kapitel
+kurs_eintraege(abschnitt_id, baustein_id, nummer)                -- Reihenfolge der Bausteine
+arbeitsblaetter(id, titel, eigentuemer_id) / arbeitsblatt_aufgaben(arbeitsblatt_id, aufgabe_id, nummer)
+
 medien(id, pfad, bucket, alt, urheber, rechte_bestaetigt, pruefen, hochgeladen_von)
 ```
 
 - Storage: Bucket `oeffentlich` (freigegebene Bilder/Downloads) und `privat` (Entwürfe, `pruefen`-Bilder).
-- RLS: Autoren bearbeiten nur Entwürfe ihrer Fächer; nur `admin` setzt `freigegeben`; der Build liest
-  mit dem Service-Key ausschließlich freigegebene Versionen. Service-Key nie im Browser.
+- RLS: Autoren bearbeiten nur eigene Entwürfe (bzw. die von Mitautoren); nur `admin` setzt `freigegeben`;
+  eigene, private Kurse aus freigegebenen Bausteinen darf jeder Lehrer ohne Freigabe zusammenstellen.
+  Der Build liest mit dem Service-Key ausschließlich freigegebene Inhalte. Service-Key nie im Browser.
 
 ## Datenmodell (Phase 3/4 – nur zur Orientierung, noch NICHT umsetzen)
 
 ```
 schulen(id, name, ort)
 schul_mitglieder(schule_id, profil_id, rolle)        -- lehrer | schueler
-klassen(id, schule_id, name, schuljahr, fach)        -- z. B. "2AHMBT", "2026/27"
+klassen(id, schule_id, name, schuljahr, schulstufe, schultyp, lehrer_id)  -- z. B. "2AHMBT", "2026/27"
+klassen_kurse(klasse_id, kurs_id)                    -- Lehrer weist seiner Klasse Kurse zu
 klassen_mitglieder(klasse_id, profil_id, rolle)      -- lehrer | schueler
 einladungen(code, klasse_id, gueltig_bis)            -- Beitritt per Klassencode
 abos(profil_id, typ, status, stripe_customer_id, laeuft_bis)  -- Phase 4: kursteilnehmer | lehrerlizenz
