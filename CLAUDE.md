@@ -276,7 +276,7 @@ Ein Unterkapitel ist eine Liste typisierter Blöcke (zod-Schema in `packages/cor
 |---|---|
 | `text` | Markdown mit `$…$`/`$$…$$` |
 | `merksatz` | `titel?`, Markdown |
-| `beispiel` | `titel`, `inhalt` (Unterblöcke: `text`, `abbildung`, `tabelle` – Skizzen im Beispiel) |
+| `beispiel` | `titel?`, `inhalt` (Unterblöcke: `text`, `abbildung`, `tabelle` – Skizzen im Beispiel) |
 | `abbildung` | `medium` (Medien-ID), `beschreibung` (Pflicht), `breite?`, `pruefen` |
 | `simulation` | `name` (Registry), `props` (geprüft mit dem Props-Schema der Simulation) |
 | `tabelle` | Markdown-Tabelle |
@@ -413,6 +413,8 @@ npm run db:stop
 npm run db:reset     # Migrationen + seed.sql neu einspielen (Testkonten *@lokal.test, siehe seed.sql)
 npm run db:test      # RLS-Tests (supabase/tests/*.test.sql, pgTAP)
 npm run import:inhalte [-- --trocken]   # Dateien aus apps/learn/src/content → Supabase (mehrfach ausführbar)
+# Lernseite aus der Datenbank bauen: INHALTE_QUELLE=datenbank in der .env (Standard: dateien).
+# Ergebnis ist seitengleich mit dem Build aus den Dateien (285 Seiten, geprüft am 02.12.2026).
 npm run supabase -- migration new <name>
 npm run supabase -- status   # URLs und lokale Schlüssel
 

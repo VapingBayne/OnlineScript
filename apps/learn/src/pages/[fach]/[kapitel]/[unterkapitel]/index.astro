@@ -4,6 +4,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Merksatz from '@core/components/content/Merksatz.astro';
 import Beispiel from '@core/components/content/Beispiel.astro';
 import Abbildung from '@core/components/content/Abbildung.astro';
+import Bloecke from '@core/components/blocks/Bloecke.astro';
+import { ueberschriften } from '@core/lib/bloecke';
 import { fachZu, kapitelZu, unterkapitelDesFachs, unterkapitelSeiten, type UnterkapitelInfo } from '@/lib/inhalte';
 import { nachbarn } from '@core/lib/kapitel';
 import { krumen } from '@/lib/krumen';
@@ -21,7 +23,8 @@ const { u } = Astro.props;
 const d = u.eintrag.data;
 const fach = await fachZu(u.fach);
 const kapitel = await kapitelZu(u.fach, u.kapitel);
-const { Content, headings } = await render(u.eintrag);
+// Inhalt aus der Datenbank (Blöcke) oder aus einer MDX-Datei
+const { Content, headings } = d.bloecke ? { Content: undefined, headings: ueberschriften(d.bloecke) } : await render(u.eintrag);
 const inhaltsverzeichnis = headings.filter((h) => h.depth === 2);
 
 const alle = await unterkapitelDesFachs(u.fach);
@@ -74,7 +77,7 @@ const { vorher, nachher } = nachbarn(
     }
 
     <div class="inhalt">
-      <Content components={{ Merksatz, Beispiel, Abbildung }} />
+      {d.bloecke ? <Bloecke bloecke={d.bloecke} /> : Content && <Content components={{ Merksatz, Beispiel, Abbildung }} />}
     </div>
 
     {

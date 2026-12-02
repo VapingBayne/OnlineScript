@@ -10,6 +10,67 @@ import remarkMath from 'remark-math';
 import remarkRehype from 'remark-rehype';
 import rehypeKatex from 'rehype-katex';
 import rehypeStringify from 'rehype-stringify';
+import remarkSmartypants from 'remark-smartypants';
+import { toString } from 'mdast-util-to-string';
+import type { Heading, Nodes, Root } from 'mdast';
+
+/** vergibt eindeutige IDs für Überschriften (github-slugger, wie Astro bei MDX) */
+export interface Slugger {
+  slug(text: string): string;
+}
+
+export interface Ueberschrift {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+function ueberschriftenIn(baum: Root): Heading[] {
+  const liste: Heading[] = [];
+  const besuche = (k: Nodes) => {
+    if (k.type === 'heading') liste.push(k);
+    if ('children' in k) k.children.forEach(besuche);
+  };
+  besuche(baum);
+  return liste;
+}
+
+/** remark-Plugin: setzt an jeder Überschrift eine ID aus dem übergebenen Slugger */
+function remarkUeberschriftenIds(optionen: { slugger: Slugger }) {
+  return (baum: Root) => {
+    for (const h of ueberschriftenIn(baum)) {
+      h.data = { ...h.data, hProperties: { ...h.data?.hProperties, id: optionen.slugger.slug(toString(h)) } };
+    }
+  };
+}
+
+/**
+ * Markdown → HTML mit Überschriften-IDs (für Inhaltsblöcke; Slugger gilt für die ganze Seite).
+ * Plugin-Reihenfolge wie Astro bei MDX (gfm → smartypants → math), damit Inhalte aus der
+ * Datenbank genauso aussehen wie bisher (z. B. typografische Apostrophe „Hooke’sches“).
+ */
+export async function markdownZuHtmlMitIds(text: string, slugger: Slugger): Promise<string> {
+  const p = unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkSmartypants)
+    .use(remarkMath)
+    .use(remarkUeberschriftenIds, { slugger })
+    .use(remarkRehype)
+    .use(rehypeKatex)
+    .use(rehypeStringify);
+  return String(await p.process(text));
+}
+
+/** Überschriften eines Markdown-Textes mit denselben IDs wie markdownZuHtmlMitIds */
+export function ueberschriftenAusMarkdown(text: string, slugger: Slugger): Ueberschrift[] {
+  const p = unified().use(remarkParse).use(remarkGfm).use(remarkSmartypants).use(remarkMath);
+  const baum = p.runSync(p.parse(text)) as Root;
+  return ueberschriftenIn(baum).map((h) => {
+    const t = toString(h);
+    return { depth: h.depth, slug: slugger.slug(t), text: t };
+  });
+}
 
 const prozessor = unified()
   .use(remarkParse)

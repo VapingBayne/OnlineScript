@@ -2,9 +2,13 @@
 /**
  * Rendert die Inhaltsblöcke eines Bausteins. Wird von der Lernseite und von der
  * Vorschau der Autoren-App verwendet – beide zeigen dadurch exakt dasselbe.
+ *
+ * Überschriften bekommen IDs in Darstellungsreihenfolge (texteInReihenfolge),
+ * passend zu ueberschriften() für das Inhaltsverzeichnis.
  */
 import type { Block, Unterblock } from '../../schemas/bloecke';
-import { markdownZuHtml } from '../../lib/markdown';
+import { markdownZuHtmlMitIds } from '../../lib/markdown';
+import { neuerSlugger, texteInReihenfolge } from '../../lib/bloecke';
 import { dateiPfad } from '../../lib/urls';
 import Merksatz from '../content/Merksatz.astro';
 import Beispiel from '../content/Beispiel.astro';
@@ -12,46 +16,50 @@ import Abbildung from '../content/Abbildung.astro';
 import Simulation from './Simulation.astro';
 
 interface Props {
-  /** Blöcke eines Bausteins bzw. (rekursiv) die Unterblöcke eines Beispiels */
-  bloecke: readonly (Block | Unterblock)[];
-  /** löst eine Medien-ID in eine URL auf (bis zur Migration: Pfad in public/) */
+  bloecke: readonly Block[];
+  /** löst eine Medien-ID in eine URL auf (Standard: medium ist bereits ein Pfad in public/) */
   medienUrl?: (medium: string) => string;
 }
 
 const { bloecke, medienUrl = (m: string) => m } = Astro.props;
 
-const html = await Promise.all(
-  bloecke.map((b) => ('markdown' in b ? markdownZuHtml(b.markdown) : Promise.resolve(''))),
-);
+// nacheinander (nicht parallel), damit die Überschriften-IDs in Lesereihenfolge vergeben werden
+const slugger = neuerSlugger();
+const html = new Map<string, string>();
+for (const t of texteInReihenfolge(bloecke)) {
+  html.set(t.id, await markdownZuHtmlMitIds(t.markdown, slugger));
+}
+
+const abbildungProps = (b: Extract<Unterblock, { typ: 'abbildung' }>) => ({
+  beschreibung: b.beschreibung,
+  src: b.medium ? medienUrl(b.medium) : undefined,
+  breite: b.breite,
+  pruefen: b.pruefen,
+});
 ---
 
 {
-  bloecke.map((b, i) => {
+  bloecke.map((b) => {
     switch (b.typ) {
       case 'text':
       case 'tabelle':
-        return <div class="block-text" set:html={html[i]} />;
+        return <div class="block-text" set:html={html.get(b.id)} />;
       case 'merksatz':
         return (
           <Merksatz titel={b.titel}>
-            <Fragment set:html={html[i]} />
+            <Fragment set:html={html.get(b.id)} />
           </Merksatz>
         );
       case 'beispiel':
         return (
           <Beispiel titel={b.titel}>
-            <Astro.self bloecke={b.inhalt} medienUrl={medienUrl} />
+            {b.inhalt.map((u) =>
+              u.typ === 'abbildung' ? <Abbildung {...abbildungProps(u)} /> : <Fragment set:html={html.get(u.id)} />,
+            )}
           </Beispiel>
         );
       case 'abbildung':
-        return (
-          <Abbildung
-            beschreibung={b.beschreibung}
-            src={b.medium ? medienUrl(b.medium) : undefined}
-            breite={b.breite}
-            pruefen={b.pruefen}
-          />
-        );
+        return <Abbildung {...abbildungProps(b)} />;
       case 'simulation':
         return <Simulation name={b.name} props={b.props} />;
       case 'download':

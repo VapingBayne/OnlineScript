@@ -43,7 +43,7 @@ export type RohBlock =
   | RohText
   | RohAbbildung
   | { id: string; typ: 'merksatz'; titel?: string; markdown: string }
-  | { id: string; typ: 'beispiel'; titel: string; inhalt: RohUnterblock[] }
+  | { id: string; typ: 'beispiel'; titel?: string; inhalt: RohUnterblock[] }
   | { id: string; typ: 'simulation'; name: string; props: Record<string, string | number> };
 
 export interface Umwandlung {
@@ -178,7 +178,7 @@ export function mdxZuBloecken(quelltext: string): Umwandlung {
         warnungen.push(`Zeile ${kind.position?.start.line ?? 0}: <${kind.name}> in einem Beispiel – nicht übernommen.`);
         return undefined;
       });
-      return { id, typ: 'beispiel', titel: typeof attr.titel === 'string' ? attr.titel : 'Beispiel', inhalt };
+      return { id, typ: 'beispiel', ...(typeof attr.titel === 'string' ? { titel: attr.titel } : {}), inhalt };
     }
     if (name === 'Abbildung') return abbildung(neueId(), knoten, warnungen);
     if (name in SIMULATIONEN) {

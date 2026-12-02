@@ -53,7 +53,8 @@ export const unterblockSchema = z.union([textBlock, abbildungBlock, tabelleBlock
 const beispielBlock = z.object({
   id: blockId,
   typ: z.literal('beispiel'),
-  titel: z.string().trim().min(1, 'Ein Beispiel braucht einen Titel.'),
+  /** ohne Titel steht nur „Beispiel“ über dem Kasten */
+  titel: z.string().trim().min(1).optional(),
   inhalt: z.array(unterblockSchema).min(1, 'Das Beispiel ist leer.'),
 });
 

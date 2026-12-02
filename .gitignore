@@ -32,3 +32,6 @@ abbildungen-pruefen.html
 
 # Lokale Prüfliste der Änderungen (Maschinenelemente)
 pruefliste-maschinenelemente.html
+
+# Medien aus der Datenbank (werden beim Build geladen)
+apps/learn/public/medien/
