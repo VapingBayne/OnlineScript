@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 409.5" width="560" height="409.5" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Lageplan mit Seileck: Die Seilstrahlen 0 bis 3 werden parallel zu den Polstrahlen S₀ bis S₃ eingezeichnet (Schnittpunkte I, II, III auf den Wirklinien). Die äußeren Seilstrahlen 0 und 3 schneiden sich im Punkt S, durch den die Wirklinie der Resultierenden F_r geht.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="560" height="409.5" fill="#fff"/>
+<path d="M75,160 C75,77.5 219,100 291,85 C381,73.75 444,130 435,167.5 C426,227.5 309,238.75 219,227.5 C111,220 75,197.5 75,160 Z" fill="#eef2f7" stroke="#111" stroke-width="1.5"/><line class="d" x1="179.7" y1="35.1" x2="40.9" y2="431.5"/><line class="kr" x1="149.3" y1="121.9" x2="123.8" y2="194.7"/><circle cx="150" cy="120" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="97.8" y="204.7" class="kf frei" >F<tspan class="s" dy="4">1</tspan></text><text x="179.1" y="53.9" class="klein" transform="rotate(19.3 179.1 53.9)">WL 1</text><line class="d" x1="270" y1="25" x2="270" y2="445"/><line class="kr" x1="270" y1="117" x2="270" y2="151"/><circle cx="270" cy="115" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="276" y="161" class="kf frei" >F<tspan class="s" dy="4">2</tspan></text><text x="276" y="45" class="klein" transform="rotate(0 276 45)">WL 2</text><line class="d" x1="319.1" y1="41.8" x2="510" y2="416"/><line class="kr" x1="360.9" y1="123.8" x2="386.2" y2="173.3"/><circle cx="360" cy="122" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="392.2" y="183.3" class="kf frei" >F<tspan class="s" dy="4">3</tspan></text><text x="334.2" y="59.6" class="klein" transform="rotate(-27 334.2 59.6)">WL 3</text><line x1="74.6" y1="215.4" x2="242.8" y2="299.5" stroke="#1f5f99" stroke-width="2"/><line x1="110.3" y1="233.3" x2="270" y2="238.6" stroke="#1f5f99" stroke-width="2"/><line x1="270" y1="238.6" x2="408.3" y2="216.7" stroke="#1f5f99" stroke-width="2"/><line x1="444.1" y1="198.8" x2="242.8" y2="299.5" stroke="#1f5f99" stroke-width="2"/><circle cx="110.3" cy="233.3" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="270" cy="238.6" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="408.3" cy="216.7" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="242.8" cy="299.5" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="92.33827287441324" y="227.25611418998756" class="f frei" >I</text><text x="276" y="230.55985050871416" class="f frei" >II</text><text x="416.3115024251054" y="210.69405679155028" class="f frei" >III</text><text x="224.82136758188628" y="303.49766154372406" class="f frei" >S</text><text x="170.2" y="225.9" class="klein bt frei">Seilstrahl</text><text x="171.3" y="263.8" class="bt frei">0</text><text x="214.1" y="240.4" class="bt frei">1</text><text x="333.3" y="233.8" class="bt frei">2</text><text x="350.1" y="253.8" class="bt frei">3</text><line class="mi" x1="242.8" y1="-0.5" x2="242.8" y2="319.5"/><line class="kr" x1="242.8" y1="299.5" x2="242.8" y2="389.5"/><text x="250.8" y="385.5" class="kf frei" >F<tspan class="s" dy="4">r</tspan></text><text x="248.8" y="79.5" class="klein frei" transform="rotate(-90 248.8 79.5)">WL <tspan font-style="italic">F</tspan><tspan class="s" dy="4">r</tspan><tspan dy="-4"> </tspan></text>
+</svg>

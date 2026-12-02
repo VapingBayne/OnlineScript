@@ -74,6 +74,12 @@
   "/bilder-pruefen/technische-mechanik/01-grundlagen/05-freimachen-04.png": "Die Beschreibung nennt Schubkarre, Wanddrehkran und Leiter – das Bild zeigt nur die Schubkarre (Kran = 05, Leiter = 06), Beschreibung wird angepasst.",
   "/bilder-pruefen/technische-mechanik/01-grundlagen/05-freimachen-08.png": "Die Führungskraft rechts habe ich F_N genannt (im Original abgeschnitten).",
   "/bilder-pruefen/technische-mechanik/01-grundlagen/05-freimachen-11.png": "Das kleine freigemachte Lagersymbol mit den Gegenkräften (rechts unten im Original) habe ich weggelassen.",
+  "/bilder-pruefen/technische-mechanik/02-grafische-methoden/02-drei-kraefte-verfahren-04.png": "Kranform wie in den Folgebildern 05–08 (waagrechter Ausleger + Strebe), damit die Bildfolge einheitlich ist. Die Geometrie (l₁ = 3,6 m, l₂ = 3 m, F = 30 kN) ist unverändert.",
+  "/bilder-pruefen/technische-mechanik/02-grafische-methoden/02-drei-kraefte-verfahren-06.png": "Das kleine Krafteck zeigt nur, dass F_r und F_B gleich groß und entgegengesetzt sind (nicht maßstäblich).",
+  "/bilder-pruefen/technische-mechanik/02-grafische-methoden/02-drei-kraefte-verfahren-08.png": "Neu konstruiert: F_A ≈ 25 kN, F_B ≈ 39 kN. Im Text steht vermutlich 25,5 kN (Ablesegenauigkeit), bitte prüfen.",
+  "/bilder-pruefen/technische-mechanik/02-grafische-methoden/03-vier-kraefte-verfahren-01.png": "Gleichgewicht neu berechnet: F_A ≈ 40,0 N, F₂ (Feder) ≈ 53,4 N, F_B ≈ 51,8 N. Die Bilder 02–05 sind dazu maßstäblich gezeichnet.",
+  "/bilder-pruefen/technische-mechanik/02-grafische-methoden/04-resultierende-seileck-01.png": "Statt der vier kleinen Skizzen untereinander: vier Felder im Raster, je ein Schritt des Zusammenfassens.",
+  "/bilder-pruefen/technische-mechanik/02-grafische-methoden/04-resultierende-seileck-05.png": "Seileck mit dem Pol aus Bild 04 konstruiert, die Seilstrahlen sind also exakt parallel zu den Polstrahlen. Die Hilfspfeile (S₀, S₁ … an den Knickpunkten) habe ich weggelassen; wenn du sie willst, ergänze ich sie.",
   "/bilder-pruefen/maschinenelemente/02-normen-toleranzen/03-passungen-02.png": "Original stammt von einer Website (Wasserzeichen). Als Toleranzfeld-Schaubild statt Bauteilansicht gezeichnet.",
   "/bilder-pruefen/maschinenelemente/03-bolzen-stifte/01-bolzen-02.png": "Punkte A–D und Maße t_S/4 weggelassen (im Text nicht verwendet)."
 }
