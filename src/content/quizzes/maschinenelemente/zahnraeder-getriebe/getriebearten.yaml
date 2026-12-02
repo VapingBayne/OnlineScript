@@ -1,0 +1,42 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne die Getriebeart der Lage der Achsen zu.
+    paare:
+      - links: Stirnradgetriebe
+        rechts: Achsen parallel
+      - links: Kegelradgetriebe
+        rechts: Achsen schneiden sich
+      - links: Schneckengetriebe
+        rechts: Achsen kreuzen sich
+
+  - typ: einfachauswahl
+    frage: Welche Verzahnung erzeugt eine Axialkraft auf die Welle?
+    antworten:
+      - Geradverzahnung
+      - Schrägverzahnung
+      - Pfeilverzahnung
+    richtig: 1
+    erklaerung: "Bei der Schrägverzahnung steht die Zahnkraft schräg zur Achse – es entsteht eine Axialkraft. Bei Doppelschräg- und Pfeilverzahnung heben sich die beiden Axialkräfte auf."
+
+  - typ: wahrfalsch
+    frage: Bei einem Innenradpaar drehen sich Ritzel und Hohlrad in dieselbe Richtung.
+    richtig: true
+    erklaerung: "Beim Außenradpaar drehen die Räder gegensinnig, beim Innenradpaar gleichsinnig."
+
+  - typ: mehrfachauswahl
+    frage: Welche Aussagen über Schneckengetriebe treffen zu?
+    antworten:
+      - Große Übersetzungen in einer Stufe sind möglich.
+      - Sie können selbsthemmend sein.
+      - Sie haben den besten Wirkungsgrad aller Zahnradgetriebe.
+    richtig: [0, 1]
+    erklaerung: "Wegen des Gleitens der Flanken ist der Wirkungsgrad deutlich schlechter als bei Stirnrad- oder Kegelradgetrieben."
+
+  - typ: einfachauswahl
+    frage: Welche Bewegung erzeugt ein Ritzel, das mit einer Zahnstange kämmt?
+    antworten:
+      - Drehung in Drehung
+      - Drehung in geradlinige Bewegung
+      - Schwenkbewegung
+    richtig: 1

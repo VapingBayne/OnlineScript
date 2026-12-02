@@ -240,3 +240,47 @@ export function lebensdauer(C: number, P: number, p: number, n: number): Lebensd
 export function tragzahlErforderlich(P: number, L10h: number, n: number, p: number): number {
   return P * ((60 * n * L10h) / 1e6) ** (1 / p);
 }
+
+// ------------------------------------------------------------------ Zahnräder
+
+export interface Stirnrad {
+  /** Teilkreisdurchmesser d = z·m */
+  d: number;
+  /** Kopfkreisdurchmesser d_a = d + 2·m */
+  da: number;
+  /** Fußkreisdurchmesser d_f = d − 2,5·m (Kopfspiel c = 0,25·m) */
+  df: number;
+  /** Teilung p = m·π */
+  p: number;
+  /** Zahnhöhe h = 2,25·m */
+  h: number;
+}
+
+/** Hauptmaße eines außenverzahnten Null-Stirnrads (Normalprofil); m in mm */
+export function stirnrad(m: number, z: number): Stirnrad {
+  if (m <= 0 || z <= 0) throw new RangeError('Modul und Zähnezahl müssen positiv sein.');
+  const d = z * m;
+  return { d, da: d + 2 * m, df: d - 2.5 * m, p: m * Math.PI, h: 2.25 * m };
+}
+
+export interface Radpaar {
+  /** Übersetzung i = z₂/z₁ = n₁/n₂ */
+  i: number;
+  /** Achsabstand a = (d₁ + d₂)/2 in mm */
+  a: number;
+  /** Abtriebsdrehzahl n₂ = n₁/i */
+  n2: number;
+  /** Umfangsgeschwindigkeit am Teilkreis in m/s */
+  v: number;
+}
+
+/** Außenradpaar; n₁ in 1/min */
+export function radpaar(m: number, z1: number, z2: number, n1: number): Radpaar {
+  const i = z2 / z1;
+  return {
+    i,
+    a: (m * (z1 + z2)) / 2,
+    n2: n1 / i,
+    v: (stirnrad(m, z1).d * Math.PI * n1) / 60000,
+  };
+}

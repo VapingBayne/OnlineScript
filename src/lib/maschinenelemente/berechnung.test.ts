@@ -14,6 +14,8 @@ import {
   niet,
   passfeder,
   passung,
+  radpaar,
+  stirnrad,
   tragzahlErforderlich,
   vergleichsmoment,
   verspannung,
@@ -150,5 +152,28 @@ describe('Wälzlager', () => {
 
   it('äquivalente Last', () => {
     expect(aequivalenteLast(3, 1, 0.56, 1.8)).toBeCloseTo(3.48, 9);
+  });
+});
+
+describe('Zahnräder', () => {
+  it('Stirnrad m = 3, z = 20', () => {
+    const r = stirnrad(3, 20);
+    expect(r.d).toBe(60);
+    expect(r.da).toBe(66);
+    expect(r.df).toBeCloseTo(52.5, 9);
+    expect(r.h).toBeCloseTo(6.75, 9);
+    expect(r.p).toBeCloseTo(9.4248, 4);
+  });
+
+  it('Radpaar m = 2, z₁ = 18, z₂ = 54, n₁ = 1500/min', () => {
+    const p = radpaar(2, 18, 54, 1500);
+    expect(p.i).toBe(3);
+    expect(p.a).toBe(72);
+    expect(p.n2).toBe(500);
+    expect(p.v).toBeCloseTo(2.8274, 4);
+  });
+
+  it('ungültige Eingaben werden abgefangen', () => {
+    expect(() => stirnrad(0, 20)).toThrow(RangeError);
   });
 });

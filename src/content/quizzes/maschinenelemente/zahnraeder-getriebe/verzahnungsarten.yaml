@@ -1,0 +1,39 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: zuordnung
+    frage: Ordne die Verzahnungsart ihrer typischen Anwendung zu.
+    paare:
+      - links: Evolventenverzahnung
+        rechts: allgemeiner Maschinenbau
+      - links: Zykloidenverzahnung
+        rechts: Feinwerktechnik, Uhren
+      - links: Triebstockverzahnung
+        rechts: Krandrehwerk
+
+  - typ: einfachauswahl
+    frage: Wie entsteht eine Kreisevolvente?
+    antworten:
+      - Ein Punkt eines Rollkreises rollt auf einer Geraden ab.
+      - Ein Punkt einer Geraden rollt auf dem Grundkreis ab.
+      - Ein Punkt bewegt sich auf einer Schraubenlinie.
+    richtig: 1
+
+  - typ: mehrfachauswahl
+    frage: Welche Vorteile hat die Evolventenverzahnung?
+    antworten:
+      - einfache Herstellung mit geradflankigen Werkzeugen
+      - unempfindlich gegen kleine Achsabstandsfehler
+      - bessere Anschmiegung als die Zykloidenverzahnung
+    richtig: [0, 1]
+    erklaerung: "Bei der Evolventenverzahnung berühren sich zwei konvexe Flanken – die Anschmiegung ist schlechter als bei der Zykloidenverzahnung."
+
+  - typ: zahl
+    frage: "Wie groß ist der genormte Eingriffswinkel α der Evolventenverzahnung in Grad?"
+    richtig: 20
+    toleranz: 0.001
+    einheit: "°"
+
+  - typ: wahrfalsch
+    frage: Bei der Evolventenverzahnung ist die Eingriffslinie eine Gerade.
+    richtig: true
+    erklaerung: "Die Eingriffslinie ist die gemeinsame Tangente an die beiden Grundkreise."

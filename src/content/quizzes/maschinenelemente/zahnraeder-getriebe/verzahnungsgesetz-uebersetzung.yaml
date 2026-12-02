@@ -1,0 +1,41 @@
+bestehensgrenze: 0.7
+fragen:
+  - typ: einfachauswahl
+    frage: "Wie lautet das Verzahnungsgesetz?"
+    antworten:
+      - "Die gemeinsame Normale im Berührpunkt zweier Flanken muss immer durch den Wälzpunkt C gehen."
+      - "Beide Räder müssen gleich viele Zähne haben."
+      - "Die Zahnflanken müssen eben sein."
+    richtig: 0
+
+  - typ: zahl
+    frage: "Ein Ritzel mit 20 Zähnen treibt ein Rad mit 70 Zähnen an. Wie groß ist die Übersetzung i?"
+    richtig: 3.5
+    toleranz: 0.01
+    erklaerung: "i = z₂/z₁ = 70/20 = 3,5"
+
+  - typ: zahl
+    frage: "Modul m = 3 mm, z = 25 Zähne. Wie groß ist der Kopfkreisdurchmesser d_a in mm?"
+    richtig: 81
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: "d = z · m = 75 mm, d_a = d + 2 · m = 75 mm + 6 mm = 81 mm"
+
+  - typ: zahl
+    frage: "Zwei Räder mit m = 2 mm, z₁ = 18 und z₂ = 54 kämmen miteinander. Wie groß ist der Achsabstand a in mm?"
+    richtig: 72
+    toleranz: 0.01
+    einheit: mm
+    erklaerung: "a = m · (z₁ + z₂)/2 = 2 mm · 72/2 = 72 mm"
+
+  - typ: wahrfalsch
+    frage: "Ein Rad mit Modul 2 mm kann mit einem Rad mit Modul 3 mm kämmen, wenn die Zähnezahlen passen."
+    richtig: false
+    erklaerung: "Kämmende Räder müssen denselben Modul haben – sonst passt die Teilung nicht zusammen."
+
+  - typ: zahl
+    frage: "Antriebsdrehzahl n₁ = 1440 1/min, Übersetzung i = 4. Wie groß ist die Abtriebsdrehzahl n₂ in 1/min?"
+    richtig: 360
+    toleranz: 0.01
+    einheit: 1/min
+    erklaerung: "n₂ = n₁ / i = 1440 / 4 = 360 1/min"
