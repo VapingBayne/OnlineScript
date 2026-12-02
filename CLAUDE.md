@@ -76,10 +76,11 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
   (Theorieseiten der Unterkapitel). Suchseite `/suche/`, Suchfeld im Header. Im Dev-Modus wird der
   Index des letzten Builds ausgeliefert.
 - **Ab Phase 2:** Supabase (Postgres, Auth, Storage, Row Level Security), Region EU (Frankfurt); lokal über
-  Supabase CLI + Docker. Autoren-App als Astro-SSR-App (`@astrojs/netlify`), Editor in Svelte.
+  Supabase CLI + Docker. Autoren-App als Astro-SSR-App (`@astrojs/node`, standalone), Editor in Svelte,
+  Sitzung über `@supabase/ssr` (httpOnly-Cookies, alle Datenzugriffe serverseitig mit der Sitzung des Lehrers).
 - **Phase 4:** Stripe Billing (lokal im Testmodus, Webhooks über `stripe listen`)
-- **Hosting (später):** Netlify oder Cloudflare Pages; Astro-Ausgabe statisch, einzelne Seiten ab
-  Phase 2 serverseitig (`export const prerender = false`) über passenden Adapter
+- **Hosting:** eigener Linux-Server mit Docker (Anleitung `deploy/README.md`): Supabase self-hosted,
+  Autoren-App (Node), Build-Dienst (baut die Lernseite nach Freigaben neu), Caddy (HTTPS, statische Lernseite).
 
 Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz begründen.
 
@@ -107,8 +108,10 @@ englisch vergeben; bestehende deutsche Namen werden nur bei ohnehin nötigen Än
 │  │                         # quiz/, exercises/, simulations/<fach>/<Name>.svelte + registry.ts
 │  ├─ lib/                   # Berechnungen (mechanics/, machine-elements/), quiz, format, markdown, tex, urls
 │  └─ styles/                # global.css, print.css, simulation.css
-├─ apps/author/              # Autoren-App (Phase 2, folgt)
-├─ deploy/                   # Docker Compose für den eigenen Server (Phase 2, folgt)
+├─ apps/author/src/          # Autoren-App (SSR): pages/ (bausteine, aufgaben, kurse, arbeitsblaetter,
+│                            # medien, pruefung, benutzer, api/), components/editor/ (Svelte-Editoren),
+│                            # lib/ (supabase, auth, freigabe, medien …), middleware.ts (Anmeldung, Rollen)
+├─ deploy/                   # Dockerfile, docker-compose.yml, Caddyfile, build-service/, update.sh, backup.sh
 ├─ apps/learn/               # Lernseite (statisch)
 │  ├─ astro.config.mjs
 │  ├─ scripts/abbildungen-pruefen.mjs
@@ -417,6 +420,13 @@ npm run import:inhalte [-- --trocken]   # Dateien aus apps/learn/src/content →
 # Ergebnis ist seitengleich mit dem Build aus den Dateien (285 Seiten, geprüft am 02.12.2026).
 npm run supabase -- migration new <name>
 npm run supabase -- status   # URLs und lokale Schlüssel
+npm run db:typen     # TypeScript-Typen aus dem Schema (packages/core/src/lib/database.types.ts) nach Migrationen
+# db:test erwartet eine frische Datenbank (nach db:reset); danach Inhalte neu importieren.
+
+# Autoren-App (http://localhost:4322, Anmeldung mit den Testkonten aus seed.sql)
+npm run dev:autor
+npm run build:autor
+# Unter Git Bash findet Vitest seine Tests nicht (Laufwerksbuchstabe e: statt E:) → npm run test in PowerShell.
 
 # ab Phase 4
 stripe listen --forward-to localhost:4321/api/stripe/webhook

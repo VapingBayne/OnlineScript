@@ -20,7 +20,13 @@ export default defineConfig({
   site: env.AUTOR_SITE_URL || undefined,
   server: { port: Number(env.AUTOR_PORT || 4322), host: env.AUTOR_HOST || 'localhost' },
   integrations: [svelte()],
-  security: { checkOrigin: true },
+  security: {
+    checkOrigin: true,
+    // hinter Caddy (Reverse Proxy): X-Forwarded-Host/-Proto nur für die eigene Adresse vertrauen
+    allowedDomains: env.AUTOR_SITE_URL
+      ? [{ hostname: new URL(env.AUTOR_SITE_URL).hostname, protocol: new URL(env.AUTOR_SITE_URL).protocol.replace(':', '') }]
+      : [],
+  },
   vite: {
     envDir: ENV_DIR,
   },

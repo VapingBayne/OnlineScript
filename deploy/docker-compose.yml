@@ -1,0 +1,60 @@
+# Eigene Dienste der Plattform auf dem Server. Supabase läuft daneben mit der offiziellen
+# Docker-Compose-Datei (siehe deploy/README.md) – beide hängen im Netzwerk „supabase_default“.
+#
+#   cd deploy && docker compose up -d --build
+
+name: onlinescript
+
+services:
+  autor:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        AUTOR_SITE_URL: https://${AUTOR_DOMAIN}
+    image: onlinescript:aktuell
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      AUTOR_SITE_URL: https://${AUTOR_DOMAIN}
+      BUILD_HOOK_URL: http://build:8787/build
+    networks: [intern, supabase]
+
+  build:
+    image: onlinescript:aktuell
+    restart: unless-stopped
+    command: ["node", "deploy/build-service/server.mjs"]
+    env_file: .env
+    environment:
+      SITE_DIR: /srv/lernseite
+      PUBLIC_SITE_URL: https://${LERN_DOMAIN}
+    volumes:
+      - lernseite:/srv/lernseite
+    networks: [intern, supabase]
+    depends_on: [autor]
+
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    env_file: .env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - lernseite:/srv/lernseite:ro
+      - caddy-daten:/data
+      - caddy-config:/config
+    networks: [intern, supabase]
+
+volumes:
+  lernseite:
+  caddy-daten:
+  caddy-config:
+
+networks:
+  intern:
+  supabase:
+    external: true
+    name: supabase_default

@@ -1,0 +1,37 @@
+# Caddy holt die HTTPS-Zertifikate automatisch (Let's Encrypt). Domains kommen aus deploy/.env.
+
+# Lernseite (statisch, vom Build-Dienst erzeugt)
+{$LERN_DOMAIN} {
+	root * /srv/lernseite/aktuell
+	encode zstd gzip
+	file_server
+	try_files {path} {path}/ {path}.html
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	@unveraenderlich path /_astro/* /pagefind/*
+	header @unveraenderlich Cache-Control "public, max-age=31536000, immutable"
+}
+
+# Autoren-App
+{$AUTOR_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy autor:4322
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}
+
+# Supabase-API (Auth-Links in E-Mails, öffentliche Dateien); Studio NICHT öffentlich machen
+{$API_DOMAIN} {
+	reverse_proxy kong:8000
+}

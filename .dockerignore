@@ -1,0 +1,15 @@
+# Nicht ins Docker-Image (Geheimnisse, Rohunterlagen, Buchabbildungen, Build-Reste)
+.git
+**/node_modules
+**/dist
+**/.astro
+.env
+**/.env
+!**/.env.example
+unterlagen
+**/public/bilder-pruefen
+apps/learn/public/medien
+supabase/.temp
+*.log
+pruefliste-maschinenelemente.html
+abbildungen-pruefen.html
