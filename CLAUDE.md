@@ -27,13 +27,27 @@ Datenbank-Tabellen und Inhalts-Slugs auf Deutsch ohne Umlaute (`ue`, `ae`, `oe`,
 Immer nur die aktuelle Phase umsetzen. Nichts aus späteren Phasen vorbauen, außer es wird
 ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Umbau möglich sind.
 
-**Aktuelle Phase: 1**
+**Aktuelle Phase: 2 (Autorensystem)** – Phase 1 ist abgeschlossen (Inhalte als Dateien im Repo).
 
 | Phase | Inhalt |
 |-------|--------|
-| 1 | Statische Seite: Fachauswahl, Fachseiten, Kapitel, Simulationen, Quizzes (Auswertung im Browser), Übungen mit Druck- und Lösungsansicht. Kein Login. |
-| 2 | Supabase: Login, Rollen, Schulen, Klassen, Speicherung von Quiz-Ergebnissen, Freigabe von Lösungen/Kapiteln pro Klasse, Lehrer-Dashboard. |
-| 3 | Stripe-Abos für Kursteilnehmer und Lehrerlizenzen, geschützte Premium-Inhalte. |
+| 1 | Statische Seite: Fachauswahl, Fachseiten, Kapitel, Simulationen, Quizzes (Auswertung im Browser), Übungen mit Druck- und Lösungsansicht. Kein Login. ✔ |
+| 2 | **Autorensystem:** Inhalte in Supabase, Web-App für Lehrer (Login, Block-Editor, Medien, Simulationen aus Bibliothek, Quiz-/Übungseditor), Prüfung und Freigabe durch Admin, Lernseite wird bei Freigabe neu gebaut. |
+| 3 | Schulen, Klassen, Speicherung von Quiz-Ergebnissen, Freigabe von Lösungen/Kapiteln pro Klasse, Lehrer-Dashboard. |
+| 4 | Stripe-Abos für Kursteilnehmer und Lehrerlizenzen, geschützte Premium-Inhalte. |
+
+### Phase 2 – Architektur (Kurzfassung, Details im Abschnitt „Autorensystem“)
+
+- Monorepo (npm workspaces): `apps/lernen` (Lernseite, statisch), `apps/autor` (Autoren-App, SSR),
+  `packages/kern` (Schemas, Block-Renderer, Simulationen + Registry, Berechnungen, Styles).
+- Supabase ist die einzige Quelle der Inhalte. Die Lernseite lädt beim Build über einen
+  Content-Layer-Loader nur **freigegebene** Versionen; Freigabe löst einen Build-Hook aus.
+- Unterkapitel bestehen aus typisierten **Blöcken** (jsonb, zod-validiert) statt MDX.
+- Simulationen bleiben Code: Svelte-Komponente + Eintrag in der Registry mit Props-Schema.
+  Lehrer wählen sie aus der Bibliothek und stellen Startwerte im Formular ein.
+- Veröffentlichen nur nach Prüfung durch den Admin (`entwurf → eingereicht → freigegeben`).
+- Bis die Migration abgeschlossen ist, bleiben die Dateien in `src/content/` die Quelle; danach werden
+  Inhalte nur noch über die Autoren-App (bzw. das Migrationsskript) geändert.
 
 ---
 
@@ -52,8 +66,9 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
   geschrieben (Integration in `astro.config.mjs`), indiziert nur Elemente mit `data-pagefind-body`
   (Theorieseiten der Unterkapitel). Suchseite `/suche/`, Suchfeld im Header. Im Dev-Modus wird der
   Index des letzten Builds ausgeliefert.
-- **Phase 2:** Supabase (Postgres, Auth, Row Level Security), Region EU (Frankfurt); lokal über Supabase CLI + Docker
-- **Phase 3:** Stripe Billing (lokal im Testmodus, Webhooks über `stripe listen`)
+- **Ab Phase 2:** Supabase (Postgres, Auth, Storage, Row Level Security), Region EU (Frankfurt); lokal über
+  Supabase CLI + Docker. Autoren-App als Astro-SSR-App (`@astrojs/netlify`), Editor in Svelte.
+- **Phase 4:** Stripe Billing (lokal im Testmodus, Webhooks über `stripe listen`)
 - **Hosting (später):** Netlify oder Cloudflare Pages; Astro-Ausgabe statisch, einzelne Seiten ab
   Phase 2 serverseitig (`export const prerender = false`) über passenden Adapter
 
@@ -213,13 +228,13 @@ den Build mit verständlicher Fehlermeldung abbrechen.
 ### Quiz (Phase 1)
 - Auswertung im Browser, Feedback pro Frage mit Erklärung, Gesamtergebnis und „bestanden“.
 - Fragen optional mischen. Komma als Dezimaltrennzeichen bei Zahleneingaben akzeptieren.
-- Die Auswertungslogik liegt in `src/lib/quiz.ts`, damit sie ab Phase 2 auch serverseitig nutzbar ist.
+- Die Auswertungslogik liegt in `src/lib/quiz.ts`, damit sie ab Phase 3 auch serverseitig nutzbar ist.
 
 ### Übungen
 - Online: Lösung und Lösungsweg pro Beispiel ein-/ausklappbar.
 - Druck: eigene Seite mit `print.css`, A4, sauberer Seitenumbruch (`break-inside: avoid`),
   Kopfzeile mit Fach/Kapitel/Name/Datum-Feld, Platz zum Rechnen. Mit `?loesungen=1` Lösungsblatt.
-- Ab Phase 2: Lösungen nur sichtbar, wenn für die Klasse freigegeben (in Phase 1 immer sichtbar).
+- Ab Phase 3: Lösungen nur sichtbar, wenn für die Klasse freigegeben (bis dahin immer sichtbar).
 
 ### Simulationen
 - Jede Simulation ist eine eigenständige Svelte-Komponente mit Props für Startwerte.
@@ -230,16 +245,50 @@ den Build mit verständlicher Fehlermeldung abbrechen.
 
 ---
 
-## Datenmodell (Phase 2 – nur zur Orientierung, noch NICHT umsetzen)
+## Autorensystem (Phase 2)
+
+### Inhaltsmodell – Blöcke
+
+Ein Unterkapitel ist eine Liste typisierter Blöcke (zod-Schema in `packages/kern`):
+
+| Block | Felder |
+|---|---|
+| `text` | Markdown mit `$…$`/`$$…$$` |
+| `merksatz`, `beispiel` | `titel?`, Markdown |
+| `abbildung` | `medium` (Medien-ID), `beschreibung` (Pflicht), `breite?`, `pruefen` |
+| `simulation` | `name` (Registry), `props` (geprüft mit dem Props-Schema der Simulation) |
+| `tabelle` | Markdown-Tabelle |
+| `download` | `medium`, `titel` (Handouts, Arbeitsblätter als PDF) |
+
+Quizzes und Übungen behalten ihre bisherigen Felder (eigene Tabellen, versioniert).
+
+### Datenmodell Autorensystem
+
+```
+profile(id = auth.users.id, anzeigename, rolle_global)          -- admin | autor | nutzer
+fach_autoren(fach_id, profil_id)                                 -- wer in welchem Fach schreiben darf
+faecher(id, slug, titel, beschreibung, reihenfolge, farbe)
+kapitel(id, fach_id, slug, nummer, titel, jahrgang, lehrplanbezug, beschreibung)
+unterkapitel(id, kapitel_id, slug, nummer, titel, lernziele text[], dauer_min,
+             status, veroeffentlichte_version_id)                -- entwurf | eingereicht | freigegeben
+unterkapitel_versionen(id, unterkapitel_id, bloecke jsonb, autor_id, kommentar, erstellt_am)
+quizzes(id, unterkapitel_id, ...) / uebungen(id, unterkapitel_id, ...)   -- analog versioniert
+medien(id, pfad, bucket, alt, urheber, rechte_bestaetigt, pruefen, hochgeladen_von)
+```
+
+- Storage: Bucket `oeffentlich` (freigegebene Bilder/Downloads) und `privat` (Entwürfe, `pruefen`-Bilder).
+- RLS: Autoren bearbeiten nur Entwürfe ihrer Fächer; nur `admin` setzt `freigegeben`; der Build liest
+  mit dem Service-Key ausschließlich freigegebene Versionen. Service-Key nie im Browser.
+
+## Datenmodell (Phase 3/4 – nur zur Orientierung, noch NICHT umsetzen)
 
 ```
 schulen(id, name, ort)
-profile(id = auth.users.id, vorname, nachname, anzeigename, rolle_global)  -- admin | nutzer
 schul_mitglieder(schule_id, profil_id, rolle)        -- lehrer | schueler
 klassen(id, schule_id, name, schuljahr, fach)        -- z. B. "2AHMBT", "2026/27"
 klassen_mitglieder(klasse_id, profil_id, rolle)      -- lehrer | schueler
 einladungen(code, klasse_id, gueltig_bis)            -- Beitritt per Klassencode
-abos(profil_id, typ, status, stripe_customer_id, laeuft_bis)  -- Phase 3: kursteilnehmer | lehrerlizenz
+abos(profil_id, typ, status, stripe_customer_id, laeuft_bis)  -- Phase 4: kursteilnehmer | lehrerlizenz
 freigaben(klasse_id, fach, kapitel_slug, loesungen_sichtbar, quiz_aktiv)
 quiz_versuche(id, profil_id, klasse_id null, fach, kapitel_slug, punkte, max_punkte, antworten jsonb, erstellt_am)
 ```
@@ -275,6 +324,8 @@ Zugriffsrechte ausschließlich über **Row Level Security** in Postgres, nicht n
      `<Abbildung … pruefen />`. Dieser Ordner ist nicht in Git, wird nach dem Build entfernt und
      nur im Entwicklungsmodus mit Warnhinweis angezeigt (im Build: Platzhalter).
    - Im Zweifel als `pruefen` markieren.
+   - Ab der Migration in die Datenbank: `pruefen`-Bilder nur in den privaten Bucket, nie in `oeffentlich`.
+     Beim Hochladen in der Autoren-App sind Alternativtext und die Bestätigung der Rechte Pflicht.
 6. **Barrierefreiheit:** semantisches HTML, Tastaturbedienung, ausreichende Kontraste,
    Alternativtexte für Bilder.
 7. **Qualität:** TypeScript strict, keine `any` ohne Begründung. Berechnungslogik mit Vitest
@@ -309,7 +360,7 @@ supabase start       # lokale Supabase (Docker nötig)
 supabase db reset    # Migrationen + seed.sql neu einspielen
 supabase migration new <name>
 
-# ab Phase 3
+# ab Phase 4
 stripe listen --forward-to localhost:4321/api/stripe/webhook
 ```
 
