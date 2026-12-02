@@ -45,6 +45,14 @@
   "/bilder-pruefen/technische-mechanik/uebungen/reibung/boe-315.png": "Im Querschnitt ist der Stempel quadratisch gezeichnet (im Original mit rundem Kern) – für die Aufgabe ohne Bedeutung.",
   "/bilder-pruefen/technische-mechanik/uebungen/reibung/reib-bohrtisch.png": "Klemmhebel am Tisch weggelassen (für die Aufgabe nicht nötig).",
   "/bilder-pruefen/technische-mechanik/uebungen/reibung/boe-323.png": "Durchmesser d ist in der Angabe nicht gegeben – nur als Maßbuchstabe eingezeichnet.",
+  "/bilder-pruefen/technische-mechanik/03-analytische-methoden/01-kraftmoment-02.png": "Original enthält ein Website-Wasserzeichen. Die Beschreibung nennt drei Beispiele (Kurbel, Balken, Welle) – das Bild zeigt nur die Tretkurbel, Beschreibung wird angepasst.",
+  "/bilder-pruefen/technische-mechanik/03-analytische-methoden/01-kraftmoment-03.png": "Momentenachse als M_b beschriftet, Größtwert in der Mitte markiert.",
+  "/bilder-pruefen/technische-mechanik/03-analytische-methoden/01-kraftmoment-04.png": "Welle in Seitenansicht statt räumlich; Torsionsmoment M_T als Drehpfeil ergänzt.",
+  "/bilder-pruefen/technische-mechanik/03-analytische-methoden/01-kraftmoment-06.png": "Ohne Hand gezeichnet (die Hand ist im Original aus einem Lehrbuch). Stattdessen kurze Texte „Finger = Drehsinn, Daumen = Richtung von M“. Falls dir die Hand wichtig ist: eigenes Foto deiner Hand wäre eine gute Lösung.",
+  "/bilder-pruefen/technische-mechanik/03-analytische-methoden/01-kraftmoment-07.png": "Original aus einem englischen Lehrbuch (Hibbeler-Stil). Ohne Hand neu gezeichnet; d steht rechtwinklig auf der Wirklinie von F.",
+  "/bilder-pruefen/technische-mechanik/03-analytische-methoden/04-allgemeines-kraeftesystem-01.png": "Das Original ist ein Ausschnitt mit Textzeile aus einem Buch. Die Beschreibung erwähnt F_r und l₀ – beides ist im Bild nicht enthalten (wird angepasst oder soll ich F_r ergänzen?).",
+  "/bilder-pruefen/technische-mechanik/03-analytische-methoden/05-streckenlasten-04.png": "Die Beschreibung nennt drei Lastbilder (Rechteck, Dreieck, Trapez), das Bild zeigt nur die Rechtecklast (Dreieck = 05, Trapez = 06) – Beschreibung wird angepasst.",
+  "/bilder-pruefen/technische-mechanik/03-analytische-methoden/05-streckenlasten-05.png": "Zusätzlich die Länge l eingezeichnet, damit x_S = 2l/3 ablesbar ist.",
   "/bilder-pruefen/maschinenelemente/02-normen-toleranzen/03-passungen-02.png": "Original stammt von einer Website (Wasserzeichen). Als Toleranzfeld-Schaubild statt Bauteilansicht gezeichnet.",
   "/bilder-pruefen/maschinenelemente/03-bolzen-stifte/01-bolzen-02.png": "Punkte A–D und Maße t_S/4 weggelassen (im Text nicht verwendet)."
 }
