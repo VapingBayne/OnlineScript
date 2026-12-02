@@ -1,0 +1,143 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ladeInhalte, kapitelDesFachs, type FachEintrag } from '@/lib/inhalte';
+import { gruppiereNachJahrgang } from '@core/lib/kapitel';
+import { krumen } from '@/lib/krumen';
+import { kapitelPfad, unterkapitelPfad } from '@core/lib/urls';
+
+export async function getStaticPaths() {
+  const { faecher } = await ladeInhalte();
+  return faecher.map((fach) => ({ params: { fach: fach.id }, props: { fach } }));
+}
+
+interface Props {
+  fach: FachEintrag;
+}
+
+const { fach } = Astro.props;
+const kapitel = await kapitelDesFachs(fach.id);
+const gruppen = gruppiereNachJahrgang(kapitel, (k) => k.eintrag.data);
+---
+
+<BaseLayout
+  titel={fach.data.titel}
+  beschreibung={fach.data.beschreibung}
+  fachFarbe={fach.data.farbe}
+  fach={fach.id}
+  krumen={krumen(fach)}
+>
+  <h1>{fach.data.titel}</h1>
+  <p class="leise">{fach.data.beschreibung}</p>
+
+  {kapitel.length === 0 && <p class="kasten">Für dieses Fach gibt es noch keine Kapitel.</p>}
+
+  {
+    gruppen.map((g) => (
+      <section aria-labelledby={`jahrgang-${g.jahrgang}`}>
+        <h2 id={`jahrgang-${g.jahrgang}`}>{g.jahrgang}. Jahrgang</h2>
+        <ol class="kapitelliste">
+          {g.kapitel.map((k) => (
+            <li class="kapitel">
+              <h3>
+                <a href={kapitelPfad(k.fach, k.slug)}>
+                  <span class="nummer">{k.eintrag.data.nummer}</span>
+                  {k.eintrag.data.titel}
+                </a>
+              </h3>
+              {k.eintrag.data.beschreibung && <p class="leise beschreibung">{k.eintrag.data.beschreibung}</p>}
+              <ol class="unterkapitel">
+                {k.unterkapitel.map((u) => (
+                  <li>
+                    <a href={unterkapitelPfad(u)}>
+                      <span class="leise">{u.nummer}</span> {u.eintrag.data.titel}
+                    </a>
+                    {u.eintrag.data.status === 'entwurf' && <span class="badge entwurf">Entwurf</span>}
+                    {u.quiz && <span class="badge">Quiz</span>}
+                    {u.uebungen && <span class="badge">Übungen</span>}
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .kapitelliste {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .kapitel {
+    border: 1px solid var(--rand);
+    border-left: 4px solid var(--fach-farbe);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+    padding: 1rem 1.25rem;
+  }
+
+  h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+  }
+
+  h3 a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .nummer {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--fach-farbe);
+    color: #fff;
+    font-size: 0.95rem;
+  }
+
+  .beschreibung {
+    margin: 0.25rem 0 0.5rem 2.75rem;
+    font-size: 0.95rem;
+  }
+
+  .unterkapitel {
+    list-style: none;
+    margin: 0.5rem 0 0 2.75rem;
+    padding: 0;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .unterkapitel li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .unterkapitel .badge {
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 30rem) {
+    .beschreibung,
+    .unterkapitel {
+      margin-left: 0;
+    }
+  }
+</style>

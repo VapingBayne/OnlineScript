@@ -1,0 +1,24 @@
+{
+  "name": "@online-script/core",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gemeinsamer Kern: Schemas, Inhaltsbausteine, Simulationen, Berechnungen, Styles",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.13",
+    "svelte": "^5.59.2"
+  }
+}

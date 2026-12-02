@@ -9,11 +9,11 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @online-script/lernen",
-    "build": "npm run build -w @online-script/lernen",
-    "preview": "npm run preview -w @online-script/lernen",
-    "check": "npm run check -w @online-script/lernen",
-    "abbildungen": "npm run abbildungen -w @online-script/lernen",
+    "dev": "npm run dev -w @online-script/learn",
+    "build": "npm run build -w @online-script/learn",
+    "preview": "npm run preview -w @online-script/learn",
+    "check": "npm run check -w @online-script/learn",
+    "abbildungen": "npm run abbildungen -w @online-script/learn",
     "test": "vitest run",
     "test:watch": "vitest"
   },

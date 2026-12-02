@@ -1,0 +1,146 @@
+---
+titel: Auflagerreaktionen am Einfeldträger
+nummer: 6
+lernziele:
+  - einen Einfeldträger freimachen
+  - die drei Gleichgewichtsbedingungen am Balken anwenden
+  - Auflagerkräfte für Einzel- und Streckenlasten berechnen und kontrollieren
+dauer_min: 50
+status: fertig
+---
+
+import Balkenlager from '@core/components/simulations/technische-mechanik/Balkenlager.svelte';
+
+## Der Einfeldträger
+
+Ein **Einfeldträger** ist ein gerader Balken, der an zwei Stellen gelagert ist: links in einem
+**Festlager A** (zweiwertig), rechts in einem **Loslager B** (einwertig). Der Abstand der beiden
+Lager heißt **Stützweite** $l$.
+
+Wirken Lasten auf den Träger, „drückt“ er auf die Lager. Die Lager drücken mit gleich großen
+Gegenkräften zurück (Wechselwirkungsprinzip) – das sind die **Auflagerreaktionen**
+(Auflagerkräfte, Stützkräfte).
+
+Der Einfeldträger hat $2 + 1 = 3$ unbekannte Auflagerreaktionen. Weil es im allgemeinen ebenen
+Kräftesystem genau **drei Gleichgewichtsbedingungen** gibt, lassen sich alle drei berechnen – der
+Träger ist **statisch bestimmt** gelagert.
+
+<Merksatz titel="Warum ein Loslager?">
+
+Bei Temperaturänderung wird der Träger länger oder kürzer. Das Loslager lässt diese
+Längenänderung zu – sonst würden im Träger große Zwangskräfte entstehen.
+
+</Merksatz>
+
+## Freimachen
+
+Beim **Freimachen** (siehe 1.5) ersetzt man die Lager durch die Kräfte, die sie auf den Träger
+ausüben:
+
+- Festlager A: zwei Komponenten $F_{Ax}$ und $F_{Ay}$,
+- Loslager B: eine Kraft $F_B$ senkrecht zur Lagerbahn.
+
+Wirken nur **senkrechte** Lasten, ist $F_{Ax} = 0$. Es bleiben die beiden senkrechten
+Auflagerkräfte $F_A$ und $F_B$. Ihre Richtung nehmen wir zunächst **nach oben** an. Ergibt die
+Rechnung einen negativen Wert, wirkt die Kraft in Wirklichkeit nach unten.
+
+## Gleichgewichtsbedingungen
+
+$$
+\text{GGB 1: } \sum F_x = 0 \qquad \text{GGB 2: } \sum F_y = 0 \qquad \text{GGB 3: } \sum M = 0
+$$
+
+Den Bezugspunkt für die Momentensumme darf man frei wählen. Geschickt ist ein **Lagerpunkt**,
+weil dort die unbekannte Lagerkraft keinen Wirkabstand hat und aus der Gleichung herausfällt.
+
+**Vorzeichen:** Kräfte nach rechts bzw. oben und Momente gegen den Uhrzeigersinn
+(linksdrehend) zählen positiv.
+
+## Berechnung bei einer Einzellast
+
+Eine Last $F$ greift im Abstand $a$ vom Lager A an.
+
+**1. Momentengleichung um A** – $F_A$ fällt heraus:
+
+$$
+\begin{aligned}
+\sum M_A = 0: \quad F_B \cdot l - F \cdot a &= 0 && \mid +F \cdot a \\
+F_B \cdot l &= F \cdot a && \mid : l \\
+F_B &= \frac{F \cdot a}{l}
+\end{aligned}
+$$
+
+**2. Momentengleichung um B** – $F_B$ fällt heraus:
+
+$$
+\begin{aligned}
+\sum M_B = 0: \quad -F_A \cdot l + F \cdot (l - a) &= 0 && \mid +F_A \cdot l \\
+F \cdot (l - a) &= F_A \cdot l && \mid : l \\
+F_A &= \frac{F \cdot (l - a)}{l}
+\end{aligned}
+$$
+
+**3. Kontrolle mit der Kräftesumme:**
+
+$$
+\sum F_y = 0: \quad F_A + F_B - F = 0
+$$
+
+<Merksatz>
+
+Die Kontrolle mit $\sum F_y = 0$ immer rechnen – sie deckt Rechen- und Vorzeichenfehler sofort
+auf. **Je näher die Last an einem Lager liegt, desto mehr trägt dieses Lager.** Liegt die Last
+genau in der Mitte, tragen beide Lager je die Hälfte.
+
+</Merksatz>
+
+## Simulation
+
+Verändere Last, Position und Stützweite und beobachte die Auflagerkräfte. Was passiert, wenn
+die Last direkt über einem Lager steht?
+
+<Balkenlager client:visible laenge={6} last={10} position={2} />
+
+<Beispiel titel="Einzellast außermittig">
+
+Ein Balken mit $l = 5\,\text{m}$ trägt eine Last $F = 8\,\text{kN}$ im Abstand
+$a = 2\,\text{m}$ vom Lager A.
+
+$$
+\begin{aligned}
+F_B &= \frac{F \cdot a}{l} \\
+&= \frac{8\,\text{kN} \cdot 2\,\text{m}}{5\,\text{m}} \\
+&= 3{,}2\,\text{kN}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+F_A &= \frac{F \cdot (l - a)}{l} \\
+&= \frac{8\,\text{kN} \cdot (5\,\text{m} - 2\,\text{m})}{5\,\text{m}} = \frac{8\,\text{kN} \cdot 3\,\text{m}}{5\,\text{m}} \\
+&= 4{,}8\,\text{kN}
+\end{aligned}
+$$
+
+Kontrolle: $4{,}8\,\text{kN} + 3{,}2\,\text{kN} - 8\,\text{kN} = 0$ ✓
+
+</Beispiel>
+
+## Mehrere Lasten und Streckenlasten
+
+Bei **mehreren Einzellasten** werden alle Momente in einer Gleichung aufsummiert:
+
+$$
+\sum M_A = 0: \quad F_B \cdot l - F_1 \cdot a_1 - F_2 \cdot a_2 - \ldots = 0
+$$
+
+Eine **Streckenlast** ersetzt man für die Berechnung der Auflagerkräfte zuerst durch ihre
+**Ersatzkraft** im Schwerpunkt der Last (siehe 3.5). Bei konstanter Last $q$ über die Länge $b$
+ist das $F_G = q \cdot b$ in der Mitte von $b$.
+
+## Zusammenfassung
+
+- Festlager: 2 Auflagerreaktionen, Loslager: 1 Auflagerreaktion.
+- Freimachen: Lager durch Auflagerkräfte ersetzen, Richtung zunächst annehmen.
+- Momentengleichung um A liefert $F_B$, Momentengleichung um B liefert $F_A$.
+- Immer mit $\sum F_y = 0$ kontrollieren.

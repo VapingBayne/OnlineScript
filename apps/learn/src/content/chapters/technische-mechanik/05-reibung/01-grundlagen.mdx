@@ -1,0 +1,151 @@
+---
+titel: Grundlagen der Reibung
+nummer: 1
+lernziele:
+  - Haftreibung und Gleitreibung unterscheiden
+  - die Eigenschaften der Reibungskraft nennen
+  - Reibungszustände (Trocken-, Misch-, Flüssigkeitsreibung) beschreiben
+  - das Coulomb'sche Reibungsgesetz anwenden
+  - Körper mit Reibung richtig freimachen
+status: entwurf
+---
+
+import KippenGleiten from '@core/components/simulations/technische-mechanik/KippenGleiten.svelte';
+
+## Was ist Reibung?
+
+Um einen Gegenstand auf seiner Unterlage zu verschieben, ist eine Kraft nötig. Der zu
+überwindende, bewegungshemmende Widerstand heißt **Reibungswiderstand** bzw. **Reibungskraft**.
+
+<Merksatz>
+
+**Reibung** ist der Widerstand, der in den Berührungsflächen zweier Körper auftritt und eine
+gegenseitige Bewegung durch Gleiten, Rollen oder Abwälzen beeinträchtigt oder verhindert. Die
+Reibungskraft wirkt der Bewegung (bzw. Bewegungstendenz) **entgegen**.
+
+</Merksatz>
+
+Die Reibungskraft kann mit einer **Federwaage** gemessen werden:
+
+- Solange die Zugkraft $F$ kleiner ist als der größtmögliche Reibungswiderstand – die
+  **Haftreibungskraft** $F_{R0}$ – bleibt der Körper in Ruhe. Es liegt **Haftreibung** vor
+  (Ruhereibung, statische Reibung).
+- Der Reibungswiderstand wächst mit zunehmender Kraft $F$ mit, bis sein Größtwert $F_{R0}$
+  erreicht ist ($F = F_{R0}$): **Grenzzustand der Ruhe**.
+- Ist $F > F_{R0}$, gerät der Körper in Bewegung. Für eine **gleichbleibende Geschwindigkeit**
+  genügt dann eine kleinere Kraft, die gerade so groß ist wie die **Gleitreibungskraft** $F_R$.
+
+$$
+F = F_R \lt F_{R0} \qquad \text{(gleichförmige Bewegung)}
+$$
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-01.png" beschreibung="Körper auf rauer Unterlage, über eine Federwaage mit F gezogen: a) in Ruhe mit Haftreibungskraft F_R0, b) mit konstanter Geschwindigkeit v und Gleitreibungskraft F_R; jeweils Gewichtskraft F_G und Normalkraft F_N." pruefen />
+
+## Eigenschaften der Reibungskraft
+
+- Die Reibungskraft $F_R$ liegt in der **Berührungsebene** (Tangentialebene) und steht
+  **senkrecht auf die Normalkraft** $F_N$. Ihr Richtungssinn ist der Bewegung bzw.
+  Bewegungstendenz **entgegengesetzt**.
+- Die maximale Reibungskraft ist **proportional zur Normalkraft** $F_N$. Der
+  Proportionalitätsfaktor ist die **Reibungszahl** $\mu$ bzw. $\mu_0$.
+- Die Reibungskraft ist (weitgehend) **unabhängig von der Größe der Berührungsfläche**.
+- Die Reibungskraft hängt von der **Oberflächenbeschaffenheit** ab und steigt mit der Rauheit.
+- Man unterscheidet **Haftreibung** ($\mu_0$) und **Gleitreibung** ($\mu$), wobei
+  $\mu_0 > \mu$. Bei Haftreibung ist die Relativgeschwindigkeit zwischen den Körpern null.
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-02.png" beschreibung="Versuche mit Federwaage: ein, zwei und drei gestapelte Klötze (Reibungskraft wächst mit der Normalkraft); derselbe Klotz flach, hochkant und stehend (Reibungskraft unabhängig von der Auflagefläche); Diagramm Reibungszahl über Gleitgeschwindigkeit mit μ₀ bei v = 0 und kleinerem μ bei Bewegung." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-03.png" beschreibung="Reibungskraft wächst mit der Normalkraft." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-04.png" beschreibung="Reibungskraft unabhängig von der Auflagefläche." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-05.png" beschreibung="Reibungszahl über der Gleitgeschwindigkeit." pruefen />
+
+## Reibungszustände
+
+| Zustand | Beschreibung |
+|---|---|
+| **Trockenreibung** | die Oberflächen berühren sich direkt, die Rauheitsspitzen verhaken sich |
+| **Mischreibung** | ein Schmierfilm ist vorhanden, trennt die Oberflächen aber nicht vollständig |
+| **Flüssigkeitsreibung** | ein Schmierfilm trennt die Oberflächen vollständig – geringste Reibung |
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-06.png" beschreibung="Drei Schnitte durch zwei aufeinanderliegende raue Körper: Trockenreibung (direkter Kontakt), Flüssigkeitsreibung (durchgehender Schmierfilm), Mischreibung (teilweise Schmierstoff); 1 bewegter Körper, 2 ruhender Körper, 3 Schmierstoff." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-07.png" beschreibung="Flüssigkeitsreibung." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-08.png" beschreibung="Mischreibung." pruefen />
+
+## Das Reibungsgesetz
+
+Versuche mit verschieden schweren Körpern aus gleichem Werkstoff und mit gleicher
+Oberfläche zeigen: Die Reibungskraft wächst **proportional** zur Normalkraft. Das drückt das
+**Coulomb'sche Reibungsgesetz** aus:
+
+<Merksatz titel="Coulomb'sches Reibungsgesetz">
+
+Die Reibungskraft ist gleich dem Produkt aus Reibungszahl und Normalkraft.
+
+$$
+\text{Haftreibung (Größtwert):}\quad F_{R0,\max} = \mu_0 \cdot F_N
+\qquad\qquad
+\text{Gleitreibung:}\quad F_R = \mu \cdot F_N
+$$
+
+$$
+\mu_0 = \frac{F_{R0,\max}}{F_N} \qquad \mu = \frac{F_R}{F_N}
+$$
+
+</Merksatz>
+
+Solange der Körper ruht, ist die tatsächliche Haftreibungskraft nur so groß wie nötig:
+$F_{R0} \le \mu_0 \cdot F_N$.
+
+Reibungszahlen lassen sich nur durch **Versuche** ermitteln. Sie hängen von Werkstoff,
+Rautiefe, Schmierung, Flächenpressung und (bei Gleitreibung) Gleitgeschwindigkeit ab.
+
+### Reibungszahlen (Richtwerte)
+
+| reibende Körper | $\mu_0$ trocken | $\mu_0$ gefettet | $\mu$ trocken | $\mu$ gefettet | Rollreibung $\mu_r$ |
+|---|---|---|---|---|---|
+| Stahl auf Stahl | 0,15 … 0,2 | 0,1 | 0,1 … 0,15 | 0,05 | 0,002 |
+| Stahl auf Sinterbronze | 0,2 … 0,4 | 0,08 … 0,13 | 0,18 … 0,3 | 0,06 … 0,09 | |
+| Gusseisen auf Gusseisen oder Bronze | 0,18 … 0,25 | 0,1 | 0,15 … 0,2 | 0,05 | |
+| Stahl auf Holz | 0,5 … 0,6 | 0,1 | 0,2 … 0,5 | 0,08 | |
+| Wälzlager | | | | | 0,001 … 0,003 |
+| Autoreifen auf trockenem Asphalt | 0,55 | | | | 0,02 … 0,05 |
+| Autoreifen auf nassem Asphalt | 0,2 … 0,3 | | | | |
+| Autoreifen auf vereistem Asphalt | ca. 0,1 | | | | |
+
+## Freimachen mit Reibung
+
+Die Reibungskraft tritt stets **paarweise** auf (Wechselwirkungsprinzip): Auf den bewegten Körper
+wirkt sie entgegen seiner Bewegung, auf die Unterlage in Bewegungsrichtung. Beim Freimachen ist
+besonders auf die **richtige Wirkrichtung** der Reibungskraft zu achten.
+
+Greift die waagrechte Verschiebekraft $F$ nicht an der Unterkante, sondern in der Höhe $h$ über
+der Berührungsfläche an, liegen $F_G$ und $F_N$ **nicht mehr auf einer Wirklinie** – $F_N$
+verschiebt sich um den Abstand $a$. Das Gleichgewicht bleibt erhalten, weil auch
+
+$$
+\sum M = F_G \cdot a - F \cdot h = 0
+$$
+
+gilt. Nur bei großem Abstand $h$ besteht **Kippgefahr** (vgl. Standsicherheit, 4.4).
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-09.png" beschreibung="Gleichförmig bewegter Körper: freigemachter Körper mit F, F_G, F_N, F_R und freigemachte Unterlage mit F_R in Gegenrichtung; Körper mit Verschiebekraft in Höhe h, Normalkraft um a versetzt, dazu die Kraftecke für Haft- und Gleitreibung." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-10.png" beschreibung="Freigemachter Körper." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-11.png" beschreibung="Freigemachte Unterlage." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-12.png" beschreibung="Verschiebekraft in der Höhe h – Haftreibung." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-13.png" beschreibung="Krafteck bei Haftreibung." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-14.png" beschreibung="Verschiebekraft in der Höhe h – Gleitreibung." pruefen />
+
+<Abbildung src="/bilder-pruefen/technische-mechanik/05-reibung/01-grundlagen-15.png" beschreibung="Krafteck bei Gleitreibung." pruefen />
+
+Wann rutscht der Körper, wann kippt er? Verschiebe die Angriffshöhe h und vergrößere die Kraft F:
+
+<KippenGleiten client:visible />

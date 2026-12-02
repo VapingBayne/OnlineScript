@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import UebungOnline from '@core/components/exercises/UebungOnline.astro';
+import { fachZu, kapitelZu, unterkapitelSeiten, type UnterkapitelInfo } from '@/lib/inhalte';
+import { krumen } from '@/lib/krumen';
+import { unterkapitelPfad } from '@core/lib/urls';
+
+export function getStaticPaths() {
+  return unterkapitelSeiten((u) => u.uebungen !== undefined);
+}
+
+interface Props {
+  u: UnterkapitelInfo;
+}
+
+const { u } = Astro.props;
+const uebungen = u.uebungen!;
+const fach = await fachZu(u.fach);
+const kapitel = await kapitelZu(u.fach, u.kapitel);
+const druck = unterkapitelPfad(u, 'druck');
+---
+
+<BaseLayout
+  titel={`Übungen: ${u.eintrag.data.titel}`}
+  fachFarbe={fach.data.farbe}
+  fach={fach.id}
+  kapitel={kapitel.slug}
+  unterkapitel={u.slug}
+  krumen={krumen(fach, kapitel, u, 'Übungen')}
+>
+  <h1>Übungsbeispiele</h1>
+  <p class="leise">{u.nummer} {u.eintrag.data.titel} · {uebungen.data.beispiele.length} Beispiele</p>
+
+  <div class="knopfreihe">
+    <a class="knopf sekundaer" href={druck}>Übungsblatt drucken</a>
+    <a class="knopf sekundaer" href={`${druck}?loesungen=1`}>Lösungsblatt drucken</a>
+  </div>
+
+  {uebungen.data.beispiele.map((b, i) => <UebungOnline beispiel={b} nummer={i + 1} />)}
+
+  <div class="knopfreihe">
+    {u.quiz && <a class="knopf" href={unterkapitelPfad(u, 'quiz')}>Zum Quiz</a>}
+    <a class="knopf sekundaer" href={unterkapitelPfad(u)}>Zurück zur Theorie</a>
+  </div>
+</BaseLayout>

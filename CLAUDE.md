@@ -38,8 +38,8 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
 
 ### Phase 2 – Architektur (Kurzfassung, Details im Abschnitt „Autorensystem“)
 
-- Monorepo (npm workspaces): `apps/lernen` (Lernseite, statisch), `apps/autor` (Autoren-App, SSR),
-  `packages/kern` (Schemas, Block-Renderer, Simulationen + Registry, Berechnungen, Styles).
+- Monorepo (npm workspaces): `apps/learn` (Lernseite, statisch), `apps/author` (Autoren-App, SSR),
+  `packages/core` (Schemas, Block-Renderer, Simulationen + Registry, Berechnungen, Styles).
 - Supabase ist die einzige Quelle der Inhalte. Die Lernseite lädt beim Build über einen
   Content-Layer-Loader nur **freigegebene** Versionen; Freigabe löst einen Build-Hook aus.
 - Unterkapitel bestehen aus typisierten **Blöcken** (jsonb, zod-validiert) statt MDX.
@@ -50,7 +50,7 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
   Inhalte nur noch über die Autoren-App (bzw. das Migrationsskript) geändert.
 - **Selbst betreibbar:** Alles muss auf einem eigenen Server laufen. Supabase self-hosted (Docker Compose),
   Autoren-App mit `@astrojs/node`, Lernseite statisch über Caddy, Build-Dienst für den Neubau nach Freigabe.
-  Kein Hoster-spezifischer Code (keine Netlify-/Cloudflare-Funktionen); Konfiguration in `betrieb/`.
+  Kein Hoster-spezifischer Code (keine Netlify-/Cloudflare-Funktionen); Konfiguration in `deploy/`.
 - **Bausteine und Kurse:** Ein Baustein (bisher Unterkapitel) ist eine wiederverwendbare Lerneinheit.
   Kurse sind Zusammenstellungen von Bausteinen. Jeder Lehrer kann eigene Kurse bauen; die bisherigen
   Fächer werden offizielle Kurse. Klassen und Kurszuweisung folgen in Phase 3.
@@ -64,7 +64,7 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
 
 - **Astro** (aktuelle stabile Version) mit Content Collections, TypeScript (strict)
 - **Svelte** für interaktive Komponenten (Islands: `client:visible` bevorzugen)
-- **Styling:** schlichtes, eigenes CSS mit CSS-Variablen (`src/styles/`), kein schweres UI-Framework.
+- **Styling:** schlichtes, eigenes CSS mit CSS-Variablen (`packages/core/src/styles/`), kein schweres UI-Framework.
   Hell/Dunkel-Modus über `prefers-color-scheme`, per Umschalter (Auto/Hell/Dunkel) überschreibbar.
 - **Mathematik:** KaTeX (remark-math / rehype-katex) für Formeln in Markdown
 - **Simulationen:**
@@ -87,42 +87,47 @@ Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz 
 
 ## Ordnerstruktur
 
-Monorepo mit npm workspaces. Aliase: `@/…` = `apps/lernen/src/…`, `@kern/…` = `packages/kern/src/…`.
+Monorepo mit npm workspaces. Aliase: `@/…` = `apps/learn/src/…`, `@core/…` = `packages/core/src/…`.
 Eine gemeinsame `.env` im Projektordner für alle Apps. `npm run dev|build|test` im Projektordner.
+
+**Ordnernamen im Backend auf Englisch.** Deutsch bleiben nur Ordner, die eine URL der Lernseite
+bilden (`pages/[fach]/…`, `suche.astro`, `public/bilder/…`) oder Inhalts-Slugs sind
+(`technische-mechanik/`, `03-analytische-methoden/`). Datei- und Bezeichnernamen werden bei neuem Code
+englisch vergeben; bestehende deutsche Namen werden nur bei ohnehin nötigen Änderungen angepasst.
 
 ```
 /
 ├─ CLAUDE.md
-├─ package.json              # Workspaces, Skripte leiten an apps/lernen weiter
+├─ package.json              # Workspaces, Skripte leiten an apps/learn weiter
 ├─ vitest.config.ts          # Tests aller Pakete
 ├─ .env.example              # alle Variablen mit Platzhaltern, OHNE echte Werte
-├─ packages/kern/src/        # gemeinsam für Lernseite und Autoren-App
-│  ├─ schemas/inhalte.ts     # zod-Schemas (Fach, Kapitel, Unterkapitel, Quiz, Übungen)
-│  ├─ components/            # inhalt/ (Merksatz, Beispiel, Abbildung), quiz/, uebungen/,
-│  │                         # simulationen/<fach>/<Name>.svelte
-│  ├─ lib/                   # Berechnungen (mechanik/, maschinenelemente/), quiz, format, markdown, tex, urls
+├─ packages/core/src/        # gemeinsam für Lernseite und Autoren-App
+│  ├─ schemas/               # inhalte.ts (Fach, Kapitel, Quiz, Übungen), bloecke.ts, metadaten.ts
+│  ├─ components/            # content/ (Merksatz, Beispiel, Abbildung), blocks/ (Block-Renderer),
+│  │                         # quiz/, exercises/, simulations/<fach>/<Name>.svelte + registry.ts
+│  ├─ lib/                   # Berechnungen (mechanics/, machine-elements/), quiz, format, markdown, tex, urls
 │  └─ styles/                # global.css, print.css, simulation.css
-├─ apps/autor/               # Autoren-App (Phase 2, folgt)
-├─ betrieb/                  # Docker Compose für den eigenen Server (Phase 2, folgt)
-├─ apps/lernen/              # Lernseite (statisch)
+├─ apps/author/              # Autoren-App (Phase 2, folgt)
+├─ deploy/                   # Docker Compose für den eigenen Server (Phase 2, folgt)
+├─ apps/learn/               # Lernseite (statisch)
 │  ├─ astro.config.mjs
 │  ├─ scripts/abbildungen-pruefen.mjs
 │  ├─ public/bilder/<fach>/…, public/bilder-pruefen/… (nicht in Git)
 │  └─ src/
 │  ├─ content/
-│  │  ├─ faecher/            # ein YAML/MD pro Fach (Titel, Beschreibung, Reihenfolge, Farbe)
-│  │  ├─ kapitel/
+│  │  ├─ subjects/           # ein YAML pro Fach (Titel, Beschreibung, Reihenfolge, Farbe)
+│  │  ├─ chapters/
 │  │  │  └─ <fach>/<nr>-<kapitel>/
 │  │  │     ├─ kapitel.yaml               # Titel, Nummer, Jahrgang des Kapitels
 │  │  │     └─ <nr>-<unterkapitel>.mdx    # eine Seite pro Unterkapitel
 │  │  ├─ quizzes/
 │  │  │  └─ <fach>/<kapitel>/<unterkapitel>.yaml   # Slugs ohne Nummern
-│  │  └─ uebungen/
+│  │  └─ exercises/
 │  │     └─ <fach>/<kapitel>/<unterkapitel>.yaml
-│  ├─ content.config.ts      # Collections (Schemas aus @kern/schemas/inhalte)
+│  ├─ content.config.ts      # Collections (Schemas aus @core/schemas/inhalte)
 │  ├─ components/
 │  │  ├─ layout/             # Header, Sidebar, Breadcrumbs, Footer, Farbschema-Umschalter
-│  │  └─ suche/
+│  │  └─ search/
 │  ├─ layouts/
 │  ├─ pages/
 │  │  ├─ index.astro                         # Fachauswahl
@@ -145,7 +150,7 @@ Eine gemeinsame `.env` im Projektordner für alle Apps. `npm run dev|build|test`
 Inhalte sind gegliedert in **Fach → Kapitel → Unterkapitel**. Jedes Unterkapitel ist eine eigene
 Seite (Nummerierung z. B. „3.6“). Quiz und Übungen gehören zu einem Unterkapitel.
 
-### Kapitel (`src/content/kapitel/<fach>/<nr>-<kapitel>/kapitel.yaml`)
+### Kapitel (`src/content/chapters/<fach>/<nr>-<kapitel>/kapitel.yaml`)
 
 ```yaml
 titel: Analytische Methoden
@@ -155,7 +160,7 @@ lehrplanbezug: "Statik – rechnerische Lösung von Kräftesystemen"   # optiona
 beschreibung: Kraftmoment, Zerlegen von Kräften, …                   # optional
 ```
 
-### Unterkapitel (`src/content/kapitel/<fach>/<nr>-<kapitel>/<nr>-<unterkapitel>.mdx`)
+### Unterkapitel (`src/content/chapters/<fach>/<nr>-<kapitel>/<nr>-<unterkapitel>.mdx`)
 
 ```mdx
 ---
@@ -168,7 +173,7 @@ dauer_min: 50         # optional
 status: entwurf       # entwurf | fertig
 ---
 
-import Balkenlager from '@/components/simulationen/technische-mechanik/Balkenlager.svelte';
+import Balkenlager from '@core/components/simulations/technische-mechanik/Balkenlager.svelte';
 
 ## Gleichgewichtsbedingungen
 
@@ -206,7 +211,7 @@ fragen:
     erklaerung: "Symmetrische Last → F_A = F_B = F/2."
 ```
 
-### Übungen (`src/content/uebungen/<fach>/<kapitel>/<unterkapitel>.yaml`)
+### Übungen (`src/content/exercises/<fach>/<kapitel>/<unterkapitel>.yaml`)
 
 ```yaml
 beispiele:
@@ -244,7 +249,7 @@ den Build mit verständlicher Fehlermeldung abbrechen.
 ### Quiz (Phase 1)
 - Auswertung im Browser, Feedback pro Frage mit Erklärung, Gesamtergebnis und „bestanden“.
 - Fragen optional mischen. Komma als Dezimaltrennzeichen bei Zahleneingaben akzeptieren.
-- Die Auswertungslogik liegt in `src/lib/quiz.ts`, damit sie ab Phase 3 auch serverseitig nutzbar ist.
+- Die Auswertungslogik liegt in `packages/core/src/lib/quiz.ts`, damit sie ab Phase 3 auch serverseitig nutzbar ist.
 
 ### Übungen
 - Online: Lösung und Lösungsweg pro Beispiel ein-/ausklappbar.
@@ -256,7 +261,7 @@ den Build mit verständlicher Fehlermeldung abbrechen.
 - Jede Simulation ist eine eigenständige Svelte-Komponente mit Props für Startwerte.
 - Eingaben über Schieberegler **und** Zahlenfelder, Einheiten immer anzeigen.
 - Ergebnisse live, Formeln mit eingesetzten Werten anzeigen (Lerneffekt!).
-- Physik/Berechnung in reine TS-Funktionen auslagern (`src/lib/`) und mit Vitest testen.
+- Physik/Berechnung in reine TS-Funktionen auslagern (`packages/core/src/lib/`) und mit Vitest testen.
 - Muss auf Tablet/Handy bedienbar sein (Touch).
 
 ---
@@ -265,7 +270,7 @@ den Build mit verständlicher Fehlermeldung abbrechen.
 
 ### Inhaltsmodell – Blöcke
 
-Ein Unterkapitel ist eine Liste typisierter Blöcke (zod-Schema in `packages/kern`):
+Ein Unterkapitel ist eine Liste typisierter Blöcke (zod-Schema in `packages/core/src/schemas/bloecke.ts`):
 
 | Block | Felder |
 |---|---|

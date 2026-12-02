@@ -1,0 +1,48 @@
+---
+/**
+ * Interne Vorschau der Inhaltsblöcke (nur im Entwicklungsmodus, im Build gibt es diese
+ * Seite nicht). Dient als Test, dass Block-Renderer und Simulations-Bibliothek
+ * zusammenspielen – inklusive Hydrierung der Svelte-Simulationen.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Bloecke from '@core/components/blocks/Bloecke.astro';
+import { bloeckeSchema } from '@core/schemas/bloecke';
+import { SIMULATIONEN, SIMULATIONSNAMEN, standardProps } from '@core/components/simulations/registry';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { seite: 'bloecke' } }, { params: { seite: 'simulationen' } }] : [];
+}
+
+const { seite } = Astro.params;
+
+const beispielBloecke = bloeckeSchema.parse([
+  { id: 't1', typ: 'text', markdown: '## Gleichgewicht\n\nAm Träger gilt $\\sum F_y = 0$ und\n\n$$\n\\begin{aligned}\n\\sum M_A &= 0 && \\mid + F_B \\cdot l \\\\\nF_B &= \\frac{F \\cdot a}{l}\n\\end{aligned}\n$$' },
+  { id: 'm1', typ: 'merksatz', titel: 'Gleichgewichtsbedingungen', markdown: 'In der Ebene gibt es **drei** Gleichgewichtsbedingungen.' },
+  { id: 'b1', typ: 'beispiel', titel: 'Einzellast in der Mitte', markdown: '$F_A = F_B = \\dfrac{F}{2}$' },
+  { id: 'a1', typ: 'abbildung', beschreibung: 'Platzhalter: Träger auf zwei Lagern mit Einzellast' },
+  { id: 's1', typ: 'simulation', name: 'Balkenlager', props: { laenge: 6, last: 10 } },
+  { id: 'k1', typ: 'tabelle', markdown: '| Lager | Kräfte |\n| --- | --- |\n| Festlager | 2 |\n| Loslager | 1 |' },
+  { id: 'd1', typ: 'download', medium: '/favicon.svg', titel: 'Beispiel-Download' },
+]);
+
+const alleSimulationen = bloeckeSchema.parse(
+  SIMULATIONSNAMEN.map((name, i) => ({ id: `sim-${i}`, typ: 'simulation', name, props: standardProps(name) })),
+);
+---
+
+<BaseLayout titel="Interne Vorschau" beschreibung="Vorschau der Inhaltsblöcke (nur Entwicklung).">
+  <h1>Interne Vorschau: {seite === 'bloecke' ? 'Blöcke' : 'Simulationen'}</h1>
+  {
+    seite === 'bloecke' ? (
+      <Bloecke bloecke={beispielBloecke} />
+    ) : (
+      SIMULATIONSNAMEN.map((name, i) => (
+        <section>
+          <h2>{SIMULATIONEN[name].titel}</h2>
+          <p class="leise">{SIMULATIONEN[name].beschreibung}</p>
+          <Bloecke bloecke={[alleSimulationen[i]!]} />
+        </section>
+      ))
+    )
+  }
+</BaseLayout>
