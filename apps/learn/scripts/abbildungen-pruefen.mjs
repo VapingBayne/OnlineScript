@@ -15,6 +15,8 @@ const UEBUNGEN_DIR = path.join(WURZEL, 'src/content/exercises');
 const PUBLIC = path.join(WURZEL, 'public');
 /** Neu gezeichnete Vorschläge (SVG) zum Vergleich, gleicher Pfad wie unter public/bilder-pruefen/ */
 const VORSCHLAEGE = path.join(WURZEL, 'abbildungen-vorschlaege');
+/** Hinweise zu einzelnen Vorschlägen: { "/bilder-pruefen/…png": "Text" } */
+const HINWEISE = JSON.parse(await readFile(path.join(VORSCHLAEGE, 'hinweise.json'), 'utf8').catch(() => '{}'));
 const AUSGABE = path.join(WURZEL, 'abbildungen-pruefen.html');
 
 /** @param {string} p */
@@ -173,13 +175,14 @@ const vergleich = (e) => `
       <figure><figcaption>Original (nicht veröffentlichen)</figcaption>${e.vorhanden ? bild(`public${e.src}`, 'Original') : '<span class="fehlt">Datei fehlt</span>'}</figure>
       <figure><figcaption>Vorschlag (SVG)</figcaption>${bild(e.vorschlag, 'Vorschlag')}</figure>
     </div>
+    ${HINWEISE[e.src] ? `<p class="hinweis-claude"><strong>Hinweis von Claude:</strong> ${esc(HINWEISE[e.src])}</p>` : ''}
     ${entscheidung(e)}
   </article>`;
 
 const zeile = (e) => `
   <tr data-id="${esc(e.src)}">
     <td class="vorschau">${e.vorhanden ? bild(`public${e.src}`, '') : '<span class="fehlt">Datei fehlt</span>'}</td>
-    <td>${info(e)}${entscheidung(e)}</td>
+    <td>${info(e)}${HINWEISE[e.src] ? `<p class="hinweis-claude"><strong>Hinweis von Claude:</strong> ${esc(HINWEISE[e.src])}</p>` : ''}${entscheidung(e)}</td>
   </tr>`;
 
 const mitVorschlag = eintraege.filter((e) => e.vorschlagVorhanden);
@@ -229,6 +232,7 @@ const html = `<!doctype html>
   [data-wahl="ueberarbeiten"] { border-left: 6px solid #b9770e; background: color-mix(in srgb, #b9770e 8%, transparent); }
   [data-wahl="cad"] { border-left: 6px solid #2471a3; background: color-mix(in srgb, #2471a3 7%, transparent); }
   .meldung { font-size: .9rem; color: var(--leise); }
+  .hinweis-claude { background: color-mix(in srgb, #8e44ad 10%, transparent); border-radius: 6px; padding: .4rem .7rem; margin: .5rem 0; }
 </style>
 </head>
 <body>

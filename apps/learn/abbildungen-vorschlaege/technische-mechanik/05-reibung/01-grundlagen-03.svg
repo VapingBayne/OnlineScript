@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" width="380" height="300" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Versuch mit der Federwaage: ein, zwei und drei gleiche Klötze übereinander. Mit der doppelten bzw. dreifachen Normalkraft F_N wird auch die Reibungskraft F_R doppelt bzw. dreimal so groß.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="380" height="300" fill="#fff"/>
+<rect x="20" y="70" width="230" height="9" fill="url(#h)"/><line class="l" x1="20" y1="70" x2="250" y2="70"/><rect class="ko" x="50" y="46" width="90" height="24"/><line class="l" x1="140" y1="58" x2="170" y2="58"/><rect x="173" y="49" width="54" height="18" rx="9" fill="#fff" stroke="#111" stroke-width="1.4"/><polyline points="170,58 178,58 181.66666666666666,53 189,63 196.33333333333334,53 203.66666666666666,63 211,53 218.33333333333331,63 222,58 230,58" fill="none" stroke="#1f6fb2" stroke-width="1.5"/><line class="l" x1="230" y1="58" x2="250" y2="58"/><line class="kr" x1="250" y1="58" x2="300" y2="58"/><text x="306" y="63" class="kf">F<tspan class="s" dy="4">R</tspan></text><text x="42" y="63" text-anchor="end"><tspan class="f">F</tspan><tspan class="s" dy="4">N</tspan></text><rect x="20" y="165" width="230" height="9" fill="url(#h)"/><line class="l" x1="20" y1="165" x2="250" y2="165"/><rect class="ko" x="50" y="141" width="90" height="24"/><rect class="ko" x="50" y="117" width="90" height="24"/><line class="l" x1="140" y1="153" x2="170" y2="153"/><rect x="173" y="144" width="54" height="18" rx="9" fill="#fff" stroke="#111" stroke-width="1.4"/><polyline points="170,153 178,153 181.66666666666666,148 189,158 196.33333333333334,148 203.66666666666666,158 211,148 218.33333333333331,158 222,153 230,153" fill="none" stroke="#1f6fb2" stroke-width="1.5"/><line class="l" x1="230" y1="153" x2="250" y2="153"/><line class="kr" x1="250" y1="153" x2="300" y2="153"/><text x="306" y="158" class="kf"><tspan font-style="normal">2 · </tspan>F<tspan class="s" dy="4">R</tspan></text><text x="42" y="158" text-anchor="end">2 · <tspan class="f">F</tspan><tspan class="s" dy="4">N</tspan></text><rect x="20" y="282" width="230" height="9" fill="url(#h)"/><line class="l" x1="20" y1="282" x2="250" y2="282"/><rect class="ko" x="50" y="258" width="90" height="24"/><rect class="ko" x="50" y="234" width="90" height="24"/><rect class="ko" x="50" y="210" width="90" height="24"/><line class="l" x1="140" y1="270" x2="170" y2="270"/><rect x="173" y="261" width="54" height="18" rx="9" fill="#fff" stroke="#111" stroke-width="1.4"/><polyline points="170,270 178,270 181.66666666666666,265 189,275 196.33333333333334,265 203.66666666666666,275 211,265 218.33333333333331,275 222,270 230,270" fill="none" stroke="#1f6fb2" stroke-width="1.5"/><line class="l" x1="230" y1="270" x2="250" y2="270"/><line class="kr" x1="250" y1="270" x2="300" y2="270"/><text x="306" y="275" class="kf"><tspan font-style="normal">3 · </tspan>F<tspan class="s" dy="4">R</tspan></text><text x="42" y="275" text-anchor="end">3 · <tspan class="f">F</tspan><tspan class="s" dy="4">N</tspan></text>
+</svg>

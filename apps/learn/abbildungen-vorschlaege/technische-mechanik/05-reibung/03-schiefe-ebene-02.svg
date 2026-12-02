@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Fall 1: Körper wird auf einer flachen schiefen Ebene (α kleiner als ρ) mit der Zugkraft F_S unter dem Winkel β hinaufgezogen. Kräfte F_G (zerlegt in F_Gx und F_Gy), F_S, Normalkraft F_N, Reibungskraft F_R hangabwärts und Ersatzkraft F_E (Winkel ρ zur Normalen); rechts das Krafteck.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="800" height="520" fill="#fff"/>
+<g transform="rotate(-20 270,316.3)"><rect x="30" y="316.3" width="500" height="10" fill="url(#h)"/><line class="l" x1="30" y1="316.3" x2="530" y2="316.3"/>
+    <rect class="ko" x="208" y="252.3" width="124" height="64"/></g><line class="d" x1="82.1" y1="384.7" x2="177.1" y2="384.7"/><path class="d" d="M144.1,384.7 A62,62 0 0 0 140.3,363.5"/><text x="150.1" y="372.7" class="f" >α</text><circle cx="259.1" cy="286.2" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><line class="kr" x1="259.1" y1="146.2" x2="259.1" y2="286.2"/><text x="267.1" y="176.2" class="kf frei" >F<tspan class="s" dy="4">G</tspan></text><line class="krd" x1="259.1" y1="146.2" x2="214.1" y2="162.6"/><text x="180.1" y="166.6" class="kf frei" >F<tspan class="s" dy="4">Gx</tspan></text><line class="krd" x1="259.1" y1="146.2" x2="304.1" y2="269.9"/><text x="291.6" y="208.1" class="kf frei" >F<tspan class="s" dy="4">Gy</tspan></text><line class="kr" x1="259.1" y1="286.2" x2="342.5" y2="216.2"/><text x="348.5" y="210.2" class="kf" >F<tspan class="s" dy="4">S</tspan></text><line class="dd" x1="259.1" y1="286.2" x2="324.8" y2="262.3"/><path class="d" d="M310.7,267.4 A55,55 0 0 0 301.2,250.9"/><text x="312.7" y="260.2" class="f" >β</text><line class="dd" x1="259.1" y1="286.2" x2="287.4" y2="310"/><line class="krd" x1="370.8" y1="380" x2="287.4" y2="310"/><text x="376.8" y="384" class="kf" >F<tspan class="s" dy="4">E</tspan></text><line class="kr" x1="319.6" y1="398.6" x2="287.4" y2="310"/><text x="314.7" y="363.2" class="kf frei" >F<tspan class="s" dy="4">N</tspan></text><line class="kr" x1="338.5" y1="291.4" x2="287.4" y2="310"/><text x="342.5" y="309.4" class="kf frei" >F<tspan class="s" dy="4">R</tspan></text><path class="l" d="M306.2,361.7 A55,55 0 0 0 329.5,345.4"/><text x="322.4" y="370.7" class="f" >ρ</text><line class="bw" x1="70" y1="90" x2="126.4" y2="69.5"/><text x="70" y="59.5" class="bt klein">Bewegungstendenz</text><line x1="500" y1="270" x2="533.8" y2="257.7" stroke="#111" stroke-width="1.3" marker-end="url(#s)"/><line x1="500" y1="270" x2="487.7" y2="236.2" stroke="#111" stroke-width="1.3" marker-end="url(#s)"/><text x="541.3" y="261" class="f" >x</text><text x="480.3" y="226.8" class="f" >y</text><text x="680" y="22" text-anchor="middle" fill="#555" class="klein">Krafteck</text><line class="kr" x1="680" y1="50" x2="680" y2="190"/><line class="kr" x1="680" y1="190" x2="763.4" y2="120"/><line class="kr" x1="763.4" y1="120" x2="712.3" y2="138.6"/><line class="kr" x1="712.3" y1="138.6" x2="680" y2="50"/><line class="dd" x1="763.4" y1="120" x2="680" y2="50"/><text x="650" y="124" class="kf frei" >F<tspan class="s" dy="4">G</tspan></text><text x="727.7" y="171" class="kf frei" >F<tspan class="s" dy="4">S</tspan></text><text x="743.8" y="123.3" class="kf frei" >F<tspan class="s" dy="4">R</tspan></text><text x="704.1" y="94.3" class="kf frei" >F<tspan class="s" dy="4">N</tspan></text>
+</svg>
