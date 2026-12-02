@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280" width="380" height="280" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Lasche 25 mm breit, insgesamt 50 mm lang, rechtes Ende halbkreisförmig mit Bohrung Ø 16 im Halbkreismittelpunkt; Schwerpunkt S₀ aller Begrenzungslinien im Abstand x₀ von der linken Kante.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="380" height="280" fill="#fff"/>
+<path d="M60,232.5 L247.5,232.5 A62.5,62.5 0 0 1 247.5,107.5 L60,107.5 Z" fill="none" stroke="#111" stroke-width="2.4"/><circle cx="247.5" cy="170" r="40" fill="none" stroke="#111" stroke-width="2.4"/><line class="mi" x1="30" y1="170" x2="340" y2="170"/><line class="mi" x1="247.5" y1="260" x2="247.5" y2="80"/><circle cx="194" cy="170" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="164" y="160" class="f" >S<tspan class="s" dy="4">0</tspan></text><line class="d" x1="60" y1="107.5" x2="60" y2="55"/><line class="d" x1="310" y1="160" x2="310" y2="55"/><line class="ms" x1="60" y1="60" x2="310" y2="60"/><text x="185" y="55" text-anchor="middle" class="klein">50</text><line class="d" x1="60" y1="107.5" x2="30" y2="107.5"/><line class="d" x1="60" y1="232.5" x2="30" y2="232.5"/><line class="ms" x1="35" y1="107.5" x2="35" y2="232.5"/><text x="30" y="170" text-anchor="middle" class="klein" transform="rotate(-90 30 170)">25</text><line class="d" x1="247.5" y1="130" x2="345" y2="130"/><line class="d" x1="247.5" y1="210" x2="345" y2="210"/><line class="ms" x1="340" y1="130" x2="340" y2="210"/><text x="335" y="170" text-anchor="middle" class="klein" transform="rotate(-90 335 170)">Ø16</text><line class="d" x1="60" y1="232.5" x2="60" y2="265"/><line class="d" x1="194" y1="170" x2="194" y2="265"/><line class="ms" x1="60" y1="260" x2="194" y2="260"/><text x="127" y="255" text-anchor="middle" class="klein"><tspan font-style="italic">x</tspan><tspan class="s" dy="4">0</tspan><tspan dy="-4"> </tspan></text>
+</svg>

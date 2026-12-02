@@ -85,6 +85,14 @@
   "/bilder-pruefen/technische-mechanik/08-festigkeitslehre/11-knickung-01.png": "Länge als l (klein, wie sonst im Skript) statt L. Bei Fall 3 schreibe ich wie im Original 2·π²·E·I/l² (genau wäre π²·E·I/(0,49·l²) ≈ 2,04·π²·E·I/l²). Die Knickform von Fall 3 ist die exakte Eigenform.",
   "/bilder-pruefen/technische-mechanik/08-festigkeitslehre/12-vergleichsspannung-02.png": "Die Summenverteilung ist maßstäblich aus σ_N und σ_b addiert (Nulldurchgang bei einem Viertel der Höhe).",
   "/bilder-pruefen/technische-mechanik/08-festigkeitslehre/12-vergleichsspannung-03.png": "τ_s als Parabel, τ_t linear; die Summenkurve ist punktweise addiert.",
+  "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-1.png": "S₀ ist an der berechneten Stelle eingezeichnet (x₀ ≈ 29,4, y₀ ≈ 62,1) – falls die Skizze die Lösung nicht verraten soll, setze ich S₀ irgendwo „ungefähr“ hin.",
+  "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-203.png": "S an der berechneten Stelle (Polygonschwerpunkt aus den Maßen).",
+  "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-205.png": "Im Original steht oben ein unleserliches Maß; ich habe den Abstand der Bohrungsmitte (11 mm = d/2) bemaßt.",
+  "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-433.png": "Eckradius R 40 aus der Angabe ergänzt (im Original nicht bemaßt).",
+  "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-440.png": "Lager an Säulenkopf und -fuß nur angedeutet. S₀ an der berechneten Stelle (x₀ = 1,48 m, 1,93 m unter dem Ausleger).",
+  "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-450.png": "Vereinfachte Skizze (Fahrzeug als Umriss), Maße und Kräfte wie im Original. Gilt auch für st-452, st-454, st-htl-1 und st-htl-2.",
+  "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-454.png": "Maßstäblich mit α = 25°, l = 5,2 m, l_E = 1 m und L = 10 m aus der Angabe.",
+  "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-htl-1.png": "Die Angabe sagt beim Fahrgestell „1,2 m dahinter“ – gezeichnet wie im Original: S₂ 1,2 m hinter der Vorderachse. Bitte Angabe und Bild abgleichen.",
   "/bilder-pruefen/maschinenelemente/02-normen-toleranzen/03-passungen-02.png": "Original stammt von einer Website (Wasserzeichen). Als Toleranzfeld-Schaubild statt Bauteilansicht gezeichnet.",
   "/bilder-pruefen/maschinenelemente/03-bolzen-stifte/01-bolzen-02.png": "Punkte A–D und Maße t_S/4 weggelassen (im Text nicht verwendet)."
 }
