@@ -53,6 +53,15 @@
   "/bilder-pruefen/technische-mechanik/03-analytische-methoden/04-allgemeines-kraeftesystem-01.png": "Das Original ist ein Ausschnitt mit Textzeile aus einem Buch. Die Beschreibung erwähnt F_r und l₀ – beides ist im Bild nicht enthalten (wird angepasst oder soll ich F_r ergänzen?).",
   "/bilder-pruefen/technische-mechanik/03-analytische-methoden/05-streckenlasten-04.png": "Die Beschreibung nennt drei Lastbilder (Rechteck, Dreieck, Trapez), das Bild zeigt nur die Rechtecklast (Dreieck = 05, Trapez = 06) – Beschreibung wird angepasst.",
   "/bilder-pruefen/technische-mechanik/03-analytische-methoden/05-streckenlasten-05.png": "Zusätzlich die Länge l eingezeichnet, damit x_S = 2l/3 ablesbar ist.",
+  "/bilder-pruefen/technische-mechanik/04-schwerpunktslehre/01-grundlagen-02.png": "Schwerpunkt der Form exakt berechnet – beide Schwerlinien schneiden sich wirklich in S. Im zweiten Bild ist die erste Schwerlinie mitgedreht.",
+  "/bilder-pruefen/technische-mechanik/04-schwerpunktslehre/02-flaechenschwerpunkt-02.png": "Formelnummern (4.1)–(4.4) weggelassen, Formeln als Text unter den Skizzen.",
+  "/bilder-pruefen/technische-mechanik/04-schwerpunktslehre/02-flaechenschwerpunkt-03.png": "Das Original ist eine ganze Buchseite mit Text. Neu gezeichnet sind nur die vier Skizzen, die Formeln stehen als Text darunter.",
+  "/bilder-pruefen/technische-mechanik/04-schwerpunktslehre/02-flaechenschwerpunkt-04.png": "Das Original ist eine ganze Buchseite. Neu gezeichnet sind nur die drei Skizzen mit den Formeln.",
+  "/bilder-pruefen/technische-mechanik/04-schwerpunktslehre/02-flaechenschwerpunkt-05.png": "Das Original ist eine Buchseite mit zwei Skizzen und Rechnung. Neu gezeichnet ist nur die obere Skizze (wie in der Beschreibung).",
+  "/bilder-pruefen/technische-mechanik/04-schwerpunktslehre/03-linienschwerpunkt-01.png": "Das Original ist eine Buchseite mit Herleitung. Neu gezeichnet ist nur die Skizze; S liegt maßstäblich richtig.",
+  "/bilder-pruefen/technische-mechanik/04-schwerpunktslehre/03-linienschwerpunkt-02.png": "Maßstäblich (l₁ = 50 mm, R = 20 mm); S₂ und S liegen an der berechneten Stelle.",
+  "/bilder-pruefen/technische-mechanik/04-schwerpunktslehre/03-linienschwerpunkt-03.png": "Das Original ist eine Buchseite. Neu gezeichnet sind die vier Skizzen mit kurzer Regel darunter.",
+  "/bilder-pruefen/technische-mechanik/04-schwerpunktslehre/04-standsicherheit-04.png": "Das Original ist eine ganze Buchseite mit kleiner Skizze. Neu gezeichnet ist nur die Skizze, ergänzt um die Resultierende F_r.",
   "/bilder-pruefen/maschinenelemente/02-normen-toleranzen/03-passungen-02.png": "Original stammt von einer Website (Wasserzeichen). Als Toleranzfeld-Schaubild statt Bauteilansicht gezeichnet.",
   "/bilder-pruefen/maschinenelemente/03-bolzen-stifte/01-bolzen-02.png": "Punkte A–D und Maße t_S/4 weggelassen (im Text nicht verwendet)."
 }

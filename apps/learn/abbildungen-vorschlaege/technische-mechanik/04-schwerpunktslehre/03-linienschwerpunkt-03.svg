@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 230" width="950" height="230" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Linienschwerpunkte: Strecke (in der Mitte, l/2), Dreiecksumfang (Mittelpunkt des Inkreises im Dreieck aus den Seitenmitten), Parallelogrammumfang (Schnittpunkt der Diagonalen) und Kreisbogen (auf der Symmetrielinie, y₀ = r·s/b mit Sehne s und Bogenlänge b).</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="950" height="230" fill="#fff"/>
+<polyline points="30,110 190,110" fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><circle cx="110" cy="110" r="5" fill="#fff" stroke="#c0392b" stroke-width="2"/><text x="104" y="98" class="f klein">S</text><line class="ms" x1="30" y1="130" x2="110" y2="130"/><text x="70" y="125" text-anchor="middle"><tspan font-style="italic">l</tspan>/2</text><line class="ms" x1="110" y1="130" x2="190" y2="130"/><text x="150" y="125" text-anchor="middle"><tspan font-style="italic">l</tspan>/2</text><text x="110" y="200" text-anchor="middle" font-size="16"><tspan font-style="italic">y</tspan><tspan class="s" dy="4">0</tspan><tspan dy="-4"> </tspan>= <tspan font-style="italic">l</tspan>/2 (Mitte)</text><polygon points="230,160 370,160 320,40" fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><polygon points="345,100 275,100 300,160" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="5 3"/><circle cx="305" cy="120" r="20" fill="none" stroke="#555" stroke-width="1"/><circle cx="305" cy="120" r="5" fill="#fff" stroke="#c0392b" stroke-width="2"/><text x="311" y="114" class="f klein">S</text><text x="300" y="200" text-anchor="middle" font-size="16">Mittelpunkt des Inkreises</text><text x="300" y="218" text-anchor="middle" font-size="16">im Mittendreieck</text><polygon points="450,160 560,160 610,70 500,70" fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><line class="d" x1="450" y1="160" x2="610" y2="70"/><line class="d" x1="560" y1="160" x2="500" y2="70"/><circle cx="530" cy="115" r="5" fill="#fff" stroke="#c0392b" stroke-width="2"/><text x="536" y="128" class="f klein">S</text><text x="530" y="200" text-anchor="middle" font-size="16">Schnittpunkt der Diagonalen</text><path d="M716.4,70.4 A130,130 0 0 1 883.6,70.4" fill="none" stroke="#111" stroke-width="3.5"/><line class="dd" x1="716.43761074075" y1="70.41422239453286" x2="883.56238925925" y2="70.41422239453286"/><line class="dd" x1="800" y1="170" x2="716.43761074075" y2="70.41422239453286"/><line class="dd" x1="800" y1="170" x2="883.56238925925" y2="70.41422239453286"/><line class="mi" x1="800" y1="174" x2="800" y2="30"/><circle cx="800" cy="50.3" r="5" fill="#fff" stroke="#c0392b" stroke-width="2"/><text x="806" y="66.3" class="f klein">S</text><text x="796" y="86.4" class="klein"><tspan font-style="italic">s</tspan></text><text x="850" y="38" class="klein"><tspan font-style="italic">b</tspan></text><text x="850" y="130" class="klein"><tspan font-style="italic">r</tspan></text><line class="ms" x1="700" y1="50.3" x2="700" y2="170"/><text x="696" y="115.15" text-anchor="end"><tspan font-style="italic">y</tspan><tspan class="s" dy="4">0</tspan><tspan dy="-4"> </tspan></text><line class="d" x1="694" y1="50.3" x2="794" y2="50.3"/><line class="d" x1="694" y1="170" x2="800" y2="170"/><text x="800" y="200" text-anchor="middle" font-size="16"><tspan font-style="italic">y</tspan><tspan class="s" dy="4">0</tspan><tspan dy="-4"> </tspan>= <tspan font-style="italic">r</tspan>·<tspan font-style="italic">s</tspan>/<tspan font-style="italic">b</tspan></text>
+</svg>
