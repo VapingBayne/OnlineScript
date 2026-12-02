@@ -405,10 +405,14 @@ npm run build        # Produktions-Build (muss fehlerfrei laufen)
 npm run preview      # Build lokal ansehen
 npm run test         # Vitest
 
-# ab Phase 2
-supabase start       # lokale Supabase (Docker nötig)
-supabase db reset    # Migrationen + seed.sql neu einspielen
-supabase migration new <name>
+# ab Phase 2 – Supabase-CLI 3.4.0 über scripts/supabase.sh (unter Windows automatisch in WSL/Ubuntu,
+# dort laufen Docker Engine und Node; Studio: http://localhost:54323, Mails: http://localhost:54324)
+npm run db:start     # lokale Supabase starten
+npm run db:stop
+npm run db:reset     # Migrationen + seed.sql neu einspielen (Testkonten *@lokal.test, siehe seed.sql)
+npm run db:test      # RLS-Tests (supabase/tests/*.test.sql, pgTAP)
+npm run supabase -- migration new <name>
+npm run supabase -- status   # URLs und lokale Schlüssel
 
 # ab Phase 4
 stripe listen --forward-to localhost:4321/api/stripe/webhook

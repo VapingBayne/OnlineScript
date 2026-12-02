@@ -14,6 +14,11 @@
     "preview": "npm run preview -w @online-script/learn",
     "check": "npm run check -w @online-script/learn",
     "abbildungen": "npm run abbildungen -w @online-script/learn",
+    "supabase": "node scripts/supabase.mjs",
+    "db:start": "node scripts/supabase.mjs start",
+    "db:stop": "node scripts/supabase.mjs stop",
+    "db:reset": "node scripts/supabase.mjs db reset",
+    "db:test": "node scripts/supabase.mjs test db",
     "test": "vitest run",
     "test:watch": "vitest"
   },
