@@ -154,6 +154,23 @@ export const uebungenSchema = z
     });
   });
 
+/** Inhalt einer Aufgabe aus dem Aufgabenpool (Version in der Datenbank; bild = Medien-ID) */
+export const aufgabeInhaltSchema = z
+  .object({
+    titel: text,
+    angabe: text,
+    ergebnis: text,
+    loesungsweg: text,
+    bild: z.string().min(1).optional(),
+    bild_alt: text.optional(),
+  })
+  .strict()
+  .refine((a) => !a.bild || (a.bild_alt && a.bild_alt.length >= 5), {
+    path: ['bild_alt'],
+    message: 'Zum Bild ist eine Beschreibung (Alternativtext, mindestens 5 Zeichen) nötig.',
+  });
+
+export type AufgabeInhalt = z.infer<typeof aufgabeInhaltSchema>;
 export type Frage = z.infer<typeof frageSchema>;
 export type Quiz = z.infer<typeof quizSchema>;
 export type UebungBeispiel = z.infer<typeof uebungBeispielSchema>;

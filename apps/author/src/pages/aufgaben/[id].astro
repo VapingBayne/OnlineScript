@@ -1,0 +1,197 @@
+---
+/** Aufgabe bearbeiten: Inhalt (Editor), Vorschau, Metadaten, Verlauf; einreichen */
+import AppLayout from '../../layouts/AppLayout.astro';
+import StatusMarke from '../../components/StatusMarke.astro';
+import MetadatenFelder from '../../components/MetadatenFelder.astro';
+import AufgabeEditor from '../../components/editor/AufgabeEditor.svelte';
+import UebungOnline from '@core/components/exercises/UebungOnline.astro';
+import { aufgabeMaengel, ladeAufgabe } from '../../lib/aufgaben';
+import { ladeMedienListe } from '../../lib/bausteine';
+import { medienUrl } from '../../lib/medien';
+import { datum, kommaListe, type Status } from '../../lib/anzeige';
+import { ladeStammdaten } from '../../lib/stammdaten';
+import { istAdmin } from '../../lib/auth';
+
+const { db, profil } = Astro.locals;
+const id = Astro.params.id!;
+const tab = Astro.url.searchParams.get('tab') ?? 'inhalt';
+let meldung: { art: 'erfolg' | 'fehler' | 'info'; text: string } | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  if (aktion === 'metadaten') {
+    const baustein = String(form.get('baustein_id') ?? '');
+    const { error } = await db
+      .from('aufgaben')
+      .update({
+        fach: String(form.get('fach') ?? '') || null,
+        schwierigkeit: Number(form.get('schwierigkeit')) || 1,
+        baustein_id: baustein || null,
+        nummer: Number(form.get('nummer')) || null,
+        schulstufen: form.getAll('schulstufen').map(Number).filter((n) => n >= 1 && n <= 13),
+        schultypen: form.getAll('schultypen').map(String),
+        schlagworte: kommaListe(form.get('schlagworte')),
+        lehrplanbezug: String(form.get('lehrplanbezug') ?? '').trim() || null,
+        quelle: String(form.get('quelle') ?? '').trim() || null,
+      })
+      .eq('id', id);
+    meldung = error ? { art: 'fehler', text: error.message } : { art: 'erfolg', text: 'Metadaten gespeichert.' };
+  } else if (aktion === 'einreichen') {
+    const a = await ladeAufgabe(db, id);
+    const fehlt = a ? aufgabeMaengel(a) : ['nicht gefunden'];
+    if (fehlt.length) meldung = { art: 'fehler', text: `Einreichen noch nicht möglich: ${fehlt.join(' ')}` };
+    else {
+      const { error } = await db.rpc('inhalt_einreichen', { p_typ: 'aufgabe', p_id: id, p_kommentar: String(form.get('kommentar') ?? '').trim() || undefined });
+      meldung = error ? { art: 'fehler', text: error.message } : { art: 'erfolg', text: 'Zur Prüfung eingereicht.' };
+    }
+  } else if (aktion === 'zurueckziehen') {
+    const { error } = await db.from('aufgaben').update({ status: 'entwurf' }).eq('id', id).eq('status', 'eingereicht');
+    meldung = error ? { art: 'fehler', text: error.message } : { art: 'info', text: 'Einreichung zurückgezogen.' };
+  } else if (aktion === 'loeschen') {
+    const { error } = await db.from('aufgaben').delete().eq('id', id);
+    if (!error) return Astro.redirect('/aufgaben?eigene=1');
+    meldung = { art: 'fehler', text: error.code === '23503' ? 'Die Aufgabe steht noch auf einem Arbeitsblatt.' : error.message };
+  }
+}
+
+const a = await ladeAufgabe(db, id);
+if (!a) return new Response('Aufgabe nicht gefunden oder keine Berechtigung.', { status: 404 });
+const [stammdaten, medien, protokoll, eigeneBausteine] = await Promise.all([
+  ladeStammdaten(db),
+  tab === 'inhalt' ? ladeMedienListe(db) : Promise.resolve([]),
+  db.from('freigabe_protokoll').select('aktion, kommentar, am').eq('objekt_typ', 'aufgabe').eq('objekt_id', id).order('am', { ascending: false }).limit(20),
+  tab === 'metadaten'
+    ? db.from('bausteine').select('id, titel').or(`eigentuemer_id.eq.${profil!.id}${a.baustein_id ? `,id.eq.${a.baustein_id}` : ''}`).order('titel').limit(500)
+    : Promise.resolve({ data: [] }),
+]);
+const schreibgeschuetzt = !a.darfBearbeiten || a.status === 'gesperrt';
+const fehlt = aufgabeMaengel(a);
+const inhalt = a.version?.inhalt ?? { titel: '', angabe: '', ergebnis: '', loesungsweg: '' };
+const { data: bildMedium } = inhalt.bild ? await db.from('medien').select('pruefen').eq('id', inhalt.bild).maybeSingle() : { data: null };
+const letzteRueckweisung = (protokoll.data ?? []).find((p) => p.aktion === 'zurueckgewiesen');
+const titel = inhalt.titel || a.slug;
+---
+
+<AppLayout titel={titel} breit>
+  <p class="leise"><a href="/aufgaben">Aufgaben</a> ›{a.baustein && <> <a href={`/bausteine/${a.baustein.id}`}>{a.baustein.titel}</a> ›</>}</p>
+  <div class="kopfzeile">
+    <div>
+      <h1>{titel}</h1>
+      <p class="leise">
+        <StatusMarke status={a.status as Status} veroeffentlicht={!!a.veroeffentlichte_version_id} />
+        {a.version && <> · Version {a.version.nummer} vom {datum(a.version.erstellt_am)}</>} · von {a.eigentuemerName}
+      </p>
+    </div>
+    <div class="knopfleiste">
+      {
+        a.darfBearbeiten && a.status === 'entwurf' && (
+          <form method="post" class="knopfleiste">
+            <input type="hidden" name="aktion" value="einreichen" />
+            <input type="text" name="kommentar" placeholder="Nachricht an die Prüfung (optional)" aria-label="Nachricht an die Prüfung" />
+            <button type="submit" class="primaer" disabled={fehlt.length > 0} title={fehlt.join(' ')}>Zur Prüfung einreichen</button>
+          </form>
+        )
+      }
+      {
+        a.darfBearbeiten && a.status === 'eingereicht' && (
+          <form method="post">
+            <input type="hidden" name="aktion" value="zurueckziehen" />
+            <button type="submit">Einreichung zurückziehen</button>
+          </form>
+        )
+      }
+      {istAdmin(profil) && a.status === 'eingereicht' && <a class="knopf primaer" href={`/pruefung/aufgabe/${id}`}>Prüfen</a>}
+    </div>
+  </div>
+  {meldung && <p class={`meldung ${meldung.art}`}>{meldung.text}</p>}
+  {a.status === 'entwurf' && letzteRueckweisung && <p class="meldung warnung"><strong>Letzte Rückmeldung ({datum(letzteRueckweisung.am)}):</strong> {letzteRueckweisung.kommentar}</p>}
+  {!a.darfBearbeiten && <p class="meldung info">Du kannst diese Aufgabe ansehen und auf Arbeitsblätter setzen, aber nicht bearbeiten.</p>}
+
+  <nav class="knopfleiste tabs" aria-label="Bereiche">
+    {[['inhalt', 'Inhalt'], ['vorschau', 'Vorschau'], ['metadaten', 'Metadaten'], ['verlauf', 'Verlauf']].map(([t, l]) => <a class:list={['knopf', { primaer: tab === t }]} href={`?tab=${t}`}>{l}</a>)}
+  </nav>
+
+  {tab === 'inhalt' && <AufgabeEditor client:load aufgabeId={id} start={inhalt} startMedien={medien} {schreibgeschuetzt} eingereicht={a.status === 'eingereicht'} />}
+
+  {
+    tab === 'vorschau' && (
+      <UebungOnline
+        nummer={a.nummer ?? 1}
+        intern
+        beispiel={{
+          id: a.slug,
+          titel: inhalt.titel,
+          schwierigkeit: a.schwierigkeit,
+          angabe: inhalt.angabe,
+          ergebnis: inhalt.ergebnis,
+          loesungsweg: inhalt.loesungsweg,
+          bild: inhalt.bild ? medienUrl(inhalt.bild) : undefined,
+          bild_alt: inhalt.bild_alt,
+          bild_pruefen: bildMedium?.pruefen ?? false,
+        }}
+      />
+    )
+  }
+
+  {
+    tab === 'metadaten' && (
+      <form method="post" class="formular">
+        <input type="hidden" name="aktion" value="metadaten" />
+        <fieldset disabled={schreibgeschuetzt}>
+          <div class="formular">
+            <label>
+              Fach
+              <select name="fach">
+                <option value="">– bitte wählen –</option>
+                {stammdaten.faecher.map((f) => <option value={f.slug} selected={f.slug === a.fach}>{f.titel}</option>)}
+              </select>
+            </label>
+            <label>
+              Schwierigkeit
+              <select name="schwierigkeit">
+                <option value="1" selected={a.schwierigkeit === 1}>leicht</option>
+                <option value="2" selected={a.schwierigkeit === 2}>mittel</option>
+                <option value="3" selected={a.schwierigkeit === 3}>schwer</option>
+              </select>
+            </label>
+            <label>
+              Übung zum Baustein (optional)
+              <select name="baustein_id">
+                <option value="">– keinem Baustein zugeordnet –</option>
+                {(eigeneBausteine.data ?? []).map((b) => <option value={b.id} selected={b.id === a.baustein_id}>{b.titel}</option>)}
+              </select>
+            </label>
+            <label>
+              Nummer innerhalb der Übungen des Bausteins
+              <input type="number" name="nummer" min="1" value={a.nummer ?? ''} />
+            </label>
+            <MetadatenFelder stammdaten={stammdaten} schulstufen={a.schulstufen} schultypen={a.schultypen} schlagworte={a.schlagworte} lehrplanbezug={a.lehrplanbezug} quelle={a.quelle} />
+          </div>
+        </fieldset>
+        {!schreibgeschuetzt && <div><button type="submit" class="primaer">Metadaten speichern</button></div>}
+      </form>
+    )
+  }
+
+  {
+    tab === 'verlauf' && (
+      <section>
+        <h2>Prüfung</h2>
+        {(protokoll.data ?? []).length === 0 ? <p class="leise">Noch nicht eingereicht.</p> : <ul>{(protokoll.data ?? []).map((p) => <li>{datum(p.am)}: {p.aktion}{p.kommentar && <> – „{p.kommentar}“</>}</li>)}</ul>}
+        {a.darfBearbeiten && !a.veroeffentlichte_version_id && a.eigentuemer_id === profil!.id && (
+          <form method="post" onsubmit="return confirm('Aufgabe endgültig löschen?')">
+            <input type="hidden" name="aktion" value="loeschen" />
+            <button type="submit" class="gefahr">Aufgabe löschen</button>
+          </form>
+        )}
+      </section>
+    )
+  }
+</AppLayout>
+
+<style>
+  .tabs {
+    margin: 0.5rem 0 1rem;
+  }
+</style>

@@ -96,6 +96,9 @@ const [stammdaten, medien, protokoll, versionen] = await Promise.all([
     : Promise.resolve({ data: [] }),
 ]);
 
+const { data: uebungen } = tab === 'uebungen'
+  ? await db.from('aufgaben').select('id, nummer, schwierigkeit, status, veroeffentlichte_version_id, version:aufgabe_versionen!aufgaben_aktuelle_version_fk(inhalt)').eq('baustein_id', id).order('nummer')
+  : { data: [] };
 const schreibgeschuetzt = !b.darfBearbeiten || b.status === 'gesperrt';
 const fehlt = maengel(b);
 const letzteRueckweisung = (protokoll.data ?? []).find((p) => p.aktion === 'zurueckgewiesen');
@@ -105,6 +108,7 @@ const offeneRueckmeldung =
 const AKTION: Record<string, string> = { eingereicht: 'eingereicht', freigegeben: 'freigegeben', zurueckgewiesen: 'zurückgewiesen', gesperrt: 'gesperrt' };
 const tabs = [
   { id: 'inhalt', label: 'Inhalt & Quiz' },
+  { id: 'uebungen', label: 'Übungen' },
   { id: 'metadaten', label: 'Metadaten' },
   { id: 'verlauf', label: 'Verlauf' },
 ];
@@ -180,6 +184,25 @@ const tabs = [
         {schreibgeschuetzt}
         eingereicht={b.status === 'eingereicht'}
       />
+    )
+  }
+
+  {
+    tab === 'uebungen' && (
+      <section>
+        <p class="leise">Übungsbeispiele zu diesem Baustein (online mit Lösung zum Aufklappen, Druckansicht, Lösungsblatt). Jede Übung ist eine Aufgabe im Aufgabenpool und wird einzeln geprüft.</p>
+        {(uebungen ?? []).length === 0 ? <p class="leise">Noch keine Übungen.</p> : (
+          <ol>
+            {(uebungen ?? []).map((u) => (
+              <li>
+                <a href={`/aufgaben/${u.id}`}>{(u.version as { inhalt: { titel: string } } | null)?.inhalt.titel ?? '–'}</a>{' '}
+                <StatusMarke status={u.status as Status} veroeffentlicht={!!u.veroeffentlichte_version_id} />
+              </li>
+            ))}
+          </ol>
+        )}
+        {b.darfBearbeiten && <a class="knopf primaer" href={`/aufgaben/neu?baustein=${id}`}>+ Neue Übung</a>}
+      </section>
     )
   }
 

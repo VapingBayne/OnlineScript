@@ -7,9 +7,11 @@ import UebungBild from './UebungBild.astro';
 interface Props {
   beispiel: Beispiel;
   nummer: number;
+  /** interne Vorschau: pruefen-Skizzen zeigen */
+  intern?: boolean;
 }
 
-const { beispiel: b, nummer } = Astro.props;
+const { beispiel: b, nummer, intern } = Astro.props;
 const angabe = await markdownZuHtml(b.angabe);
 const ergebnis = await markdownZuHtml(b.ergebnis);
 const loesungsweg = await markdownZuHtml(b.loesungsweg);
@@ -23,7 +25,7 @@ const loesungsweg = await markdownZuHtml(b.loesungsweg);
 
   {import.meta.env.DEV && b.quelle && <p class="quelle">Quelle (nur lokal sichtbar): {b.quelle}</p>}
   <div class="angabe" set:html={angabe} />
-  {b.bild && <UebungBild src={b.bild} alt={b.bild_alt ?? ''} pruefen={b.bild_pruefen} />}
+  {b.bild && <UebungBild src={b.bild} alt={b.bild_alt ?? ''} pruefen={b.bild_pruefen} {intern} />}
 
   <details>
     <summary>Ergebnis anzeigen</summary>

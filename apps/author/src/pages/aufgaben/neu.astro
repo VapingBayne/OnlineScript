@@ -1,0 +1,89 @@
+---
+/** Neue Aufgabe anlegen, optional gleich einem eigenen Baustein zugeordnet (?baustein=) */
+import AppLayout from '../../layouts/AppLayout.astro';
+import { zuSlug } from '../../lib/anzeige';
+import { ladeStammdaten } from '../../lib/stammdaten';
+
+const { db, profil } = Astro.locals;
+const stammdaten = await ladeStammdaten(db);
+const bausteinId = Astro.url.searchParams.get('baustein') ?? '';
+const { data: baustein } = bausteinId
+  ? await db.from('bausteine').select('id, titel, fach, schulstufen, schultypen').eq('id', bausteinId).maybeSingle()
+  : { data: null };
+
+let fehler = '';
+let werte = { titel: '', fach: baustein?.fach ?? '', schwierigkeit: '1' };
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  werte = { titel: String(form.get('titel') ?? '').trim(), fach: String(form.get('fach') ?? ''), schwierigkeit: String(form.get('schwierigkeit') ?? '1') };
+  if (werte.titel.length < 2) fehler = 'Bitte einen Titel angeben.';
+  else if (!werte.fach) fehler = 'Bitte ein Fach wählen.';
+  else {
+    const basis = zuSlug(werte.titel) || 'aufgabe';
+    let nummer: number | null = null;
+    if (baustein) {
+      const { data: letzte } = await db.from('aufgaben').select('nummer').eq('baustein_id', baustein.id).order('nummer', { ascending: false, nullsFirst: false }).limit(1);
+      nummer = (letzte?.[0]?.nummer ?? 0) + 1;
+    }
+    // Kurzname muss je Fach eindeutig sein → bei Bedarf Zähler anhängen
+    let neu: { id: string } | null = null;
+    for (let i = 1; i <= 50 && !neu; i++) {
+      const slug = i === 1 ? basis : `${basis}-${i}`;
+      const { data, error } = await db
+        .from('aufgaben')
+        .insert({
+          slug,
+          fach: werte.fach,
+          schwierigkeit: Number(werte.schwierigkeit) || 1,
+          eigentuemer_id: profil!.id,
+          baustein_id: baustein?.id ?? null,
+          nummer,
+          schulstufen: baustein?.schulstufen ?? [],
+          schultypen: baustein?.schultypen ?? [],
+        })
+        .select('id')
+        .single();
+      if (data) neu = data;
+      else if (error?.code !== '23505') {
+        fehler = error?.message ?? 'Anlegen fehlgeschlagen.';
+        break;
+      }
+    }
+    if (neu) {
+      await db.from('aufgabe_versionen').insert({
+        aufgabe_id: neu.id,
+        inhalt: { titel: werte.titel, angabe: '…', ergebnis: '…', loesungsweg: '…' },
+        autor_id: profil!.id,
+        nummer: 0,
+      });
+      return Astro.redirect(`/aufgaben/${neu.id}`);
+    }
+  }
+}
+---
+
+<AppLayout titel="Neue Aufgabe">
+  <h1>Neue Aufgabe</h1>
+  {baustein && <p class="meldung info">Wird dem Baustein „{baustein.titel}“ als Übung zugeordnet.</p>}
+  {fehler && <p class="meldung fehler" role="alert">{fehler}</p>}
+  <form method="post" class="formular">
+    <label>Titel <input type="text" name="titel" required minlength="2" value={werte.titel} autofocus /></label>
+    <label
+      >Fach
+      <select name="fach" required>
+        <option value="">– bitte wählen –</option>
+        {stammdaten.faecher.map((f) => <option value={f.slug} selected={f.slug === werte.fach}>{f.titel}</option>)}
+      </select>
+    </label>
+    <label
+      >Schwierigkeit
+      <select name="schwierigkeit">
+        <option value="1" selected={werte.schwierigkeit === '1'}>leicht</option>
+        <option value="2" selected={werte.schwierigkeit === '2'}>mittel</option>
+        <option value="3" selected={werte.schwierigkeit === '3'}>schwer</option>
+      </select>
+    </label>
+    <div><button type="submit" class="primaer">Anlegen und bearbeiten</button></div>
+  </form>
+</AppLayout>

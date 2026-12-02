@@ -1,0 +1,63 @@
+---
+/** gemeinsame Formularfelder für die Einordnung im Schulsystem (Bausteine, Aufgaben) */
+import { SCHULSTUFEN, type Stammdaten } from '../lib/stammdaten';
+
+interface Props {
+  stammdaten: Stammdaten;
+  schulstufen: number[];
+  schultypen: string[];
+  schlagworte: string[];
+  lehrplanbezug: string | null;
+  quelle: string | null;
+}
+const { stammdaten, schulstufen, schultypen, schlagworte, lehrplanbezug, quelle } = Astro.props;
+---
+
+<div class="feld">
+  Schulstufen
+  <div class="auswahl">
+    {
+      SCHULSTUFEN.map((s) => (
+        <label class="checkbox">
+          <input type="checkbox" name="schulstufen" value={s} checked={schulstufen.includes(s)} />
+          {s}.
+        </label>
+      ))
+    }
+  </div>
+  <span class="hinweis">1.–4. Volksschule, 5.–8. Sekundarstufe I, 9.–13. Sekundarstufe II (HTL: 1. Jahrgang = 9. Schulstufe)</span>
+</div>
+<div class="feld">
+  Schultypen
+  <div class="auswahl">
+    {
+      stammdaten.schultypen.map((s) => (
+        <label class="checkbox">
+          <input type="checkbox" name="schultypen" value={s.slug} checked={schultypen.includes(s.slug)} />
+          {s.titel}
+        </label>
+      ))
+    }
+  </div>
+</div>
+<label>
+  Schlagworte (durch Komma getrennt)
+  <input type="text" name="schlagworte" value={schlagworte.join(', ')} placeholder="z. B. Statik, Lager, Gleichgewicht" />
+</label>
+<label>
+  Lehrplanbezug (optional)
+  <input type="text" name="lehrplanbezug" value={lehrplanbezug ?? ''} />
+</label>
+<label>
+  Quelle (intern, nicht öffentlich)
+  <input type="text" name="quelle" value={quelle ?? ''} placeholder="z. B. eigenes Skript 2024" />
+</label>
+
+<style>
+  .auswahl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-weight: 400;
+  }
+</style>

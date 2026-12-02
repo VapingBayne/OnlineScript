@@ -1,0 +1,113 @@
+---
+/** Aufgabenpool: alle sichtbaren Aufgaben mit Filtern; Auswahl für Arbeitsblätter */
+import AppLayout from '../../layouts/AppLayout.astro';
+import StatusMarke from '../../components/StatusMarke.astro';
+import { datum, type Status } from '../../lib/anzeige';
+import { SCHULSTUFEN, ladeStammdaten } from '../../lib/stammdaten';
+
+const { db, profil } = Astro.locals;
+const p = Astro.url.searchParams;
+const q = p.get('q')?.trim() ?? '';
+const fach = p.get('fach') ?? '';
+const stufe = Number(p.get('stufe')) || 0;
+const schwierigkeit = Number(p.get('schwierigkeit')) || 0;
+const eigene = p.get('eigene') === '1';
+const seite = Math.max(1, Number(p.get('seite')) || 1);
+const PRO_SEITE = 50;
+const stammdaten = await ladeStammdaten(db);
+
+let abfrage = db
+  .from('aufgaben')
+  .select(
+    'id, slug, fach, schwierigkeit, schulstufen, status, veroeffentlichte_version_id, geaendert_am, version:aufgabe_versionen!aufgaben_aktuelle_version_fk!inner(inhalt), baustein:bausteine(titel)',
+    { count: 'exact' },
+  )
+  .order('geaendert_am', { ascending: false })
+  .range((seite - 1) * PRO_SEITE, seite * PRO_SEITE - 1);
+if (q) abfrage = abfrage.ilike('version.inhalt->>titel', `%${q}%`);
+if (fach) abfrage = abfrage.eq('fach', fach);
+if (stufe) abfrage = abfrage.contains('schulstufen', [stufe]);
+if (schwierigkeit) abfrage = abfrage.eq('schwierigkeit', schwierigkeit);
+if (eigene) abfrage = abfrage.eq('eigentuemer_id', profil!.id);
+const { data, count, error } = await abfrage;
+const seiten = Math.ceil((count ?? 0) / PRO_SEITE);
+const seitenLink = (n: number) => {
+  const u = new URL(Astro.url);
+  u.searchParams.set('seite', String(n));
+  return u.pathname + u.search;
+};
+const STERNE = ['', '●○○', '●●○', '●●●'];
+---
+
+<AppLayout titel="Aufgaben" breit>
+  <div class="kopfzeile">
+    <h1>Aufgaben</h1>
+    <div class="knopfleiste">
+      <a class="knopf" href="/arbeitsblaetter">Arbeitsblätter</a>
+      <a class="knopf primaer" href="/aufgaben/neu">+ Neue Aufgabe</a>
+    </div>
+  </div>
+  <form class="filter" method="get" role="search">
+    <label>Suche <input type="search" name="q" value={q} placeholder="Titel" /></label>
+    <label
+      >Fach
+      <select name="fach">
+        <option value="">alle</option>
+        {stammdaten.faecher.map((f) => <option value={f.slug} selected={f.slug === fach}>{f.titel}</option>)}
+      </select>
+    </label>
+    <label
+      >Schulstufe
+      <select name="stufe">
+        <option value="">alle</option>
+        {SCHULSTUFEN.map((s) => <option value={s} selected={s === stufe}>{s}.</option>)}
+      </select>
+    </label>
+    <label
+      >Schwierigkeit
+      <select name="schwierigkeit">
+        <option value="">alle</option>
+        <option value="1" selected={schwierigkeit === 1}>leicht</option>
+        <option value="2" selected={schwierigkeit === 2}>mittel</option>
+        <option value="3" selected={schwierigkeit === 3}>schwer</option>
+      </select>
+    </label>
+    <label class="checkbox"><input type="checkbox" name="eigene" value="1" checked={eigene} /> nur meine</label>
+    <button type="submit">Filtern</button>
+  </form>
+  {error && <p class="meldung fehler">{error.message}</p>}
+  <p class="leise">{count ?? 0} Aufgaben</p>
+  <div class="tabellen-rahmen">
+    <table class="tabelle">
+      <thead>
+        <tr><th>Titel</th><th>Baustein</th><th>Schwierigkeit</th><th>Status</th><th>geändert</th></tr>
+      </thead>
+      <tbody>
+        {
+          (data ?? []).map((a) => (
+            <tr>
+              <td>
+                <a href={`/aufgaben/${a.id}`}>{(a.version as { inhalt: { titel: string } }).inhalt.titel}</a>
+              </td>
+              <td>{(a.baustein as { titel: string } | null)?.titel ?? '–'}</td>
+              <td title={`Schwierigkeit ${a.schwierigkeit}`}>{STERNE[a.schwierigkeit]}</td>
+              <td>
+                <StatusMarke status={a.status as Status} veroeffentlicht={!!a.veroeffentlichte_version_id} />
+              </td>
+              <td>{datum(a.geaendert_am)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  {
+    seiten > 1 && (
+      <nav class="knopfleiste" aria-label="Seiten">
+        {seite > 1 && <a class="knopf" href={seitenLink(seite - 1)}>← zurück</a>}
+        <span>Seite {seite} von {seiten}</span>
+        {seite < seiten && <a class="knopf" href={seitenLink(seite + 1)}>weiter →</a>}
+      </nav>
+    )
+  }
+</AppLayout>

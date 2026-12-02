@@ -9,12 +9,14 @@ interface Props {
   src: string;
   alt: string;
   pruefen?: boolean;
+  /** „pruefen“-Skizzen trotzdem zeigen (interne Vorschau der Autoren-App) */
+  intern?: boolean;
   /** Druckansicht: kompakter, ohne Bildschirm-Hintergrund */
   druck?: boolean;
 }
 
-const { src, alt, pruefen = false, druck = false } = Astro.props;
-const anzeigen = !pruefen || import.meta.env.DEV;
+const { src, alt, pruefen = false, druck = false, intern = import.meta.env.DEV } = Astro.props;
+const anzeigen = !pruefen || intern;
 ---
 
 {

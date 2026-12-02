@@ -1,0 +1,98 @@
+---
+/** Prüfung einer eingereichten Aufgabe: Vergleich mit der veröffentlichten Version, freigeben/zurückweisen */
+import AppLayout from '../../../layouts/AppLayout.astro';
+import Diff from '../../../components/Diff.astro';
+import UebungOnline from '@core/components/exercises/UebungOnline.astro';
+import { aufgabeMaengel, ladeAufgabe } from '../../../lib/aufgaben';
+import { medienVeroeffentlichen, neubauAnstossen } from '../../../lib/freigabe';
+import { medienUrl } from '../../../lib/medien';
+import { istAdmin } from '../../../lib/auth';
+import type { AufgabeInhalt } from '@core/schemas/inhalte';
+
+const { db, profil } = Astro.locals;
+if (!istAdmin(profil)) return Astro.redirect('/');
+const id = Astro.params.id!;
+const meldungen: { art: 'erfolg' | 'fehler' | 'info' | 'warnung'; text: string }[] = [];
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  const kommentar = String(form.get('kommentar') ?? '').trim();
+  const a = await ladeAufgabe(db, id);
+  try {
+    if (!a) throw new Error('Nicht gefunden');
+    if (aktion === 'freigeben') {
+      const fehlt = aufgabeMaengel(a);
+      if (fehlt.length) throw new Error(fehlt.join(' '));
+      const m = await medienVeroeffentlichen(db, a.version!.inhalt.bild ? [a.version!.inhalt.bild] : []);
+      const { error } = await db.rpc('inhalt_freigeben', { p_typ: 'aufgabe', p_id: id, p_kommentar: kommentar || undefined });
+      if (error) throw new Error(error.message);
+      meldungen.push({ art: 'erfolg', text: 'Freigegeben.' });
+      if (m.pruefen) meldungen.push({ art: 'warnung', text: 'Die Skizze ist als „Urheberrecht prüfen“ markiert und bleibt privat.' });
+      meldungen.push({ art: 'info', text: await neubauAnstossen(`Aufgabe „${a.version!.inhalt.titel}“ freigegeben`) });
+    } else if (aktion === 'zurueckweisen') {
+      if (!kommentar) throw new Error('Bitte einen Kommentar angeben.');
+      const { error } = await db.rpc('inhalt_zurueckweisen', { p_typ: 'aufgabe', p_id: id, p_kommentar: kommentar });
+      if (error) throw new Error(error.message);
+      meldungen.push({ art: 'info', text: 'Zurückgewiesen.' });
+    }
+  } catch (e) {
+    meldungen.push({ art: 'fehler', text: (e as Error).message });
+  }
+}
+
+const a = await ladeAufgabe(db, id);
+if (!a) return new Response('Nicht gefunden', { status: 404 });
+const { data: online } = a.veroeffentlichte_version_id
+  ? await db.from('aufgabe_versionen').select('nummer, inhalt').eq('id', a.veroeffentlichte_version_id).single()
+  : { data: null };
+const neu = a.version?.inhalt;
+const alt = online?.inhalt as AufgabeInhalt | undefined;
+const felder: [keyof AufgabeInhalt, string][] = [['titel', 'Titel'], ['angabe', 'Angabe'], ['bild', 'Skizze'], ['bild_alt', 'Beschreibung der Skizze'], ['ergebnis', 'Ergebnis'], ['loesungsweg', 'Lösungsweg']];
+const fehlt = aufgabeMaengel(a);
+---
+
+<AppLayout titel={`Prüfung: ${neu?.titel ?? a.slug}`} breit>
+  <p class="leise"><a href="/pruefung">Prüfung</a> ›</p>
+  <h1>{neu?.titel ?? a.slug}</h1>
+  <p class="leise">von {a.eigentuemerName} · {online ? `Änderung (online: Version ${online.nummer})` : 'erstmalige Veröffentlichung'}{a.baustein && <> · Übung zu „{a.baustein.titel}“</>}</p>
+  {meldungen.map((m) => <p class={`meldung ${m.art}`}>{m.text}</p>)}
+
+  <h2>Vorschau</h2>
+  {neu && <UebungOnline nummer={a.nummer ?? 1} intern beispiel={{ id: a.slug, titel: neu.titel, schwierigkeit: a.schwierigkeit, angabe: neu.angabe, ergebnis: neu.ergebnis, loesungsweg: neu.loesungsweg, bild: neu.bild ? medienUrl(neu.bild) : undefined, bild_alt: neu.bild_alt, bild_pruefen: false }} />}
+
+  {
+    alt && (
+      <>
+        <h2>Änderungen</h2>
+        {felder.filter(([k]) => (alt[k] ?? '') !== (neu?.[k] ?? '')).map(([k, l]) => (
+          <details open>
+            <summary>{l}</summary>
+            <Diff alt={String(alt[k] ?? '')} neu={String(neu?.[k] ?? '')} />
+          </details>
+        ))}
+      </>
+    )
+  }
+
+  <h2>Entscheidung</h2>
+  {fehlt.length > 0 && <p class="meldung fehler">{fehlt.join(' ')}</p>}
+  {
+    a.status === 'eingereicht' ? (
+      <div class="karten">
+        <form method="post" class="formular karte">
+          <input type="hidden" name="aktion" value="freigeben" />
+          <label>Kommentar (optional) <input type="text" name="kommentar" /></label>
+          <div><button type="submit" class="primaer" disabled={fehlt.length > 0}>Freigeben</button></div>
+        </form>
+        <form method="post" class="formular karte">
+          <input type="hidden" name="aktion" value="zurueckweisen" />
+          <label>Was soll geändert werden? (Pflicht) <textarea name="kommentar" rows="3" required /></label>
+          <div><button type="submit">Zurückweisen</button></div>
+        </form>
+      </div>
+    ) : (
+      <p class="meldung info">Die Aufgabe ist nicht (mehr) eingereicht.</p>
+    )
+  }
+</AppLayout>
