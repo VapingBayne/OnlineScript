@@ -83,6 +83,13 @@
     {#each werkzeuge as w (w.titel)}
       <button type="button" title={w.titel} aria-label={w.titel} onclick={w.aktion}>{w.zeichen}</button>
     {/each}
+    <a
+      class="hilfe"
+      href="/hilfe/formeln"
+      target="_blank"
+      rel="noopener"
+      title="Hilfe zu Formeln und Text, Anleitung für eine KI (öffnet einen neuen Tab)"
+    >? Hilfe</a>
   </div>
   <div class="spalten">
     <textarea {id} bind:this={feld} bind:value={wert} rows={zeilen} spellcheck="true" lang="de-AT"></textarea>
@@ -116,6 +123,11 @@
   }
   .werkzeuge button {
     padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+  }
+  .hilfe {
+    margin-left: auto;
+    align-self: center;
     font-size: 0.85rem;
   }
   .spalten {

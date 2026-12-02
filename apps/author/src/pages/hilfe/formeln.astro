@@ -1,0 +1,260 @@
+---
+/**
+ * Hilfe zum Textfeld: Markdown und Formeln mit Beispielen (dargestellt wie auf der Lernseite)
+ * und eine Anleitung, mit der eine KI eigenen Text in dieses Format umwandeln kann.
+ * Wird aus dem Editor in einem neuen Tab geöffnet.
+ */
+import AppLayout from '../../layouts/AppLayout.astro';
+import { markdownZuHtml } from '@core/lib/markdown';
+import kiAnleitung from '../../lib/help/ki-anleitung.md?raw';
+
+interface Beispiel {
+  was: string;
+  eingabe: string;
+}
+
+const beispiele: Beispiel[] = [
+  { was: 'Fett, kursiv', eingabe: String.raw`**wichtig** und *betont*` },
+  { was: 'Überschrift', eingabe: String.raw`## Gleichgewichtsbedingungen` },
+  { was: 'Aufzählung', eingabe: String.raw`- erster Punkt
+- zweiter Punkt` },
+  { was: 'Formel im Text', eingabe: String.raw`Die Kraft $F_A$ wirkt nach oben.` },
+  { was: 'Dezimalkomma und Einheit', eingabe: String.raw`$F_A = 4{,}8\,\text{kN}$` },
+  { was: 'Index, Hochzahl', eingabe: String.raw`$F_{res}$, $\text{N/mm}^2$, $30^\circ$` },
+  { was: 'Griechische Buchstaben', eingabe: String.raw`$\sigma$, $\tau$, $\alpha$, $\Delta l$` },
+  { was: 'Bruch, Mal, Wurzel', eingabe: String.raw`$\sigma = \frac{F}{A}$, $a \cdot b$, $\sqrt{F_x^2 + F_y^2}$` },
+  { was: 'Summe', eingabe: String.raw`$\sum F_y = 0$` },
+  { was: 'Formel in eigener Zeile', eingabe: String.raw`$$
+M_b = F \cdot a
+$$` },
+  { was: 'Tabelle', eingabe: String.raw`| Größe | Wert |
+|---|---|
+| $F$ | $10\,\text{kN}$ |
+| $l$ | $6\,\text{m}$ |` },
+];
+
+const rechenweg = String.raw`$$
+\begin{aligned}
+F_B \cdot l - F \cdot a &= 0 && \mid + F \cdot a \\
+F_B \cdot l &= F \cdot a && \mid : l \\
+F_B &= \frac{F \cdot a}{l} \\
+F_B &= \frac{8\,\text{kN} \cdot 2\,\text{m}}{5\,\text{m}} \\
+F_B &= 3{,}2\,\text{kN}
+\end{aligned}
+$$`;
+
+const fehler: Beispiel[] = [
+  { was: 'Komma ohne Klammern (Abstand nach dem Komma)', eingabe: String.raw`falsch: $4,8$ – richtig: $4{,}8$` },
+  { was: 'Einheit kursiv statt aufrecht', eingabe: String.raw`falsch: $5 kN$ – richtig: $5\,\text{kN}$` },
+  { was: 'Mehrstelliger Index ohne Klammern', eingabe: String.raw`falsch: $F_res$ – richtig: $F_{res}$` },
+];
+
+const darstellen = async (liste: Beispiel[]) =>
+  Promise.all(liste.map(async (b) => ({ ...b, html: await markdownZuHtml(b.eingabe) })));
+const beispielZeilen = await darstellen(beispiele);
+const fehlerZeilen = await darstellen(fehler);
+const rechenwegHtml = await markdownZuHtml(rechenweg);
+---
+
+<AppLayout titel="Hilfe: Formeln und Text">
+  <h1>Hilfe: Formeln und Text</h1>
+  <p>
+    Textfelder verstehen <strong>Markdown</strong> (einfache Zeichen für fett, Überschriften, Listen, Tabellen)
+    und <strong>Formeln in LaTeX-Schreibweise</strong>. Rechts neben jedem Textfeld siehst du sofort die Vorschau,
+    Formelfehler werden rot angezeigt.
+  </p>
+  <nav aria-label="Auf dieser Seite">
+    <ul>
+      <li><a href="#ki">Eigenen Text mit einer KI umwandeln</a></li>
+      <li><a href="#uebersicht">Kurzübersicht</a></li>
+      <li><a href="#rechenweg">Rechenwege</a></li>
+      <li><a href="#fehler">Häufige Fehler</a></li>
+    </ul>
+  </nav>
+
+  <section id="ki">
+    <h2>Eigenen Text mit einer KI umwandeln</h2>
+    <ol>
+      <li>Deinen Text unten einfügen (z. B. aus Word, OneNote oder einem Skript).</li>
+      <li><strong>„Anleitung + Text kopieren“</strong> anklicken.</li>
+      <li>In einer KI deiner Wahl (z. B. ChatGPT, Claude, Copilot) einfügen und absenden.</li>
+      <li>Das Ergebnis aus dem Codeblock der Antwort in das Textfeld des Bausteins kopieren und in der Vorschau prüfen.</li>
+    </ol>
+    <p class="meldung warnung">
+      Datenschutz: Keine Namen oder Daten von Schüler:innen an eine KI schicken. Der Text verlässt diese Seite erst,
+      wenn du ihn selbst in die KI einfügst.
+    </p>
+    <p class="meldung info">
+      Die KI macht Fehler, vor allem bei Formeln. Das Ergebnis immer in der Vorschau und fachlich prüfen.
+      Abbildungen markiert die KI mit <code>[ABBILDUNG: …]</code>; füge dort einen Abbildungs-Block ein.
+      Vorgeschlagene Merksätze stehen am Ende nach <code>--- MERKSÄTZE ---</code> und gehören in einen Merksatz-Block.
+    </p>
+
+    <div class="formular">
+      <label for="eigener-text">Dein Text</label>
+      <textarea id="eigener-text" rows="8" lang="de-AT" placeholder="Text hier einfügen …"></textarea>
+    </div>
+    <div class="knopfleiste">
+      <button type="button" class="knopf primaer" data-kopieren="mit-text">Anleitung + Text kopieren</button>
+      <button type="button" class="knopf" data-kopieren="nur-anleitung">Nur Anleitung kopieren</button>
+      <span class="kopier-meldung" role="status" aria-live="polite"></span>
+    </div>
+
+    <details>
+      <summary>Anleitung für die KI ansehen</summary>
+      <pre id="ki-anleitung" class="anleitung">{kiAnleitung}</pre>
+    </details>
+  </section>
+
+  <section id="uebersicht">
+    <h2>Kurzübersicht</h2>
+    <div class="tabellen-rahmen">
+      <table class="tabelle hilfe-tabelle">
+        <thead>
+          <tr><th scope="col">Was</th><th scope="col">Eingabe</th><th scope="col">Ergebnis</th></tr>
+        </thead>
+        <tbody>
+          {
+            beispielZeilen.map((b) => (
+              <tr>
+                <th scope="row">{b.was}</th>
+                <td><pre>{b.eingabe}</pre></td>
+                <td class="ergebnis" set:html={b.html} />
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hinweis">
+      Mehr Zeichen: <a href="https://katex.org/docs/supported" target="_blank" rel="noopener">Liste aller Formelbefehle (KaTeX)</a>.
+    </p>
+  </section>
+
+  <section id="rechenweg">
+    <h2>Rechenwege</h2>
+    <p>
+      Jede Umformung steht in einer eigenen Zeile, die Gleichheitszeichen untereinander, rechts der Rechenschritt.
+      Im Editor fügt der Knopf <strong>„⇣ Rechenweg“</strong> diese Vorlage ein.
+    </p>
+    <ul>
+      <li><code>&amp;=</code> – an dieser Stelle werden die Zeilen ausgerichtet</li>
+      <li><code>&amp;&amp; \mid : l</code> – Rechenschritt rechts daneben</li>
+      <li><code>\\</code> – Ende der Zeile (nicht in der letzten Zeile)</li>
+      <li>Erst allgemein umformen, dann Zahlen einsetzen; Zwischenergebnisse zeigen</li>
+    </ul>
+    <div class="nebeneinander">
+      <pre>{rechenweg}</pre>
+      <div class="ergebnis" set:html={rechenwegHtml} />
+    </div>
+  </section>
+
+  <section id="fehler">
+    <h2>Häufige Fehler</h2>
+    <div class="tabellen-rahmen">
+      <table class="tabelle hilfe-tabelle">
+        <thead>
+          <tr><th scope="col">Fehler</th><th scope="col">Eingabe</th><th scope="col">Ergebnis</th></tr>
+        </thead>
+        <tbody>
+          {
+            fehlerZeilen.map((b) => (
+              <tr>
+                <th scope="row">{b.was}</th>
+                <td><pre>{b.eingabe}</pre></td>
+                <td class="ergebnis" set:html={b.html} />
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>Ein <code>$</code> vergessen: Der Rest des Absatzes wird als Formel gelesen. Formeln immer paarweise schließen.</li>
+      <li>Bei <code>$$</code> muss das Zeichen allein in seiner Zeile stehen – oben und unten.</li>
+      <li>Geschwungene Klammern <code>{'{ }'}</code> müssen paarweise auftreten, sonst meldet die Vorschau einen Formelfehler.</li>
+      <li>Ein Dollarzeichen als Währung als <code>\$</code> schreiben.</li>
+    </ul>
+  </section>
+</AppLayout>
+
+<script>
+  const anleitung = document.getElementById('ki-anleitung')?.textContent ?? '';
+  const eigenerText = document.getElementById('eigener-text') as HTMLTextAreaElement | null;
+  const meldung = document.querySelector<HTMLElement>('.kopier-meldung');
+
+  for (const knopf of document.querySelectorAll<HTMLButtonElement>('[data-kopieren]')) {
+    knopf.addEventListener('click', async () => {
+      const mitText = knopf.dataset.kopieren === 'mit-text';
+      const text = eigenerText?.value.trim() ?? '';
+      if (mitText && !text) {
+        if (meldung) meldung.textContent = 'Bitte zuerst deinen Text einfügen.';
+        eigenerText?.focus();
+        return;
+      }
+      const inhalt = mitText ? `${anleitung.trimEnd()}\n\n${text}\n` : anleitung;
+      try {
+        await navigator.clipboard.writeText(inhalt);
+        if (meldung) meldung.textContent = mitText ? '✔ Kopiert – jetzt in die KI einfügen.' : '✔ Anleitung kopiert.';
+      } catch {
+        if (meldung) meldung.textContent = 'Kopieren nicht möglich – bitte den Text unter „Anleitung ansehen“ markieren und kopieren.';
+      }
+    });
+  }
+</script>
+
+<style>
+  section {
+    margin-top: 2rem;
+  }
+  .anleitung,
+  .hilfe-tabelle pre,
+  .nebeneinander pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+  .anleitung {
+    padding: 0.75rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    max-height: 30rem;
+    overflow-y: auto;
+  }
+  .hilfe-tabelle th[scope='row'] {
+    font-weight: 600;
+    white-space: normal;
+  }
+  .ergebnis {
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .ergebnis :global(p) {
+    margin: 0.25rem 0;
+  }
+  .ergebnis :global(table) {
+    margin: 0;
+  }
+  .nebeneinander {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 0.75rem;
+    overflow-x: auto;
+  }
+  @media (max-width: 50rem) {
+    .nebeneinander {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .kopier-meldung {
+    align-self: center;
+  }
+  details {
+    margin-top: 1rem;
+  }
+</style>
