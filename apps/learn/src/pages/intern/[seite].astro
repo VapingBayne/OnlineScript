@@ -18,7 +18,15 @@ const { seite } = Astro.params;
 const beispielBloecke = bloeckeSchema.parse([
   { id: 't1', typ: 'text', markdown: '## Gleichgewicht\n\nAm Träger gilt $\\sum F_y = 0$ und\n\n$$\n\\begin{aligned}\n\\sum M_A &= 0 && \\mid + F_B \\cdot l \\\\\nF_B &= \\frac{F \\cdot a}{l}\n\\end{aligned}\n$$' },
   { id: 'm1', typ: 'merksatz', titel: 'Gleichgewichtsbedingungen', markdown: 'In der Ebene gibt es **drei** Gleichgewichtsbedingungen.' },
-  { id: 'b1', typ: 'beispiel', titel: 'Einzellast in der Mitte', markdown: '$F_A = F_B = \\dfrac{F}{2}$' },
+  {
+    id: 'b1',
+    typ: 'beispiel',
+    titel: 'Einzellast in der Mitte',
+    inhalt: [
+      { id: 'b1t', typ: 'text', markdown: '$F_A = F_B = \\dfrac{F}{2}$' },
+      { id: 'b1a', typ: 'abbildung', beschreibung: 'Platzhalter: Skizze zum Beispiel' },
+    ],
+  },
   { id: 'a1', typ: 'abbildung', beschreibung: 'Platzhalter: Träger auf zwei Lagern mit Einzellast' },
   { id: 's1', typ: 'simulation', name: 'Balkenlager', props: { laenge: 6, last: 10 } },
   { id: 'k1', typ: 'tabelle', markdown: '| Lager | Kräfte |\n| --- | --- |\n| Festlager | 2 |\n| Loslager | 1 |' },

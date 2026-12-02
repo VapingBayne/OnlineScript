@@ -275,7 +275,8 @@ Ein Unterkapitel ist eine Liste typisierter Blöcke (zod-Schema in `packages/cor
 | Block | Felder |
 |---|---|
 | `text` | Markdown mit `$…$`/`$$…$$` |
-| `merksatz`, `beispiel` | `titel?`, Markdown |
+| `merksatz` | `titel?`, Markdown |
+| `beispiel` | `titel`, `inhalt` (Unterblöcke: `text`, `abbildung`, `tabelle` – Skizzen im Beispiel) |
 | `abbildung` | `medium` (Medien-ID), `beschreibung` (Pflicht), `breite?`, `pruefen` |
 | `simulation` | `name` (Registry), `props` (geprüft mit dem Props-Schema der Simulation) |
 | `tabelle` | Markdown-Tabelle |

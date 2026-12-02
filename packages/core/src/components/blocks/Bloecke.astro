@@ -3,7 +3,7 @@
  * Rendert die Inhaltsblöcke eines Bausteins. Wird von der Lernseite und von der
  * Vorschau der Autoren-App verwendet – beide zeigen dadurch exakt dasselbe.
  */
-import type { Block } from '../../schemas/bloecke';
+import type { Block, Unterblock } from '../../schemas/bloecke';
 import { markdownZuHtml } from '../../lib/markdown';
 import { dateiPfad } from '../../lib/urls';
 import Merksatz from '../content/Merksatz.astro';
@@ -12,7 +12,8 @@ import Abbildung from '../content/Abbildung.astro';
 import Simulation from './Simulation.astro';
 
 interface Props {
-  bloecke: readonly Block[];
+  /** Blöcke eines Bausteins bzw. (rekursiv) die Unterblöcke eines Beispiels */
+  bloecke: readonly (Block | Unterblock)[];
   /** löst eine Medien-ID in eine URL auf (bis zur Migration: Pfad in public/) */
   medienUrl?: (medium: string) => string;
 }
@@ -39,7 +40,7 @@ const html = await Promise.all(
       case 'beispiel':
         return (
           <Beispiel titel={b.titel}>
-            <Fragment set:html={html[i]} />
+            <Astro.self bloecke={b.inhalt} medienUrl={medienUrl} />
           </Beispiel>
         );
       case 'abbildung':

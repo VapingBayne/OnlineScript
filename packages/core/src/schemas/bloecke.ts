@@ -19,13 +19,6 @@ const merksatzBlock = z.object({
   markdown,
 });
 
-const beispielBlock = z.object({
-  id: blockId,
-  typ: z.literal('beispiel'),
-  titel: z.string().trim().min(1, 'Ein Beispiel braucht einen Titel.'),
-  markdown,
-});
-
 const abbildungBlock = z.object({
   id: blockId,
   typ: z.literal('abbildung'),
@@ -54,6 +47,16 @@ const simulationBlock = z
 
 const tabelleBlock = z.object({ id: blockId, typ: z.literal('tabelle'), markdown });
 
+/** Ein Beispiel kann außer Text auch Skizzen und Tabellen enthalten (Unterblöcke). */
+export const unterblockSchema = z.union([textBlock, abbildungBlock, tabelleBlock]);
+
+const beispielBlock = z.object({
+  id: blockId,
+  typ: z.literal('beispiel'),
+  titel: z.string().trim().min(1, 'Ein Beispiel braucht einen Titel.'),
+  inhalt: z.array(unterblockSchema).min(1, 'Das Beispiel ist leer.'),
+});
+
 const downloadBlock = z.object({
   id: blockId,
   typ: z.literal('download'),
@@ -80,6 +83,7 @@ export const bloeckeSchema = z.array(blockSchema).superRefine((liste, ctx) => {
 });
 
 export type Block = z.infer<typeof blockSchema>;
+export type Unterblock = z.infer<typeof unterblockSchema>;
 export type BlockTyp = Block['typ'];
 
 export const BLOCKTYPEN: readonly { typ: BlockTyp; label: string }[] = [
