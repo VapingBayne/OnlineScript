@@ -1,0 +1,335 @@
+beispiele:
+  - id: htl-f1
+    titel: Ersatzfedersteifigkeit – vier Federn
+    schwierigkeit: 1
+    angabe: |
+      Berechne die Ersatzfedersteifigkeit $c'$ des dargestellten Systems in Abhängigkeit von $c$
+      ($c$ … Federsteifigkeit = Federrate $R$).
+
+      Gegeben: $c_1 = 5c$, $c_2 = 5c$, $c_3 = 10c$, $c_4 = 20c$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/federn/htl-f1.png
+    bild_alt: "Zwei Federn c1 und c2 hängen nebeneinander an der Decke und tragen eine Platte; darunter hängen die Federn c3 und c4 hintereinander mit einer Masse am Ende."
+    bild_pruefen: true
+    ergebnis: "$c' = 4c$"
+    loesungsweg: |
+      $c_1$ und $c_2$ tragen die Platte gemeinsam und dehnen sich gleich weit → **parallel**:
+
+      $$
+      c_{12} = c_1 + c_2 = 5c + 5c = 10c
+      $$
+
+      $c_{12}$, $c_3$ und $c_4$ tragen alle dieselbe Kraft → **in Serie**:
+
+      $$
+      \begin{aligned}
+      \frac{1}{c'} &= \frac{1}{c_{12}} + \frac{1}{c_3} + \frac{1}{c_4} = \frac{1}{10c} + \frac{1}{10c} + \frac{1}{20c} \\
+      &= \frac{2}{20c} + \frac{2}{20c} + \frac{1}{20c} = \frac{5}{20c} \\
+      c' &= \frac{20c}{5} = 4c
+      \end{aligned}
+      $$
+
+  - id: htl-f2
+    titel: Ersatzfedersteifigkeit – Feder und Biegebalken
+    schwierigkeit: 2
+    angabe: |
+      Berechne die Ersatzfedersteifigkeit $c'$ des dargestellten Systems. Ein Balken (Biegesteifigkeit $EI$,
+      Stützweite $2a$) liegt auf zwei Lagern. In der Mitte hängt er zusätzlich an der Feder $c_1 = 3c$, und
+      ebenfalls in der Mitte hängt über die Feder $c_2 = 12c$ die Masse $m$.
+
+      Gegeben: $c = \dfrac{6 \cdot E \cdot I}{a^3}$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/federn/htl-f2.png
+    bild_alt: "Balken auf zwei Lagern mit Stützweite 2a; in der Mitte ist er oben über die Feder c1 an der Decke befestigt, unten hängt über die Feder c2 die Masse m."
+    bild_pruefen: true
+    ergebnis: "$c' = 3c$"
+    loesungsweg: |
+      Der Balken wirkt selbst wie eine Feder. Durchbiegung in der Mitte (Tabellenbuch, Einfeldträger mit
+      Einzellast in der Mitte, Stützweite $2a$):
+
+      $$
+      \begin{aligned}
+      f &= \frac{F \cdot (2a)^3}{48 \cdot E \cdot I} = \frac{8 \cdot F \cdot a^3}{48 \cdot E \cdot I} = \frac{F \cdot a^3}{6 \cdot E \cdot I} \\[4pt]
+      c_B &= \frac{F}{f} = \frac{6 \cdot E \cdot I}{a^3} = c
+      \end{aligned}
+      $$
+
+      Feder $c_1$ und Balken halten denselben Punkt (Balkenmitte) und verformen sich gleich → **parallel**:
+
+      $$
+      c_{1B} = c_1 + c_B = 3c + c = 4c
+      $$
+
+      Die Feder $c_2$ hängt darunter und trägt dieselbe Kraft → **in Serie**:
+
+      $$
+      \begin{aligned}
+      \frac{1}{c'} &= \frac{1}{c_{1B}} + \frac{1}{c_2} = \frac{1}{4c} + \frac{1}{12c} = \frac{3}{12c} + \frac{1}{12c} = \frac{4}{12c} \\
+      c' &= 3c
+      \end{aligned}
+      $$
+
+  - id: htl-f3
+    titel: Ersatzfedersteifigkeit – acht Federn
+    schwierigkeit: 2
+    angabe: |
+      Berechne die Ersatzfedersteifigkeit $c'$ des dargestellten Systems.
+
+      Gegeben: $c_1 = 6c$, $c_2 = 3c$, $c_3 = 2c$, $c_4 = 5c$, $c_5 = 7c$, $c_6 = 4c$, $c_7 = 12c$,
+      $c_8 = 3{,}5c$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/federn/htl-f3.png
+    bild_alt: "Federsystem: oben links c1 und c2 hintereinander, daneben c3; darunter c4 und c5 nebeneinander zwischen zwei geführten Platten; darunter c6 und c7 hintereinander bis zur Masse; unter der Masse c8 zum Boden."
+    bild_pruefen: true
+    ergebnis: "$c' = 5c$"
+    loesungsweg: |
+      Von innen nach außen zusammenfassen:
+
+      $$
+      \begin{aligned}
+      c_{12} &= \frac{c_1 \cdot c_2}{c_1 + c_2} = \frac{6c \cdot 3c}{6c + 3c} = \frac{18c^2}{9c} = 2c && \mid \text{Serie} \\
+      c_{123} &= c_{12} + c_3 = 2c + 2c = 4c && \mid \text{parallel} \\
+      c_{45} &= c_4 + c_5 = 5c + 7c = 12c && \mid \text{parallel} \\
+      c_{67} &= \frac{c_6 \cdot c_7}{c_6 + c_7} = \frac{4c \cdot 12c}{4c + 12c} = \frac{48c^2}{16c} = 3c && \mid \text{Serie}
+      \end{aligned}
+      $$
+
+      Die drei Blöcke liegen übereinander → Serie:
+
+      $$
+      \begin{aligned}
+      \frac{1}{c_{1\text{–}7}} &= \frac{1}{4c} + \frac{1}{12c} + \frac{1}{3c} = \frac{3}{12c} + \frac{1}{12c} + \frac{4}{12c} = \frac{8}{12c} \\
+      c_{1\text{–}7} &= \frac{12c}{8} = 1{,}5c
+      \end{aligned}
+      $$
+
+      Die Feder $c_8$ hält die Masse von unten. Wird die Masse verschoben, verformen sich der obere Block und
+      $c_8$ um denselben Weg → **parallel**:
+
+      $$
+      c' = c_{1\text{–}7} + c_8 = 1{,}5c + 3{,}5c = 5c
+      $$
+
+  - id: htl-f4
+    titel: Ersatzfedersteifigkeit – Kragträger und Zugstab
+    schwierigkeit: 2
+    angabe: |
+      Ein Kragträger (Länge $a$, Biegesteifigkeit $EI$) wird am freien Ende zusätzlich von einem senkrechten
+      Stab (Länge $b$, Dehnsteifigkeit $EA$) gehalten. Am freien Ende hängt die Masse $m$.
+      Berechne die Ersatzfedersteifigkeit $c'$.
+
+      Gegeben: $a$, $b$, $A$, $E$, $I$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/federn/htl-f4.png
+    bild_alt: "Waagrechter Kragträger der Länge a, links eingespannt; am rechten Ende hängt eine Masse und ein senkrechter Stab der Länge b führt nach oben zu einem Gelenk an der Decke."
+    bild_pruefen: true
+    ergebnis: "$c' = \\dfrac{3 \\cdot E \\cdot I}{a^3} + \\dfrac{E \\cdot A}{b} = E \\cdot \\left( \\dfrac{3 \\cdot I}{a^3} + \\dfrac{A}{b} \\right)$"
+    loesungsweg: |
+      **Kragträger** – Durchbiegung am freien Ende (Tabellenbuch):
+
+      $$
+      f = \frac{F \cdot a^3}{3 \cdot E \cdot I}
+      \qquad\rightarrow\qquad
+      c_B = \frac{F}{f} = \frac{3 \cdot E \cdot I}{a^3}
+      $$
+
+      **Zugstab** – Verlängerung nach Hooke:
+
+      $$
+      \Delta l = \frac{F \cdot b}{E \cdot A}
+      \qquad\rightarrow\qquad
+      c_S = \frac{F}{\Delta l} = \frac{E \cdot A}{b}
+      $$
+
+      Beide halten denselben Punkt und verformen sich gleich weit → **parallel**:
+
+      $$
+      \begin{aligned}
+      c' &= c_B + c_S = \frac{3 \cdot E \cdot I}{a^3} + \frac{E \cdot A}{b} && \mid E \text{ herausheben} \\
+      &= E \cdot \left( \frac{3 \cdot I}{a^3} + \frac{A}{b} \right)
+      \end{aligned}
+      $$
+
+  - id: htl-f5
+    titel: Ersatzfedersteifigkeit – zwei Balken und drei Federn
+    schwierigkeit: 3
+    angabe: |
+      Berechne die Ersatzfedersteifigkeit $c'$ des dargestellten Systems in Abhängigkeit von $c$.
+      Oben liegt ein Balken $c_1$ (Stützweite $2a$, Biegesteifigkeit $EI$) auf zwei Lagern. Von seiner Mitte
+      führt die Feder $c_2 = 2c$ zum freien Ende eines Kragträgers $c_3$ (Länge $a$, Biegesteifigkeit $EI$).
+      Dort hängen die parallelen Federn $c_4 = c_5 = c$ mit der Masse $m$.
+
+      Gegeben: $c = \dfrac{3 \cdot E \cdot I}{a^3}$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/federn/htl-f5.png
+    bild_alt: "Oben ein Balken auf zwei Lagern mit Stützweite 2a; von seiner Mitte führt die Feder c2 nach unten zum freien Ende eines rechts eingespannten Kragträgers c3; darunter zwei parallele Federn c4 und c5 mit der Masse m."
+    bild_pruefen: true
+    ergebnis: "$c' = c$"
+    loesungsweg: |
+      **Balken auf zwei Lagern** (Stützweite $2a$, Last in der Mitte):
+
+      $$
+      \begin{aligned}
+      f &= \frac{F \cdot (2a)^3}{48 \cdot E \cdot I} = \frac{F \cdot a^3}{6 \cdot E \cdot I} \\
+      c_1 &= \frac{F}{f} = \frac{6 \cdot E \cdot I}{a^3} = 2c
+      \end{aligned}
+      $$
+
+      **Kragträger** (Länge $a$):
+
+      $$
+      c_3 = \frac{3 \cdot E \cdot I}{a^3} = c
+      $$
+
+      Zusammenfassen:
+
+      $$
+      \begin{aligned}
+      c_{12} &= \frac{c_1 \cdot c_2}{c_1 + c_2} = \frac{2c \cdot 2c}{2c + 2c} = c && \mid \text{Serie} \\
+      c_{123} &= c_{12} + c_3 = c + c = 2c && \mid \text{parallel (beide halten das Kragträgerende)} \\
+      c_{45} &= c_4 + c_5 = c + c = 2c && \mid \text{parallel} \\
+      c' &= \frac{c_{123} \cdot c_{45}}{c_{123} + c_{45}} = \frac{2c \cdot 2c}{2c + 2c} = c && \mid \text{Serie}
+      \end{aligned}
+      $$
+
+  - id: htl-f6
+    titel: Ersatzfedersteifigkeit – starrer Balken auf zwei Federn
+    schwierigkeit: 3
+    angabe: |
+      Ein starrer Balken liegt links (A) und rechts (B) auf den Federn $c_A$ und $c_B$. Die Masse $m$ sitzt im
+      Abstand $a$ von A und $b$ von B. Berechne die Ersatzfedersteifigkeit $c'$ für eine senkrechte Kraft $F$
+      an der Masse.
+
+      Gegeben: $a$, $b$, $c_A$, $c_B$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/federn/htl-f6.png
+    bild_alt: "Starrer waagrechter Balken, links bei A und rechts bei B auf je einer Feder cA und cB abgestützt; die Masse m sitzt im Abstand a von A und b von B."
+    bild_pruefen: true
+    ergebnis: "$c' = \\dfrac{(a + b)^2}{\\dfrac{b^2}{c_A} + \\dfrac{a^2}{c_B}}$"
+    loesungsweg: |
+      **1. Federkräfte** aus dem Momentengleichgewicht:
+
+      $$
+      \begin{aligned}
+      \sum M_B &= 0: \quad A \cdot (a + b) - F \cdot b = 0 && \mid : (a + b) \\
+      A &= \frac{b}{a + b} \cdot F \\[4pt]
+      \sum M_A &= 0: \quad B \cdot (a + b) - F \cdot a = 0 && \mid : (a + b) \\
+      B &= \frac{a}{a + b} \cdot F
+      \end{aligned}
+      $$
+
+      **2. Einfederung** der beiden Federn:
+
+      $$
+      y_A = \frac{A}{c_A} = \frac{b}{a + b} \cdot \frac{F}{c_A}
+      \qquad
+      y_B = \frac{B}{c_B} = \frac{a}{a + b} \cdot \frac{F}{c_B}
+      $$
+
+      **3. Absenkung an der Masse:** Der starre Balken bleibt gerade, die Absenkung ändert sich linear von
+      $y_A$ nach $y_B$:
+
+      $$
+      \begin{aligned}
+      y_m &= y_A + (y_B - y_A) \cdot \frac{a}{a + b} && \mid \text{auf gemeinsamen Nenner} \\
+      &= \frac{b \cdot y_A + a \cdot y_B}{a + b} && \mid y_A,\ y_B \text{ einsetzen} \\
+      &= \frac{F}{(a + b)^2} \cdot \left( \frac{b^2}{c_A} + \frac{a^2}{c_B} \right)
+      \end{aligned}
+      $$
+
+      **4. Ersatzfedersteifigkeit:**
+
+      $$
+      c' = \frac{F}{y_m} = \frac{(a + b)^2}{\dfrac{b^2}{c_A} + \dfrac{a^2}{c_B}}
+      $$
+
+      Probe: Für $c_A = c_B = c$ und $a = b$ ergibt sich $c' = \dfrac{4a^2}{2a^2/c} = 2c$ – zwei parallele Federn. ✓
+
+  - id: htl-f7
+    titel: Federsatz mit Anschlägen – Serienschaltung
+    schwierigkeit: 2
+    angabe: |
+      Drei Druckfedern sind ineinander gebaut. Mit zunehmendem Federweg $s$ setzen nacheinander die Anschläge
+      auf und überbrücken Federn. Federraten: $R_1 = 2\,\text{N/m}$, $R_2 = 3\,\text{N/m}$,
+      $R_3 = 6\,\text{N/m}$.
+
+      a) Berechne die Gesamtfederrate für die Bereiche $0 \le s \le s_1$, $s_1 \le s \le s_2$ und
+      $s_2 \le s \le s_3$.
+      b) Skizziere maßstäblich die einzelnen Kennlinien und die Gesamtkennlinie in einem F-s-Diagramm
+      ($s_1 = 0{,}6\,\text{m}$, $s_2 = 1{,}2\,\text{m}$, $s_3 = 1{,}8\,\text{m}$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/federn/htl-f7.png
+    bild_alt: "Schnitt durch einen Federsatz: Feder R1 oben in einer Hülse, darunter Feder R2 und unten die große Feder R3 in einem Topf; die Anschlagwege t1 und t2 sind eingezeichnet, die Kraft F drückt von oben."
+    bild_pruefen: true
+    ergebnis: 'a) $R_{ges} = 1\,\text{N/m}$, $2\,\text{N/m}$, $6\,\text{N/m}$; b) Knickpunkte bei 0,6 N, 1,8 N und 5,4 N'
+    loesungsweg: |
+      Alle Federn liegen hintereinander und tragen dieselbe Kraft → Serienschaltung. Sobald ein Anschlag
+      aufsetzt, ist die zugehörige Feder überbrückt und fällt aus der Rechnung.
+
+      **a)** $0 \le s \le s_1$ – alle drei Federn wirken:
+
+      $$
+      \begin{aligned}
+      \frac{1}{R_{ges}} &= \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} = \frac{1}{2} + \frac{1}{3} + \frac{1}{6} \\
+      &= \frac{3}{6} + \frac{2}{6} + \frac{1}{6} = 1\,\frac{\text{m}}{\text{N}} \\
+      R_{ges} &= 1\,\text{N/m}
+      \end{aligned}
+      $$
+
+      $s_1 \le s \le s_2$ – $R_1$ ist überbrückt:
+
+      $$
+      \begin{aligned}
+      \frac{1}{R_{ges}} &= \frac{1}{R_2} + \frac{1}{R_3} = \frac{2}{6} + \frac{1}{6} = \frac{3}{6}\,\frac{\text{m}}{\text{N}} \\
+      R_{ges} &= 2\,\text{N/m}
+      \end{aligned}
+      $$
+
+      $s_2 \le s \le s_3$ – nur noch $R_3$ wirkt: $R_{ges} = 6\,\text{N/m}$.
+
+      **b)** Kräfte an den Knickpunkten:
+
+      $$
+      \begin{aligned}
+      F(s_1) &= 1\,\text{N/m} \cdot 0{,}6\,\text{m} = 0{,}6\,\text{N} \\
+      F(s_2) &= 0{,}6\,\text{N} + 2\,\text{N/m} \cdot 0{,}6\,\text{m} = 1{,}8\,\text{N} \\
+      F(s_3) &= 1{,}8\,\text{N} + 6\,\text{N/m} \cdot 0{,}6\,\text{m} = 5{,}4\,\text{N}
+      \end{aligned}
+      $$
+
+      ![F-s-Diagramm: Einzelkennlinien R1, R2, R3 strichliert, Gesamtkennlinie mit Knicken bei 0,6 N, 1,8 N und 5,4 N; sie wird mit jedem Abschnitt steiler.](/bilder/maschinenelemente/uebungen/federn/htl-f7-kennlinie.svg)
+
+      Die Kennlinie wird **progressiv**: Je mehr Federn überbrückt sind, desto steifer wird der Federsatz.
+
+  - id: htl-f8
+    titel: Federsatz mit Zuschaltung – Parallelschaltung
+    schwierigkeit: 2
+    angabe: |
+      Drei Druckfedern stehen ineinander auf dem Boden. Zuerst wird nur $R_1$ zusammengedrückt, nach dem Weg
+      $s_1$ kommt $R_2$, nach $s_2$ auch $R_3$ dazu. Federraten: $R_1 = 2\,\text{N/m}$,
+      $R_2 = 3\,\text{N/m}$, $R_3 = 6\,\text{N/m}$.
+
+      a) Berechne die Gesamtfederrate für $0 \le s \le s_1$, $s_1 \le s \le s_2$ und $s \ge s_2$.
+      b) Skizziere maßstäblich die einzelnen Kennlinien und die Gesamtkennlinie in einem F-s-Diagramm
+      ($s_1 = 0{,}6\,\text{m}$, $s_2 = 1{,}2\,\text{m}$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/federn/htl-f8.png
+    bild_alt: "Schnitt durch drei ineinander stehende Druckfedern R1 (innen, am längsten), R2 und R3 (außen, am kürzesten) auf einem gemeinsamen Boden; die Wege bis zum Zuschalten t1 und t2 sind eingezeichnet."
+    bild_pruefen: true
+    ergebnis: 'a) $R_{ges} = 2\,\text{N/m}$, $5\,\text{N/m}$, $11\,\text{N/m}$; b) Knickpunkte bei 1,2 N und 4,2 N'
+    loesungsweg: |
+      Die zugeschalteten Federn werden gemeinsam zusammengedrückt → Parallelschaltung, die Federraten addieren
+      sich.
+
+      **a)**
+
+      $$
+      \begin{aligned}
+      0 \le s \le s_1: \quad R_{ges} &= R_1 = 2\,\text{N/m} \\
+      s_1 \le s \le s_2: \quad R_{ges} &= R_1 + R_2 = 2 + 3 = 5\,\text{N/m} \\
+      s \ge s_2: \quad R_{ges} &= R_1 + R_2 + R_3 = 2 + 3 + 6 = 11\,\text{N/m}
+      \end{aligned}
+      $$
+
+      **b)** Kräfte an den Knickpunkten:
+
+      $$
+      \begin{aligned}
+      F(s_1) &= 2\,\text{N/m} \cdot 0{,}6\,\text{m} = 1{,}2\,\text{N} \\
+      F(s_2) &= 1{,}2\,\text{N} + 5\,\text{N/m} \cdot 0{,}6\,\text{m} = 4{,}2\,\text{N}
+      \end{aligned}
+      $$
+
+      ![F-s-Diagramm: R1 beginnt im Ursprung, R2 bei 0,6 m, R3 bei 1,2 m (strichliert); die Gesamtkennlinie knickt bei 1,2 N und 4,2 N nach oben.](/bilder/maschinenelemente/uebungen/federn/htl-f8-kennlinie.svg)

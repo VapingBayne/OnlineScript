@@ -1,0 +1,169 @@
+beispiele:
+  - id: htl-pf-1
+    titel: Passfeder – stoßfreies Drehmoment
+    schwierigkeit: 1
+    angabe: |
+      Eine Passfederverbindung wird durch ein schwellendes, stoßfreies Drehmoment von $100\,\text{N m}$ belastet.
+      Die Welle ($d = 40\,\text{mm}$) ist aus E295, die Nabe aus Grauguss GJL-200. Eingesetzt wird eine
+      Passfeder DIN 6885 – A12 × 8 × 45. Wird eine zulässige Flächenpressung von $65\,\text{N/mm}^2$
+      eingehalten?
+    ergebnis: '$p_{Nabe} = 50{,}5\,\text{N/mm}^2 \le 65\,\text{N/mm}^2$ → ausreichend'
+    loesungsweg: |
+      Passfeder A12 × 8 × 45 (TB 12-2): rundstirnig, $b = 12\,\text{mm}$, $h = 8\,\text{mm}$, $l = 45\,\text{mm}$,
+      $t_1 = 5\,\text{mm}$. Tragende Länge bei rundstirnigen Federn:
+
+      $$
+      l_t = l - b = 45\,\text{mm} - 12\,\text{mm} = 33\,\text{mm}
+      $$
+
+      Stoßfrei: $K_A = 1{,}0$; eine Passfeder: $n = 1$, $\varphi = 1$. Die Nabe (Grauguss) ist der schwächere
+      Partner, ihre Tragtiefe ist $h - t_1$:
+
+      $$
+      \begin{aligned}
+      p_{Nabe} &= \frac{K_A \cdot 2 \cdot M_t}{d \cdot (h - t_1) \cdot l_t \cdot n \cdot \varphi} \\
+      &= \frac{1{,}0 \cdot 2 \cdot 100\,000\,\text{N mm}}{40\,\text{mm} \cdot (8\,\text{mm} - 5\,\text{mm}) \cdot 33\,\text{mm} \cdot 1 \cdot 1} \\
+      &= \frac{200\,000\,\text{N mm}}{3960\,\text{mm}^3} = 50{,}5\,\text{N/mm}^2 \le p_{zul}
+      \end{aligned}
+      $$
+
+      Die Auslegung ist ausreichend.
+
+  - id: htl-pf-2
+    titel: Passfeder – zulässige Pressungen selbst bestimmen
+    schwierigkeit: 2
+    angabe: |
+      Eine Passfederverbindung wird durch ein schwellendes Drehmoment von $110\,\text{N m}$ mit mäßigen Stößen
+      ($K_A = 1{,}5$) belastet. Welle $d = 42\,\text{mm}$ aus E295, Nabe aus GJL-200, Passfeder
+      DIN 6885 – A12 × 8 × 40. Hält die Verbindung? (Hinweis: TB 3-11, TB 12-1, TB 12-2)
+    ergebnis: '$p_{zul,Nabe} = 85\,\text{N/mm}^2$, $p_{Nabe} = 93{,}5\,\text{N/mm}^2$ → nicht ausreichend'
+    loesungsweg: |
+      **Zulässige Pressungen** (Größeneinfluss $K_t$ aus TB 3-11, Sicherheiten aus TB 12-1):
+
+      $$
+      \begin{aligned}
+      R_{e} &= R_{eN} \cdot K_t = 295\,\frac{\text{N}}{\text{mm}^2} \cdot 0{,}9 = 265{,}5\,\frac{\text{N}}{\text{mm}^2} \\
+      p_{zul,Welle} &= \frac{R_e}{S_F} = \frac{265{,}5\,\text{N/mm}^2}{1{,}5} = 177\,\frac{\text{N}}{\text{mm}^2} \\[6pt]
+      R_{m} &= R_{mN} \cdot K_t = 200\,\frac{\text{N}}{\text{mm}^2} \cdot 0{,}85 = 170\,\frac{\text{N}}{\text{mm}^2} \\
+      p_{zul,Nabe} &= \frac{R_m}{S_B} = \frac{170\,\text{N/mm}^2}{2{,}0} = 85\,\frac{\text{N}}{\text{mm}^2}
+      \end{aligned}
+      $$
+
+      **Passfeder** A12 × 8 × 40: $l_t = l - b = 40 - 12 = 28\,\text{mm}$, $t_1 = 5\,\text{mm}$, $n = 1$,
+      $\varphi = 1$.
+
+      $$
+      \begin{aligned}
+      p_{Nabe} &= \frac{K_A \cdot 2 \cdot M_t}{d \cdot (h - t_1) \cdot l_t} = \frac{1{,}5 \cdot 2 \cdot 110\,000\,\text{N mm}}{42\,\text{mm} \cdot 3\,\text{mm} \cdot 28\,\text{mm}} \\
+      &= \frac{330\,000\,\text{N mm}}{3528\,\text{mm}^3} = 93{,}5\,\frac{\text{N}}{\text{mm}^2} > p_{zul,Nabe}
+      \end{aligned}
+      $$
+
+      Die Nabe hält nicht – längere Passfeder (z. B. $l = 45\,\text{mm}$: $p = 79{,}4\,\text{N/mm}^2$ ✓) oder
+      zwei Passfedern verwenden.
+
+  - id: htl-pf-3
+    titel: Scheibenkupplung – Passfederlänge bestimmen
+    schwierigkeit: 2
+    angabe: |
+      Zur Übertragung eines einseitig wirkenden Nenndrehmoments $M_t = 450\,\text{N m}$ ist eine
+      Scheibenkupplung DIN 116 – A60 aus GS-45 vorgesehen. Wegen stoßartiger Belastung ($K_A = 1{,}5$) ist zu
+      prüfen, ob das Moment über Passfedern nach DIN 6885, Form A, übertragen werden kann. Ermittle die
+      Passfederabmessungen mit der erforderlichen Länge und gib die Normbezeichnung an
+      ($p_{zul} = 115\,\text{N/mm}^2$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/welle-nabe-verbindungen/htl-pf-3.png
+    bild_alt: "Scheibenkupplung auf zwei Wellenenden Ø60, jede Kupplungshälfte mit einer Passfeder der Länge l bzw. l1, die Hälften sind miteinander verschraubt."
+    bild_pruefen: true
+    ergebnis: 'Passfeder DIN 6885 – A18 × 11 × 70 ($l_t \ge 48{,}9\,\text{mm}$)'
+    loesungsweg: |
+      Passfeder für $d = 60\,\text{mm}$ (TB 12-2): $b \times h = 18 \times 11\,\text{mm}$, $t_1 = 7\,\text{mm}$.
+
+      Pressungsgleichung nach der tragenden Länge umformen:
+
+      $$
+      \begin{aligned}
+      p_{zul} &= \frac{K_A \cdot 2 \cdot M_t}{d \cdot (h - t_1) \cdot l_t \cdot n \cdot \varphi} && \mid \cdot l_t \quad \mid : p_{zul} \\
+      l_t &= \frac{K_A \cdot 2 \cdot M_t}{d \cdot (h - t_1) \cdot p_{zul} \cdot n \cdot \varphi} \\
+      &= \frac{1{,}5 \cdot 2 \cdot 450\,000\,\text{N mm}}{60\,\text{mm} \cdot 4\,\text{mm} \cdot 115\,\text{N/mm}^2 \cdot 1 \cdot 1} \\
+      &= \frac{1\,350\,000\,\text{N mm}}{27\,600\,\text{N/mm}} = 48{,}9\,\text{mm}
+      \end{aligned}
+      $$
+
+      Rundstirnig: $l = l_t + b = 48{,}9\,\text{mm} + 18\,\text{mm} = 66{,}9\,\text{mm}$ → nächste Normlänge
+      $l = 70\,\text{mm}$.
+
+      **Passfeder DIN 6885 – A18 × 11 × 70**
+
+  - id: htl-pf-4
+    titel: Kreissäge – Sägeblatt auf Wellenzapfen
+    schwierigkeit: 2
+    angabe: |
+      Zur Befestigung des Sägeblattes auf dem Wellenzapfen ($d = 35\,\text{mm}$, E295) einer Kreissäge mit
+      $P = 4\,\text{kW}$ bei $n = 2850\,\text{min}^{-1}$ ist eine Passfeder DIN 6885 – A10 × 8 × 32 aus C45E
+      vorgesehen. Prüfe überschlägig, ob die Verbindung bei stoßartiger Belastung ($K_A = 1{,}5$) ausreicht.
+      Die Nabenteile sind aus EN-GJL-200.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/welle-nabe-verbindungen/htl-pf-4.png
+    bild_alt: "Schnitt durch die Sägewelle: Wälzlager, Wellenzapfen Ø35 mit Passfeder, darauf das Sägeblatt Ø120 zwischen zwei Flanschen, mit einer Mutter gesichert."
+    bild_pruefen: true
+    ergebnis: '$p_{Welle} = 10{,}4 \le 196{,}7\,\text{N/mm}^2$, $p_{Nabe} = 17{,}4 \le 90\,\text{N/mm}^2$ → ausreichend'
+    loesungsweg: |
+      **Drehmoment:**
+
+      $$
+      M_t = \frac{P}{2 \cdot \pi \cdot n} = \frac{4000\,\text{W}}{2 \cdot \pi \cdot \frac{2850}{60}\,\text{s}^{-1}} = 13{,}4\,\text{N m}
+      $$
+
+      **Passfeder** A10 × 8 × 32: $l_t = 32 - 10 = 22\,\text{mm}$, $t_1 = 5\,\text{mm}$
+      ($K_A \cdot 2 \cdot M_t = 1{,}5 \cdot 2 \cdot 13\,400\,\text{N mm} = 40\,200\,\text{N mm}$):
+
+      $$
+      \begin{aligned}
+      p_{Welle} &= \frac{K_A \cdot 2 \cdot M_t}{d \cdot t_1 \cdot l_t} = \frac{40\,200\,\text{N mm}}{35\,\text{mm} \cdot 5\,\text{mm} \cdot 22\,\text{mm}} = 10{,}4\,\frac{\text{N}}{\text{mm}^2} \\
+      p_{Nabe} &= \frac{K_A \cdot 2 \cdot M_t}{d \cdot (h - t_1) \cdot l_t} = \frac{40\,200\,\text{N mm}}{35\,\text{mm} \cdot 3\,\text{mm} \cdot 22\,\text{mm}} = 17{,}4\,\frac{\text{N}}{\text{mm}^2}
+      \end{aligned}
+      $$
+
+      **Zulässige Pressungen:**
+
+      $$
+      \begin{aligned}
+      p_{zul,Welle} &= \frac{R_{eN} \cdot K_t}{S_F} = \frac{295\,\text{N/mm}^2 \cdot 1{,}0}{1{,}5} = 196{,}7\,\frac{\text{N}}{\text{mm}^2} \\
+      p_{zul,Nabe} &= \frac{R_{mN} \cdot K_t}{S_B} = \frac{200\,\text{N/mm}^2 \cdot 0{,}9}{2{,}0} = 90\,\frac{\text{N}}{\text{mm}^2}
+      \end{aligned}
+      $$
+
+      Beide Pressungen liegen weit unter den zulässigen Werten – die Verbindung reicht aus.
+
+  - id: htl-pf-5
+    titel: Passfeder – mittlere Stöße
+    schwierigkeit: 1
+    angabe: |
+      Eine Passfederverbindung wird durch ein schwellendes Drehmoment von $100\,\text{N m}$ mit mittleren Stößen
+      ($K_A = 1{,}5$) belastet. Welle $d = 40\,\text{mm}$ aus E295, Nabe aus GJL-200, Passfeder
+      DIN 6885 – A12 × 8 × 45. Wird eine zulässige Flächenpressung von $75\,\text{N/mm}^2$ eingehalten?
+    ergebnis: '$p_{Nabe} = 75{,}8\,\text{N/mm}^2 > 75\,\text{N/mm}^2$ → (knapp) nicht ausreichend'
+    loesungsweg: |
+      $l_t = 45 - 12 = 33\,\text{mm}$, $h - t_1 = 3\,\text{mm}$:
+
+      $$
+      p_{Nabe} = \frac{1{,}5 \cdot 2 \cdot 100\,000\,\text{N mm}}{40\,\text{mm} \cdot 3\,\text{mm} \cdot 33\,\text{mm}} = \frac{300\,000\,\text{N mm}}{3960\,\text{mm}^3} = 75{,}8\,\frac{\text{N}}{\text{mm}^2} > p_{zul}
+      $$
+
+      Die zulässige Pressung wird knapp überschritten – die Auslegung reicht nicht aus.
+
+  - id: htl-pf-6
+    titel: Passfeder – starke Stöße
+    schwierigkeit: 1
+    angabe: |
+      Eine Passfederverbindung wird durch ein schwellendes Drehmoment von $100\,\text{N m}$ mit starken Stößen
+      ($K_A = 2{,}0$) belastet. Welle $d = 42\,\text{mm}$ aus E295, Nabe aus GJL-200, Passfeder
+      DIN 6885 – A12 × 8 × 45. Wird eine zulässige Flächenpressung von $95\,\text{N/mm}^2$ eingehalten?
+    ergebnis: '$p_{Nabe} = 96{,}2\,\text{N/mm}^2 > 95\,\text{N/mm}^2$ → nicht ausreichend'
+    loesungsweg: |
+      $l_t = 45 - 12 = 33\,\text{mm}$, $h - t_1 = 3\,\text{mm}$:
+
+      $$
+      p_{Nabe} = \frac{2{,}0 \cdot 2 \cdot 100\,000\,\text{N mm}}{42\,\text{mm} \cdot 3\,\text{mm} \cdot 33\,\text{mm}} = \frac{400\,000\,\text{N mm}}{4158\,\text{mm}^3} = 96{,}2\,\frac{\text{N}}{\text{mm}^2} > p_{zul}
+      $$
+
+      Die Auslegung reicht nicht aus.

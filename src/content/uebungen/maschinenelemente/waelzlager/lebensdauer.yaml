@@ -1,0 +1,209 @@
+beispiele:
+  - id: htl-wl-1
+    titel: Achslager eines Schmalspurwagens
+    schwierigkeit: 2
+    angabe: |
+      Die Achsen eines Schmalspurwagens sind in Rillenkugellagern gelagert. Die mittig auftretende Achslast
+      beträgt $F = 27\,\text{kN}$. Bestimme die Lagergröße für eine übliche Lebensdauer von
+      $L_{h,erf} = 20\,000\,\text{h}$. Zapfendurchmesser $d = 55\,\text{mm}$, Raddrehzahl
+      $n = 140\,\text{min}^{-1}$. Wegen des seitlichen Anlaufens der Spurkränze nimmt das Festlager eine
+      Axialkraft von 10 % der radialen Lagerkraft auf. Beide Lager sollen gleich groß sein. Da die Belastung
+      auch im Stillstand wirkt, ist zu prüfen, ob normale Ansprüche an die Laufruhe erfüllt werden
+      ($S_{0,min} = 1{,}5$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/waelzlager/htl-wl-1.png
+    bild_alt: "Radsatz eines Schmalspurwagens: Achse mit zwei Rädern, links Festlager, rechts Loslager in Achslagergehäusen; die Last F wirkt mittig von oben."
+    bild_pruefen: true
+    ergebnis: '$C_{erf} = 74{,}5\,\text{kN}$ → Rillenkugellager 6311 ($C = 76{,}5\,\text{kN}$, $C_0 = 47{,}5\,\text{kN}$); $S_0 = 3{,}5 \ge 1{,}5$'
+    loesungsweg: |
+      **Kräfte:**
+
+      $$
+      F_r = \frac{F}{2} = \frac{27\,\text{kN}}{2} = 13{,}5\,\text{kN}, \qquad F_a = 0{,}1 \cdot F_r = 1{,}35\,\text{kN}
+      $$
+
+      **Äquivalente Belastung:** $F_a / F_r = 0{,}1$ ist kleiner als $e \approx 0{,}22$ (TB 14-3) → die
+      Axialkraft spielt keine Rolle: $P = F_r = 13{,}5\,\text{kN}$.
+
+      **Erforderliche Tragzahl** (Kugellager $p = 3$):
+
+      $$
+      \begin{aligned}
+      L_{h,erf} &= \frac{\left( \frac{C}{P} \right)^p \cdot 10^6}{60 \cdot n} && \mid \text{nach } C \text{ umformen} \\
+      C_{erf} &= P \cdot \sqrt[p]{\frac{60 \cdot n \cdot L_{h,erf}}{10^6}} = 13{,}5\,\text{kN} \cdot \sqrt[3]{\frac{60 \cdot 140 \cdot 20\,000}{10^6}} \\
+      &= 13{,}5\,\text{kN} \cdot \sqrt[3]{168} = 13{,}5\,\text{kN} \cdot 5{,}52 = 74{,}5\,\text{kN}
+      \end{aligned}
+      $$
+
+      Gleiches Ergebnis mit Lebensdauerfaktor und Drehzahlfaktor (TB 14-4, 14-5):
+
+      $$
+      f_L = \sqrt[3]{\frac{20\,000}{500}} = 3{,}42, \quad
+      f_n = \sqrt[3]{\frac{33\tfrac{1}{3}}{140}} = 0{,}62, \quad
+      C_{erf} = P \cdot \frac{f_L}{f_n} = 13{,}5\,\text{kN} \cdot \frac{3{,}42}{0{,}62} = 74{,}5\,\text{kN}
+      $$
+
+      **Lagerwahl:** Bohrungskennzahl $55 / 5 = 11$ → Rillenkugellager **6311** (TB 14-2):
+      $C = 76{,}5\,\text{kN} \ge 74{,}5\,\text{kN}$, $C_0 = 47{,}5\,\text{kN}$.
+
+      **Laufruhe im Stillstand** ($P_0 = F_r$, weil $F_a$ klein ist):
+
+      $$
+      S_0 = \frac{C_0}{P_0} = \frac{47{,}5\,\text{kN}}{13{,}5\,\text{kN}} = 3{,}5 \ge S_{0,min} = 1{,}5
+      $$
+
+      Normale Ansprüche an die Laufruhe sind erfüllt.
+
+  - id: htl-wl-2
+    titel: Laufrad einer Seilbahn
+    schwierigkeit: 2
+    angabe: |
+      Die Lagerung eines Laufrades für eine Seilbahn besteht aus zwei Rillenkugellagern DIN 625 – 6208. Auf das
+      Laufrad wirkt eine radiale Kraft $F_R = 5\,\text{kN}$; die geringe Axialkraft kann vernachlässigt
+      werden. Laufraddurchmesser $D_R = 250\,\text{mm}$, Fahrgeschwindigkeit $v = 3\,\text{m/s}$.
+      Ist die Lagerung für eine Lebensdauer von $50\,000\,\text{h}$ geeignet, und erfüllt sie bei statischer
+      Belastung normale Ansprüche an die Geräuscharmut ($S_{0,min} = 1{,}5$)?
+
+      a) Dynamische und statische Tragzahl, b) Drehzahl der Lager, c) nominelle Lebensdauer $L_{10h}$,
+      d) statische Kennzahl $S_0$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/waelzlager/htl-wl-2.png
+    bild_alt: "Seilbahn-Laufrad Ø250 auf zwei Rillenkugellagern 6208, die radiale Kraft F_R wirkt von unten auf den Radkranz."
+    bild_pruefen: true
+    ergebnis: 'a) $C = 29\,\text{kN}$, $C_0 = 18\,\text{kN}$; b) $n = 229\,\text{min}^{-1}$; c) $L_{10h} = 113\,500\,\text{h} \ge 50\,000\,\text{h}$; d) $S_0 = 7{,}2 \ge 1{,}5$'
+    loesungsweg: |
+      a) TB 14-2, Lager 6208: $C = 29\,\text{kN}$, $C_0 = 18\,\text{kN}$.
+
+      b) Drehzahl aus der Fahrgeschwindigkeit:
+
+      $$
+      n = \frac{v}{D_R \cdot \pi} = \frac{3 \cdot 60\,\text{m/min}}{0{,}25\,\text{m} \cdot \pi} = 229{,}2\,\text{min}^{-1}
+      $$
+
+      c) Beide Lager sind symmetrisch belastet: $P = \dfrac{F_R}{2} = 2{,}5\,\text{kN}$.
+
+      $$
+      L_{10h} = \frac{\left( \frac{C}{P} \right)^3 \cdot 10^6}{60 \cdot n} = \frac{\left( \frac{29}{2{,}5} \right)^3 \cdot 10^6}{60 \cdot 229{,}2}\,\text{h} = \frac{1561 \cdot 10^6}{13\,752}\,\text{h} = 113\,500\,\text{h}
+      $$
+
+      $113\,500\,\text{h} > 50\,000\,\text{h}$ → die Lebensdauer reicht aus.
+
+      Alternativ mit den Kennzahlen:
+
+      $$
+      f_n = \sqrt[3]{\frac{33\tfrac{1}{3}}{229{,}2}} = 0{,}526, \quad
+      f_L = \frac{C}{P} \cdot f_n = \frac{29}{2{,}5} \cdot 0{,}526 = 6{,}10 \;>\; f_{L,erf} = \sqrt[3]{\frac{50\,000}{500}} = 4{,}64
+      $$
+
+      d)
+
+      $$
+      S_0 = \frac{C_0}{P_0} = \frac{18\,\text{kN}}{2{,}5\,\text{kN}} = 7{,}2 \gg 1{,}5
+      $$
+
+  - id: htl-wl-3
+    titel: Festlager einer Maschinenwelle
+    schwierigkeit: 3
+    angabe: |
+      Das gezeigte Festlager einer Maschinenwelle, ein Rillenkugellager 6214 ($C = 62\,\text{kN}$,
+      $C_0 = 44\,\text{kN}$), ist nachzurechnen:
+
+      a) Im Stillstand wirken $F_r = 4{,}2\,\text{kN}$ und $F_a = 3{,}0\,\text{kN}$. Ist die statische
+      Tragfähigkeit gegeben ($S_{0,min} = 1{,}5$)?
+      b) Im Betrieb wird das Lager mit $F_r = 4{,}2\,\text{kN}$ und $F_a = 3{,}4\,\text{kN}$ bei
+      $n = 900\,\text{min}^{-1}$ belastet. Welche Lebensdauer in Stunden ist zu erwarten?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/waelzlager/htl-wl-3.png
+    bild_alt: "Festlager einer Welle: Rillenkugellager im Gehäuse, die Axialkraft Fa wirkt in Wellenrichtung, die Radialkraft Fr nach unten."
+    bild_pruefen: true
+    ergebnis: 'a) $S_0 = 10{,}5 \gg 1{,}5$; b) $P = 7{,}6\,\text{kN}$, $L_{10h} \approx 10\,000\,\text{h}$'
+    loesungsweg: |
+      **a) Statische Tragfähigkeit**
+
+      $$
+      S_0 = \frac{C_0}{P_0}, \qquad P_0 = X_0 \cdot F_{r0} + Y_0 \cdot F_{a0}
+      $$
+
+      TB 14-3 b: $\dfrac{F_{a0}}{F_{r0}} = \dfrac{3{,}0}{4{,}2} = 0{,}71 < 0{,}8$ → $X_0 = 1$, $Y_0 = 0$ →
+      $P_0 = F_{r0} = 4{,}2\,\text{kN}$.
+
+      $$
+      S_0 = \frac{44\,\text{kN}}{4{,}2\,\text{kN}} = 10{,}5 \gg 1{,}5
+      $$
+
+      Die statische Tragfähigkeit ist mehr als ausreichend – das Lager ist sogar überdimensioniert.
+
+      **b) Lebensdauer**
+
+      TB 14-3 a: $\dfrac{F_a}{C_0} = \dfrac{3{,}4}{44} = 0{,}077$. Lineare Interpolation zwischen 0,07 ($e = 0{,}27$)
+      und 0,13 ($e = 0{,}31$):
+
+      $$
+      e = 0{,}27 + \frac{0{,}077 - 0{,}07}{0{,}13 - 0{,}07} \cdot (0{,}31 - 0{,}27) = 0{,}275
+      $$
+
+      $\dfrac{F_a}{F_r} = \dfrac{3{,}4}{4{,}2} = 0{,}81 > e$ → $X = 0{,}56$, $Y = 1{,}54$ (ebenfalls interpoliert).
+
+      $$
+      \begin{aligned}
+      P &= X \cdot F_r + Y \cdot F_a = 0{,}56 \cdot 4{,}2\,\text{kN} + 1{,}54 \cdot 3{,}4\,\text{kN} = 7{,}6\,\text{kN} \\[4pt]
+      L_{10h} &= \frac{\left( \frac{C}{P} \right)^3 \cdot 10^6}{60 \cdot n} = \frac{\left( \frac{62}{7{,}6} \right)^3 \cdot 10^6}{60 \cdot 900}\,\text{h} = \frac{543 \cdot 10^6}{54\,000}\,\text{h} \approx 10\,050\,\text{h}
+      \end{aligned}
+      $$
+
+      Kontrolle mit dem Lebensdauerfaktor: $f_n = \sqrt[3]{33\tfrac{1}{3} / 900} = 0{,}333$,
+      $f_L = \dfrac{62}{7{,}6} \cdot 0{,}333 = 2{,}72$, $L_h = 500 \cdot f_L^3 = 500 \cdot 2{,}72^3 \approx 10\,060\,\text{h}$ –
+      beide Wege liefern dasselbe Ergebnis.
+
+  - id: htl-wl-4
+    titel: Kegelrollenlager in O-Anordnung
+    schwierigkeit: 3
+    angabe: |
+      Auf die Lager I und II einer Welle wirken bei $n = 1300\,\text{min}^{-1}$ die Radialkräfte
+      $F_{rI} = 5{,}8\,\text{kN}$ und $F_{rII} = 4{,}6\,\text{kN}$ sowie eine äußere Axialkraft
+      $F_a = 2{,}4\,\text{kN}$. Welche nominelle Lebensdauer ist für die Kegelrollenlager 30309A (Lager I) und
+      30307A (Lager II) zu erwarten? Ist eine hohe Laufruhe im normalen Betrieb gegeben ($S_{0,min} = 3{,}5$)?
+
+      TB 14-2: 30309A: $C = 112\,\text{kN}$, $C_0 = 127\,\text{kN}$, $e = 0{,}35$, $Y = 1{,}74$;
+      30307A: $C = 75\,\text{kN}$, $C_0 = 78\,\text{kN}$, $e = 0{,}31$, $Y = 1{,}9$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/waelzlager/htl-wl-4.png
+    bild_alt: "Welle in zwei Kegelrollenlagern in O-Anordnung, links Lager I mit der Radialkraft FrI, rechts Lager II mit FrII."
+    bild_pruefen: true
+    ergebnis: '$P_I = 8{,}6\,\text{kN}$, $L_{10h,I} \approx 66\,600\,\text{h}$; $P_{II} = 4{,}6\,\text{kN}$, $L_{10h,II} \approx 141\,000\,\text{h}$; $S_0 = 14{,}8$ bzw. $17{,}0 \ge 3{,}5$'
+    loesungsweg: |
+      **Axialkräfte der Kegelrollenlager** (Kräfteverhältnisse nach Bild 14-36):
+
+      $$
+      \frac{F_{rI}}{Y_I} = \frac{5{,}8\,\text{kN}}{1{,}74} = 3{,}33\,\text{kN} \;\ge\; \frac{F_{rII}}{Y_{II}} = \frac{4{,}6\,\text{kN}}{1{,}9} = 2{,}42\,\text{kN}
+      $$
+
+      $0{,}5 \cdot (3{,}33 - 2{,}42)\,\text{kN} = 0{,}46\,\text{kN} < F_a = 2{,}4\,\text{kN}$ → Fall 2:
+
+      $$
+      F_{aI} = F_a + 0{,}5 \cdot \frac{F_{rII}}{Y_{II}} = 2{,}4\,\text{kN} + 0{,}5 \cdot 2{,}42\,\text{kN} = 3{,}61\,\text{kN}, \qquad F_{aII} = 0
+      $$
+
+      **Äquivalente Belastungen** (TB 14-3 a):
+
+      Lager I: $\dfrac{F_{aI}}{F_{rI}} = \dfrac{3{,}61}{5{,}8} = 0{,}62 > e_I = 0{,}35$ → $X = 0{,}4$, $Y = 1{,}74$
+
+      $$
+      P_I = 0{,}4 \cdot 5{,}8\,\text{kN} + 1{,}74 \cdot 3{,}61\,\text{kN} = 2{,}32\,\text{kN} + 6{,}28\,\text{kN} = 8{,}6\,\text{kN}
+      $$
+
+      Lager II: $F_{aII} = 0$ → $P_{II} = F_{rII} = 4{,}6\,\text{kN}$
+
+      **Lebensdauer** (Rollenlager $p = 10/3$):
+
+      $$
+      \begin{aligned}
+      L_{10h,I} &= \frac{\left( \frac{112}{8{,}6} \right)^{10/3} \cdot 10^6}{60 \cdot 1300}\,\text{h} = \frac{5199 \cdot 10^6}{78\,000}\,\text{h} \approx 66\,600\,\text{h} \\
+      L_{10h,II} &= \frac{\left( \frac{75}{4{,}6} \right)^{10/3} \cdot 10^6}{60 \cdot 1300}\,\text{h} = \frac{11\,000 \cdot 10^6}{78\,000}\,\text{h} \approx 141\,000\,\text{h}
+      \end{aligned}
+      $$
+
+      **Laufruhe** (vereinfacht mit $P_0 \approx P$):
+
+      $$
+      S_{0,I} = \frac{C_{0,I}}{P_I} = \frac{127\,\text{kN}}{8{,}6\,\text{kN}} = 14{,}8, \qquad
+      S_{0,II} = \frac{78\,\text{kN}}{4{,}6\,\text{kN}} = 17{,}0
+      $$
+
+      Beide Werte liegen deutlich über $S_{0,min} = 3{,}5$ – die geforderte Laufruhe ist gegeben.

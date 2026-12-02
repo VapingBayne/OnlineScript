@@ -1,0 +1,126 @@
+beispiele:
+  - id: statik-1
+    titel: Wiederholung Statik – Träger mit Mittellast
+    schwierigkeit: 1
+    angabe: |
+      Berechne die Auflagerkräfte in A und B für $F = 500\,\text{N}$ und $l = 1{,}5\,\text{m}$ (Last in der
+      Mitte, Stützweite $2l$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/statik-1.png
+    bild_alt: "Träger auf zwei Lagern A und B, die Kraft F greift genau in der Mitte an, beide Hälften sind l lang."
+    bild_pruefen: true
+    ergebnis: '$F_A = F_B = 250\,\text{N}$'
+    loesungsweg: |
+      $\sum F_x = 0$ – es gibt keine waagrechten Kräfte.
+
+      $$
+      \begin{aligned}
+      \sum M_A &= 0: \quad F \cdot l - F_B \cdot 2l = 0 && \mid + F_B \cdot 2l \\
+      F_B \cdot 2l &= F \cdot l && \mid : 2l \\
+      F_B &= \frac{F}{2} = \frac{500\,\text{N}}{2} = 250\,\text{N} \\[4pt]
+      \sum F_y &= 0: \quad F_A + F_B - F = 0 && \mid - F_B \\
+      F_A &= F - F_B = 500\,\text{N} - 250\,\text{N} = 250\,\text{N}
+      \end{aligned}
+      $$
+
+  - id: statik-2
+    titel: Wiederholung Statik – zweiseitiger Hebel
+    schwierigkeit: 1
+    angabe: |
+      Berechne $F_1$ so, dass der Hebel im Gleichgewicht ist: $F_2 = 10\,\text{N}$, $L_1 = 1\,\text{m}$,
+      $L_2 = 3\,\text{m}$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/statik-2.png
+    bild_alt: "Zweiseitiger Hebel auf einem Drehpunkt: links im Abstand L1 die Kraft F1, rechts im Abstand L2 die Kraft F2, beide nach unten."
+    bild_pruefen: true
+    ergebnis: '$F_1 = 30\,\text{N}$'
+    loesungsweg: |
+      $$
+      \begin{aligned}
+      \sum M &= 0: \quad F_1 \cdot L_1 - F_2 \cdot L_2 = 0 && \mid + F_2 \cdot L_2 \\
+      F_1 \cdot L_1 &= F_2 \cdot L_2 && \mid : L_1 \\
+      F_1 &= F_2 \cdot \frac{L_2}{L_1} = 10\,\text{N} \cdot \frac{3\,\text{m}}{1\,\text{m}} = 30\,\text{N}
+      \end{aligned}
+      $$
+
+  - id: statik-3
+    titel: Wiederholung Statik – schräge Kraft
+    schwierigkeit: 2
+    angabe: |
+      Berechne die Auflagerkräfte in A und B für $F = 15\,\text{kN}$, $a = 2{,}5\,\text{m}$, $b = 1{,}5\,\text{m}$
+      und $\alpha = 30°$ (Winkel zur Senkrechten). Lager B nimmt die waagrechte Kraft auf.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/statik-3.png
+    bild_alt: "Träger auf den Lagern A und B; im Abstand a von A greift die Kraft F schräg nach rechts unten an, um α gegen die Senkrechte geneigt."
+    bild_pruefen: true
+    ergebnis: '$F_{Ay} = 4{,}875\,\text{kN}$, $F_{By} = 8{,}125\,\text{kN}$, $F_{Bx} = 7{,}5\,\text{kN}$'
+    loesungsweg: |
+      Kraft zerlegen ($\alpha$ zur Senkrechten):
+
+      $$
+      F_x = F \cdot \sin 30° = 15\,\text{kN} \cdot 0{,}5 = 7{,}5\,\text{kN}, \qquad
+      F_y = F \cdot \cos 30° = 15\,\text{kN} \cdot 0{,}866 = 13\,\text{kN}
+      $$
+
+      $$
+      \begin{aligned}
+      \sum M_A &= 0: \quad -F_y \cdot a + F_{By} \cdot (a + b) = 0 && \mid + F_y \cdot a \quad \mid : (a + b) \\
+      F_{By} &= \frac{F_y \cdot a}{a + b} = \frac{13\,\text{kN} \cdot 2{,}5\,\text{m}}{4\,\text{m}} = 8{,}125\,\text{kN} \\[4pt]
+      \sum F_y &= 0: \quad F_{Ay} = F_y - F_{By} = 13\,\text{kN} - 8{,}125\,\text{kN} = 4{,}875\,\text{kN} \\[4pt]
+      \sum F_x &= 0: \quad F_{Bx} = F_x = 7{,}5\,\text{kN}
+      \end{aligned}
+      $$
+
+  - id: statik-4
+    titel: Wiederholung Statik – drei Kräfte und Resultierende
+    schwierigkeit: 2
+    angabe: |
+      Berechne die Auflagerkräfte (Komponenten und Resultierende samt Winkel) in A und B für
+      $F_1 = 5\,\text{kN}$, $F_2 = 20\,\text{kN}$, $F_3 = 8\,\text{kN}$, $a = 0{,}5\,\text{m}$, $b = 2\,\text{m}$
+      und $\alpha = 30°$. Lager B nimmt die waagrechten Kräfte auf. Auf zwei Kommastellen runden.
+    bild: /bilder/maschinenelemente/uebungen/grundlagen-festigkeitslehre/statik-4.png
+    bild_alt: "Träger auf den Lagern A und B: F1 greift im Abstand a unter α zur Waagrechten schräg nach links unten an, F2 senkrecht in der Mitte nach weiteren b, F3 waagrecht am rechten Ende nach links."
+    ergebnis: '$F_A = 11{,}11\,\text{kN}$ (senkrecht); $F_{Bx} = 12{,}33\,\text{kN}$, $F_{By} = 11{,}39\,\text{kN}$, $F_B = 16{,}79\,\text{kN}$ unter $42{,}73°$ zur Waagrechten'
+    loesungsweg: |
+      $$
+      F_{1x} = F_1 \cdot \cos 30° = 4{,}33\,\text{kN}, \qquad F_{1y} = F_1 \cdot \sin 30° = 2{,}5\,\text{kN}
+      $$
+
+      $$
+      \begin{aligned}
+      \sum M_A &= 0: \quad -F_{1y} \cdot a - F_2 \cdot (a + b) + F_{By} \cdot (a + 2b) = 0 && \mid \text{nach } F_{By} \text{ umformen} \\
+      F_{By} &= \frac{F_{1y} \cdot a + F_2 \cdot (a + b)}{a + 2b} = \frac{2{,}5 \cdot 0{,}5 + 20 \cdot 2{,}5}{4{,}5}\,\text{kN} = \frac{51{,}25}{4{,}5}\,\text{kN} = 11{,}39\,\text{kN} \\[4pt]
+      \sum F_y &= 0: \quad F_{Ay} = F_{1y} + F_2 - F_{By} = 2{,}5 + 20 - 11{,}39 = 11{,}11\,\text{kN} \\[4pt]
+      \sum F_x &= 0: \quad F_{Bx} = F_{1x} + F_3 = 4{,}33 + 8 = 12{,}33\,\text{kN}
+      \end{aligned}
+      $$
+
+      Resultierende Lagerkräfte:
+
+      $$
+      \begin{aligned}
+      F_A &= F_{Ay} = 11{,}11\,\text{kN} \quad (\text{senkrecht, } 90°) \\
+      F_B &= \sqrt{F_{Bx}^2 + F_{By}^2} = \sqrt{12{,}33^2 + 11{,}39^2}\,\text{kN} = 16{,}79\,\text{kN} \\
+      \tan \alpha_B &= \frac{F_{By}}{F_{Bx}} = \frac{11{,}39}{12{,}33} = 0{,}924 \qquad \alpha_B = 42{,}73°
+      \end{aligned}
+      $$
+
+  - id: zugstange-sicherheit
+    titel: Zugspannung und Sicherheit einer Stahlstange
+    schwierigkeit: 1
+    quelle: Böge TM 685
+    angabe: |
+      Eine Stahlstange ($R_m = 420\,\text{N/mm}^2$) mit 18 mm Durchmesser trägt eine Zuglast von $20\,\text{kN}$.
+
+      a) Welche Zugspannung tritt auf?
+      b) Wie groß ist die Sicherheit gegen Bruch?
+    ergebnis: 'a) $\sigma_z = 78{,}6\,\text{N/mm}^2$, b) $S = 5{,}3$'
+    loesungsweg: |
+      a)
+
+      $$
+      \sigma_z = \frac{F}{A} = \frac{4 \cdot F}{\pi \cdot d^2} = \frac{4 \cdot 20\,000\,\text{N}}{\pi \cdot (18\,\text{mm})^2} = 78{,}6\,\text{N/mm}^2
+      $$
+
+      b)
+
+      $$
+      S = \frac{R_m}{\sigma_z} = \frac{420\,\text{N/mm}^2}{78{,}6\,\text{N/mm}^2} = 5{,}3
+      $$

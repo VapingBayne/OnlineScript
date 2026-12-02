@@ -1,0 +1,245 @@
+beispiele:
+  - id: htl-wa-1
+    titel: Antriebswelle einer Kreissäge – vollständiger Nachweis
+    schwierigkeit: 3
+    angabe: |
+      Die Antriebswelle einer Kreissäge hat folgende Abmessungen und Belastungen:
+      Antriebsleistung $P = 30\,\text{kW}$ (schwellend), Anwendungsfaktor $K_A = 1{,}5$, Drehzahl
+      $n = 2000\,\text{min}^{-1}$, Riemenscheibe $D_S = 140\,\text{mm}$ mit Passfeder. Die Radialkraft der
+      Riemenscheibe auf den Wellenzapfen beträgt $F = 3\,\text{kN}$; am Sägeblatt wirkt keine nennenswerte
+      Radialkraft. Werkstoff E295, $R_z = 3{,}2$. Lagerabstand $l_W = 600\,\text{mm}$ (Ø50), Zapfenlänge bis
+      zur Kraft $l_Z = 100\,\text{mm}$ (Ø44), am Übergang ein Freistich DIN 509 ($r = 0{,}8\,\text{mm}$).
+
+      a) Ermittle die Beanspruchungsverläufe in der Welle.
+      b) Führe für den höchstbeanspruchten Querschnitt (Übergang Ø50/Ø44) den statischen und den dynamischen
+      Nachweis.
+      c) Prüfe Verdrehung, Durchbiegung, Neigung im Lager und die kritischen Drehzahlen.
+
+      Werte aus dem Tabellenbuch: $R_{eN} = 295$, $\sigma_{bWN} = 245$, $\tau_{tWN} = 145\,\text{N/mm}^2$;
+      $K_t = 0{,}96$ (für $R_e$, sonst 1), $K_O = 0{,}96$, $K_g = 0{,}88$, $K_V = 1{,}1$;
+      $\beta_{kb} = 1{,}375$, $\beta_{kt} = 1{,}42$; $S_{F,erf} = S_{D,erf} = 1{,}8$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/achsen-wellen/htl-wa-1.png
+    bild_alt: "Kreissägenwelle auf zwei Rillenkugellagern im Abstand 600 mm (Ø50), rechts ein Zapfen Ø44 mit Riemenscheibe, an der 100 mm vom Lager die Kraft F angreift; Detail des Übergangs Ø50/Ø44."
+    bild_pruefen: true
+    ergebnis: 'b) $S_F = 5{,}63 \ge 1{,}8$, $S_D = 3{,}02 \ge 1{,}8$; c) $\varphi / l = 0{,}18\,°/\text{m}$ ✓, $f_Z = 0{,}18\,\text{mm}$ ✓, Neigung $9{,}3 \cdot 10^{-4}\,\text{rad}$ ✗ (kritisch), $n_{kb} = 2920\,\text{min}^{-1}$ ✓'
+    loesungsweg: |
+      **a) Beanspruchungen** am Querschnitt Ø44 (direkt neben dem Lager):
+
+      Die Welle ist zwischen den Lagern auf Torsion belastet; die Riemenkraft erzeugt am überstehenden Zapfen
+      eine Querkraft und ein Biegemoment, das bis zum rechten Lager linear auf $F \cdot l_Z$ ansteigt und
+      zwischen den Lagern auf null abfällt.
+
+      $$
+      \begin{aligned}
+      M_{t,nenn} &= 9550 \cdot \frac{P}{n} = 9550 \cdot \frac{30\,\text{kW}}{2000\,\text{min}^{-1}} = 143{,}25\,\text{N m} \\
+      M_{t,max} &= K_A \cdot M_{t,nenn} = 1{,}5 \cdot 143\,250\,\text{N mm} = 214\,875\,\text{N mm} \\
+      \tau_{t,max} &= \frac{16 \cdot M_{t,max}}{\pi \cdot d^3} = \frac{16 \cdot 214\,875\,\text{N mm}}{\pi \cdot (44\,\text{mm})^3} = 12{,}85\,\text{N/mm}^2 \\[4pt]
+      \tau_{a,max} &= \frac{K_A \cdot 4 \cdot F}{\pi \cdot d^2} = \frac{1{,}5 \cdot 4 \cdot 3000\,\text{N}}{\pi \cdot (44\,\text{mm})^2} = 2{,}96\,\text{N/mm}^2 \\[4pt]
+      M_{b,max} &= K_A \cdot F \cdot l_Z = 1{,}5 \cdot 3000\,\text{N} \cdot 100\,\text{mm} = 450\,000\,\text{N mm} \\
+      \sigma_{b,max} &= \frac{32 \cdot M_{b,max}}{\pi \cdot d^3} = \frac{32 \cdot 450\,000\,\text{N mm}}{\pi \cdot (44\,\text{mm})^3} = 53{,}81\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      **b) Statischer Nachweis**
+
+      $$
+      \begin{aligned}
+      \sigma_{bF} &= 1{,}2 \cdot R_{eN} \cdot K_t = 1{,}2 \cdot 295 \cdot 0{,}96 = 339{,}8\,\text{N/mm}^2 \\
+      \tau_{tF} &= \frac{\sigma_{bF}}{\sqrt{3}} = 196{,}2\,\text{N/mm}^2 \\[4pt]
+      S_F &= \frac{1}{\sqrt{\left( \dfrac{\sigma_{b,max}}{\sigma_{bF}} \right)^2 + \left( \dfrac{\tau_{t,max} + \tau_{a,max}}{\tau_{tF}} \right)^2}}
+      = \frac{1}{\sqrt{\left( \dfrac{53{,}81}{339{,}8} \right)^2 + \left( \dfrac{15{,}81}{196{,}2} \right)^2}} = 5{,}63
+      \end{aligned}
+      $$
+
+      $S_F = 5{,}63 \gg 1{,}8$ – gegen Fließen weit überdimensioniert.
+
+      **Dynamischer Nachweis**
+
+      $$
+      \begin{aligned}
+      K_{Db} &= \left( \frac{\beta_{kb}}{K_g} + \frac{1}{K_O} - 1 \right) \cdot \frac{1}{K_V} = \left( \frac{1{,}375}{0{,}88} + \frac{1}{0{,}96} - 1 \right) \cdot \frac{1}{1{,}1} = 1{,}458 \\
+      \sigma_{bGW} &= \frac{\sigma_{bWN}}{K_{Db}} = \frac{245\,\text{N/mm}^2}{1{,}458} = 168{,}0\,\text{N/mm}^2 \\[4pt]
+      K_{Dt} &= \left( \frac{1{,}42}{0{,}88} + \frac{1}{0{,}96} - 1 \right) \cdot \frac{1}{1{,}1} = 1{,}505 \\
+      \tau_{tGW} &= \frac{\tau_{tWN}}{K_{Dt}} = \frac{145\,\text{N/mm}^2}{1{,}505} = 96{,}4\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      Ausschlagspannungen: Die Welle dreht sich unter der feststehenden Riemenkraft → Biegung **wechselnd**
+      ($\sigma_{ba} = \sigma_{b,max}$). Torsion und Querkraft schwellend → halber Höchstwert.
+
+      $$
+      \begin{aligned}
+      \sigma_{ba} &= 53{,}81\,\text{N/mm}^2, \quad \tau_{ta} = \frac{12{,}85}{2} = 6{,}43\,\text{N/mm}^2, \quad \tau_{aa} = \frac{2{,}96}{2} = 1{,}48\,\text{N/mm}^2 \\[4pt]
+      S_D &= \frac{1}{\sqrt{\left( \dfrac{53{,}81}{168{,}0} \right)^2 + \left( \dfrac{6{,}43 + 1{,}48}{96{,}4} \right)^2}} = 3{,}02 \ge 1{,}8
+      \end{aligned}
+      $$
+
+      **c) Verformungen** (mit den Nennbelastungen, $G = 81\,000\,\text{N/mm}^2$, $E = 210\,000\,\text{N/mm}^2$)
+
+      *Verdrehung* von Zapfen ($l_Z = 100\,\text{mm}$) und Welle ($l_W = 600\,\text{mm}$):
+
+      $$
+      \begin{aligned}
+      \varphi_Z &= \frac{32 \cdot M_{t,nenn} \cdot l_Z}{\pi \cdot d_Z^4 \cdot G} = \frac{32 \cdot 143\,250 \cdot 100}{\pi \cdot 44^4 \cdot 81\,000}\,\text{rad} = 4{,}81 \cdot 10^{-4}\,\text{rad} \\
+      \varphi_W &= \frac{32 \cdot 143\,250 \cdot 600}{\pi \cdot 50^4 \cdot 81\,000}\,\text{rad} = 1{,}73 \cdot 10^{-3}\,\text{rad} \\
+      \varphi &= (0{,}000481 + 0{,}00173)\,\text{rad} \cdot \frac{180°}{\pi} = 0{,}127° \\
+      \frac{\varphi}{l} &= \frac{0{,}127°}{0{,}7\,\text{m}} = 0{,}18\,°/\text{m} \le 0{,}25\,°/\text{m}
+      \end{aligned}
+      $$
+
+      *Durchbiegung* ($I_W = \pi \cdot 50^4/64 = 306\,796\,\text{mm}^4$, $I_Z = \pi \cdot 44^4/64 = 183\,984\,\text{mm}^4$):
+
+      $$
+      \begin{aligned}
+      f_W &= \frac{F \cdot l_Z \cdot l_W^2}{6 \cdot E \cdot I_W} \cdot \left( \frac{1}{2} - \frac{1}{8} \right) = \frac{3000 \cdot 100 \cdot 600^2}{6 \cdot 210\,000 \cdot 306\,796} \cdot 0{,}375\,\text{mm} = 0{,}105\,\text{mm} \\
+      f_Z &= \frac{F \cdot l_Z^3}{6 \cdot E \cdot I_Z} \cdot \left( 2 \cdot \frac{l_W}{l_Z} + 2 \right) = \frac{3000 \cdot 100^3}{6 \cdot 210\,000 \cdot 183\,984} \cdot 14\,\text{mm} = 0{,}181\,\text{mm}
+      \end{aligned}
+      $$
+
+      $f_Z = 0{,}181\,\text{mm} < f_{zul} = l_W/3000 = 0{,}2\,\text{mm}$ ✓
+
+      *Neigung im Lager neben der Riemenscheibe:*
+
+      $$
+      \alpha_B = \frac{F \cdot l_Z \cdot l_W}{3 \cdot E \cdot I_W} = \frac{3000 \cdot 100 \cdot 600}{3 \cdot 210\,000 \cdot 306\,796}\,\text{rad} = 9{,}3 \cdot 10^{-4}\,\text{rad} \;(= 3{,}2\,\prime)
+      $$
+
+      Für das Rillenkugellager sind etwa $2\,\prime \approx 5{,}8 \cdot 10^{-4}\,\text{rad}$ zulässig → die Neigung ist
+      **kritisch**.
+
+      *Biegekritische Drehzahl:*
+
+      $$
+      n_{kb} = 946 \cdot \sqrt{\frac{1}{f_W}} = 946 \cdot \sqrt{\frac{1}{0{,}105}}\,\text{min}^{-1} = 2920\,\text{min}^{-1} > n = 2000\,\text{min}^{-1}
+      $$
+
+      *Verdrehkritische Drehzahl* (Drehfedersteifigkeit $c_t = M_t / \varphi_W$, Massenträgheit der Welle):
+
+      $$
+      \begin{aligned}
+      m &= \frac{\pi \cdot (0{,}05\,\text{m})^2}{4} \cdot 0{,}6\,\text{m} \cdot 7850\,\frac{\text{kg}}{\text{m}^3} = 9{,}25\,\text{kg} \\
+      J &= \frac{m \cdot d^2}{8} = \frac{9{,}25\,\text{kg} \cdot (0{,}05\,\text{m})^2}{8} = 0{,}00289\,\text{kg m}^2 \\
+      c_t &= \frac{143{,}25\,\text{N m}}{1{,}73 \cdot 10^{-3}\,\text{rad}} = 82\,800\,\frac{\text{N m}}{\text{rad}} \\
+      n_{kt} &= \frac{30}{\pi} \cdot \sqrt{\frac{c_t}{J}} = 9{,}55 \cdot \sqrt{\frac{82\,800}{0{,}00289}}\,\text{min}^{-1} \approx 51\,000\,\text{min}^{-1} \gg n
+      \end{aligned}
+      $$
+
+  - id: htl-wa-2
+    titel: Zwischenwelle eines Zahnradgetriebes
+    schwierigkeit: 3
+    angabe: |
+      Der gefährdete Querschnitt S ($d = 42\,\text{mm}$, Absatz auf $D = 50\,\text{mm}$, Freistich DIN 509
+      mit $r = 0{,}8\,\text{mm}$, $R_z = 25$) in der Zwischenwelle eines Zahnradgetriebes ist auf Sicherheit
+      gegen Dauerbruch zu berechnen. Ist die Sicherheit ausreichend?
+
+      Belastungen im Querschnitt S: Biegemoment $M_b = 10\,690\,\text{N cm}$, Torsionsmoment
+      $M_t = 320\,\text{N m}$, Längskraft $F_a = 830\,\text{N}$ (Druck). Die Biegespannung wechselt infolge der
+      Drehung, Druck- und Torsionsspannung sind ruhend. Wellenwerkstoff S235JR.
+
+      Werte aus dem Tabellenbuch: $R_{eN} = 235$, $\sigma_{bWN} = 140$, $\tau_{tWN} = 105\,\text{N/mm}^2$;
+      $K_t = 0{,}96$ (für $R_e$), $K_O = 0{,}92$, $K_g = 0{,}88$, $K_V = 1{,}1$; $\beta_{kb} = 1{,}4$,
+      $\beta_{kt} = 1{,}488$; $S_{F,erf} = S_{D,erf} = 2{,}1$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/achsen-wellen/htl-wa-2.png
+    bild_alt: "Wellenabsatz von D = 50 auf d = 42 mm mit Freistich, darauf eine Nabe; der gefährdete Querschnitt S liegt am Absatz, Rauheit Rz 25."
+    bild_pruefen: true
+    ergebnis: '$S_F = 6{,}59 \ge 2{,}1$, $S_D = 6{,}25 \ge 2{,}1$ → ausreichend'
+    loesungsweg: |
+      **Spannungen**
+
+      $$
+      \begin{aligned}
+      \tau_t &= \frac{16 \cdot M_t}{\pi \cdot d^3} = \frac{16 \cdot 320\,000\,\text{N mm}}{\pi \cdot (42\,\text{mm})^3} = 22{,}0\,\text{N/mm}^2 \\
+      \sigma_d &= \frac{4 \cdot F_a}{\pi \cdot d^2} = \frac{4 \cdot 830\,\text{N}}{\pi \cdot (42\,\text{mm})^2} = 0{,}6\,\text{N/mm}^2 \\
+      \sigma_b &= \frac{32 \cdot M_b}{\pi \cdot d^3} = \frac{32 \cdot 106\,900\,\text{N mm}}{\pi \cdot (42\,\text{mm})^3} = 14{,}7\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      **Statischer Nachweis**
+
+      $$
+      \begin{aligned}
+      \sigma_{bF} &= 1{,}2 \cdot 235 \cdot 0{,}96 = 270{,}7\,\text{N/mm}^2, \qquad \tau_{tF} = \frac{270{,}7}{\sqrt{3}} = 156{,}3\,\text{N/mm}^2 \\
+      S_F &= \frac{1}{\sqrt{\left( \dfrac{14{,}7 + 0{,}6}{270{,}7} \right)^2 + \left( \dfrac{22{,}0}{156{,}3} \right)^2}} = 6{,}59 \ge 2{,}1
+      \end{aligned}
+      $$
+
+      **Dynamischer Nachweis**
+
+      $$
+      \begin{aligned}
+      K_{Db} &= \left( \frac{1{,}4}{0{,}88} + \frac{1}{0{,}92} - 1 \right) \cdot \frac{1}{1{,}1} = 1{,}525
+      \qquad \sigma_{bGW} = \frac{140}{1{,}525} = 91{,}8\,\text{N/mm}^2 \\
+      K_{Dt} &= \left( \frac{1{,}488}{0{,}88} + \frac{1}{0{,}92} - 1 \right) \cdot \frac{1}{1{,}1} = 1{,}616
+      \qquad \tau_{tGW} = \frac{105}{1{,}616} = 65{,}0\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      Ausschlagspannungen: Nur die Biegung wechselt ($\sigma_{ba} = 14{,}7\,\text{N/mm}^2$). Torsion und Druck
+      sind ruhend – ihr Ausschlag ist null ($\tau_{ta} = 0$, $\sigma_{da} = 0$).
+
+      $$
+      S_D = \frac{1}{\sqrt{\left( \dfrac{\sigma_{ba}}{\sigma_{bGW}} \right)^2 + 0}} = \frac{\sigma_{bGW}}{\sigma_{ba}} = \frac{91{,}8}{14{,}7} = 6{,}25 \ge 2{,}1
+      $$
+
+      Die Sicherheit gegen Dauerbruch ist gegeben. (Setzt man zur Sicherheit auch Torsion und Druck als
+      Ausschlag an, ergibt sich $S_D = 2{,}65$ – ebenfalls ausreichend.)
+
+  - id: wellenabsatz-getriebewelle
+    titel: Wellenabsatz einer Getriebewelle
+    schwierigkeit: 3
+    quelle: angelehnt an Roloff/Matek 11.1
+    angabe: |
+      Für den auf Biegung und Torsion beanspruchten Wellenabsatz (D = 105 mm, d = 90 mm, Radius R = 2 mm,
+      $R_z = 6{,}3$) einer Getriebewelle aus E335 ist ein Spannungsnachweis zu führen. Bekannt sind das
+      Biegemoment $M_{res} = 2600\,\text{N m}$ (Last ruhend, durch die Drehung wechselnde Biegung) und das
+      Torsionsmoment $M_{t,nenn} = 3400\,\text{N m}$ (wegen häufiger An- und Abschaltvorgänge schwellend).
+      Anwendungsfaktor $K_A = 1{,}3$.
+
+      Werte aus dem Tabellenbuch: $R_{eN} = 335$, $\sigma_{bWN} = 290$, $\tau_{tWN} = 180\,\text{N/mm}^2$;
+      $K_t = 0{,}88$ (für $R_e$), $K_O = 0{,}89$, $K_g = 0{,}83$, $K_V = 1{,}1$; aus TB 3-9:
+      $\beta_{k(2,0)} = 2{,}25$, $c_b = 0{,}38$, $\beta_{k(1,4)} = 1{,}7$, $c_t = 0{,}75$;
+      $S_{F,erf} = S_{D,erf} = 1{,}8$.
+    bild: /bilder/maschinenelemente/uebungen/achsen-wellen/wellenabsatz.png
+    bild_alt: "Wellenabsatz von Durchmesser 105 mm auf 90 mm mit Übergangsradius R2."
+    ergebnis: '$S_F = 4{,}96 \ge 1{,}8$, $S_D = 3{,}12 \ge 1{,}8$'
+    loesungsweg: |
+      **Spannungen mit Anwendungsfaktor**
+
+      $$
+      \begin{aligned}
+      M_{t,max} &= K_A \cdot M_{t,nenn} = 1{,}3 \cdot 3\,400\,000\,\text{N mm} = 4\,420\,000\,\text{N mm} \\
+      \tau_{t,max} &= \frac{16 \cdot M_{t,max}}{\pi \cdot d^3} = \frac{16 \cdot 4\,420\,000\,\text{N mm}}{\pi \cdot (90\,\text{mm})^3} = 30{,}88\,\text{N/mm}^2 \\[4pt]
+      M_{b,max} &= K_A \cdot M_{res} = 1{,}3 \cdot 2\,600\,000\,\text{N mm} = 3\,380\,000\,\text{N mm} \\
+      \sigma_{b,max} &= \frac{32 \cdot M_{b,max}}{\pi \cdot d^3} = \frac{32 \cdot 3\,380\,000\,\text{N mm}}{\pi \cdot (90\,\text{mm})^3} = 47{,}23\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      **Statischer Nachweis**
+
+      $$
+      \begin{aligned}
+      \sigma_{bF} &= 1{,}2 \cdot 335 \cdot 0{,}88 = 353{,}8\,\text{N/mm}^2, \qquad \tau_{tF} = \frac{353{,}8}{\sqrt{3}} = 204{,}2\,\text{N/mm}^2 \\
+      S_F &= \frac{1}{\sqrt{\left( \dfrac{47{,}23}{353{,}8} \right)^2 + \left( \dfrac{30{,}88}{204{,}2} \right)^2}} = 4{,}96 \ge 1{,}8
+      \end{aligned}
+      $$
+
+      **Dynamischer Nachweis** ($R/d = 2/90 = 0{,}022$, $D/d = 105/90 = 1{,}167$):
+
+      $$
+      \begin{aligned}
+      \beta_{kb} &= 1 + c_b \cdot (\beta_{k(2,0)} - 1) = 1 + 0{,}38 \cdot 1{,}25 = 1{,}475 \\
+      \beta_{kt} &= 1 + c_t \cdot (\beta_{k(1,4)} - 1) = 1 + 0{,}75 \cdot 0{,}7 = 1{,}525 \\[4pt]
+      K_{Db} &= \left( \frac{1{,}475}{0{,}83} + \frac{1}{0{,}89} - 1 \right) \cdot \frac{1}{1{,}1} = 1{,}728
+      \qquad \sigma_{bGW} = \frac{290}{1{,}728} = 167{,}8\,\text{N/mm}^2 \\
+      K_{Dt} &= \left( \frac{1{,}525}{0{,}83} + \frac{1}{0{,}89} - 1 \right) \cdot \frac{1}{1{,}1} = 1{,}783
+      \qquad \tau_{tGW} = \frac{180}{1{,}783} = 101{,}0\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      Biegung wechselnd ($\sigma_{ba} = 47{,}23$), Torsion schwellend ($\tau_{ta} = 30{,}88 / 2 = 15{,}44\,\text{N/mm}^2$):
+
+      $$
+      S_D = \frac{1}{\sqrt{\left( \dfrac{47{,}23}{167{,}8} \right)^2 + \left( \dfrac{15{,}44}{101{,}0} \right)^2}} = 3{,}12 \ge 1{,}8
+      $$
+
+      Die Sicherheit gegen Dauerbruch ist gegeben.

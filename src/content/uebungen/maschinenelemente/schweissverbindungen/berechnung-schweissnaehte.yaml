@@ -1,0 +1,25 @@
+beispiele:
+  - id: schweissen-stumpfnaht
+    titel: Stumpfnaht an Flachstählen
+    schwierigkeit: 1
+    quelle: Böge TM 958
+    angabe: |
+      Zwei Flachstahlenden 120 × 8 aus S235JR werden stumpf aneinandergeschweißt. Wie groß ist die zulässige
+      ruhende Belastung $F$ bei einer zulässigen Schweißnahtspannung von $140\,\text{N/mm}^2$?
+
+      Bemerkung: Versuche zeigen, dass die statische Festigkeit der Naht gleich der des Grundwerkstoffs ist –
+      der Bruch liegt neben der Naht. Bei dynamischer Belastung ist das nicht so.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schweissverbindungen/boe-958.png
+    bild_alt: "Zwei Flachstähle der Breite l und Dicke s, durch eine V-Naht mit 60° bis 70° Öffnungswinkel stumpf verschweißt; an beiden Enden zieht F."
+    bild_pruefen: true
+    ergebnis: '$F = 134{,}4\,\text{kN}$'
+    loesungsweg: |
+      Tragende Nahtfläche: Nahtdicke = Blechdicke $s$, Nahtlänge = Breite $l$.
+
+      $$
+      \begin{aligned}
+      \sigma_z &= \frac{F}{s \cdot l} && \mid \cdot s \cdot l \\
+      F &= \sigma_{z\,zul} \cdot s \cdot l = 140\,\text{N/mm}^2 \cdot 8\,\text{mm} \cdot 120\,\text{mm} \\
+      &= 134\,400\,\text{N} = 134{,}4\,\text{kN}
+      \end{aligned}
+      $$

@@ -1,0 +1,328 @@
+beispiele:
+  - id: niet-winkelprofile
+    titel: Zugstab aus zwei Winkelprofilen
+    schwierigkeit: 2
+    quelle: Böge TM 682
+    angabe: |
+      Der Zugstab einer Stahlbaukonstruktion besteht aus zwei gleichschenkeligen Winkelstahlprofilen
+      L 45 × 6, die mit Nieten von $d_1 = 11\,\text{mm}$ Durchmesser (geschlagener Niet) am Knotenblech
+      befestigt sind. Die Zugkraft beträgt $F = 85\,\text{kN}$.
+
+      Wie groß ist die Zugspannung im gefährdeten Querschnitt A–B der Winkelprofile? (Rundungen der Profile
+      vernachlässigen.)
+    bild: /bilder-pruefen/maschinenelemente/uebungen/nietverbindungen/boe-682.png
+    bild_alt: "Knotenblech an der Decke, daran zwei Winkelprofile 45 × 6 mit drei Nieten übereinander; der Schnitt A–B geht durch das oberste Nietloch, unten zieht die Kraft F."
+    bild_pruefen: true
+    ergebnis: '$\sigma_z = 97{,}0\,\text{N/mm}^2$'
+    loesungsweg: |
+      Jedes Winkelprofil trägt die halbe Kraft: $F/2 = 42\,500\,\text{N}$.
+
+      Querschnitt eines Winkels L 45 × 6 (zwei Rechtecke, ohne Überschneidung) minus Nietloch:
+
+      $$
+      \begin{aligned}
+      A &= 45\,\text{mm} \cdot 6\,\text{mm} + (45\,\text{mm} - 6\,\text{mm}) \cdot 6\,\text{mm} - d_1 \cdot 6\,\text{mm} \\
+      &= 270\,\text{mm}^2 + 234\,\text{mm}^2 - 66\,\text{mm}^2 \\
+      &= 438\,\text{mm}^2
+      \end{aligned}
+      $$
+
+      $$
+      \sigma_z = \frac{F/2}{A} = \frac{42\,500\,\text{N}}{438\,\text{mm}^2} = 97{,}0\,\text{N/mm}^2
+      $$
+
+  - id: htl-nieten-1
+    titel: Einschnittige Nietung – Nietdurchmesser bestimmen
+    schwierigkeit: 1
+    angabe: |
+      Zwei Flachstähle gleicher Dicke $s = 8\,\text{mm}$ und Breite $b = 45\,\text{mm}$ sollen durch eine
+      einschnittige Nietung eine Zugkraft von $F = 23\,\text{kN}$ übertragen. Es sollen 2 Niete hintereinander
+      liegen. Zulässige Spannungen: Lochleibung $120\,\text{N/mm}^2$, Abscheren $80\,\text{N/mm}^2$.
+
+      a) Bestimme den Nietdurchmesser $d$.
+      b) Berechne den Lochleibungsdruck.
+      c) Berechne die vorhandene Abscherspannung im geschlagenen Niet.
+    ergebnis: 'a) $d = 14\,\text{mm}$ (geschlagen $d_1 = 15\,\text{mm}$), b) $\sigma_l = 95{,}83\,\text{N/mm}^2$, c) $\tau_a = 65{,}08\,\text{N/mm}^2$'
+    loesungsweg: |
+      a) Abschergleichung nach $d$ umformen ($n = 2$ Niete, $m = 1$ Schnitt):
+
+      $$
+      \begin{aligned}
+      \tau_{a\,zul} &= \frac{F}{n \cdot m \cdot A} = \frac{4 \cdot F}{n \cdot m \cdot d^2 \cdot \pi} && \mid \cdot d^2 \quad \mid : \tau_{a\,zul} \\
+      d^2 &= \frac{4 \cdot F}{n \cdot m \cdot \pi \cdot \tau_{a\,zul}} && \mid \sqrt{\phantom{x}} \\
+      d &= \sqrt{\frac{4 \cdot 23\,000\,\text{N}}{2 \cdot 1 \cdot \pi \cdot 80\,\text{N/mm}^2}} = \sqrt{183{,}0\,\text{mm}^2} = 13{,}52\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: Rohniet $d = 14\,\text{mm}$, geschlagen (Lochdurchmesser) $d_1 = 15\,\text{mm}$.
+
+      b) Lochleibung (beide Bleche $s = 8\,\text{mm}$):
+
+      $$
+      \sigma_l = \frac{F}{n \cdot d_1 \cdot s} = \frac{23\,000\,\text{N}}{2 \cdot 15\,\text{mm} \cdot 8\,\text{mm}} = 95{,}83\,\text{N/mm}^2 \le 120\,\text{N/mm}^2
+      $$
+
+      c) Abscheren im geschlagenen Niet:
+
+      $$
+      \tau_a = \frac{4 \cdot F}{n \cdot m \cdot d_1^2 \cdot \pi} = \frac{4 \cdot 23\,000\,\text{N}}{2 \cdot 1 \cdot (15\,\text{mm})^2 \cdot \pi} = 65{,}08\,\text{N/mm}^2 \le 80\,\text{N/mm}^2
+      $$
+
+  - id: htl-nieten-2
+    titel: Zweischnittige Laschennietung – Nachweis
+    schwierigkeit: 2
+    angabe: |
+      Für die skizzierte Nietverbindung (6 Niete, zweischnittig) ist ein Spannungsnachweis zu führen.
+      Gegeben: $t_1 = 5\,\text{mm}$, $t_2 = 10\,\text{mm}$, $t_3 = 5\,\text{mm}$, $d = 11\,\text{mm}$,
+      $b = 80\,\text{mm}$, $F = 95\,\text{kN}$, $\sigma_{l\,zul} = 280\,\text{N/mm}^2$,
+      $\tau_{a\,zul} = 100\,\text{N/mm}^2$.
+
+      a) Ist die Scherspannung zulässig? Falls nicht, welche Parameter können geändert werden?
+      b) Ist der Lochleibungsdruck zulässig? Falls nicht, welche Parameter können geändert werden?
+      c) Welche Breite $b$ muss das Flachblech haben, damit eine Zugspannung von $120\,\text{N/mm}^2$ nicht
+      überschritten wird?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/nietverbindungen/htl-niet-2.png
+    bild_alt: "Doppellaschennietung: Mittelblech t2 zwischen zwei Laschen t1 und t3, sechs Niete in zwei Reihen zu je drei, Blechbreite b; F zieht am Mittelblech."
+    bild_pruefen: true
+    ergebnis: 'a) $\tau_a = 83{,}30 \le 100\,\text{N/mm}^2$ ✓, b) $\sigma_l = 143{,}9 \le 280\,\text{N/mm}^2$ ✓, c) $b \ge 101{,}2\,\text{mm}$ → $b = 105\,\text{mm}$'
+    loesungsweg: |
+      a) Abscheren ($n = 6$, $m = 2$):
+
+      $$
+      \tau_a = \frac{4 \cdot F}{n \cdot m \cdot d^2 \cdot \pi} = \frac{4 \cdot 95\,000\,\text{N}}{6 \cdot 2 \cdot (11\,\text{mm})^2 \cdot \pi} = 83{,}30\,\text{N/mm}^2 \le \tau_{a\,zul}
+      $$
+
+      Die Scherspannung ist zulässig.
+
+      b) Lochleibung: In eine Richtung drücken das Mittelblech ($t_2 = 10\,\text{mm}$), in die andere die
+      beiden Laschen ($t_1 + t_3 = 10\,\text{mm}$) → $t_{min} = 10\,\text{mm}$.
+
+      $$
+      \sigma_l = \frac{F}{n \cdot d \cdot t_{min}} = \frac{95\,000\,\text{N}}{6 \cdot 11\,\text{mm} \cdot 10\,\text{mm}} = 143{,}9\,\text{N/mm}^2 \le \sigma_{l\,zul}
+      $$
+
+      Auch der Lochleibungsdruck ist zulässig – es muss nichts geändert werden.
+
+      c) Im Schnitt durch eine Nietreihe fehlen zwei Löcher:
+
+      $$
+      \begin{aligned}
+      \sigma_{z\,zul} &= \frac{F}{t_2 \cdot (b - 2 \cdot d)} && \mid \cdot (b - 2d) \quad \mid : \sigma_{z\,zul} \\
+      b - 2 \cdot d &= \frac{F}{t_2 \cdot \sigma_{z\,zul}} && \mid + 2d \\
+      b &= \frac{95\,000\,\text{N}}{10\,\text{mm} \cdot 120\,\text{N/mm}^2} + 2 \cdot 11\,\text{mm} \\
+      &= 79{,}17\,\text{mm} + 22\,\text{mm} = 101{,}2\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: $b = 105\,\text{mm}$ (die gezeichneten 80 mm reichen nicht).
+
+  - id: htl-nieten-3
+    titel: Doppellaschennietung S235 – schwellend
+    schwierigkeit: 2
+    angabe: |
+      Die skizzierte Nietverbindung (4 Niete, zweischnittig) hat die Maße $s_1 = 8\,\text{mm}$,
+      $s_2 = 6\,\text{mm}$ und $d_1 = 17\,\text{mm}$ (geschlagener Niet = Lochdurchmesser). Sie wird mit
+      $F = 80\,\text{kN}$ belastet. Halbrundniete DIN 124, Bleche und Niete aus S235. Belastung: seltene
+      Höchstlast, regelmäßige Benutzung, schwellender Dauerbetrieb ($\sigma_{W\,zul} = 118\,\text{N/mm}^2$
+      laut Tabellenbuch).
+
+      a) Ermittle die zulässigen Spannungen.
+      b) Führe einen Festigkeitsnachweis durch.
+      c) Falls die Spannungen nicht zulässig sind, ändere die Auslegung entsprechend ab.
+      d) Berechne die erforderliche Flachstahlbreite $b$ für eine zulässige Zugspannung von $120\,\text{N/mm}^2$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/nietverbindungen/htl-niet-3.png
+    bild_alt: "Doppellaschennietung mit vier Nieten in zwei Reihen, Mittelblech s1 zwischen zwei Laschen s2, Blechbreite b und Lochdurchmesser d1; Ansicht und Schnitt."
+    bild_pruefen: true
+    ergebnis: 'a) $\sigma_{l\,zul} = \tau_{a\,zul} = 195{,}9\,\text{N/mm}^2$; b) $\tau_a = 44{,}06$ ✓, $\sigma_l = 147{,}1\,\text{N/mm}^2$ ✓; c) keine Änderung nötig; d) $b = 120\,\text{mm}$'
+    loesungsweg: |
+      a) Schwellende Belastung:
+
+      $$
+      \sigma_{l\,zul} = \tau_{a\,zul} = 1{,}66 \cdot \sigma_{W\,zul} = 1{,}66 \cdot 118\,\text{N/mm}^2 = 195{,}9\,\text{N/mm}^2
+      $$
+
+      b) Abscheren ($n = 4$, $m = 2$):
+
+      $$
+      \tau_a = \frac{4 \cdot F}{n \cdot m \cdot d_1^2 \cdot \pi} = \frac{4 \cdot 80\,000\,\text{N}}{4 \cdot 2 \cdot (17\,\text{mm})^2 \cdot \pi} = 44{,}06\,\text{N/mm}^2 \le \tau_{a\,zul}
+      $$
+
+      Lochleibung: $t_{min} = \min(s_1;\ 2 \cdot s_2) = \min(8;\ 12) = 8\,\text{mm}$
+
+      $$
+      \sigma_l = \frac{F}{n \cdot d_1 \cdot t_{min}} = \frac{80\,000\,\text{N}}{4 \cdot 17\,\text{mm} \cdot 8\,\text{mm}} = 147{,}1\,\text{N/mm}^2 \le \sigma_{l\,zul}
+      $$
+
+      c) Beide Nachweise sind erfüllt – keine Änderung nötig.
+
+      d) Maßgebend ist das Mittelblech $s_1 = 8\,\text{mm}$; im Schnitt durch eine Nietreihe fehlen zwei Löcher:
+
+      $$
+      \begin{aligned}
+      \sigma_{z\,zul} &= \frac{F}{s_1 \cdot (b - 2 \cdot d_1)} && \mid \text{nach } b \text{ umformen} \\
+      b &= \frac{F}{s_1 \cdot \sigma_{z\,zul}} + 2 \cdot d_1 = \frac{80\,000\,\text{N}}{8\,\text{mm} \cdot 120\,\text{N/mm}^2} + 2 \cdot 17\,\text{mm} \\
+      &= 83{,}33\,\text{mm} + 34\,\text{mm} = 117{,}3\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: $b = 120\,\text{mm}$.
+
+  - id: htl-nieten-4
+    titel: Doppellaschennietung S355 – wechselnd
+    schwierigkeit: 3
+    angabe: |
+      Nietverbindung wie im vorigen Beispiel mit $s_1 = 10\,\text{mm}$, $s_2 = 8\,\text{mm}$,
+      $d_1 = 12\,\text{mm}$, $F = 95\,\text{kN}$. Bleche und Niete aus S355. Belastung: mittlere Häufigkeit
+      der Höchstlast, regelmäßige Benutzung, unterbrochener Dauerbetrieb mit **wechselnder** Belastung
+      ($\sigma_{W\,zul} = 129\,\text{N/mm}^2$ laut Tabellenbuch).
+
+      a) Ermittle die zulässigen Spannungen.
+      b) Führe einen Festigkeitsnachweis durch.
+      c) Falls die Spannungen nicht zulässig sind, ändere die Auslegung entsprechend ab.
+      d) Berechne die erforderliche Flachstahlbreite $b$ für eine zulässige Zugspannung von $115\,\text{N/mm}^2$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/nietverbindungen/htl-niet-3.png
+    bild_alt: "Doppellaschennietung mit vier Nieten in zwei Reihen, Mittelblech s1 zwischen zwei Laschen s2, Blechbreite b und Lochdurchmesser d1; Ansicht und Schnitt."
+    bild_pruefen: true
+    ergebnis: 'a) $\tau_{a\,zul} = 103{,}2$, $\sigma_{l\,zul} = 258\,\text{N/mm}^2$; b) $\tau_a = 105{,}0 > 103{,}2$ ✗, $\sigma_l = 197{,}9$ ✓; c) $d_1 \ge 12{,}1\,\text{mm}$, gewählt $16\,\text{mm}$; d) $b = 115\,\text{mm}$'
+    loesungsweg: |
+      a) Wechselnd, zweischnittig:
+
+      $$
+      \begin{aligned}
+      \tau_{a\,zul} &= 0{,}8 \cdot \sigma_{W\,zul} = 0{,}8 \cdot 129\,\text{N/mm}^2 = 103{,}2\,\text{N/mm}^2 \\
+      \sigma_{l\,zul} &= 2 \cdot \sigma_{W\,zul} = 2 \cdot 129\,\text{N/mm}^2 = 258\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      b) Abscheren ($n = 4$, $m = 2$):
+
+      $$
+      \tau_a = \frac{4 \cdot 95\,000\,\text{N}}{4 \cdot 2 \cdot (12\,\text{mm})^2 \cdot \pi} = 105{,}0\,\text{N/mm}^2 > \tau_{a\,zul}
+      $$
+
+      Die Scherspannung ist **nicht** zulässig.
+
+      Lochleibung: $t_{min} = \min(10;\ 2 \cdot 8) = 10\,\text{mm}$
+
+      $$
+      \sigma_l = \frac{95\,000\,\text{N}}{4 \cdot 12\,\text{mm} \cdot 10\,\text{mm}} = 197{,}9\,\text{N/mm}^2 \le \sigma_{l\,zul}
+      $$
+
+      c) Erforderlicher Nietdurchmesser aus der Abschergleichung:
+
+      $$
+      d_{erf} = \sqrt{\frac{4 \cdot F}{n \cdot m \cdot \pi \cdot \tau_{a\,zul}}} = \sqrt{\frac{4 \cdot 95\,000\,\text{N}}{4 \cdot 2 \cdot \pi \cdot 103{,}2\,\text{N/mm}^2}} = 12{,}1\,\text{mm}
+      $$
+
+      Gewählt: $d_1 = 16\,\text{mm}$.
+
+      d) Maßgebend ist das Mittelblech $s_1 = 10\,\text{mm}$, zwei Löcher im Schnitt:
+
+      $$
+      \begin{aligned}
+      b &= \frac{F}{s_1 \cdot \sigma_{z\,zul}} + 2 \cdot d_1 = \frac{95\,000\,\text{N}}{10\,\text{mm} \cdot 115\,\text{N/mm}^2} + 2 \cdot 16\,\text{mm} \\
+      &= 82{,}61\,\text{mm} + 32\,\text{mm} = 114{,}6\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: $b = 115\,\text{mm}$.
+
+  - id: htl-nieten-5
+    titel: Doppellaschennietung S235 – wechselnd
+    schwierigkeit: 3
+    angabe: |
+      Nietverbindung wie oben mit $s_1 = 10\,\text{mm}$, $s_2 = 8\,\text{mm}$, $d_1 = 12\,\text{mm}$,
+      $F = 97{,}5\,\text{kN}$. Bleche und Niete aus S235. Belastung: mittlere Häufigkeit der Höchstlast,
+      regelmäßige Benutzung, Dauerbetrieb mit **wechselnder** Belastung
+      ($\sigma_{W\,zul} = 100\,\text{N/mm}^2$ laut Tabellenbuch).
+
+      a) Ermittle die zulässigen Spannungen.
+      b) Führe einen Festigkeitsnachweis durch.
+      c) Falls die Spannungen nicht zulässig sind, ändere die Auslegung entsprechend ab.
+      d) Berechne die erforderliche Flachstahlbreite $b$ für eine zulässige Zugspannung von $115\,\text{N/mm}^2$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/nietverbindungen/htl-niet-3.png
+    bild_alt: "Doppellaschennietung mit vier Nieten in zwei Reihen, Mittelblech s1 zwischen zwei Laschen s2, Blechbreite b und Lochdurchmesser d1; Ansicht und Schnitt."
+    bild_pruefen: true
+    ergebnis: 'a) $\tau_{a\,zul} = 80$, $\sigma_{l\,zul} = 200\,\text{N/mm}^2$; b) $\tau_a = 107{,}8$ ✗, $\sigma_l = 203{,}1$ ✗; c) $d_1 = 14\,\text{mm}$; d) $b = 115\,\text{mm}$'
+    loesungsweg: |
+      a) Wechselnd, zweischnittig:
+
+      $$
+      \begin{aligned}
+      \tau_{a\,zul} &= 0{,}8 \cdot 100\,\text{N/mm}^2 = 80\,\text{N/mm}^2 \\
+      \sigma_{l\,zul} &= 2 \cdot 100\,\text{N/mm}^2 = 200\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      b) Abscheren und Lochleibung ($t_{min} = 10\,\text{mm}$):
+
+      $$
+      \begin{aligned}
+      \tau_a &= \frac{4 \cdot 97\,500\,\text{N}}{4 \cdot 2 \cdot (12\,\text{mm})^2 \cdot \pi} = 107{,}8\,\text{N/mm}^2 > \tau_{a\,zul} \\
+      \sigma_l &= \frac{97\,500\,\text{N}}{4 \cdot 12\,\text{mm} \cdot 10\,\text{mm}} = 203{,}1\,\text{N/mm}^2 > \sigma_{l\,zul}
+      \end{aligned}
+      $$
+
+      Beide Nachweise sind **nicht** erfüllt.
+
+      c) Neuer Durchmesser aus der Abschergleichung:
+
+      $$
+      d_{erf} = \sqrt{\frac{4 \cdot 97\,500\,\text{N}}{4 \cdot 2 \cdot \pi \cdot 80\,\text{N/mm}^2}} = 13{,}93\,\text{mm}
+      $$
+
+      Gewählt: $d_1 = 14\,\text{mm}$. Kontrolle Lochleibung:
+
+      $$
+      \sigma_l = \frac{97\,500\,\text{N}}{4 \cdot 14\,\text{mm} \cdot 10\,\text{mm}} = 174{,}1\,\text{N/mm}^2 \le 200\,\text{N/mm}^2
+      $$
+
+      d) Zwei Löcher im Schnitt, Mittelblech $s_1 = 10\,\text{mm}$:
+
+      $$
+      \begin{aligned}
+      b &= \frac{97\,500\,\text{N}}{10\,\text{mm} \cdot 115\,\text{N/mm}^2} + 2 \cdot 14\,\text{mm} \\
+      &= 84{,}78\,\text{mm} + 28\,\text{mm} = 112{,}8\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: $b = 115\,\text{mm}$.
+
+  - id: htl-nieten-6
+    titel: Zweischnittige Laschennietung S235 – schwellend
+    schwierigkeit: 2
+    angabe: |
+      Nietverbindung wie in „Zweischnittige Laschennietung – Nachweis“ ($t_1 = 5\,\text{mm}$,
+      $t_2 = 10\,\text{mm}$, $t_3 = 5\,\text{mm}$, $d = 11\,\text{mm}$, $b = 80\,\text{mm}$,
+      $F = 95\,\text{kN}$, 6 Niete, zweischnittig). Bleche und Niete aus S235; seltene Höchstlast, regelmäßige
+      Benutzung, schwellender Dauerbetrieb ($\sigma_{W\,zul} = 118\,\text{N/mm}^2$).
+
+      a) Ermittle die zulässigen Spannungen.
+      b) Führe einen Festigkeitsnachweis durch.
+      c) Falls die Spannungen nicht zulässig sind, ändere die Auslegung entsprechend ab.
+      d) Berechne die erforderliche Flachstahlbreite $b$ für eine zulässige Zugspannung von $120\,\text{N/mm}^2$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/nietverbindungen/htl-niet-2.png
+    bild_alt: "Doppellaschennietung: Mittelblech t2 zwischen zwei Laschen t1 und t3, sechs Niete in zwei Reihen zu je drei, Blechbreite b; F zieht am Mittelblech."
+    bild_pruefen: true
+    ergebnis: 'a) $\sigma_{l\,zul} = \tau_{a\,zul} = 195{,}9\,\text{N/mm}^2$; b) $\tau_a = 83{,}30$ ✓, $\sigma_l = 143{,}9$ ✓; c) keine Änderung; d) $b = 105\,\text{mm}$'
+    loesungsweg: |
+      a) Schwellend: $\sigma_{l\,zul} = \tau_{a\,zul} = 1{,}66 \cdot 118\,\text{N/mm}^2 = 195{,}9\,\text{N/mm}^2$.
+
+      b) Abscheren und Lochleibung ($t_{min} = t_2 = t_1 + t_3 = 10\,\text{mm}$):
+
+      $$
+      \begin{aligned}
+      \tau_a &= \frac{4 \cdot 95\,000\,\text{N}}{6 \cdot 2 \cdot (11\,\text{mm})^2 \cdot \pi} = 83{,}30\,\text{N/mm}^2 \le \tau_{a\,zul} \\
+      \sigma_l &= \frac{95\,000\,\text{N}}{6 \cdot 11\,\text{mm} \cdot 10\,\text{mm}} = 143{,}9\,\text{N/mm}^2 \le \sigma_{l\,zul}
+      \end{aligned}
+      $$
+
+      c) Beide Nachweise sind erfüllt – keine Änderung nötig.
+
+      d) Zwei Löcher im Schnitt:
+
+      $$
+      b = \frac{95\,000\,\text{N}}{10\,\text{mm} \cdot 120\,\text{N/mm}^2} + 2 \cdot 11\,\text{mm} = 79{,}17\,\text{mm} + 22\,\text{mm} = 101{,}2\,\text{mm}
+      $$
+
+      Gewählt: $b = 105\,\text{mm}$.

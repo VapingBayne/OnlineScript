@@ -1,0 +1,266 @@
+beispiele:
+  - id: htl-schweissen-1
+    titel: Laufrollengabel – Kehlnaht auf Dauerhaltbarkeit
+    schwierigkeit: 3
+    angabe: |
+      Die Kehlnahtverbindung einer Laufrollengabel ist für eine zwischen $F_{min} = 1{,}0\,\text{kN}$ und
+      $F_{max} = 3{,}0\,\text{kN}$ schwellend wirkende Radlast auf Dauerhaltbarkeit zu prüfen. Stöße sind
+      bereits berücksichtigt. Bauteile aus S235JR.
+
+      Gegeben: Zapfendurchmesser $d = 35\,\text{mm}$, Nahtdicke $a = 4\,\text{mm}$, Hebelarm
+      $l_1 = 60\,\text{mm}$, Höhe $l_2 = 65\,\text{mm}$. Kerbfalllinie F1 ($\chi = 27$, TB 6-11).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schweissverbindungen/htl-schweissen-1.png
+    bild_alt: "Laufrollengabel: Ein Zapfen Ø35 ist mit einer Kehlnaht a4 an die gebogene Gabel geschweißt; die Radlast F greift 60 mm seitlich und 65 mm unter der Naht an."
+    bild_pruefen: true
+    ergebnis: '$\sigma_{zul} \approx 91\,\text{N/mm}^2$, $\sigma_{ges} = 47{,}9\,\text{N/mm}^2$ → dauerfest'
+    loesungsweg: |
+      **Zulässige Spannung**
+
+      $$
+      \kappa = \frac{F_{min}}{F_{max}} = \frac{1\,\text{kN}}{3\,\text{kN}} = 0{,}33
+      $$
+
+      Dickenbeiwert mit der größten Dicke $t = d + 2a = 43\,\text{mm}$:
+
+      $$
+      b = \left( \frac{10\,\text{mm}}{43\,\text{mm}} \right)^{0{,}1} = 0{,}864
+      $$
+
+      $$
+      \begin{aligned}
+      \sigma_{zul} &= 150\,\frac{\text{N}}{\text{mm}^2} \cdot 1{,}04^{-\chi} \cdot \frac{2 \cdot (1 - 0{,}3 \cdot \kappa)}{1{,}3 \cdot (1 - \kappa)} \cdot b \\
+      &= 150\,\frac{\text{N}}{\text{mm}^2} \cdot 1{,}04^{-27} \cdot \frac{2 \cdot (1 - 0{,}3 \cdot 0{,}33)}{1{,}3 \cdot (1 - 0{,}33)} \cdot 0{,}864 \\
+      &= 52{,}0\,\frac{\text{N}}{\text{mm}^2} \cdot 2{,}08 \cdot 0{,}864 = 93\,\frac{\text{N}}{\text{mm}^2}
+      \end{aligned}
+      $$
+
+      Aus dem Schaubild TB 6-12 b abgelesen: $\sigma_{zul} = 105\,\text{N/mm}^2 \cdot b = 90{,}7\,\text{N/mm}^2$.
+
+      **Auftretende Spannungen** (Ringnaht um den Zapfen):
+
+      $$
+      \sigma_d = \frac{F}{d \cdot \pi \cdot a} = \frac{3000\,\text{N}}{35\,\text{mm} \cdot \pi \cdot 4\,\text{mm}} = 6{,}8\,\text{N/mm}^2
+      $$
+
+      $$
+      \begin{aligned}
+      W_b &= \frac{\pi}{32} \cdot \frac{(d + 2a)^4 - d^4}{d + 2a} = \frac{\pi}{32} \cdot \frac{(43\,\text{mm})^4 - (35\,\text{mm})^4}{43\,\text{mm}} = 4379\,\text{mm}^3 \\
+      \sigma_b &= \frac{F \cdot l_1}{W_b} = \frac{3000\,\text{N} \cdot 60\,\text{mm}}{4379\,\text{mm}^3} = 41{,}1\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      $$
+      \sigma_{ges} = \sigma_d + \sigma_b = 6{,}8 + 41{,}1 = 47{,}9\,\text{N/mm}^2 < \sigma_{zul} = 90{,}7\,\text{N/mm}^2
+      $$
+
+      Die Naht ist dauerfest ausgelegt.
+
+  - id: htl-schweissen-2
+    titel: Hebel auf Welle – Doppelkehlnaht, wechselnd
+    schwierigkeit: 3
+    angabe: |
+      Ein Hebel wird mit einer 5 mm dicken Doppelkehlnaht auf eine Welle Ø60 mm geschweißt. Die Umfangskraft
+      am Hebel wechselt zwischen $F = +6{,}3\,\text{kN}$ und $F = -6{,}3\,\text{kN}$, der Hebelarm ist
+      $l = 320\,\text{mm}$. Bauteilwerkstoff S235. Führe den Spannungsnachweis.
+      Kerbfalllinie H: $\tau_{zul,\,\kappa=-1} = 59\,\text{N/mm}^2$ (TB 6-11).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schweissverbindungen/htl-schweissen-2.png
+    bild_alt: "Hebel mit Nabe auf einer Welle Ø60, mit zwei Kehlnähten a5 angeschweißt; die Kraft F greift im Abstand 320 mm an."
+    bild_pruefen: true
+    ergebnis: '$\tau_{zul} = 48{,}6\,\text{N/mm}^2$, $\tau_{ges} = 35{,}9\,\text{N/mm}^2$ → dauerfest'
+    loesungsweg: |
+      **Zulässige Spannung**
+
+      $$
+      \kappa = \frac{F_{min}}{F_{max}} = \frac{-6{,}3\,\text{kN}}{6{,}3\,\text{kN}} = -1
+      \qquad
+      b = \left( \frac{10\,\text{mm}}{70\,\text{mm}} \right)^{0{,}1} = 0{,}823
+      $$
+
+      $$
+      \begin{aligned}
+      \tau_{zul} &= \frac{2 \cdot (1 - 0{,}17 \cdot \kappa)}{1{,}17 \cdot (1 - \kappa)} \cdot \tau_{zul,\,\kappa=-1} \cdot b \\
+      &= \frac{2 \cdot 1{,}17}{1{,}17 \cdot 2} \cdot 59\,\frac{\text{N}}{\text{mm}^2} \cdot 0{,}823 = 48{,}6\,\frac{\text{N}}{\text{mm}^2}
+      \end{aligned}
+      $$
+
+      **Torsion** durch das Moment $M_t = F \cdot l$. Zwei Ringnähte, jede mit dem polaren
+      Widerstandsmoment eines Kreisrings:
+
+      $$
+      \begin{aligned}
+      W_p &= \frac{\pi}{16} \cdot \frac{(d + 2a)^4 - d^4}{d + 2a} = \frac{\pi}{16} \cdot \frac{(70\,\text{mm})^4 - (60\,\text{mm})^4}{70\,\text{mm}} = 30\,995\,\text{mm}^3 \\
+      \tau_t &= \frac{F \cdot l}{2 \cdot W_p} = \frac{6300\,\text{N} \cdot 320\,\text{mm}}{2 \cdot 30\,995\,\text{mm}^3} = 32{,}5\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      **Abscheren** durch die Querkraft $F$ selbst (beide Nähte):
+
+      $$
+      \tau_q = \frac{F}{2 \cdot a \cdot \pi \cdot d} = \frac{6300\,\text{N}}{2 \cdot 5\,\text{mm} \cdot \pi \cdot 60\,\text{mm}} = 3{,}3\,\text{N/mm}^2
+      $$
+
+      $$
+      \tau_{ges} = \tau_t + \tau_q = 32{,}5 + 3{,}3 = 35{,}9\,\text{N/mm}^2 < \tau_{zul} = 48{,}6\,\text{N/mm}^2
+      $$
+
+      Die Verbindung ist dauerfest. Achtung: Die Schubspannung aus der „Umfangskraft am Wellenumfang“
+      ($F \cdot l / (d/2)$ verteilt auf die Nahtfläche, ≈ 35,7 N/mm²) beschreibt **dasselbe** Torsionsmoment
+      nur vereinfacht – sie darf nicht zusätzlich zu $\tau_t$ addiert werden.
+
+  - id: htl-schweissen-3
+    titel: Gelenkwelle in Rohrausführung – Wanddicke
+    schwierigkeit: 3
+    angabe: |
+      Bei einer Gelenkwelle in Rohrausführung wird das Gabelstück aus GE 240 mit einem nahtlosen
+      Präzisionsstahlrohr aus S355N durch eine Stumpfnaht (DV-Naht) verschweißt. Die Welle überträgt ein
+      wechselndes Torsionsmoment $T = \pm 280\,\text{N m}$. Welche Wanddicke muss für ein Rohr mit
+      Außendurchmesser 50 mm bei einer Sicherheit $S = 2$ gewählt werden?
+
+      Zur Auslegung wird der schwächere Werkstoff angesetzt (wie S235); Kerbfalllinie G:
+      $\tau_{zul,\,\kappa=-1} = 73\,\text{N/mm}^2$ (TB 6-11, enthält bereits $S = 1{,}5$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schweissverbindungen/htl-schweissen-3.png
+    bild_alt: "Gelenkwelle mit zwei Kreuzgelenken; das Rohr Ø50 ist an beiden Enden mit Stumpfnähten an die Gabelstücke geschweißt."
+    bild_pruefen: true
+    ergebnis: '$\tau_{zul} = 46{,}6\,\text{N/mm}^2$, $d_i \le 46{,}6\,\text{mm}$ → gewählt Rohr 50 × 3 ($d_i = 44\,\text{mm}$)'
+    loesungsweg: |
+      **Zulässige Spannung** ($\kappa = -1$, $b = (10/50)^{0{,}1} = 0{,}851$; die Tabellenwerte enthalten
+      $S = 1{,}5$ und werden auf $S = 2$ umgerechnet):
+
+      $$
+      \begin{aligned}
+      \tau_{zul} &= \frac{2 \cdot (1 - 0{,}17 \cdot \kappa)}{1{,}17 \cdot (1 - \kappa)} \cdot \tau_{zul,\,\kappa=-1} \cdot b \cdot \frac{1{,}5}{S} \\
+      &= 1 \cdot 73\,\frac{\text{N}}{\text{mm}^2} \cdot 0{,}851 \cdot \frac{1{,}5}{2} = 46{,}6\,\frac{\text{N}}{\text{mm}^2}
+      \end{aligned}
+      $$
+
+      **Innendurchmesser** aus der Torsionsgleichung:
+
+      $$
+      \begin{aligned}
+      \tau_{zul} &= \frac{T}{W_p} = \frac{16 \cdot d_a \cdot T}{\pi \cdot (d_a^4 - d_i^4)} && \mid \cdot (d_a^4 - d_i^4) \quad \mid : \tau_{zul} \\
+      d_a^4 - d_i^4 &= \frac{16 \cdot d_a \cdot T}{\pi \cdot \tau_{zul}} && \mid - d_a^4 \quad \mid \cdot (-1) \\
+      d_i &= \sqrt[4]{d_a^4 - \frac{16 \cdot d_a \cdot T}{\pi \cdot \tau_{zul}}}
+      \end{aligned}
+      $$
+
+      $$
+      \begin{aligned}
+      \frac{16 \cdot d_a \cdot T}{\pi \cdot \tau_{zul}} &= \frac{16 \cdot 50\,\text{mm} \cdot 280\,000\,\text{N mm}}{\pi \cdot 46{,}6\,\text{N/mm}^2} = 1\,530\,000\,\text{mm}^4 \\
+      d_i &= \sqrt[4]{6\,250\,000 - 1\,530\,000}\,\text{mm} = \sqrt[4]{4\,720\,000}\,\text{mm} = 46{,}6\,\text{mm}
+      \end{aligned}
+      $$
+
+      Die Wand muss mindestens $(50 - 46{,}6)/2 = 1{,}7\,\text{mm}$ dick sein. Gewählt: Rohr $50 \times 3$
+      ($d_i = 44\,\text{mm}$). Kontrolle:
+      $\tau = \dfrac{16 \cdot 50 \cdot 280\,000}{\pi \cdot (50^4 - 44^4)}\,\text{N/mm}^2 = 28{,}5\,\text{N/mm}^2 < 46{,}6\,\text{N/mm}^2$.
+
+  - id: htl-schweissen-4
+    titel: Seillasche an einer Stütze
+    schwierigkeit: 3
+    angabe: |
+      An einem Gestell ist eine Lasche aus S235JR zur Befestigung eines Tragseiles mit einer umlaufenden
+      Kehlnaht an eine senkrechte Stütze (S235JR) geschweißt. Die Seilkraft tritt schwellend auf und ist um
+      $\alpha = 60°$ gegen die Waagrechte geneigt. Führe den Spannungsnachweis.
+
+      Gegeben: $F_{max} = 10\,000\,\text{N}$, Sicherheit $S = 2$, Naht nicht nachbearbeitet, Bewertungsgruppe B,
+      Abstand Kraftangriff – Stütze $l_{1,2} = 50\,\text{mm}$, Laschenquerschnitt $b = 15\,\text{mm}$,
+      $h = 60\,\text{mm}$, Nahtdicke $a = 5\,\text{mm}$.
+      Kerbfalllinie C für Normalspannung ($\chi = 11$), Kerbfalllinie H für Schub
+      ($\tau_{zul,\,\kappa=-1} = 59\,\text{N/mm}^2$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schweissverbindungen/htl-schweissen-4.png
+    bild_alt: "Lasche der Höhe h, mit umlaufender Kehlnaht der Dicke a an eine senkrechte Stütze geschweißt; im Abstand l zieht die Seilkraft F unter dem Winkel α schräg nach unten."
+    bild_pruefen: true
+    ergebnis: '$\sigma_{v\,zul} = 123{,}9\,\text{N/mm}^2$, $\sigma_v = 43{,}8\,\text{N/mm}^2$ → Nachweis erbracht'
+    loesungsweg: |
+      **Zulässige Spannungen** ($\kappa = 0$, $b = (10/70)^{0{,}1} = 0{,}823$, Umrechnung auf $S = 2$):
+
+      $$
+      \begin{aligned}
+      \sigma_{zul} &= 150\,\frac{\text{N}}{\text{mm}^2} \cdot 1{,}04^{-11} \cdot \frac{2 \cdot (1 - 0)}{1{,}3 \cdot (1 - 0)} \cdot 0{,}823 \cdot \frac{1{,}5}{2} \\
+      &= 97{,}4\,\frac{\text{N}}{\text{mm}^2} \cdot 1{,}538 \cdot 0{,}823 \cdot 0{,}75 = 92{,}5\,\frac{\text{N}}{\text{mm}^2} \\[6pt]
+      \tau_{zul} &= \frac{2 \cdot (1 - 0)}{1{,}17 \cdot (1 - 0)} \cdot 59\,\frac{\text{N}}{\text{mm}^2} \cdot 0{,}823 \cdot \frac{1{,}5}{2} = 62{,}3\,\frac{\text{N}}{\text{mm}^2}
+      \end{aligned}
+      $$
+
+      Zulässige Vergleichsspannung:
+
+      $$
+      \sigma_{v\,zul} = \frac{1}{2} \cdot \left( \sigma_{zul} + \sqrt{\sigma_{zul}^2 + 4 \cdot \tau_{zul}^2} \right) = \frac{1}{2} \cdot \left( 92{,}5 + \sqrt{92{,}5^2 + 4 \cdot 62{,}3^2} \right) = 123{,}9\,\frac{\text{N}}{\text{mm}^2}
+      $$
+
+      **Kraftkomponenten:**
+
+      $$
+      F_y = F \cdot \sin 60° = 8660\,\text{N}, \qquad F_x = F \cdot \cos 60° = 5000\,\text{N}
+      $$
+
+      **Biegung** durch $F_y$ (Nahtquerschnitt = Rechteck $(b + 2a) \times (h + 2a)$ minus Lasche $b \times h$):
+
+      $$
+      \begin{aligned}
+      W_b &= \frac{(b + 2a) \cdot (h + 2a)^3 - b \cdot h^3}{6 \cdot (h + 2a)} = \frac{25 \cdot 70^3 - 15 \cdot 60^3}{6 \cdot 70}\,\text{mm}^3 = 12\,702\,\text{mm}^3 \\
+      \sigma_b &= \frac{F_y \cdot l_{1,2}}{W_b} = \frac{8660\,\text{N} \cdot 50\,\text{mm}}{12\,702\,\text{mm}^3} = 34{,}1\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      **Zug** durch $F_x$ und **Schub** durch $F_y$ (Nahtfläche $A = 2 \cdot a \cdot h + 2 \cdot a \cdot b = 750\,\text{mm}^2$):
+
+      $$
+      \sigma_z = \frac{5000\,\text{N}}{750\,\text{mm}^2} = 6{,}7\,\text{N/mm}^2, \qquad
+      \tau_a = \frac{8660\,\text{N}}{750\,\text{mm}^2} = 11{,}5\,\text{N/mm}^2
+      $$
+
+      **Vergleichsspannung:**
+
+      $$
+      \begin{aligned}
+      \sigma_{ges} &= \sigma_b + \sigma_z = 34{,}1 + 6{,}7 = 40{,}8\,\text{N/mm}^2 \\
+      \sigma_v &= \frac{1}{2} \cdot \left( 40{,}8 + \sqrt{40{,}8^2 + 4 \cdot 11{,}5^2} \right) = 43{,}8\,\text{N/mm}^2 < \sigma_{v\,zul}
+      \end{aligned}
+      $$
+
+      Der Festigkeitsnachweis ist erbracht.
+
+  - id: htl-schweissen-5
+    titel: Umlenkrollen-Gabel – Kehlnaht
+    schwierigkeit: 2
+    angabe: |
+      Der Kehlnahtanschluss einer Umlenkrollen-Gabel ist für eine schwellend auftretende Seilkraft
+      $F_{max} = 5\,\text{kN}$ zu prüfen. Bauteile aus S235JR; der Schubspannungseinfluss in der Naht kann
+      vernachlässigt werden.
+
+      Gegeben: $d = 45\,\text{mm}$, $a = 5\,\text{mm}$, Hebelarm $l = 125\,\text{mm}$, Kerbfall 44 →
+      Kerbfalllinie F1 ($\chi = 27$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schweissverbindungen/htl-schweissen-5.png
+    bild_alt: "Umlenkrolle in einer Gabel, die mit einer Kehlnaht a5 an einen Zapfen Ø45 geschweißt ist; die Seilkräfte F greifen 125 mm von der Naht entfernt an."
+    bild_pruefen: true
+    ergebnis: '$\sigma_{zul} = 67{,}5\,\text{N/mm}^2$, $\sigma_{ges} = 76{,}4\,\text{N/mm}^2$ → nicht dauerfest'
+    loesungsweg: |
+      **Zulässige Spannung** ($\kappa = 0$, $t_{max} = d + 2a = 55\,\text{mm}$):
+
+      $$
+      \begin{aligned}
+      b &= \left( \frac{10\,\text{mm}}{55\,\text{mm}} \right)^{0{,}1} = 0{,}843 \\
+      \sigma_{zul} &= 150\,\frac{\text{N}}{\text{mm}^2} \cdot 1{,}04^{-27} \cdot \frac{2}{1{,}3} \cdot 0{,}843 = 67{,}5\,\frac{\text{N}}{\text{mm}^2}
+      \end{aligned}
+      $$
+
+      **Auftretende Spannungen:**
+
+      $$
+      \sigma_d = \frac{F}{d \cdot \pi \cdot a} = \frac{5000\,\text{N}}{45\,\text{mm} \cdot \pi \cdot 5\,\text{mm}} = 7{,}1\,\text{N/mm}^2
+      $$
+
+      $$
+      \begin{aligned}
+      M_b &= F \cdot l = 5000\,\text{N} \cdot 125\,\text{mm} = 625\,000\,\text{N mm} \\
+      W_b &= \frac{\pi}{32} \cdot \frac{(55\,\text{mm})^4 - (45\,\text{mm})^4}{55\,\text{mm}} = 9014\,\text{mm}^3 \\
+      \sigma_b &= \frac{625\,000\,\text{N mm}}{9014\,\text{mm}^3} = 69{,}3\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      $$
+      \sigma_{ges} = \sigma_d + \sigma_b = 7{,}1 + 69{,}3 = 76{,}4\,\text{N/mm}^2 > \sigma_{zul} = 67{,}5\,\text{N/mm}^2
+      $$
+
+      Die Naht ist **nicht** dauerfest – größere Nahtdicke oder größerer Zapfendurchmesser nötig.

@@ -1,0 +1,198 @@
+beispiele:
+  - id: kurbelzapfen-kabus
+    titel: Schnittgrößen an einem Kurbelzapfen
+    schwierigkeit: 1
+    quelle: Kabus 9.9
+    angabe: |
+      Am Kurbelzapfen greift im Radius $R = 400\,\text{mm}$ und im Abstand $l = 200\,\text{mm}$ von der
+      Querschnittsfläche A die Tangentialkraft $F_t = 300\,\text{N}$ an.
+
+      a) Welche Querkraft $F_q$, welches Biegemoment $M_b$ und welches Torsionsmoment $T$ hat der Querschnitt A
+      zu übertragen?
+      b) Welcher Durchmesser ist allein für die Biegung ($\sigma_{b\,zul} = 120\,\text{N/mm}^2$) bzw. allein für
+      die Torsion ($\tau_{t\,zul} = 100\,\text{N/mm}^2$) nötig?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/kabus-9-9.png
+    bild_alt: "Kurbelwelle mit Kurbelarm: Am Radius R greift die Tangentialkraft Ft an, der Querschnitt A der Welle liegt im Abstand l vom Kraftangriff."
+    bild_pruefen: true
+    ergebnis: 'a) $F_q = 300\,\text{N}$, $M_b = 60\,\text{N m}$, $T = 120\,\text{N m}$; b) $d_b = 17{,}2\,\text{mm}$, $d_t = 18{,}3\,\text{mm}$'
+    loesungsweg: |
+      a) Kraft parallel in den Querschnitt verschieben – dabei entstehen zwei Momente:
+
+      $$
+      \begin{aligned}
+      F_q &= F_t = 300\,\text{N} \\
+      M_b &= F_t \cdot l = 300\,\text{N} \cdot 200\,\text{mm} = 60\,000\,\text{N mm} = 60\,\text{N m} \\
+      T &= F_t \cdot R = 300\,\text{N} \cdot 400\,\text{mm} = 120\,000\,\text{N mm} = 120\,\text{N m}
+      \end{aligned}
+      $$
+
+      b)
+
+      $$
+      \begin{aligned}
+      d_b &= \sqrt[3]{\frac{32 \cdot M_b}{\pi \cdot \sigma_{b\,zul}}} = \sqrt[3]{\frac{32 \cdot 60\,000\,\text{N mm}}{\pi \cdot 120\,\text{N/mm}^2}} = 17{,}2\,\text{mm} \\
+      d_t &= \sqrt[3]{\frac{16 \cdot T}{\pi \cdot \tau_{t\,zul}}} = \sqrt[3]{\frac{16 \cdot 120\,000\,\text{N mm}}{\pi \cdot 100\,\text{N/mm}^2}} = 18{,}3\,\text{mm}
+      \end{aligned}
+      $$
+
+      Für die gemeinsame Wirkung beider Momente braucht man die Vergleichsspannung.
+
+  - id: haspelrad-welle
+    titel: Welle eines Haspelrades
+    schwierigkeit: 2
+    quelle: Böge TM 942
+    angabe: |
+      Eine Welle trägt fliegend das Haspelrad eines Stirnrad-Flaschenzuges (Teilkreisdurchmesser 240 mm). An der
+      Haspelkette wird mit $F = 500\,\text{N}$ gezogen; die Kettenebene liegt 45 mm vom Querschnitt A entfernt.
+
+      a) Welche Beanspruchungen treten im Querschnitt A ($d = 25\,\text{mm}$) auf?
+      b) Benenne und berechne sie.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/boe-942.png
+    bild_alt: "Haspelrad mit Teilkreis 240 mm auf einem fliegenden Wellenende, an der Kette hängt die Kraft F; der Querschnitt A liegt 45 mm neben der Radmitte im Lager."
+    bild_pruefen: true
+    ergebnis: '$\tau_t = 19{,}6\,\text{N/mm}^2$, $\sigma_b = 14{,}7\,\text{N/mm}^2$, $\tau_a = 1{,}0\,\text{N/mm}^2$'
+    loesungsweg: |
+      Die Kettenkraft wird in den Querschnitt A verschoben: Es wirken **Torsion** (Hebel = Teilkreisradius),
+      **Biegung** (Hebel = Abstand 45 mm) und **Abscheren** durch die Querkraft $F$.
+
+      $$
+      \begin{aligned}
+      M_t &= F \cdot \frac{d_0}{2} = 500\,\text{N} \cdot 120\,\text{mm} = 60\,000\,\text{N mm} \\
+      M_b &= F \cdot 45\,\text{mm} = 22\,500\,\text{N mm}
+      \end{aligned}
+      $$
+
+      $$
+      \begin{aligned}
+      \tau_t &= \frac{16 \cdot M_t}{\pi \cdot d^3} = \frac{16 \cdot 60\,000\,\text{N mm}}{\pi \cdot (25\,\text{mm})^3} = 19{,}6\,\text{N/mm}^2 \\
+      \sigma_b &= \frac{32 \cdot M_b}{\pi \cdot d^3} = \frac{32 \cdot 22\,500\,\text{N mm}}{\pi \cdot (25\,\text{mm})^3} = 14{,}7\,\text{N/mm}^2 \\
+      \tau_a &= \frac{4 \cdot F}{\pi \cdot d^2} = \frac{4 \cdot 500\,\text{N}}{\pi \cdot (25\,\text{mm})^2} = 1{,}0\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      Die Abscherspannung ist so klein, dass man sie vernachlässigen kann.
+
+  - id: kurbelzapfen-boege
+    titel: Kurbelzapfen – Wellendurchmesser
+    schwierigkeit: 2
+    quelle: Böge TM 943
+    angabe: |
+      Ein Kurbelzapfen wird durch $F = 8\,\text{kN}$ belastet (Kurbelradius 100 mm, Abstand der Kraft vom
+      Wellenquerschnitt 120 mm). Gesucht: a) das maximale Biegemoment, b) das Torsionsmoment, c) die
+      Querkraft, d) der Wellendurchmesser für eine zulässige Biegespannung von $80\,\text{N/mm}^2$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/boe-943.png
+    bild_alt: "Kurbel mit Zapfen: Die Kraft F greift am Kurbelzapfen im Radius 100 mm an, der Wellenquerschnitt d liegt 120 mm daneben."
+    bild_pruefen: true
+    ergebnis: 'a) $M_b = 960\,\text{N m}$, b) $M_t = 800\,\text{N m}$, c) $F_q = 8\,\text{kN}$, d) $d = 50\,\text{mm}$'
+    loesungsweg: |
+      $$
+      \begin{aligned}
+      M_b &= F \cdot 120\,\text{mm} = 8000\,\text{N} \cdot 120\,\text{mm} = 960\,000\,\text{N mm} = 960\,\text{N m} \\
+      M_t &= F \cdot 100\,\text{mm} = 8000\,\text{N} \cdot 100\,\text{mm} = 800\,000\,\text{N mm} = 800\,\text{N m} \\
+      F_q &= F = 8\,\text{kN}
+      \end{aligned}
+      $$
+
+      d) Allein für die Biegung:
+
+      $$
+      d = \sqrt[3]{\frac{32 \cdot M_b}{\pi \cdot \sigma_{b\,zul}}} = \sqrt[3]{\frac{32 \cdot 960\,000\,\text{N mm}}{\pi \cdot 80\,\text{N/mm}^2}} = 49{,}6\,\text{mm} \quad \rightarrow \quad d = 50\,\text{mm}
+      $$
+
+  - id: bolzen-schraege-kraft
+    titel: Bolzen mit schräger Kraft
+    schwierigkeit: 3
+    quelle: Böge TM 955
+    angabe: |
+      An einem Bolzen (Ø60 mm, durch eine 10 mm dicke Platte gesteckt) greift 80 mm unter dem Schnitt x–x die
+      Kraft $F = 30\,\text{kN}$ unter 45° an. Zu ermitteln sind:
+
+      a) die Zugkomponente, b) die Biegekomponente, c) die Zugspannung im Bolzen,
+      d) die Biegespannung im Schnitt x–x, e) die Abscherspannung,
+      f) der Kopfdurchmesser $D$ für eine zulässige Flächenpressung an der Kopfauflage von $120\,\text{N/mm}^2$,
+      g) die Kopfhöhe $h$ für eine zulässige Abscherspannung im Kopf von $60\,\text{N/mm}^2$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/boe-955.png
+    bild_alt: "Bolzen Ø60 mit Kopf D und Höhe h, durch eine 10 mm dicke Platte gesteckt; 80 mm unter dem Schnitt x–x zieht die Kraft F unter 45° schräg nach unten."
+    bild_pruefen: true
+    ergebnis: 'a), b) $21{,}21\,\text{kN}$; c) $7{,}5\,\text{N/mm}^2$; d) $80\,\text{N/mm}^2$; e) $7{,}5\,\text{N/mm}^2$; f) $D = 62\,\text{mm}$; g) $h = 2\,\text{mm}$'
+    loesungsweg: |
+      a), b)
+
+      $$
+      F_z = F \cdot \cos 45° = 21\,213\,\text{N}, \qquad F_q = F \cdot \sin 45° = 21\,213\,\text{N}
+      $$
+
+      c) bis e) ($A = \pi \cdot 60^2 / 4 = 2827\,\text{mm}^2$, $W_b = \pi \cdot 60^3 / 32 = 21\,206\,\text{mm}^3$):
+
+      $$
+      \begin{aligned}
+      \sigma_z &= \frac{F_z}{A} = \frac{21\,213\,\text{N}}{2827\,\text{mm}^2} = 7{,}5\,\text{N/mm}^2 \\
+      \sigma_b &= \frac{F_q \cdot 80\,\text{mm}}{W_b} = \frac{21\,213\,\text{N} \cdot 80\,\text{mm}}{21\,206\,\text{mm}^3} = 80\,\text{N/mm}^2 \\
+      \tau_a &= \frac{F_q}{A} = \frac{21\,213\,\text{N}}{2827\,\text{mm}^2} = 7{,}5\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      f) Kopfauflage = Kreisring zwischen $D$ und $d = 60\,\text{mm}$:
+
+      $$
+      D = \sqrt{\frac{4 \cdot F_z}{\pi \cdot p_{zul}} + d^2} = \sqrt{\frac{4 \cdot 21\,213\,\text{N}}{\pi \cdot 120\,\text{N/mm}^2} + (60\,\text{mm})^2} = 61{,}9\,\text{mm} \quad \rightarrow \quad 62\,\text{mm}
+      $$
+
+      g)
+
+      $$
+      h = \frac{F_z}{\pi \cdot d \cdot \tau_{a\,zul}} = \frac{21\,213\,\text{N}}{\pi \cdot 60\,\text{mm} \cdot 60\,\text{N/mm}^2} = 1{,}9\,\text{mm} \quad \rightarrow \quad 2\,\text{mm}
+      $$
+
+      Rechnerisch genügen sehr kleine Kopfmaße – konstruktiv würde man den Kopf deutlich größer ausführen.
+
+  - id: schraubenbolzen-geh
+    titel: Schraubenbolzen mit schräger Kraft – Vergleichsspannung
+    schwierigkeit: 3
+    quelle: Böge TM 652
+    angabe: |
+      Ein Schraubenbolzen (Schaft Ø30 mm, Gewinde M20 im Schnitt A–B) wird durch eine unter $\alpha = 20°$ zur
+      Bolzenachse wirkende Kraft $F = 6\,\text{kN}$ im Abstand $l = 60\,\text{mm}$ belastet. Spannungen aus dem
+      Anziehen der Mutter bleiben unberücksichtigt.
+
+      a) Bestimme das innere Kräftesystem im Schnitt A–B und die auftretenden Spannungsarten.
+      b) Bestimme die Vergleichsspannung nach der GEH.
+
+      M20: $A_s = 245\,\text{mm}^2$, $d_2 = 18{,}376\,\text{mm}$, $d_3 = 16{,}933\,\text{mm}$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schraubenverbindungen/boe-652.png
+    bild_alt: "Schraubenbolzen, mit Gewinde M20 in einer Wand verschraubt; im Abstand l vom Schnitt A–B zieht die Kraft F unter dem Winkel α zur Achse schräg nach außen."
+    bild_pruefen: true
+    ergebnis: 'a) $F_N = 5{,}64\,\text{kN}$ (Zug), $F_q = 2{,}05\,\text{kN}$, $M_b = 123\,\text{N m}$; b) $\sigma_v = 251\,\text{N/mm}^2$'
+    loesungsweg: |
+      a) Kraft zerlegen und in den Schnitt A–B verschieben:
+
+      $$
+      \begin{aligned}
+      F_N &= F \cdot \cos 20° = 6000\,\text{N} \cdot 0{,}940 = 5638\,\text{N} && \text{(Zug)} \\
+      F_q &= F \cdot \sin 20° = 6000\,\text{N} \cdot 0{,}342 = 2052\,\text{N} && \text{(Abscheren)} \\
+      M_b &= F_q \cdot l = 2052\,\text{N} \cdot 60\,\text{mm} = 123\,100\,\text{N mm} && \text{(Biegung)}
+      \end{aligned}
+      $$
+
+      Spannungen im Gewinde (Spannungsquerschnitt $A_s$, Spannungsdurchmesser
+      $d_s = \tfrac{d_2 + d_3}{2} = 17{,}65\,\text{mm}$, $W_s = \tfrac{\pi \cdot d_s^3}{32} = 540\,\text{mm}^3$):
+
+      $$
+      \begin{aligned}
+      \sigma_z &= \frac{F_N}{A_s} = \frac{5638\,\text{N}}{245\,\text{mm}^2} = 23{,}0\,\text{N/mm}^2 \\
+      \sigma_b &= \frac{M_b}{W_s} = \frac{123\,100\,\text{N mm}}{540\,\text{mm}^3} = 227{,}9\,\text{N/mm}^2 \\
+      \tau_a &= \frac{F_q}{A_s} = \frac{2052\,\text{N}}{245\,\text{mm}^2} = 8{,}4\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      b) Zug und Biegung addieren sich, dann Vergleichsspannung (GEH):
+
+      $$
+      \begin{aligned}
+      \sigma_{res} &= \sigma_z + \sigma_b = 23{,}0 + 227{,}9 = 250{,}9\,\text{N/mm}^2 \\
+      \sigma_v &= \sqrt{\sigma_{res}^2 + 3 \cdot \tau_a^2} = \sqrt{250{,}9^2 + 3 \cdot 8{,}4^2}\,\text{N/mm}^2 = 251\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      Die Biegung bestimmt fast allein die Beanspruchung – die schräge Kraft am langen Hebel ist für eine
+      Schraube sehr ungünstig.

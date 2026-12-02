@@ -6,6 +6,7 @@ lernziele:
   - den Steigungswinkel berechnen
   - Gewindearten und ihre Einsatzgebiete unterscheiden
   - ein- und mehrgängige Gewinde unterscheiden
+  - Schrauben auf Zug auslegen und die erforderliche Mutterhöhe berechnen
 status: entwurf
 ---
 
@@ -71,3 +72,44 @@ Trapezgewinde, Nenndurchmesser 32 mm, Steigung $P_h = 18\,\text{mm}$, Teilung $P
 Gangzahl: $n = \dfrac{P_h}{P} = \dfrac{18\,\text{mm}}{6\,\text{mm}} = 3$ → dreigängig.
 
 </Beispiel>
+
+## Tragfähigkeit des Gewindes
+
+**Zugbeanspruchung:** Eine Schraube reißt im Gewinde. Für metrische Gewinde rechnet man mit dem
+**Spannungsquerschnitt** $A_s$ (aus der Gewindetabelle), für Trapezgewinde mit dem Kernquerschnitt
+$A_3 = \frac{\pi}{4} \cdot d_3^2$.
+
+<Merksatz titel="Schraube auf Zug">
+
+$$
+\sigma_z = \frac{F}{A_s} \le \sigma_{z\,zul}
+\qquad\rightarrow\qquad
+A_{s\,erf} = \frac{F}{\sigma_{z\,zul}}
+$$
+
+</Merksatz>
+
+| Gewinde | M8 | M10 | M12 | M16 | M20 | M24 | M30 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $A_s$ in mm² | 36,6 | 58,0 | 84,3 | 157 | 245 | 353 | 561 |
+
+Mit der Tabelle wählt man die **nächstgrößere** Gewindegröße – bevorzugt aus der Reihe 1 (M8, M10, M12,
+M16, M20, M24 …); Größen der Reihe 2 wie M14 oder M22 sind schlechter erhältlich.
+
+**Flächenpressung im Gewinde:** Die Kraft verteilt sich auf $z = m/P$ tragende Gänge. Jeder Gang trägt
+mit der Ringfläche $\pi \cdot d_2 \cdot H_1$ ($H_1$ … Flankenüberdeckung). Daraus folgt die nötige
+**Mutterhöhe**:
+
+<Merksatz titel="Flächenpressung und Mutterhöhe">
+
+$$
+p = \frac{F \cdot P}{m \cdot \pi \cdot d_2 \cdot H_1} \le p_{zul}
+\qquad\rightarrow\qquad
+m_{erf} = \frac{F \cdot P}{\pi \cdot d_2 \cdot H_1 \cdot p_{zul}}
+$$
+
+</Merksatz>
+
+Bei Normmuttern aus Stahl ($m \approx 0{,}8 \cdot d$) ist die Pressung meist kein Problem. Bei
+Bewegungsschrauben mit Muttern aus Bronze oder Kunststoff ($p_{zul} \approx 5$ bis $15\,\text{N/mm}^2$)
+bestimmt sie dagegen die Mutterhöhe.

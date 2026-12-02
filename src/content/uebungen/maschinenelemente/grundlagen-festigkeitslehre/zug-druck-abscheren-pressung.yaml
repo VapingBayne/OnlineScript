@@ -1,0 +1,165 @@
+beispiele:
+  - id: kettenglied
+    titel: Kettenglied einer Rundstahlkette
+    schwierigkeit: 1
+    angabe: |
+      Welche auf volle mm gerundete Dicke $d$ muss das dargestellte Kettenglied einer Rundstahlkette mindestens
+      haben, wenn es $F = 15\,\text{kN}$ überträgt und die zulässige Spannung $80\,\text{N/mm}^2$ beträgt?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/kettenglied.png
+    bild_alt: "Längliches Kettenglied aus Rundstahl der Dicke d, an beiden Enden zieht die Kraft F = 15 kN; im Schnitt sind zwei Kreisquerschnitte zu sehen."
+    bild_pruefen: true
+    ergebnis: '$d = 11\,\text{mm}$ ($d_{erf} = 10{,}93\,\text{mm}$)'
+    loesungsweg: |
+      Ein Kettenglied wird an **zwei** Querschnitten gezogen (beide Schenkel):
+
+      $$
+      \begin{aligned}
+      \sigma_{zul} &= \frac{F}{2 \cdot \frac{\pi \cdot d^2}{4}} = \frac{2 \cdot F}{\pi \cdot d^2} && \mid \cdot d^2 \quad \mid : \sigma_{zul} \quad \mid \sqrt{\phantom{x}} \\
+      d &= \sqrt{\frac{2 \cdot F}{\pi \cdot \sigma_{zul}}} = \sqrt{\frac{2 \cdot 15\,000\,\text{N}}{\pi \cdot 80\,\text{N/mm}^2}} = 10{,}93\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: $d = 11\,\text{mm}$.
+
+  - id: zugbolzen
+    titel: Zugbolzen mit Kopf
+    schwierigkeit: 2
+    quelle: Böge TM 951
+    angabe: |
+      Ein Zugbolzen wird mit $F = 40\,\text{kN}$ belastet. Berechne
+
+      a) den Schaftdurchmesser $d$ für eine Zugspannung von höchstens $100\,\text{N/mm}^2$,
+      b) den Kopfdurchmesser $D$, damit die Flächenpressung an der Kopfauflage $15\,\text{N/mm}^2$ nicht
+      überschreitet,
+      c) die Kopfhöhe $h$ bei einer zulässigen Abscherspannung von $60\,\text{N/mm}^2$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/boe-951.png
+    bild_alt: "Bolzen mit Schaft d, der durch eine Platte gesteckt ist; der Kopf mit Durchmesser D und Höhe h liegt oben auf, unten zieht die Kraft F."
+    bild_pruefen: true
+    ergebnis: 'a) $d = 23\,\text{mm}$, b) $D = 63\,\text{mm}$, c) $h = 10\,\text{mm}$'
+    loesungsweg: |
+      a)
+
+      $$
+      d = \sqrt{\frac{4 \cdot F}{\pi \cdot \sigma_{z\,zul}}} = \sqrt{\frac{4 \cdot 40\,000\,\text{N}}{\pi \cdot 100\,\text{N/mm}^2}} = 22{,}57\,\text{mm} \quad \rightarrow \quad d = 23\,\text{mm}
+      $$
+
+      b) Der Kopf liegt auf einem Kreisring (außen $D$, innen $d$) auf:
+
+      $$
+      \begin{aligned}
+      p_{zul} &= \frac{4 \cdot F}{\pi \cdot (D^2 - d^2)} && \mid \cdot (D^2 - d^2) \quad \mid : p_{zul} \\
+      D^2 - d^2 &= \frac{4 \cdot F}{\pi \cdot p_{zul}} && \mid + d^2 \quad \mid \sqrt{\phantom{x}} \\
+      D &= \sqrt{\frac{4 \cdot 40\,000\,\text{N}}{\pi \cdot 15\,\text{N/mm}^2} + (23\,\text{mm})^2} = \sqrt{3395 + 529}\,\text{mm} = 62{,}6\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: $D = 63\,\text{mm}$.
+
+      c) Der Kopf würde entlang einer Zylinderfläche $\pi \cdot d \cdot h$ abgeschert:
+
+      $$
+      \begin{aligned}
+      \tau_{a\,zul} &= \frac{F}{\pi \cdot d \cdot h} && \mid \cdot h \quad \mid : \tau_{a\,zul} \\
+      h &= \frac{F}{\pi \cdot d \cdot \tau_{a\,zul}} = \frac{40\,000\,\text{N}}{\pi \cdot 23\,\text{mm} \cdot 60\,\text{N/mm}^2} = 9{,}2\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: $h = 10\,\text{mm}$.
+
+  - id: zylinderstift-welle
+    titel: Zylinderstift als Mitnehmer
+    schwierigkeit: 2
+    quelle: Böge TM 953
+    angabe: |
+      Eine Welle (Ø40 mm) überträgt $3\,\text{kW}$ bei $450\,\text{min}^{-1}$. Das Wellenende ist durch einen
+      Zylinderstift mit einer Abtriebshülse verbunden. Gesucht:
+
+      a) die Umfangskraft an der Welle,
+      b) der Durchmesser $d$ des Zylinderstifts bei einer zulässigen Abscherspannung von $30\,\text{N/mm}^2$.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/boe-953.png
+    bild_alt: "Wellenende Ø40 in einer Hülse, quer durch beide ist ein Zylinderstift mit Durchmesser d gesteckt."
+    bild_pruefen: true
+    ergebnis: 'a) $F_u = 3183\,\text{N}$, b) $d_{erf} = 8{,}2\,\text{mm}$ → Zylinderstift Ø10 mm'
+    loesungsweg: |
+      a)
+
+      $$
+      \begin{aligned}
+      M_t &= 9550 \cdot \frac{P}{n} = 9550 \cdot \frac{3\,\text{kW}}{450\,\text{min}^{-1}} = 63{,}67\,\text{N m} \\
+      F_u &= \frac{2 \cdot M_t}{d_W} = \frac{2 \cdot 63\,670\,\text{N mm}}{40\,\text{mm}} = 3183\,\text{N}
+      \end{aligned}
+      $$
+
+      b) Der Stift wird an zwei Stellen abgeschert ($n = 2$):
+
+      $$
+      \begin{aligned}
+      \tau_{a\,zul} &= \frac{F_u}{n \cdot \frac{\pi \cdot d^2}{4}} && \mid \text{nach } d \text{ umformen} \\
+      d &= \sqrt{\frac{4 \cdot F_u}{n \cdot \pi \cdot \tau_{a\,zul}}} = \sqrt{\frac{4 \cdot 3183\,\text{N}}{2 \cdot \pi \cdot 30\,\text{N/mm}^2}} = 8{,}2\,\text{mm}
+      \end{aligned}
+      $$
+
+      Nächster genormter Zylinderstift: **Ø10 mm** (Ø8 wäre zu klein).
+
+  - id: auflagerplatte
+    titel: Quadratische Auflagerplatte
+    schwierigkeit: 1
+    quelle: Böge TM 714
+    angabe: |
+      Ein Träger drückt mit $F = 160\,\text{kN}$ über eine quadratische Auflagerplatte auf das Fundament. Die
+      zulässige Flächenpressung beträgt $4\,\text{N/mm}^2$. Wie groß muss die Seitenlänge $a$ der Platte sein?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/boe-714.png
+    bild_alt: "Träger, der mit der Kraft F über eine quadratische Platte der Seitenlänge a auf ein Fundament drückt."
+    bild_pruefen: true
+    ergebnis: '$a = 200\,\text{mm}$'
+    loesungsweg: |
+      $$
+      \begin{aligned}
+      p_{zul} &= \frac{F}{a^2} && \mid \cdot a^2 \quad \mid : p_{zul} \quad \mid \sqrt{\phantom{x}} \\
+      a &= \sqrt{\frac{F}{p_{zul}}} = \sqrt{\frac{160\,000\,\text{N}}{4\,\text{N/mm}^2}} = \sqrt{40\,000\,\text{mm}^2} = 200\,\text{mm}
+      \end{aligned}
+      $$
+
+  - id: gleitschuh
+    titel: Gleitschuh einer Großkraftmaschine
+    schwierigkeit: 1
+    quelle: Böge TM 715
+    angabe: |
+      Der Gleitschuh einer Großkraftmaschine wird mit $200\,\text{kN}$ auf die Gleitbahn gedrückt. Zulässige
+      Flächenpressung $1{,}2\,\text{N/mm}^2$, Bauverhältnis der rechteckigen Gleitfläche $l/b \approx 1{,}6$.
+      Bestimme $l$ und $b$.
+    ergebnis: '$b = 322{,}7\,\text{mm}$, $l = 516\,\text{mm}$ → gewählt $320 \times 520\,\text{mm}$'
+    loesungsweg: |
+      Mit $l = 1{,}6 \cdot b$:
+
+      $$
+      \begin{aligned}
+      p_{zul} &= \frac{F}{l \cdot b} = \frac{F}{1{,}6 \cdot b^2} && \mid \text{nach } b \text{ umformen} \\
+      b &= \sqrt{\frac{F}{1{,}6 \cdot p_{zul}}} = \sqrt{\frac{200\,000\,\text{N}}{1{,}6 \cdot 1{,}2\,\text{N/mm}^2}} = 322{,}7\,\text{mm} \\
+      l &= 1{,}6 \cdot b = 1{,}6 \cdot 322{,}7\,\text{mm} = 516\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: $320 \times 520\,\text{mm}$ (Kontrolle: $p = 200\,000 / 166\,400 = 1{,}20\,\text{N/mm}^2$ ✓).
+
+  - id: gleitlager-zapfen
+    titel: Gleitlagerzapfen
+    schwierigkeit: 1
+    quelle: Böge TM 716
+    angabe: |
+      Ein Gleitlager soll die Radialkraft $F = 12{,}5\,\text{kN}$ aufnehmen. Zulässige Flächenpressung
+      $10\,\text{N/mm}^2$, Bauverhältnis $l/d \approx 1{,}6$. Bestimme Länge $l$ und Durchmesser $d$ des Zapfens.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/boe-716.png
+    bild_alt: "Lagerzapfen mit Durchmesser d und Länge l in einer Lagerschale, die Kraft F drückt von oben."
+    bild_pruefen: true
+    ergebnis: '$d = 28\,\text{mm}$, $l = 45\,\text{mm}$'
+    loesungsweg: |
+      Bei Zapfen zählt die **projizierte** Fläche $l \cdot d$. Mit $l = 1{,}6 \cdot d$:
+
+      $$
+      \begin{aligned}
+      p_{zul} &= \frac{F}{l \cdot d} = \frac{F}{1{,}6 \cdot d^2} && \mid \text{nach } d \text{ umformen} \\
+      d &= \sqrt{\frac{F}{1{,}6 \cdot p_{zul}}} = \sqrt{\frac{12\,500\,\text{N}}{1{,}6 \cdot 10\,\text{N/mm}^2}} = 27{,}95\,\text{mm} \quad \rightarrow \quad 28\,\text{mm} \\
+      l &= 1{,}6 \cdot 28\,\text{mm} = 44{,}8\,\text{mm} \quad \rightarrow \quad 45\,\text{mm}
+      \end{aligned}
+      $$

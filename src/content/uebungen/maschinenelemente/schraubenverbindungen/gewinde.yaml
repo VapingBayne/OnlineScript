@@ -1,0 +1,198 @@
+beispiele:
+  - id: gewinde-m16-zuglast
+    titel: Höchste Zuglast einer M16-Schraube
+    schwierigkeit: 1
+    quelle: Böge TM 663
+    angabe: |
+      Wie groß ist die höchste Zugbelastung, die eine Schraube M16 aufnehmen kann, wenn im
+      Spannungsquerschnitt höchstens $90\,\text{N/mm}^2$ Zugspannung auftreten sollen?
+    ergebnis: '$F_{max} = 14{,}13\,\text{kN}$'
+    loesungsweg: |
+      Spannungsquerschnitt aus der Gewindetabelle: M16 → $A_s = 157\,\text{mm}^2$.
+
+      $$
+      \begin{aligned}
+      \sigma_{z\,zul} &= \frac{F_{max}}{A_s} && \mid \cdot A_s \\
+      F_{max} &= \sigma_{z\,zul} \cdot A_s = 90\,\text{N/mm}^2 \cdot 157\,\text{mm}^2 = 14\,130\,\text{N}
+      \end{aligned}
+      $$
+
+  - id: gewinde-befestigungsschraube
+    titel: Gewinde einer Befestigungsschraube wählen
+    schwierigkeit: 1
+    quelle: Böge TM 664
+    angabe: |
+      Eine Befestigungsschraube soll bei einer zulässigen Spannung von $70\,\text{N/mm}^2$ eine Zugkraft
+      $F = 4{,}8\,\text{kN}$ übertragen. Welches Gewinde ist zu wählen?
+    ergebnis: 'M12 ($A_s = 84{,}3\,\text{mm}^2 \ge 68{,}6\,\text{mm}^2$)'
+    loesungsweg: |
+      $$
+      A_{s\,erf} = \frac{F}{\sigma_{z\,zul}} = \frac{4800\,\text{N}}{70\,\text{N/mm}^2} = 68{,}6\,\text{mm}^2
+      $$
+
+      Gewindetabelle: M10 hat $A_s = 58{,}0\,\text{mm}^2$ (zu klein), M12 hat $A_s = 84{,}3\,\text{mm}^2$
+      → gewählt **M12**.
+
+  - id: gewinde-m20-mutter
+    titel: Zuglast und Flächenpressung bei M20
+    schwierigkeit: 2
+    quelle: Böge TM 726
+    angabe: |
+      Eine Schraube M20 mit metrischem ISO-Gewinde wird auf Zug beansprucht.
+
+      a) Wie groß ist die höchste Zuglast bei einer zulässigen Spannung von $45\,\text{N/mm}^2$?
+      b) Wie groß ist die Flächenpressung im Gewinde, wenn die Mutterhöhe $m = 0{,}8 \cdot d$ beträgt?
+
+      Gewindetabelle M20: $A_s = 245\,\text{mm}^2$, $P = 2{,}5\,\text{mm}$, $d_2 = 18{,}376\,\text{mm}$,
+      Flankenüberdeckung $H_1 = 1{,}353\,\text{mm}$.
+    ergebnis: 'a) $F = 11{,}03\,\text{kN}$, b) $p = 22{,}1\,\text{N/mm}^2$'
+    loesungsweg: |
+      a)
+
+      $$
+      F = \sigma_{z\,zul} \cdot A_s = 45\,\text{N/mm}^2 \cdot 245\,\text{mm}^2 = 11\,025\,\text{N}
+      $$
+
+      b) Mutterhöhe $m = 0{,}8 \cdot 20\,\text{mm} = 16\,\text{mm}$. Anzahl der tragenden Gänge
+      $z = m / P$; jeder Gang trägt mit der Fläche $\pi \cdot d_2 \cdot H_1$:
+
+      $$
+      \begin{aligned}
+      p &= \frac{F \cdot P}{m \cdot \pi \cdot d_2 \cdot H_1} \\
+      &= \frac{11\,025\,\text{N} \cdot 2{,}5\,\text{mm}}{16\,\text{mm} \cdot \pi \cdot 18{,}376\,\text{mm} \cdot 1{,}353\,\text{mm}} \\
+      &= \frac{27\,563\,\text{N mm}}{1249{,}7\,\text{mm}^3} \\
+      &= 22{,}1\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+  - id: gewinde-zugspindel
+    titel: Zugspindel mit Trapezgewinde
+    schwierigkeit: 2
+    quelle: Böge TM 723
+    angabe: |
+      Eine Zugspindel mit metrischem ISO-Trapezgewinde überträgt über eine Mutter eine Zugkraft von
+      $36\,\text{kN}$.
+
+      a) Welches Trapezgewinde ist bei einer zulässigen Zugspannung von $100\,\text{N/mm}^2$ nötig?
+      b) Wie hoch muss die Mutter sein, wenn die zulässige Flächenpressung $12\,\text{N/mm}^2$ beträgt
+      (Bronze)?
+    ergebnis: 'a) Tr 28 × 5 ($A_3 = 398\,\text{mm}^2$), b) $m = 75\,\text{mm}$'
+    loesungsweg: |
+      a) Bei Trapezgewinde rechnet man mit dem Kernquerschnitt $A_3$:
+
+      $$
+      A_{3\,erf} = \frac{F}{\sigma_{z\,zul}} = \frac{36\,000\,\text{N}}{100\,\text{N/mm}^2} = 360\,\text{mm}^2
+      $$
+
+      Tabelle: Tr 26 × 5 hat $d_3 = 20{,}5\,\text{mm}$ → $A_3 = 330\,\text{mm}^2$ (zu klein);
+      Tr 28 × 5 hat $d_3 = 22{,}5\,\text{mm}$ → $A_3 = 398\,\text{mm}^2$ → gewählt **Tr 28 × 5**
+      ($d_2 = 25{,}5\,\text{mm}$, $H_1 = 0{,}5 \cdot P = 2{,}5\,\text{mm}$).
+
+      b) Flächenpressungsgleichung nach $m$ umformen:
+
+      $$
+      \begin{aligned}
+      p_{zul} &= \frac{F \cdot P}{m \cdot \pi \cdot d_2 \cdot H_1} && \mid \cdot m \quad \mid : p_{zul} \\
+      m &= \frac{F \cdot P}{\pi \cdot d_2 \cdot H_1 \cdot p_{zul}} \\
+      &= \frac{36\,000\,\text{N} \cdot 5\,\text{mm}}{\pi \cdot 25{,}5\,\text{mm} \cdot 2{,}5\,\text{mm} \cdot 12\,\text{N/mm}^2} \\
+      &= \frac{180\,000\,\text{N mm}}{2403\,\text{N/mm}} = 74{,}9\,\text{mm}
+      \end{aligned}
+      $$
+
+      Gewählt: $m = 75\,\text{mm}$.
+
+  - id: gewinde-druckspindel
+    titel: Druckspindel einer Spindelpresse
+    schwierigkeit: 2
+    quelle: Böge TM 724
+    angabe: |
+      Die Druckspindel einer Spindelpresse mit Trapezgewinde Tr 70 × 10 wird mit $100\,\text{kN}$ belastet
+      ($d_3 = 59\,\text{mm}$, $d_2 = 65\,\text{mm}$, $H_1 = 5\,\text{mm}$).
+
+      a) Wie groß ist die Druckspannung im Kernquerschnitt?
+      b) Wie hoch muss die Mutter sein, wenn die Flächenpressung $10\,\text{N/mm}^2$ nicht überschreiten
+      darf?
+    ergebnis: 'a) $\sigma_d = 36{,}6\,\text{N/mm}^2$, b) $m = 98\,\text{mm}$'
+    loesungsweg: |
+      a)
+
+      $$
+      \begin{aligned}
+      A_3 &= \frac{d_3^2 \cdot \pi}{4} = \frac{(59\,\text{mm})^2 \cdot \pi}{4} = 2734\,\text{mm}^2 \\
+      \sigma_d &= \frac{F}{A_3} = \frac{100\,000\,\text{N}}{2734\,\text{mm}^2} = 36{,}6\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      b)
+
+      $$
+      m = \frac{F \cdot P}{\pi \cdot d_2 \cdot H_1 \cdot p_{zul}} = \frac{100\,000\,\text{N} \cdot 10\,\text{mm}}{\pi \cdot 65\,\text{mm} \cdot 5\,\text{mm} \cdot 10\,\text{N/mm}^2} = 97{,}9\,\text{mm}
+      $$
+
+      Gewählt: $m = 98\,\text{mm}$.
+
+  - id: gewinde-schraubenspindel
+    titel: Schraubenspindel aus E335
+    schwierigkeit: 2
+    quelle: Böge TM 725
+    angabe: |
+      Eine Schraubenspindel mit Trapezgewinde soll $200\,\text{kN}$ Zugkraft übertragen. Werkstoff E335
+      ($R_m = 590\,\text{N/mm}^2$), vierfache Sicherheit gegen Bruch. Die Flächenpressung im Gewinde darf
+      $8\,\text{N/mm}^2$ nicht überschreiten.
+
+      a) Welches Trapezgewinde ist nötig?
+      b) Welche Mutterhöhe ist erforderlich?
+    ergebnis: 'a) Tr 52 × 8 ($A_3 = 1452\,\text{mm}^2$), b) $m \approx 332\,\text{mm}$'
+    loesungsweg: |
+      a)
+
+      $$
+      \begin{aligned}
+      \sigma_{z\,zul} &= \frac{R_m}{S} = \frac{590\,\text{N/mm}^2}{4} = 147{,}5\,\text{N/mm}^2 \\
+      A_{3\,erf} &= \frac{F}{\sigma_{z\,zul}} = \frac{200\,000\,\text{N}}{147{,}5\,\text{N/mm}^2} = 1356\,\text{mm}^2
+      \end{aligned}
+      $$
+
+      Tabelle: Tr 48 × 8 hat $d_3 = 39\,\text{mm}$ → $A_3 = 1195\,\text{mm}^2$ (zu klein);
+      Tr 52 × 8 hat $d_3 = 43\,\text{mm}$ → $A_3 = 1452\,\text{mm}^2$ → gewählt **Tr 52 × 8**
+      ($d_2 = 48\,\text{mm}$, $H_1 = 4\,\text{mm}$).
+
+      b)
+
+      $$
+      m = \frac{F \cdot P}{\pi \cdot d_2 \cdot H_1 \cdot p_{zul}} = \frac{200\,000\,\text{N} \cdot 8\,\text{mm}}{\pi \cdot 48\,\text{mm} \cdot 4\,\text{mm} \cdot 8\,\text{N/mm}^2} = 331{,}6\,\text{mm}
+      $$
+
+      Die Mutter wäre sehr hoch – in der Praxis würde man einen besseren Mutterwerkstoff (höheres $p_{zul}$)
+      oder einen größeren Gewindedurchmesser wählen.
+
+  - id: gewinde-augenschraube
+    titel: Augenschraube für Montagearbeiten
+    schwierigkeit: 1
+    quelle: Roloff/Matek Aufgaben 8.1
+    angabe: |
+      Eine Augenschraube nach DIN 444 soll bei Montagearbeiten eine ruhende Last $F = 28\,\text{kN}$
+      tragen. Vorrätig sind die Größen M8, M12, M16, M20 und M24 der Festigkeitsklasse 5.6.
+      Welche Schraube ist aufgrund der Gewindetragfähigkeit mindestens zu wählen?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schraubenverbindungen/rom-8-1.png
+    bild_alt: "Augenschraube, die durch eine Platte gesteckt und oben mit einer Mutter gesichert ist; unten hängt die Last F am Auge."
+    bild_pruefen: true
+    ergebnis: 'M16 ($A_s = 157\,\text{mm}^2 \ge 93{,}3\,\text{mm}^2$)'
+    loesungsweg: |
+      Kennwerte der Festigkeitsklasse 5.6:
+
+      $$
+      \begin{aligned}
+      R_m &= 5 \cdot 100\,\text{N/mm}^2 = 500\,\text{N/mm}^2 \\
+      R_{eH} &= 5 \cdot 6 \cdot 10\,\text{N/mm}^2 = 300\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      Bei ruhender Last darf die Streckgrenze ausgenutzt werden ($\sigma_{z\,zul} = R_{eH}$):
+
+      $$
+      A_{s\,erf} = \frac{F}{\sigma_{z\,zul}} = \frac{28\,000\,\text{N}}{300\,\text{N/mm}^2} = 93{,}3\,\text{mm}^2
+      $$
+
+      M12 hat nur $A_s = 84{,}3\,\text{mm}^2$, die nächste vorrätige Größe M16 hat $A_s = 157\,\text{mm}^2$
+      → gewählt **M16**.

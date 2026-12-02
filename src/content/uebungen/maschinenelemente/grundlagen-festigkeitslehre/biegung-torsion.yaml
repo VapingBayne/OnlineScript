@@ -1,0 +1,239 @@
+beispiele:
+  - id: biegung-holzbalken
+    titel: Holzbalken hochkant und flach
+    schwierigkeit: 1
+    angabe: |
+      Ein Holzbalken hat einen Rechteckquerschnitt von 200 mm Höhe und 100 mm Breite. Welches größte
+      Biegemoment kann er hochkant und flach liegend aufnehmen, wenn $8\,\text{N/mm}^2$ Biegespannung nicht
+      überschritten werden sollen?
+    ergebnis: 'hochkant $M_b = 5333\,\text{N m}$, flach $M_b = 2667\,\text{N m}$'
+    loesungsweg: |
+      $M_{b,max} = \sigma_{b,max} \cdot W_b$ mit $W_b = \dfrac{b \cdot h^2}{6}$ ($h$ … Höhe in Lastrichtung):
+
+      $$
+      \begin{aligned}
+      M_{b,hochkant} &= 8\,\frac{\text{N}}{\text{mm}^2} \cdot \frac{100\,\text{mm} \cdot (200\,\text{mm})^2}{6} = 5\,333\,333\,\text{N mm} = 5333\,\text{N m} \\
+      M_{b,flach} &= 8\,\frac{\text{N}}{\text{mm}^2} \cdot \frac{200\,\text{mm} \cdot (100\,\text{mm})^2}{6} = 2\,666\,667\,\text{N mm} = 2667\,\text{N m}
+      \end{aligned}
+      $$
+
+      Hochkant trägt der Balken doppelt so viel – die Höhe geht quadratisch ein.
+
+  - id: biegung-blattfeder
+    titel: Biegeblattfeder als Freiträger
+    schwierigkeit: 1
+    angabe: |
+      Eine Biegeblattfeder (10 × 1 mm) ist einseitig eingespannt. Wie groß darf die Kraft $F$ am freien Ende im
+      Abstand $l = 80\,\text{mm}$ höchstens sein, wenn $70\,\text{N/mm}^2$ nicht überschritten werden dürfen?
+    ergebnis: '$F_{max} = 1{,}46\,\text{N}$'
+    loesungsweg: |
+      $$
+      \begin{aligned}
+      M_{b,max} &= \sigma_{b,max} \cdot W_b = 70\,\frac{\text{N}}{\text{mm}^2} \cdot \frac{10\,\text{mm} \cdot (1\,\text{mm})^2}{6} = 116{,}7\,\text{N mm} \\
+      M_{b,max} &= F_{max} \cdot l && \mid : l \\
+      F_{max} &= \frac{116{,}7\,\text{N mm}}{80\,\text{mm}} = 1{,}46\,\text{N}
+      \end{aligned}
+      $$
+
+  - id: biegung-lagerzapfen
+    titel: Lagerzapfen auf Biegung
+    schwierigkeit: 2
+    angabe: |
+      Ein Lagerzapfen von $l = 80\,\text{mm}$ Länge soll die Kraft $F = 25\,\text{kN}$ (in der Zapfenmitte) bei
+      einer zulässigen Spannung von $95\,\text{N/mm}^2$ aufnehmen. Gesucht:
+
+      a) das Biegemoment im Querschnitt A–B,
+      b) das erforderliche Widerstandsmoment,
+      c) der erforderliche Zapfendurchmesser,
+      d) die vorhandene Biegespannung, wenn der Durchmesser auf volle 10 mm aufgerundet wird.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/biege-3.png
+    bild_alt: "Lagerzapfen mit Durchmesser d und Länge l an einem Wellenabsatz; die Kraft F greift im Abstand l/2 vom Querschnitt A–B an."
+    bild_pruefen: true
+    ergebnis: 'a) $M_b = 1000\,\text{N m}$, b) $W_{erf} = 10\,526\,\text{mm}^3$, c) $d_{erf} = 47{,}5\,\text{mm}$, d) $\sigma_b = 81{,}5\,\text{N/mm}^2$ bei $d = 50\,\text{mm}$'
+    loesungsweg: |
+      a)
+
+      $$
+      M_b = F \cdot \frac{l}{2} = 25\,000\,\text{N} \cdot 40\,\text{mm} = 1\,000\,000\,\text{N mm} = 1000\,\text{N m}
+      $$
+
+      b)
+
+      $$
+      W_{erf} = \frac{M_b}{\sigma_{zul}} = \frac{1\,000\,000\,\text{N mm}}{95\,\text{N/mm}^2} = 10\,526\,\text{mm}^3
+      $$
+
+      c)
+
+      $$
+      \begin{aligned}
+      W_{erf} &= \frac{\pi \cdot d^3}{32} && \mid \cdot \frac{32}{\pi} \quad \mid \sqrt[3]{\phantom{x}} \\
+      d_{erf} &= \sqrt[3]{\frac{32 \cdot 10\,526\,\text{mm}^3}{\pi}} = 47{,}5\,\text{mm}
+      \end{aligned}
+      $$
+
+      d) Mit $d = 50\,\text{mm}$:
+
+      $$
+      \sigma_b = \frac{32 \cdot M_b}{\pi \cdot d^3} = \frac{32 \cdot 1\,000\,000\,\text{N mm}}{\pi \cdot (50\,\text{mm})^3} = 81{,}5\,\text{N/mm}^2
+      $$
+
+  - id: torsion-durchmesser-drehzahl
+    titel: Wellendurchmesser bei verschiedenen Drehzahlen
+    schwierigkeit: 2
+    quelle: Böge TM 809
+    angabe: |
+      Für eine gleichbleibende Leistung von $1470\,\text{kW}$ sind die Wellendurchmesser für die Drehzahlen
+      $n = 50$, 100, 400, 800 und $1200\,\text{min}^{-1}$ zu berechnen ($\tau_{t\,zul} = 40\,\text{N/mm}^2$).
+    ergebnis: '$d = 329$, 262, 165, 131 und 114 mm'
+    loesungsweg: |
+      $$
+      M_t = 9550 \cdot \frac{P}{n}, \qquad
+      d = \sqrt[3]{\frac{16 \cdot M_t}{\pi \cdot \tau_{t\,zul}}}
+      $$
+
+      Beispiel $n = 50\,\text{min}^{-1}$:
+
+      $$
+      \begin{aligned}
+      M_t &= 9550 \cdot \frac{1470}{50}\,\text{N m} = 280\,770\,\text{N m} \\
+      d &= \sqrt[3]{\frac{16 \cdot 280\,770\,000\,\text{N mm}}{\pi \cdot 40\,\text{N/mm}^2}} = 329{,}4\,\text{mm}
+      \end{aligned}
+      $$
+
+      | $n$ in min⁻¹ | 50 | 100 | 400 | 800 | 1200 |
+      | --- | --- | --- | --- | --- | --- |
+      | $M_t$ in N m | 280 770 | 140 385 | 35 096 | 17 548 | 11 699 |
+      | $d$ in mm | 329,4 | 261,5 | 164,7 | 130,7 | 114,2 |
+
+      Je schneller die Welle dreht, desto kleiner ist bei gleicher Leistung das Moment – und desto dünner darf
+      sie sein ($d \sim 1/\sqrt[3]{n}$).
+
+  - id: torsion-dreiwellengetriebe
+    titel: Drei-Wellen-Getriebe
+    schwierigkeit: 2
+    quelle: Böge TM 810
+    angabe: |
+      Einem 3-Wellen-Getriebe werden $18\,\text{kW}$ bei $960\,\text{min}^{-1}$ zugeführt. Übersetzung Welle 1 →
+      2: $i_1 = 3{,}9$, Welle 2 → 3: $i_2 = 2{,}8$. Wegen der zusätzlichen Biegung wird überschlägig nur auf
+      Torsion mit $\tau_{t\,zul} = 25\,\text{N/mm}^2$ gerechnet. Bestimme die Wellendurchmesser $d_1$, $d_2$, $d_3$
+      (ohne Wirkungsgrade, auf volle 10 mm aufrunden).
+    ergebnis: '$d_1 = 40\,\text{mm}$, $d_2 = 60\,\text{mm}$, $d_3 = 80\,\text{mm}$'
+    loesungsweg: |
+      Drehzahlen: $n_2 = \dfrac{960}{3{,}9} = 246{,}2\,\text{min}^{-1}$, $n_3 = \dfrac{246{,}2}{2{,}8} = 87{,}9\,\text{min}^{-1}$.
+
+      $$
+      \begin{aligned}
+      M_{t1} &= 9550 \cdot \frac{18}{960}\,\text{N m} = 179{,}1\,\text{N m} \\
+      d_1 &= \sqrt[3]{\frac{16 \cdot 179\,100\,\text{N mm}}{\pi \cdot 25\,\text{N/mm}^2}} = 33{,}2\,\text{mm} \\[4pt]
+      M_{t2} &= 9550 \cdot \frac{18}{246{,}2}\,\text{N m} = 698{,}3\,\text{N m} \\
+      d_2 &= \sqrt[3]{\frac{16 \cdot 698\,300\,\text{N mm}}{\pi \cdot 25\,\text{N/mm}^2}} = 52{,}2\,\text{mm} \\[4pt]
+      M_{t3} &= 9550 \cdot \frac{18}{87{,}9}\,\text{N m} = 1955\,\text{N m} \\
+      d_3 &= \sqrt[3]{\frac{16 \cdot 1\,955\,000\,\text{N mm}}{\pi \cdot 25\,\text{N/mm}^2}} = 73{,}6\,\text{mm}
+      \end{aligned}
+      $$
+
+      Aufgerundet: $d_1 = 40\,\text{mm}$, $d_2 = 60\,\text{mm}$, $d_3 = 80\,\text{mm}$.
+
+  - id: torsion-verdrehwinkel-welle
+    titel: Lange Welle – Verdrehwinkel begrenzt
+    schwierigkeit: 3
+    quelle: Böge TM 812
+    angabe: |
+      Der Verdrehwinkel einer Welle aus E295 von 15 m Länge soll 6° nicht überschreiten, die zulässige
+      Torsionsspannung beträgt $80\,\text{N/mm}^2$ ($G = 81\,000\,\text{N/mm}^2$).
+
+      a) Welchen Durchmesser muss die Welle haben?
+      b) Welche Leistung darf sie bei $1460\,\text{min}^{-1}$ übertragen?
+    ergebnis: 'a) $d = 283\,\text{mm}$, b) $P \approx 54\,000\,\text{kW}$'
+    loesungsweg: |
+      a) Beide Grenzen gleichzeitig: Setzt man $M_t = \tau \cdot W_p$ in die Verdrehwinkelformel ein, kürzt sich
+      $M_t$ heraus ($I_p / W_p = d/2$):
+
+      $$
+      \begin{aligned}
+      \varphi &= \frac{M_t \cdot l}{G \cdot I_p} = \frac{\tau \cdot W_p \cdot l}{G \cdot I_p} = \frac{2 \cdot \tau \cdot l}{G \cdot d} && \mid \cdot d \quad \mid : \varphi \\
+      d &= \frac{2 \cdot \tau_{zul} \cdot l}{G \cdot \varphi} = \frac{2 \cdot 80\,\text{N/mm}^2 \cdot 15\,000\,\text{mm}}{81\,000\,\text{N/mm}^2 \cdot 0{,}1047} = 283\,\text{mm}
+      \end{aligned}
+      $$
+
+      ($\varphi = 6° \cdot \pi / 180° = 0{,}1047\,\text{rad}$)
+
+      b)
+
+      $$
+      \begin{aligned}
+      M_t &= \tau_{zul} \cdot \frac{\pi \cdot d^3}{16} = 80\,\frac{\text{N}}{\text{mm}^2} \cdot \frac{\pi \cdot (283\,\text{mm})^3}{16} = 3{,}56 \cdot 10^8\,\text{N mm} = 356\,000\,\text{N m} \\
+      P &= M_t \cdot \omega = 356\,000\,\text{N m} \cdot \frac{2 \cdot \pi \cdot 1460}{60\,\text{s}} = 54 \cdot 10^6\,\text{W} \approx 54\,000\,\text{kW}
+      \end{aligned}
+      $$
+
+  - id: torsion-steckschluessel
+    titel: Zweiarmiger Steckschlüssel
+    schwierigkeit: 2
+    quelle: Böge TM 815
+    angabe: |
+      Mit einem zweiarmigen Steckschlüssel werden Schrauben M20 mit $M_t = 410\,\text{N m}$ angezogen
+      ($G = 81\,000\,\text{N/mm}^2$). Gesucht:
+
+      a) der erforderliche Schaftdurchmesser $d$ für $\tau_{zul} = 500\,\text{N/mm}^2$,
+      b) die Hebellänge $l$ für eine Handkraft $F = 250\,\text{N}$ (an jedem Arm),
+      c) der Verdrehwinkel $\varphi$ bei einer Schaftlänge von 550 mm.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/boe-815.png
+    bild_alt: "Steckschlüssel mit senkrechtem Schaft d und waagrechtem Quergriff; an beiden Griffenden im Abstand l wirkt je eine Handkraft F in entgegengesetzter Richtung."
+    bild_pruefen: true
+    ergebnis: 'a) $d = 16{,}1\,\text{mm}$, b) $l = 0{,}82\,\text{m}$, c) $\varphi = 0{,}42\,\text{rad} = 24{,}2°$'
+    loesungsweg: |
+      a)
+
+      $$
+      d = \sqrt[3]{\frac{16 \cdot M_t}{\pi \cdot \tau_{zul}}} = \sqrt[3]{\frac{16 \cdot 410\,000\,\text{N mm}}{\pi \cdot 500\,\text{N/mm}^2}} = 16{,}1\,\text{mm}
+      $$
+
+      b) Zwei Handkräfte bilden ein Kräftepaar:
+
+      $$
+      M_t = 2 \cdot F \cdot l \quad \rightarrow \quad l = \frac{M_t}{2 \cdot F} = \frac{410\,\text{N m}}{2 \cdot 250\,\text{N}} = 0{,}82\,\text{m}
+      $$
+
+      c)
+
+      $$
+      \begin{aligned}
+      \varphi &= \frac{32 \cdot M_t \cdot l}{\pi \cdot d^4 \cdot G} = \frac{32 \cdot 410\,000\,\text{N mm} \cdot 550\,\text{mm}}{\pi \cdot (16{,}1\,\text{mm})^4 \cdot 81\,000\,\text{N/mm}^2} \\
+      &= \frac{7{,}22 \cdot 10^9}{1{,}71 \cdot 10^{10}} = 0{,}422\,\text{rad} \\
+      \varphi &= 0{,}422\,\text{rad} \cdot \frac{180°}{\pi} = 24{,}2°
+      \end{aligned}
+      $$
+
+  - id: torsion-stahlrohr
+    titel: Stahlrohr auf Torsion
+    schwierigkeit: 2
+    quelle: Böge TM 817
+    angabe: |
+      Ein Stahlrohr mit 16 mm Außen- und 12 mm Innendurchmesser wird durch $M_t = 70\,\text{N m}$ beansprucht
+      ($G = 81\,000\,\text{N/mm}^2$). Gesucht:
+
+      a) die Torsionsspannungen an der Rohraußen- und -innenwand,
+      b) der Verdrehwinkel bei 3,5 m belasteter Rohrlänge.
+    ergebnis: 'a) $\tau_a = 127{,}3\,\text{N/mm}^2$, $\tau_i = 95{,}5\,\text{N/mm}^2$; b) $\varphi = 0{,}688\,\text{rad} = 39{,}4°$'
+    loesungsweg: |
+      a)
+
+      $$
+      \begin{aligned}
+      \tau_{\text{außen}} &= \frac{M_t}{W_p} = \frac{16 \cdot M_t \cdot d_a}{\pi \cdot (d_a^4 - d_i^4)} = \frac{16 \cdot 70\,000 \cdot 16}{\pi \cdot (16^4 - 12^4)}\,\frac{\text{N}}{\text{mm}^2} = 127{,}3\,\frac{\text{N}}{\text{mm}^2} \\
+      \tau_{\text{innen}} &= \tau_{\text{außen}} \cdot \frac{d_i}{d_a} = 127{,}3\,\frac{\text{N}}{\text{mm}^2} \cdot \frac{12}{16} = 95{,}5\,\frac{\text{N}}{\text{mm}^2}
+      \end{aligned}
+      $$
+
+      Die Spannung nimmt linear von außen nach innen ab.
+
+      b)
+
+      $$
+      \begin{aligned}
+      \varphi &= \frac{32 \cdot M_t \cdot l}{\pi \cdot (d_a^4 - d_i^4) \cdot G} = \frac{32 \cdot 70\,000 \cdot 3500}{\pi \cdot 44\,800 \cdot 81\,000}\,\text{rad} = 0{,}688\,\text{rad} \\
+      \varphi &= 0{,}688\,\text{rad} \cdot \frac{180°}{\pi} = 39{,}4°
+      \end{aligned}
+      $$

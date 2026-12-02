@@ -1,0 +1,140 @@
+beispiele:
+  - id: zug-stahl-alu
+    titel: Stahl- und Alustab im Vergleich
+    schwierigkeit: 1
+    angabe: |
+      Ein Stahlstab (Ø10 × 1000 mm) und ein Alustab (Ø20 × 1000 mm) werden jeweils mit $1\,\text{kN}$ auf Zug
+      belastet. Werkstoffwerte: Stahl $E = 1{,}90 \ldots 2{,}10 \cdot 10^5\,\text{N/mm}^2$,
+      $\rho = 7{,}85\,\text{kg/dm}^3$; Aluminium $E = 0{,}70 \ldots 0{,}75 \cdot 10^5\,\text{N/mm}^2$,
+      $\rho = 2{,}7\,\text{kg/dm}^3$.
+
+      a) Was wiegen die beiden Stäbe?
+      b) Welcher Stab verlängert sich (ohne Eigengewicht) absolut mehr? Rechne mit dem größten E-Modul.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/grundlagen-festigkeitslehre/zug-1.png
+    bild_alt: "Zwei senkrechte Stäbe nebeneinander, links ein dünner Stahlstab Ø10 × 1000, rechts ein dickerer Alustab Ø20 × 1000, beide oben und unten mit 1 kN gezogen."
+    bild_pruefen: true
+    ergebnis: 'a) $m_{Stahl} = 0{,}617\,\text{kg}$, $m_{Alu} = 0{,}848\,\text{kg}$; b) $\Delta l_{Stahl} = 0{,}061\,\text{mm} > \Delta l_{Alu} = 0{,}042\,\text{mm}$'
+    loesungsweg: |
+      a)
+
+      $$
+      \begin{aligned}
+      V_{Stahl} &= \frac{\pi \cdot d^2}{4} \cdot l = \frac{\pi \cdot (10\,\text{mm})^2}{4} \cdot 1000\,\text{mm} = 78\,540\,\text{mm}^3 = 0{,}0785\,\text{dm}^3 \\
+      m_{Stahl} &= V \cdot \rho = 0{,}0785\,\text{dm}^3 \cdot 7{,}85\,\frac{\text{kg}}{\text{dm}^3} = 0{,}617\,\text{kg} \\[4pt]
+      V_{Alu} &= \frac{\pi \cdot (20\,\text{mm})^2}{4} \cdot 1000\,\text{mm} = 314\,159\,\text{mm}^3 = 0{,}314\,\text{dm}^3 \\
+      m_{Alu} &= 0{,}314\,\text{dm}^3 \cdot 2{,}7\,\frac{\text{kg}}{\text{dm}^3} = 0{,}848\,\text{kg}
+      \end{aligned}
+      $$
+
+      b) Hooke: $\Delta l = \dfrac{\sigma \cdot l}{E}$
+
+      $$
+      \begin{aligned}
+      \sigma_{Stahl} &= \frac{4 \cdot 1000\,\text{N}}{\pi \cdot (10\,\text{mm})^2} = 12{,}73\,\text{N/mm}^2 \\
+      \Delta l_{Stahl} &= \frac{12{,}73\,\text{N/mm}^2 \cdot 1000\,\text{mm}}{210\,000\,\text{N/mm}^2} = 0{,}061\,\text{mm} \\[4pt]
+      \sigma_{Alu} &= \frac{4 \cdot 1000\,\text{N}}{\pi \cdot (20\,\text{mm})^2} = 3{,}18\,\text{N/mm}^2 \\
+      \Delta l_{Alu} &= \frac{3{,}18\,\text{N/mm}^2 \cdot 1000\,\text{mm}}{75\,000\,\text{N/mm}^2} = 0{,}042\,\text{mm}
+      \end{aligned}
+      $$
+
+      Der Stahlstab verlängert sich mehr – sein Querschnitt ist viermal kleiner, der E-Modul nur rund dreimal
+      größer.
+
+  - id: zug-reisslaenge
+    titel: Reißlänge eines hängenden Drahtes
+    schwierigkeit: 2
+    angabe: |
+      Ein Draht (Ø20 mm) hängt von einer Rolle aus einem Hubschrauber. Bei welcher Länge reißt er durch sein
+      Eigengewicht ab (Dehnung vernachlässigen, $g = 9{,}81\,\text{m/s}^2$)?
+
+      a) Stahl S235 mit $R_m = 500\,\text{N/mm}^2$, $\rho = 7{,}85\,\text{kg/dm}^3$
+      b) Aluminium mit $R_m = 250\,\text{N/mm}^2$, $\rho = 2{,}7\,\text{kg/dm}^3$
+    ergebnis: 'a) $l_{max} = 6{,}5\,\text{km}$, b) $l_{max} = 9{,}4\,\text{km}$ – unabhängig vom Durchmesser'
+    loesungsweg: |
+      Ganz oben trägt der Draht sein ganzes Gewicht $F_G = m \cdot g = A \cdot l \cdot \rho \cdot g$:
+
+      $$
+      \begin{aligned}
+      R_m &= \frac{F_G}{A} = \frac{A \cdot l_{max} \cdot \rho \cdot g}{A} = l_{max} \cdot \rho \cdot g && \mid : (\rho \cdot g) \\
+      l_{max} &= \frac{R_m}{\rho \cdot g}
+      \end{aligned}
+      $$
+
+      Der Querschnitt kürzt sich heraus. Mit $\rho$ in kg/mm³ ($7{,}85\,\text{kg/dm}^3 = 7{,}85 \cdot 10^{-6}\,\text{kg/mm}^3$):
+
+      $$
+      \begin{aligned}
+      l_{max,Stahl} &= \frac{500\,\text{N/mm}^2}{7{,}85 \cdot 10^{-6}\,\text{kg/mm}^3 \cdot 9{,}81\,\text{m/s}^2} = 6{,}49 \cdot 10^6\,\text{mm} = 6{,}5\,\text{km} \\
+      l_{max,Alu} &= \frac{250\,\text{N/mm}^2}{2{,}7 \cdot 10^{-6}\,\text{kg/mm}^3 \cdot 9{,}81\,\text{m/s}^2} = 9{,}44 \cdot 10^6\,\text{mm} = 9{,}4\,\text{km}
+      \end{aligned}
+      $$
+
+  - id: zug-stahldraht
+    titel: Gedehnter Stahldraht
+    schwierigkeit: 1
+    quelle: Böge TM 703
+    angabe: |
+      Ein Stahldraht mit $0{,}2\,\text{mm}^2$ Querschnitt und $2\,\text{m}$ Länge wird durch Zug um $4\,\text{mm}$
+      verlängert ($E = 2{,}1 \cdot 10^5\,\text{N/mm}^2$). Gesucht: a) die Dehnung, b) die Zugspannung,
+      c) die Zugkraft.
+    ergebnis: 'a) $\varepsilon = 0{,}002$, b) $\sigma_z = 420\,\text{N/mm}^2$, c) $F = 84\,\text{N}$'
+    loesungsweg: |
+      $$
+      \begin{aligned}
+      \varepsilon &= \frac{\Delta l}{l} = \frac{4\,\text{mm}}{2000\,\text{mm}} = 0{,}002 \\
+      \sigma_z &= \varepsilon \cdot E = 0{,}002 \cdot 210\,000\,\text{N/mm}^2 = 420\,\text{N/mm}^2 \\
+      F &= \sigma_z \cdot A = 420\,\text{N/mm}^2 \cdot 0{,}2\,\text{mm}^2 = 84\,\text{N}
+      \end{aligned}
+      $$
+
+  - id: hooke-probestab
+    titel: Probestab – Spannung aus der Dehnung
+    schwierigkeit: 1
+    quelle: Böge TM 702
+    angabe: |
+      Ein Probestab aus Stahl ($E = 2{,}1 \cdot 10^5\,\text{N/mm}^2$) hat 400 mm Länge. Bei $40\,\text{kN}$
+      verlängert er sich um 0,25 mm. Berechne a) die Zugspannung, b) die Dehnung.
+    ergebnis: 'a) $\sigma_z = 131{,}3\,\text{N/mm}^2$, b) $\varepsilon = 0{,}000\,625 = 0{,}0625\,\%$'
+    loesungsweg: |
+      Zuerst die Dehnung, dann mit Hooke die Spannung:
+
+      $$
+      \begin{aligned}
+      \varepsilon &= \frac{\Delta l}{l} = \frac{0{,}25\,\text{mm}}{400\,\text{mm}} = 0{,}000\,625 \\
+      \sigma_z &= E \cdot \varepsilon = 210\,000\,\text{N/mm}^2 \cdot 0{,}000\,625 = 131{,}3\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      (Daraus ließe sich auch der Querschnitt bestimmen: $A = F / \sigma = 40\,000 / 131{,}3 = 305\,\text{mm}^2$.)
+
+  - id: hooke-draht
+    titel: Elastische Verlängerung eines Drahtes
+    schwierigkeit: 1
+    quelle: Böge TM 704
+    angabe: |
+      An einem Stahldraht mit $0{,}4\,\text{mm}^2$ Querschnitt und 800 mm Länge wirkt eine Zugkraft von
+      $50\,\text{N}$ ($E = 2{,}1 \cdot 10^5\,\text{N/mm}^2$). Gesucht: a) die Zugspannung, b) die elastische
+      Verlängerung.
+    ergebnis: 'a) $\sigma_z = 125\,\text{N/mm}^2$, b) $\Delta l = 0{,}48\,\text{mm}$'
+    loesungsweg: |
+      $$
+      \begin{aligned}
+      \sigma_z &= \frac{F}{A} = \frac{50\,\text{N}}{0{,}4\,\text{mm}^2} = 125\,\text{N/mm}^2 \\
+      \Delta l &= \frac{\sigma_z \cdot l}{E} = \frac{125\,\text{N/mm}^2 \cdot 800\,\text{mm}}{210\,000\,\text{N/mm}^2} = 0{,}48\,\text{mm}
+      \end{aligned}
+      $$
+
+  - id: zugfestigkeit-probestab
+    titel: Zugfestigkeit aus dem Zerreißversuch
+    schwierigkeit: 1
+    quelle: Böge TM 686
+    angabe: |
+      Ein Probestab von 20 mm Durchmesser zerreißt bei $153\,\text{kN}$ Höchstlast. Wie groß ist die
+      Zugfestigkeit des Werkstoffs?
+    ergebnis: '$R_m = 487\,\text{N/mm}^2$'
+    loesungsweg: |
+      Die Zugfestigkeit ist die Höchstkraft bezogen auf den **Anfangsquerschnitt**:
+
+      $$
+      R_m = \frac{F_{max}}{S_0} = \frac{4 \cdot F_{max}}{\pi \cdot d_0^2} = \frac{4 \cdot 153\,000\,\text{N}}{\pi \cdot (20\,\text{mm})^2} = 487\,\text{N/mm}^2
+      $$

@@ -1,0 +1,399 @@
+beispiele:
+  - id: bolzen-laschen
+    titel: Gelenkige Laschenverbindung – Flachstahl auswählen
+    schwierigkeit: 2
+    quelle: Böge TM 679
+    angabe: |
+      Eine gelenkige Laschenverbindung mit dem Bolzendurchmesser $d = 25\,\text{mm}$ überträgt die Zugkraft
+      $F = 18\,\text{kN}$. Die Lasche soll ein Seitenverhältnis $b/s = 10$ haben, die Zugspannung darf
+      $\sigma_{z\,zul} = 90\,\text{N/mm}^2$ nicht überschreiten.
+
+      a) Skizziere den gefährdeten Querschnitt A–B.
+      b) Bestimme das erforderliche Flachstahlprofil $b \times s$.
+      c) Führe mit dem gewählten Profil den Spannungsnachweis.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/bolzen-stifte/boe-679.png
+    bild_alt: "Draufsicht und Seitenansicht einer Lasche der Breite b und Dicke s mit Bohrung d; die Zugkraft F wird auf zwei Laschenhälften F/2 übertragen, Schnitt A–B durch die Bohrung."
+    bild_pruefen: true
+    ergebnis: 'b) $s = 6\,\text{mm}$, $b = 60\,\text{mm}$ (Flachstahl $60 \times 6$), c) $\sigma_z = 85{,}7\,\text{N/mm}^2 < 90\,\text{N/mm}^2$'
+    loesungsweg: |
+      a) Der gefährdete Querschnitt liegt in der Bohrung: zwei Rechtecke links und rechts vom Loch mit der
+      Fläche $A = (b - d) \cdot s$.
+
+      b) Spannungsgleichung mit $b = 10 \cdot s$ aufstellen und nach $s$ umformen:
+
+      $$
+      \begin{aligned}
+      \sigma_{z\,zul} &= \frac{F}{(b - d) \cdot s} = \frac{F}{(10 \cdot s - d) \cdot s} && \mid \cdot (10 s - d) \cdot s \\
+      (10 \cdot s - d) \cdot s &= \frac{F}{\sigma_{z\,zul}} && \mid \text{Klammer auflösen} \\
+      10 \cdot s^2 - d \cdot s &= \frac{F}{\sigma_{z\,zul}} && \mid : 10 \\
+      s^2 - \frac{d}{10} \cdot s - \frac{F}{10 \cdot \sigma_{z\,zul}} &= 0
+      \end{aligned}
+      $$
+
+      Zahlen einsetzen:
+
+      $$
+      \begin{aligned}
+      \frac{d}{10} &= \frac{25\,\text{mm}}{10} = 2{,}5\,\text{mm} \\
+      \frac{F}{10 \cdot \sigma_{z\,zul}} &= \frac{18\,000\,\text{N}}{10 \cdot 90\,\text{N/mm}^2} = 20\,\text{mm}^2 \\
+      s^2 - 2{,}5 \cdot s - 20 &= 0
+      \end{aligned}
+      $$
+
+      Kleine Lösungsformel ($p = -2{,}5$, $q = -20$):
+
+      $$
+      \begin{aligned}
+      s_{1,2} &= -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q} \\
+      &= 1{,}25 \pm \sqrt{1{,}5625 + 20} \\
+      &= 1{,}25 \pm 4{,}64 \\
+      s_1 &= 5{,}89\,\text{mm} \qquad (s_2 < 0 \text{ ist keine Lösung})
+      \end{aligned}
+      $$
+
+      Gewählt: $s = 6\,\text{mm}$, $b = 10 \cdot s = 60\,\text{mm}$ → Flachstahl $60 \times 6$.
+
+      c) Nachweis:
+
+      $$
+      \begin{aligned}
+      A &= (b - d) \cdot s = (60\,\text{mm} - 25\,\text{mm}) \cdot 6\,\text{mm} = 210\,\text{mm}^2 \\
+      \sigma_z &= \frac{F}{A} = \frac{18\,000\,\text{N}}{210\,\text{mm}^2} = 85{,}7\,\text{N/mm}^2 < \sigma_{z\,zul}
+      \end{aligned}
+      $$
+
+  - id: bolzen-seilrolle
+    titel: Lagerung einer Seilrolle
+    schwierigkeit: 1
+    quelle: Böge TM 717
+    angabe: |
+      Die skizzierte Lagerung einer Seilrolle wird mit $F = 18\,\text{kN}$ belastet. Der Bolzendurchmesser
+      wurde mit $d = 30\,\text{mm}$ angenommen, die Blechdicke beträgt $s = 6\,\text{mm}$.
+
+      a) Wie lang muss die Traglänge $l$ des Rollenbolzens bei einer zulässigen Flächenpressung von
+      $10\,\text{N/mm}^2$ (Gleitlagerung der Rolle) sein?
+      b) Wie groß ist die Flächenpressung zwischen Rollenbolzen und Lagerblech?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/bolzen-stifte/boe-717.png
+    bild_alt: "Seilrolle auf einem Bolzen mit Durchmesser d und Traglänge l, der Bolzen sitzt beidseitig in Lagerblechen der Dicke s; die Kraft F wirkt nach unten."
+    bild_pruefen: true
+    ergebnis: 'a) $l = 60\,\text{mm}$, b) $p = 50\,\text{N/mm}^2$'
+    loesungsweg: |
+      a) Die Rolle drückt mit der ganzen Kraft auf die projizierte Fläche $d \cdot l$:
+
+      $$
+      \begin{aligned}
+      p_{zul} &= \frac{F}{d \cdot l} && \mid \cdot l \quad \mid : p_{zul} \\
+      l &= \frac{F}{d \cdot p_{zul}} = \frac{18\,000\,\text{N}}{30\,\text{mm} \cdot 10\,\text{N/mm}^2} = 60\,\text{mm}
+      \end{aligned}
+      $$
+
+      b) Die Kraft verteilt sich auf **zwei** Lagerbleche:
+
+      $$
+      p = \frac{F}{2 \cdot d \cdot s} = \frac{18\,000\,\text{N}}{2 \cdot 30\,\text{mm} \cdot 6\,\text{mm}} = 50\,\text{N/mm}^2
+      $$
+
+  - id: htl-bolzen-1
+    titel: Bolzenverbindung mit zwei Passungen
+    schwierigkeit: 2
+    angabe: |
+      Die skizzierte Bolzenverbindung mit einem Bolzen DIN 1445 soll die Kraft $F = 145\,\text{kN}$ übertragen.
+      Der Bolzendurchmesser beträgt $d = 85\,\text{mm}$. Zwischen Gabel und Bolzen ist die Passung
+      Ø85 H7/r6, zwischen Stange und Bolzen die Passung Ø85 H8/h9 vorgesehen.
+
+      a) Bestimme die Grenzabmaße der Passungen.
+      b) Um welche Passungsart handelt es sich jeweils?
+      c) Prüfe die Bolzenverbindung auf Biegung mit $s_1 = 45\,\text{mm}$ (Gabel) und $s_2 = 140\,\text{mm}$
+      (Stange) bei schwellender Last mit leichten Stößen ($R_m = 400\,\text{N/mm}^2$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/bolzen-stifte/htl-bolzen-1.png
+    bild_alt: "Gabel mit zwei Wangen der Dicke s1, dazwischen die Stange der Dicke s2, verbunden durch einen Bolzen mit Durchmesser d; die Kraft F zieht an der Stange nach rechts."
+    bild_pruefen: true
+    ergebnis: 'a) H7: +35/0 µm, r6: +73/+51 µm, H8: +54/0 µm, h9: 0/−87 µm; b) Gabel Übermaßpassung, Stange Spielpassung; c) $\sigma_b = 45{,}45\,\text{N/mm}^2 < 80\,\text{N/mm}^2$'
+    loesungsweg: |
+      a) Grenzabmaße aus der ISO-Tabelle (Nennmaßbereich über 80 bis 100 mm):
+
+      | Toleranzfeld | oberes Abmaß | unteres Abmaß |
+      | --- | --- | --- |
+      | Ø85 H7 | +35 µm | 0 |
+      | Ø85 r6 | +73 µm | +51 µm |
+      | Ø85 H8 | +54 µm | 0 |
+      | Ø85 h9 | 0 | −87 µm |
+
+      b) Gabel H7/r6: Die Welle (Bolzen) ist immer größer als die Bohrung ($ei = +51 > ES = +35$) →
+      **Übermaßpassung**. Stange H8/h9: Der Bolzen ist immer kleiner oder gleich der Bohrung → **Spielpassung**.
+
+      c) Der Bolzen sitzt fest in der Gabel → **Einbaufall 2**:
+
+      $$
+      M_{b\,nenn} = \frac{F \cdot t_S}{8} = \frac{145\,000\,\text{N} \cdot 140\,\text{mm}}{8} = 2\,537\,500\,\text{N mm}
+      $$
+
+      Leichte Stöße: $K_A = 1{,}1$; schwellend: $\sigma_{b\,zul} = 0{,}2 \cdot R_m = 0{,}2 \cdot 400 = 80\,\text{N/mm}^2$.
+
+      $$
+      \begin{aligned}
+      \sigma_b &= \frac{K_A \cdot M_{b\,nenn}}{0{,}1 \cdot d^3} = \frac{1{,}1 \cdot 2\,537\,500\,\text{N mm}}{0{,}1 \cdot (85\,\text{mm})^3} \\
+      &= \frac{2\,791\,250\,\text{N mm}}{61\,412{,}5\,\text{mm}^3} \\
+      &= 45{,}45\,\text{N/mm}^2 < \sigma_{b\,zul} = 80\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      Der Bolzen hält der Biegebeanspruchung stand.
+
+  - id: htl-bolzen-2
+    titel: Gelenk im Gurtförderer
+    schwierigkeit: 2
+    angabe: |
+      Der Bolzen im skizzierten Gelenk überträgt $F = 18\,\text{kN}$. In Gabel und Stange ist eine
+      Spielpassung vorgesehen. Stange und Gabel sind aus dem gleichen Werkstoff mit
+      $p_{zul} = 38\,\text{N/mm}^2$. Es wird ein nicht gehärteter Normbolzen ($R_m = 400\,\text{N/mm}^2$)
+      verwendet. Die Verbindung arbeitet in einem ungleichmäßig beschickten Gurtförderer mit mäßigen Stößen
+      ($K_A = 1{,}5$), die Belastung ist schwellend.
+
+      Bolzendurchmesser $d = 25\,\text{mm}$, Breite der Stange $l_1 = 30\,\text{mm}$, der Gabelwangen
+      $l_2 = 15\,\text{mm}$.
+
+      a) Führe für Bolzen, Stange und Gabel den Festigkeitsnachweis mit Anwendungsfaktor durch.
+      b) Welche Abmessung muss geändert werden, damit alle Nachweise erfüllt sind? Gib eine geeignete
+      Abmessung an.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/bolzen-stifte/htl-bolzen-2.png
+    bild_alt: "Gelenk mit Gabel (Wangenbreite l2) und Stange (Breite l1), verbunden durch einen Bolzen mit Durchmesser d; an beiden Seiten zieht die Kraft F."
+    bild_pruefen: true
+    ergebnis: 'a) $\tau_{a\,max} = 36{,}67 < 60\,\text{N/mm}^2$ ✓, $p = 36 < 38\,\text{N/mm}^2$ ✓, $\sigma_b = 129{,}6 > 80\,\text{N/mm}^2$ ✗; b) Bolzendurchmesser vergrößern, $d = 30\,\text{mm}$'
+    loesungsweg: |
+      Zulässige Spannungen (schwellend): $\tau_{a\,zul} = 0{,}15 \cdot 400 = 60\,\text{N/mm}^2$,
+      $\sigma_{b\,zul} = 0{,}2 \cdot 400 = 80\,\text{N/mm}^2$.
+
+      **1) Abscherung** (zweischnittig, Faktor $\tfrac{4}{3}$ für die Schubspannungsspitze):
+
+      $$
+      \begin{aligned}
+      \tau_{a\,max} &= \frac{4}{3} \cdot \frac{K_A \cdot F}{2 \cdot A_S} = \frac{4}{3} \cdot \frac{K_A \cdot F}{2 \cdot \frac{d^2 \cdot \pi}{4}} \\
+      &= \frac{4}{3} \cdot \frac{1{,}5 \cdot 18\,000\,\text{N}}{2 \cdot 490{,}9\,\text{mm}^2} \\
+      &= \frac{4}{3} \cdot 27{,}50\,\text{N/mm}^2 = 36{,}67\,\text{N/mm}^2 < \tau_{a\,zul}
+      \end{aligned}
+      $$
+
+      **2) Flächenpressung:** Wegen $l_1 = 2 \cdot l_2$ ist die Pressung in Stange und Gabel gleich groß.
+
+      $$
+      p = \frac{K_A \cdot F}{d \cdot l_1} = \frac{1{,}5 \cdot 18\,000\,\text{N}}{25\,\text{mm} \cdot 30\,\text{mm}} = 36\,\text{N/mm}^2 < p_{zul}
+      $$
+
+      **3) Biegung:** Bolzen in beiden Teilen lose → **Einbaufall 1**:
+
+      $$
+      \begin{aligned}
+      M_{b\,nenn} &= \frac{F \cdot (t_S + 2 \cdot t_G)}{8} = \frac{18\,000\,\text{N} \cdot (30 + 2 \cdot 15)\,\text{mm}}{8} \\
+      &= \frac{18\,000\,\text{N} \cdot 60\,\text{mm}}{8} = 135\,000\,\text{N mm} \\[4pt]
+      \sigma_b &= \frac{K_A \cdot M_{b\,nenn}}{0{,}1 \cdot d^3} = \frac{1{,}5 \cdot 135\,000\,\text{N mm}}{0{,}1 \cdot (25\,\text{mm})^3} \\
+      &= \frac{202\,500\,\text{N mm}}{1562{,}5\,\text{mm}^3} = 129{,}6\,\text{N/mm}^2 > \sigma_{b\,zul}
+      \end{aligned}
+      $$
+
+      Die Biegung ist nicht erfüllt.
+
+      b) Der Bolzendurchmesser ist zu klein. Bemessungsgleichung (Einbaufall 1, $k = 1{,}6$):
+
+      $$
+      d \approx k \cdot \sqrt{\frac{K_A \cdot F}{\sigma_{b\,zul}}} = 1{,}6 \cdot \sqrt{\frac{1{,}5 \cdot 18\,000\,\text{N}}{80\,\text{N/mm}^2}} = 1{,}6 \cdot 18{,}37\,\text{mm} = 29{,}4\,\text{mm}
+      $$
+
+      Gewählt: $d = 30\,\text{mm}$. Kontrolle bei gleichen Breiten:
+
+      $$
+      \sigma_b = \frac{202\,500\,\text{N mm}}{0{,}1 \cdot (30\,\text{mm})^3} = \frac{202\,500\,\text{N mm}}{2700\,\text{mm}^3} = 75\,\text{N/mm}^2 < 80\,\text{N/mm}^2
+      $$
+
+  - id: htl-bolzen-3
+    titel: Passungen und Abmessungen einer Bolzenverbindung
+    schwierigkeit: 2
+    angabe: |
+      In der Zeichnung einer Bolzenverbindung ($d = 40\,\text{mm}$) ist zwischen Gabel und Bolzen die Passung
+      Ø40 G8/e7, zwischen Stange und Bolzen die Passung Ø40 S7/p6 vorgesehen.
+
+      a) Bestimme die Grenzabmaße der Passungen.
+      b) Um welche Passungsart handelt es sich jeweils?
+      c) Um welchen Einbaufall handelt es sich, und mit welcher Formel wird das Biegemoment berechnet?
+      d) Bestimme nach den gängigen Richtwerten die Breiten von Stange und Gabel. Wie lang muss der Bolzen
+      ungefähr sein?
+    ergebnis: 'a) G8: +48/+9, e7: −50/−75, S7: −34/−59, p6: +42/+26 (µm); b) Gabel Spiel-, Stange Übermaßpassung; c) Einbaufall 3, $M_b = F \cdot t_G / 4$; d) $t_G = 24\,\text{mm}$, $t_S = 40\,\text{mm}$, $l \approx 88\,\text{mm}$ + Sicherung'
+    loesungsweg: |
+      a) Grenzabmaße aus der ISO-Tabelle (Nennmaßbereich über 30 bis 40 mm):
+
+      | Toleranzfeld | oberes Abmaß | unteres Abmaß |
+      | --- | --- | --- |
+      | Ø40 G8 | +48 µm | +9 µm |
+      | Ø40 e7 | −50 µm | −75 µm |
+      | Ø40 S7 | −34 µm | −59 µm |
+      | Ø40 p6 | +42 µm | +26 µm |
+
+      b) Gabel G8/e7: Bohrung immer größer als der Bolzen → **Spielpassung**. Stange S7/p6: Bohrung liegt
+      unter, Bolzen über der Nulllinie → **Übermaßpassung**.
+
+      c) Der Bolzen ist in die **Stange** eingepresst und in der Gabel lose → **Einbaufall 3**:
+
+      $$
+      M_b = \frac{F \cdot t_G}{4}
+      $$
+
+      d) Richtwerte: nicht gleitende Flächen $t_S/d = 1{,}0$, $t_G/d = 0{,}5$; gleitende Flächen
+      $t_S/d = 1{,}6$, $t_G/d = 0{,}6$. In der Gabel gleitet der Bolzen, in der Stange nicht:
+
+      $$
+      \begin{aligned}
+      t_G &= 0{,}6 \cdot d = 0{,}6 \cdot 40\,\text{mm} = 24\,\text{mm} \\
+      t_S &= 1{,}0 \cdot d = 1{,}0 \cdot 40\,\text{mm} = 40\,\text{mm} \\
+      l &\approx 2 \cdot t_G + t_S = 2 \cdot 24\,\text{mm} + 40\,\text{mm} = 88\,\text{mm}
+      \end{aligned}
+      $$
+
+      Der Bolzen muss etwas länger sein, weil er noch durch Sicherungselemente (Splint, Sicherungsring)
+      in seiner Lage gehalten werden muss.
+
+  - id: htl-bolzen-4
+    titel: Laufrolle – Bolzen zu schwach
+    schwierigkeit: 2
+    angabe: |
+      Eine Laufrolle wird mit einem nicht gehärteten Normbolzen ($R_m = 400\,\text{N/mm}^2$) gelagert. Die
+      Belastung ist schwellend mit leichten Stößen ($K_A = 1{,}1$). Zulässige Flächenpressung der Gleitbuchse
+      $p_{Gb\,zul} = 32\,\text{N/mm}^2$, Belastung der Rolle $F = 33\,\text{kN}$.
+      Bolzendurchmesser $d = 35\,\text{mm}$, Breite der Rolle (Stange) $b = 50\,\text{mm}$, der Gabelwangen
+      $a = 20\,\text{mm}$.
+
+      a) Welche Passungsart ist vorzusehen, wenn alle Teile gegeneinander beweglich sein sollen?
+      b) Ermittle $\sigma_{b\,zul}$ und $p_{G\,zul}$ und prüfe Biegung des Bolzens sowie die
+      Flächenpressung zwischen Bolzen und Gleitbuchse bzw. Bolzen und Gabel.
+      c) Welche Abmessung muss geändert werden? Gib eine geeignete Abmessung an.
+    bild: /bilder-pruefen/maschinenelemente/uebungen/bolzen-stifte/laufrolle.png
+    bild_alt: "Laufrolle mit Gleitbuchse der Breite b auf einem Bolzen, der in einer Gabel mit zwei Wangen der Breite a sitzt; die Kraft F wirkt von unten auf die Rolle."
+    bild_pruefen: true
+    ergebnis: 'a) Spielpassung an Gabel und Gleitbuchse; b) $\sigma_b = 95{,}25 > 80\,\text{N/mm}^2$ ✗, $p_{Gb} = 20{,}74 < 32$ ✓, $p_G = 25{,}93 < 100\,\text{N/mm}^2$ ✓; c) Bolzendurchmesser $d = 42\,\text{mm}$'
+    loesungsweg: |
+      a) Alle Teile beweglich → **Spielpassung** zwischen Bolzen und Gabel und zwischen Bolzen und Gleitbuchse.
+
+      b) Zulässige Werte (schwellend):
+
+      $$
+      \begin{aligned}
+      \sigma_{b\,zul} &= 0{,}2 \cdot R_m = 0{,}2 \cdot 400\,\text{N/mm}^2 = 80\,\text{N/mm}^2 \\
+      p_{G\,zul} &= 0{,}25 \cdot R_m = 0{,}25 \cdot 400\,\text{N/mm}^2 = 100\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      **1) Biegung**, Einbaufall 1 ($t_S = b$, $t_G = a$):
+
+      $$
+      \begin{aligned}
+      M_{b\,nenn} &= \frac{F \cdot (b + 2 \cdot a)}{8} = \frac{33\,000\,\text{N} \cdot 90\,\text{mm}}{8} = 371\,250\,\text{N mm} \\[4pt]
+      \sigma_b &= \frac{K_A \cdot M_{b\,nenn}}{0{,}1 \cdot d^3} = \frac{1{,}1 \cdot 371\,250\,\text{N mm}}{0{,}1 \cdot (35\,\text{mm})^3} \\
+      &= \frac{408\,375\,\text{N mm}}{4287{,}5\,\text{mm}^3} = 95{,}25\,\text{N/mm}^2 > \sigma_{b\,zul}
+      \end{aligned}
+      $$
+
+      **2) Flächenpressung** ($K_A \cdot F = 1{,}1 \cdot 33\,000\,\text{N} = 36\,300\,\text{N}$):
+
+      $$
+      \begin{aligned}
+      p_{Gb} &= \frac{K_A \cdot F}{d \cdot b} = \frac{36\,300\,\text{N}}{35\,\text{mm} \cdot 50\,\text{mm}} = 20{,}74\,\text{N/mm}^2 < p_{Gb\,zul} \\
+      p_G &= \frac{K_A \cdot F}{d \cdot 2 \cdot a} = \frac{36\,300\,\text{N}}{35\,\text{mm} \cdot 2 \cdot 20\,\text{mm}} = 25{,}93\,\text{N/mm}^2 < p_{G\,zul}
+      \end{aligned}
+      $$
+
+      c) Der Bolzen ist für die Biegung zu dünn. Bemessung für gleitende Flächen ($k = 1{,}9$):
+
+      $$
+      d \approx k \cdot \sqrt{\frac{K_A \cdot F}{\sigma_{b\,zul}}} = 1{,}9 \cdot \sqrt{\frac{36\,300\,\text{N}}{80\,\text{N/mm}^2}} = 1{,}9 \cdot 21{,}30\,\text{mm} = 40{,}5\,\text{mm}
+      $$
+
+      Gewählt: $d = 42\,\text{mm}$. Kontrolle: $\sigma_b = \dfrac{408\,375\,\text{N mm}}{0{,}1 \cdot (42\,\text{mm})^3} = 55{,}1\,\text{N/mm}^2 < 80\,\text{N/mm}^2$.
+
+  - id: htl-bolzen-5
+    titel: Laufrolle bei ruhender Last
+    schwierigkeit: 2
+    angabe: |
+      Laufrolle wie im vorigen Beispiel, aber **ruhende** Belastung mit leichten Stößen ($K_A = 1{,}1$),
+      $p_{Gb\,zul} = 32\,\text{N/mm}^2$, $F = 22{,}5\,\text{kN}$, $d = 30\,\text{mm}$, $b = 50\,\text{mm}$,
+      $a = 25\,\text{mm}$, $R_m = 400\,\text{N/mm}^2$.
+
+      a) Welche Passungsart ist vorzusehen, wenn alle Teile gegeneinander beweglich sein sollen?
+      b) Ermittle $\sigma_{b\,zul}$ und $p_{G\,zul}$ und führe die Nachweise für Biegung und Flächenpressung.
+      c) Muss eine Abmessung geändert werden?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/bolzen-stifte/laufrolle.png
+    bild_alt: "Laufrolle mit Gleitbuchse der Breite b auf einem Bolzen, der in einer Gabel mit zwei Wangen der Breite a sitzt; die Kraft F wirkt von unten auf die Rolle."
+    bild_pruefen: true
+    ergebnis: 'a) Spielpassung; b) $\sigma_b = 114{,}6 < 120\,\text{N/mm}^2$ ✓, $p_{Gb} = p_G = 16{,}5\,\text{N/mm}^2$ ✓; c) nein, alle Nachweise erfüllt'
+    loesungsweg: |
+      a) Alle Teile beweglich → **Spielpassung** an Gabel und Gleitbuchse.
+
+      b) Zulässige Werte (ruhend):
+
+      $$
+      \begin{aligned}
+      \sigma_{b\,zul} &= 0{,}3 \cdot 400\,\text{N/mm}^2 = 120\,\text{N/mm}^2 \\
+      p_{G\,zul} &= 0{,}35 \cdot 400\,\text{N/mm}^2 = 140\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+      **1) Biegung**, Einbaufall 1:
+
+      $$
+      \begin{aligned}
+      M_{b\,nenn} &= \frac{F \cdot (b + 2 \cdot a)}{8} = \frac{22\,500\,\text{N} \cdot 100\,\text{mm}}{8} = 281\,250\,\text{N mm} \\[4pt]
+      \sigma_b &= \frac{K_A \cdot M_{b\,nenn}}{0{,}1 \cdot d^3} = \frac{1{,}1 \cdot 281\,250\,\text{N mm}}{0{,}1 \cdot (30\,\text{mm})^3} \\
+      &= \frac{309\,375\,\text{N mm}}{2700\,\text{mm}^3} = 114{,}6\,\text{N/mm}^2 < \sigma_{b\,zul}
+      \end{aligned}
+      $$
+
+      **2) Flächenpressung:** Wegen $b = 2 \cdot a$ sind beide Pressungen gleich groß.
+
+      $$
+      p_{Gb} = p_G = \frac{K_A \cdot F}{d \cdot b} = \frac{1{,}1 \cdot 22\,500\,\text{N}}{30\,\text{mm} \cdot 50\,\text{mm}} = 16{,}5\,\text{N/mm}^2
+      $$
+
+      $16{,}5 < 32\,\text{N/mm}^2$ (Gleitbuchse) und $16{,}5 < 140\,\text{N/mm}^2$ (Gabel).
+
+      c) Alle Nachweise sind erfüllt – es muss nichts geändert werden.
+
+  - id: htl-bolzen-6
+    titel: Laufrolle – Gabel zu schmal
+    schwierigkeit: 2
+    angabe: |
+      Laufrolle wie oben, schwellende Belastung mit leichten Stößen ($K_A = 1{,}1$),
+      $p_{Gb\,zul} = 32\,\text{N/mm}^2$, $F = 33\,\text{kN}$, $d = 35\,\text{mm}$, $b = 50\,\text{mm}$,
+      $a = 5\,\text{mm}$, $R_m = 400\,\text{N/mm}^2$.
+
+      a) Welche Passungsart ist vorzusehen, wenn alle Teile gegeneinander beweglich sein sollen?
+      b) Ermittle $\sigma_{b\,zul}$ und $p_{G\,zul}$ und führe die Nachweise für Biegung und Flächenpressung.
+      c) Welche Abmessung muss geändert werden?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/bolzen-stifte/laufrolle.png
+    bild_alt: "Laufrolle mit Gleitbuchse der Breite b auf einem Bolzen, der in einer Gabel mit zwei Wangen der Breite a sitzt; die Kraft F wirkt von unten auf die Rolle."
+    bild_pruefen: true
+    ergebnis: 'b) $\sigma_b = 63{,}5 < 80\,\text{N/mm}^2$ ✓, $p_{Gb} = 20{,}74 < 32$ ✓, $p_G = 103{,}7 > 100\,\text{N/mm}^2$ ✗; c) Gabelwangen breiter machen und Biegung neu prüfen'
+    loesungsweg: |
+      a) **Spielpassung** an Gabel und Gleitbuchse.
+
+      b) $\sigma_{b\,zul} = 0{,}2 \cdot 400 = 80\,\text{N/mm}^2$, $p_{G\,zul} = 0{,}25 \cdot 400 = 100\,\text{N/mm}^2$.
+
+      **1) Biegung**, Einbaufall 1:
+
+      $$
+      \begin{aligned}
+      M_{b\,nenn} &= \frac{F \cdot (b + 2 \cdot a)}{8} = \frac{33\,000\,\text{N} \cdot 60\,\text{mm}}{8} = 247\,500\,\text{N mm} \\[4pt]
+      \sigma_b &= \frac{1{,}1 \cdot 247\,500\,\text{N mm}}{0{,}1 \cdot (35\,\text{mm})^3} = \frac{272\,250\,\text{N mm}}{4287{,}5\,\text{mm}^3} = 63{,}50\,\text{N/mm}^2 < \sigma_{b\,zul}
+      \end{aligned}
+      $$
+
+      **2) Flächenpressung** ($K_A \cdot F = 36\,300\,\text{N}$):
+
+      $$
+      \begin{aligned}
+      p_{Gb} &= \frac{36\,300\,\text{N}}{35\,\text{mm} \cdot 50\,\text{mm}} = 20{,}74\,\text{N/mm}^2 < p_{Gb\,zul} \\
+      p_G &= \frac{36\,300\,\text{N}}{35\,\text{mm} \cdot 2 \cdot 5\,\text{mm}} = 103{,}71\,\text{N/mm}^2 > p_{G\,zul}
+      \end{aligned}
+      $$
+
+      c) Die Gabelwangen sind zu schmal und müssen breiter werden, z. B. $a = 6\,\text{mm}$:
+      $p_G = \dfrac{36\,300\,\text{N}}{35\,\text{mm} \cdot 12\,\text{mm}} = 86{,}4\,\text{N/mm}^2$. Eine breitere Gabel vergrößert aber
+      den Hebelarm und damit das Biegemoment – die Biegung muss neu geprüft werden
+      ($M_b = 33\,000 \cdot 62 / 8 = 255\,750\,\text{N mm}$, $\sigma_b = 65{,}6\,\text{N/mm}^2$ ✓).

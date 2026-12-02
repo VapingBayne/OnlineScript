@@ -1,0 +1,365 @@
+beispiele:
+  - id: reibschluss-bremsband
+    titel: Bremsband mit Anschlussbügel
+    schwierigkeit: 2
+    quelle: Böge TM 690
+    angabe: |
+      Ein Bremsband A wird mit dem Anschlussbügel B durch 4 Schrauben verbunden. Allein die Reibung zwischen
+      den beiden Teilen soll die Zugkraft $F = 3{,}5\,\text{kN}$ übertragen ($\mu = 0{,}15$). Die zulässige
+      Zugspannung in den Schrauben beträgt $80\,\text{N/mm}^2$. Abmessungen: $b = 60\,\text{mm}$,
+      $s = 1\,\text{mm}$.
+
+      a) Welches metrische ISO-Gewinde ist für die Schrauben zu wählen?
+      b) Wie groß ist die Zugspannung im gefährdeten Querschnitt des Bremsbandes (Durchgangsloch mittel)?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schraubenverbindungen/boe-690.png
+    bild_alt: "Bremsband der Breite b und Dicke s, mit vier Schrauben in zwei Reihen an einem Bügel befestigt, der unten eine Öse bildet; F zieht am Band nach oben."
+    bild_pruefen: true
+    ergebnis: 'a) M12 ($A_{s\,erf} = 72{,}9\,\text{mm}^2$), b) $\sigma_z = 106\,\text{N/mm}^2$'
+    loesungsweg: |
+      a) Band und Bügel liegen einfach übereinander → **eine** Reibfläche. Jede der 4 Schrauben muss so
+      stark klemmen, dass sie ein Viertel der Kraft durch Reibung überträgt:
+
+      $$
+      \begin{aligned}
+      F &= n \cdot \mu \cdot F_N && \mid : (n \cdot \mu) \\
+      F_N &= \frac{F}{n \cdot \mu} = \frac{3500\,\text{N}}{4 \cdot 0{,}15} = 5833\,\text{N} \\[4pt]
+      A_{s\,erf} &= \frac{F_N}{\sigma_{z\,zul}} = \frac{5833\,\text{N}}{80\,\text{N/mm}^2} = 72{,}9\,\text{mm}^2
+      \end{aligned}
+      $$
+
+      M10 hat $A_s = 58{,}0\,\text{mm}^2$ (zu klein) → gewählt **M12** ($A_s = 84{,}3\,\text{mm}^2$).
+
+      b) Im Schnitt durch eine Schraubenreihe fehlen zwei Löcher (M12, mittel: $d_h = 13{,}5\,\text{mm}$):
+
+      $$
+      \begin{aligned}
+      A &= (b - 2 \cdot d_h) \cdot s = (60\,\text{mm} - 27\,\text{mm}) \cdot 1\,\text{mm} = 33\,\text{mm}^2 \\
+      \sigma_z &= \frac{F}{A} = \frac{3500\,\text{N}}{33\,\text{mm}^2} = 106\,\text{N/mm}^2
+      \end{aligned}
+      $$
+
+  - id: reibschluss-flachstaebe
+    titel: Reibschlüssige Überlappungsverbindung
+    schwierigkeit: 3
+    quelle: Böge TM 691
+    angabe: |
+      Zwei Flachstähle werden überlappt durch zwei in Zugrichtung hintereinander liegende Schrauben verbunden.
+      Ausschließlich die Reibung zwischen den Stäben soll die Zugkraft $F = 5\,\text{kN}$ übertragen
+      ($\mu = 0{,}15$).
+
+      a) Welche Kraft muss eine Schraube aufbringen?
+      b) Welches metrische ISO-Gewinde ist für $\sigma_{z\,zul} = 60\,\text{N/mm}^2$ nötig?
+      c) Bestimme die Querschnittsmaße der Flachstähle für die gleiche zulässige Zugspannung und
+      $b/s \approx 6$ (Durchgangsloch mittel).
+    ergebnis: 'a) $F_N = 16{,}67\,\text{kN}$, b) M22 ($A_{s\,erf} = 278\,\text{mm}^2$), c) z. B. Flachstahl $40 \times 7$'
+    loesungsweg: |
+      a) Eine Reibfläche, zwei Schrauben:
+
+      $$
+      F_N = \frac{F}{n \cdot \mu} = \frac{5000\,\text{N}}{2 \cdot 0{,}15} = 16\,667\,\text{N}
+      $$
+
+      b)
+
+      $$
+      A_{s\,erf} = \frac{F_N}{\sigma_{z\,zul}} = \frac{16\,667\,\text{N}}{60\,\text{N/mm}^2} = 277{,}8\,\text{mm}^2
+      $$
+
+      M20 hat $A_s = 245\,\text{mm}^2$ (zu klein) → **M22** ($A_s = 303\,\text{mm}^2$, Reihe 2) bzw. M24
+      ($A_s = 353\,\text{mm}^2$), wenn nur Reihe 1 verwendet wird.
+
+      c) Gefährdet ist der Querschnitt durch das Schraubenloch (M22, mittel: $d_h = 24\,\text{mm}$). Mit
+      $b = 6 \cdot s$:
+
+      $$
+      \begin{aligned}
+      \sigma_{z\,zul} &= \frac{F}{(b - d_h) \cdot s} = \frac{F}{(6 \cdot s - d_h) \cdot s} && \mid \cdot (6s - d_h) \cdot s \\
+      6 \cdot s^2 - d_h \cdot s &= \frac{F}{\sigma_{z\,zul}} = \frac{5000\,\text{N}}{60\,\text{N/mm}^2} = 83{,}3\,\text{mm}^2 && \mid : 6 \\
+      s^2 - 4 \cdot s - 13{,}9 &= 0
+      \end{aligned}
+      $$
+
+      $$
+      s = 2 + \sqrt{4 + 13{,}9} = 2 + 4{,}23 = 6{,}23\,\text{mm}
+      $$
+
+      Gewählt: $s = 7\,\text{mm}$, $b = 40\,\text{mm}$ ($b/s = 5{,}7$). Kontrolle:
+
+      $$
+      \sigma_z = \frac{5000\,\text{N}}{(40\,\text{mm} - 24\,\text{mm}) \cdot 7\,\text{mm}} = 44{,}6\,\text{N/mm}^2 \le 60\,\text{N/mm}^2
+      $$
+
+  - id: kegelsitz-nabe
+    titel: Nabe auf kegeligem Wellenstumpf
+    schwierigkeit: 2
+    quelle: Böge TM 721
+    angabe: |
+      Die Nabe eines Rades wird mit dem Befestigungsgewinde auf einen kegeligen Wellenstumpf gezogen.
+      Abmessungen: $D = 60\,\text{mm}$, $d = 44\,\text{mm}$.
+
+      a) Welche Anzugkraft $F_a$ ist zulässig, wenn die Flächenpressung höchstens $50\,\text{N/mm}^2$ betragen
+      soll?
+      b) Welches metrische ISO-Gewinde ist bei einer zulässigen Zugspannung von $80\,\text{N/mm}^2$ zu wählen?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schraubenverbindungen/boe-721.png
+    bild_alt: "Schnitt durch eine Nabe auf einem kegeligen Wellenende mit großem Durchmesser D und kleinem Durchmesser d; eine Mutter zieht die Nabe mit der Kraft Fa auf den Kegel."
+    bild_pruefen: true
+    ergebnis: 'a) $F_a = 65{,}3\,\text{kN}$, b) M36 ($A_s = 817\,\text{mm}^2$)'
+    loesungsweg: |
+      a) Für die Axialkraft zählt die in Achsrichtung projizierte Kegelfläche – ein Kreisring:
+
+      $$
+      \begin{aligned}
+      A_{proj} &= \frac{\pi}{4} \cdot (D^2 - d^2) = \frac{\pi}{4} \cdot (60^2 - 44^2)\,\text{mm}^2 \\
+      &= \frac{\pi}{4} \cdot 1664\,\text{mm}^2 = 1307\,\text{mm}^2 \\[4pt]
+      F_a &= p_{zul} \cdot A_{proj} = 50\,\text{N/mm}^2 \cdot 1307\,\text{mm}^2 = 65\,345\,\text{N}
+      \end{aligned}
+      $$
+
+      b)
+
+      $$
+      A_{s\,erf} = \frac{F_a}{\sigma_{z\,zul}} = \frac{65\,345\,\text{N}}{80\,\text{N/mm}^2} = 816{,}8\,\text{mm}^2
+      $$
+
+      Gewählt: **M36** ($A_s = 817\,\text{mm}^2$).
+
+  - id: bauwinde-boege
+    titel: Bauwinde – Trommel und Stirnrad
+    schwierigkeit: 2
+    quelle: Böge TM 952
+    angabe: |
+      Trommel und Stirnrad einer Bauwinde sind durch 4 Schrauben am Lochkreis Ø680 mm verbunden. Das Seil
+      (Ø28 mm) läuft auf der Trommel Ø500 mm, die Höchstlast beträgt $F = 40\,\text{kN}$. Das Drehmoment soll
+      allein durch Reibschluss übertragen werden ($\mu = 0{,}1$). Welches ISO-Gewinde ist erforderlich, wenn
+      die zulässige Zugspannung in den Schrauben $400\,\text{N/mm}^2$ beträgt?
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schraubenverbindungen/boe-952.png
+    bild_alt: "Seiltrommel Ø500 mit aufgewickeltem Seil Ø28, an dem die Last F hängt; vier Schrauben auf dem Lochkreis Ø680 verbinden Trommel und Stirnrad."
+    bild_pruefen: true
+    ergebnis: 'M20 ($A_s = 245\,\text{mm}^2 \ge A_{s\,erf} = 194\,\text{mm}^2$)'
+    loesungsweg: |
+      Hebelarm der Seilkraft: Trommelradius plus halber Seildurchmesser:
+
+      $$
+      r_1 = \frac{500\,\text{mm} + 28\,\text{mm}}{2} = 264\,\text{mm}, \qquad r_2 = \frac{680\,\text{mm}}{2} = 340\,\text{mm}
+      $$
+
+      Momentengleichgewicht: Die Reibkräfte am Lochkreis müssen das Lastmoment halten.
+
+      $$
+      \begin{aligned}
+      F \cdot r_1 &= F_{R\,ges} \cdot r_2 && \mid : r_2 \\
+      F_{R\,ges} &= \frac{40\,000\,\text{N} \cdot 264\,\text{mm}}{340\,\text{mm}} = 31\,059\,\text{N} \\
+      F_R &= \frac{F_{R\,ges}}{4} = 7765\,\text{N} \qquad \text{(je Schraube)} \\
+      F_N &= \frac{F_R}{\mu} = \frac{7765\,\text{N}}{0{,}1} = 77\,647\,\text{N}
+      \end{aligned}
+      $$
+
+      $$
+      A_{s\,erf} = \frac{F_N}{\sigma_{z\,zul}} = \frac{77\,647\,\text{N}}{400\,\text{N/mm}^2} = 194\,\text{mm}^2
+      $$
+
+      M16 hat $A_s = 157\,\text{mm}^2$ (zu klein) → gewählt **M20** ($A_s = 245\,\text{mm}^2$).
+
+  - id: htl-schrauben-1
+    titel: Starre Kupplung mit 8 Schrauben
+    schwierigkeit: 2
+    angabe: |
+      Eine starre Kupplung ist mit 8 Schrauben M12 am Lochkreis $d = 180\,\text{mm}$ verschraubt. Sie
+      überträgt $P = 248\,\text{kW}$ bei $n = 1450\,\text{min}^{-1}$. Reibungszahl des Reibbelags zwischen den
+      Kupplungshälften $\mu = 0{,}22$, Gewinde- und Kopfreibung $\mu_s = \mu_A = 0{,}15$
+      (M12: $P = 1{,}75\,\text{mm}$, $d_2 = 10{,}863\,\text{mm}$).
+
+      Berechne a) das Drehmoment $M$, b) die gesamte Reibkraft $F_{R\,ges}$, c) die Schraubenkraft $F_S$,
+      d) das Anzugsmoment $M_A$.
+    bild: /bilder/maschinenelemente/uebungen/schraubenverbindungen/htl-schrauben-1.png
+    bild_alt: "Welle mit Scheibenkupplung, die beiden Kupplungshälften sind am Lochkreis d verschraubt; das Moment M wirkt an der Welle."
+    ergebnis: 'a) $M = 1633\,\text{N m}$, b) $F_{R\,ges} = 18\,148\,\text{N}$, c) $F_S = 10\,311\,\text{N}$, d) $M_A = 25{,}7\,\text{N m}$'
+    loesungsweg: |
+      a) Leistung = Moment · Winkelgeschwindigkeit:
+
+      $$
+      \begin{aligned}
+      P &= M \cdot \omega = M \cdot \frac{\pi \cdot n}{30} && \mid \cdot \frac{30}{\pi \cdot n} \\
+      M &= \frac{30 \cdot P}{\pi \cdot n} = \frac{30 \cdot 248\,000\,\text{N m/s}}{\pi \cdot 1450\,\text{s}^{-1}} = 1633{,}3\,\text{N m}
+      \end{aligned}
+      $$
+
+      b) Die Reibkräfte wirken am Lochkreisradius:
+
+      $$
+      \begin{aligned}
+      M &= F_{R\,ges} \cdot \frac{d}{2} && \mid \cdot \frac{2}{d} \\
+      F_{R\,ges} &= \frac{2 \cdot 1633{,}3\,\text{N m}}{0{,}180\,\text{m}} = 18\,148\,\text{N}
+      \end{aligned}
+      $$
+
+      c)
+
+      $$
+      \begin{aligned}
+      F_R &= \frac{F_{R\,ges}}{8} = \frac{18\,148\,\text{N}}{8} = 2268{,}4\,\text{N} \\
+      F_S &= \frac{F_R}{\mu} = \frac{2268{,}4\,\text{N}}{0{,}22} = 10\,311\,\text{N}
+      \end{aligned}
+      $$
+
+      d) Steigungswinkel und Reibungswinkel:
+
+      $$
+      \begin{aligned}
+      \tan \alpha &= \frac{P}{\pi \cdot d_2} = \frac{1{,}75\,\text{mm}}{\pi \cdot 10{,}863\,\text{mm}} = 0{,}0513 \\
+      \alpha &= 2{,}94° \\[4pt]
+      \mu_s' &= \frac{\mu_s}{\cos 30°} = \frac{0{,}15}{0{,}866} = 0{,}173 \\
+      \rho' &= \arctan 0{,}173 = 9{,}83°
+      \end{aligned}
+      $$
+
+      Anzugsmoment (Kopfreibung mit $\mu_A = 0{,}15$, nicht mit dem Reibbelag-$\mu$):
+
+      $$
+      \begin{aligned}
+      M_A &= F_S \cdot \left( \tan(\rho' + \alpha) \cdot \frac{d_2}{2} + 0{,}7 \cdot d \cdot \mu_A \right) \\
+      &= 10\,311\,\text{N} \cdot (\tan 12{,}77° \cdot 5{,}432\,\text{mm} + 0{,}7 \cdot 12\,\text{mm} \cdot 0{,}15) \\
+      &= 10\,311\,\text{N} \cdot (1{,}230\,\text{mm} + 1{,}260\,\text{mm}) \\
+      &= 25\,677\,\text{N mm} = 25{,}7\,\text{N m}
+      \end{aligned}
+      $$
+
+  - id: htl-schrauben-6
+    titel: Bauwinde mit 4 Schrauben
+    schwierigkeit: 2
+    angabe: |
+      Trommel und Stirnrad einer Bauwinde sind durch 4 Schrauben verbunden. Höchstlast $F = 35\,\text{kN}$,
+      Lochkreisdurchmesser $l_1 = 650\,\text{mm}$, Trommeldurchmesser $l_2 = 450\,\text{mm}$ (Seildurchmesser
+      vernachlässigen).
+
+      a) Ermittle das ISO-Gewinde unter der Annahme, dass das Drehmoment allein durch Reibschluss übertragen
+      wird ($\mu = 0{,}1$, $\sigma_{z\,zul} = 400\,\text{N/mm}^2$).
+      b) Ermittle das erforderliche Anzugsmoment $M_A$ bei $\mu_s = \mu_A = 0{,}15$
+      (M16: $P = 2\,\text{mm}$, $d_2 = 14{,}701\,\text{mm}$).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schraubenverbindungen/htl-schrauben-6.png
+    bild_alt: "Seiltrommel mit Seil, an dem die Last F hängt; vier Schrauben am äußeren Lochkreis l1, der Trommeldurchmesser ist l2."
+    bild_pruefen: true
+    ergebnis: 'a) M16 ($A_{s\,erf} = 151\,\text{mm}^2$), b) $M_A = 199\,\text{N m}$'
+    loesungsweg: |
+      a) Momentengleichgewicht (mit Durchmessern statt Radien – der Faktor ½ kürzt sich):
+
+      $$
+      \begin{aligned}
+      F \cdot \frac{l_2}{2} &= F_{R\,ges} \cdot \frac{l_1}{2} && \mid \cdot \frac{2}{l_1} \\
+      F_{R\,ges} &= \frac{35\,000\,\text{N} \cdot 450\,\text{mm}}{650\,\text{mm}} = 24\,231\,\text{N} \\
+      F_N &= \frac{F_{R\,ges}}{4 \cdot \mu} = \frac{24\,231\,\text{N}}{4 \cdot 0{,}1} = 60\,577\,\text{N} \\[4pt]
+      A_{s\,erf} &= \frac{F_N}{\sigma_{z\,zul}} = \frac{60\,577\,\text{N}}{400\,\text{N/mm}^2} = 151{,}4\,\text{mm}^2
+      \end{aligned}
+      $$
+
+      Gewählt: **M16** ($A_s = 157\,\text{mm}^2$).
+
+      b)
+
+      $$
+      \begin{aligned}
+      \tan \alpha &= \frac{2\,\text{mm}}{\pi \cdot 14{,}701\,\text{mm}} = 0{,}0433 \qquad \alpha = 2{,}48° \\
+      \rho' &= \arctan \frac{0{,}15}{\cos 30°} = \arctan 0{,}173 = 9{,}83° \\[4pt]
+      M_A &= 60\,577\,\text{N} \cdot (\tan 12{,}31° \cdot 7{,}351\,\text{mm} + 0{,}7 \cdot 16\,\text{mm} \cdot 0{,}15) \\
+      &= 60\,577\,\text{N} \cdot (1{,}603\,\text{mm} + 1{,}680\,\text{mm}) \\
+      &= 198\,900\,\text{N mm} \approx 199\,\text{N m}
+      \end{aligned}
+      $$
+
+  - id: htl-schrauben-7
+    titel: Bauwinde mit 8 Schrauben
+    schwierigkeit: 2
+    angabe: |
+      Trommel und Stirnrad einer Bauwinde sind durch 8 Schrauben verbunden. Höchstlast $F = 45\,\text{kN}$,
+      Trommeldurchmesser $l_1 = 550\,\text{mm}$, Lochkreisdurchmesser $l_2 = 720\,\text{mm}$; der
+      Seildurchmesser ist zu vernachlässigen.
+
+      a) Ermittle das ISO-Gewinde (Reibschluss, $\mu = 0{,}1$, $\sigma_{z\,zul} = 400\,\text{N/mm}^2$).
+      b) Ermittle das Anzugsmoment $M_A$ bei $\mu_s = \mu_A = 0{,}12$.
+      c) Ermittle die Flächenpressung unter dem Schraubenkopf (Auflagefläche siehe TB 8-8).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schraubenverbindungen/htl-schrauben-7.png
+    bild_alt: "Seiltrommel mit Durchmesser l1 und Seil mit der Last F; acht Schrauben am Lochkreis l2."
+    bild_pruefen: true
+    ergebnis: 'a) M16, b) $M_A = 115{,}5\,\text{N m}$, c) $p = 273{,}7\,\text{N/mm}^2$'
+    loesungsweg: |
+      a)
+
+      $$
+      \begin{aligned}
+      F \cdot \frac{l_1}{2} &= F_{R\,ges} \cdot \frac{l_2}{2} && \mid \cdot \frac{2}{l_2} \\
+      F_{R\,ges} &= \frac{45\,000\,\text{N} \cdot 550\,\text{mm}}{720\,\text{mm}} = 34\,375\,\text{N} \\
+      F_R &= \frac{34\,375\,\text{N}}{8} = 4296{,}9\,\text{N} \\
+      F_N &= \frac{F_R}{\mu} = \frac{4296{,}9\,\text{N}}{0{,}1} = 42\,969\,\text{N} \\[4pt]
+      A_{s\,erf} &= \frac{42\,969\,\text{N}}{400\,\text{N/mm}^2} = 107{,}4\,\text{mm}^2
+      \end{aligned}
+      $$
+
+      M12 ($A_s = 84{,}3\,\text{mm}^2$) ist zu klein. M14 ($A_s = 115\,\text{mm}^2$) gehört zur Reihe 2 →
+      gewählt **M16** ($A_s = 157\,\text{mm}^2$, $d_2 = 14{,}701\,\text{mm}$, $P = 2\,\text{mm}$).
+
+      b)
+
+      $$
+      \begin{aligned}
+      \alpha &= \arctan \frac{2\,\text{mm}}{\pi \cdot 14{,}701\,\text{mm}} = 2{,}48° \\
+      \rho' &= \arctan \frac{0{,}12}{\cos 30°} = \arctan 0{,}139 = 7{,}89° \\[4pt]
+      M_A &= F_N \cdot \left( \tan(\rho' + \alpha) \cdot \frac{d_2}{2} + 0{,}7 \cdot d \cdot \mu_A \right) \\
+      &= 42\,969\,\text{N} \cdot (\tan 10{,}37° \cdot 7{,}351\,\text{mm} + 0{,}7 \cdot 16\,\text{mm} \cdot 0{,}12) \\
+      &= 42\,969\,\text{N} \cdot (1{,}345\,\text{mm} + 1{,}344\,\text{mm}) \\
+      &= 115\,540\,\text{N mm} \approx 115{,}5\,\text{N m}
+      \end{aligned}
+      $$
+
+      c) Auflagefläche unter dem Kopf M16 (TB 8-8): $A_p = 157\,\text{mm}^2$
+
+      $$
+      p = \frac{F_N}{A_p} = \frac{42\,969\,\text{N}}{157\,\text{mm}^2} = 273{,}7\,\text{N/mm}^2
+      $$
+
+  - id: htl-schrauben-8
+    titel: Bauwinde – Schrauben 8.8 mit Sicherheit
+    schwierigkeit: 2
+    angabe: |
+      Trommel und Stirnrad einer Bauwinde sind durch 8 Schrauben verbunden. Höchstlast $F = 42\,\text{kN}$,
+      Trommeldurchmesser $l_1 = 560\,\text{mm}$, Lochkreisdurchmesser $l_2 = 700\,\text{mm}$; der
+      Seildurchmesser ist zu vernachlässigen.
+
+      a) Ermittle das ISO-Gewinde (Reibschluss, $\mu = 0{,}11$). Es sind nur Schrauben der Festigkeitsklasse
+      8.8 vorhanden; rechne mit $\sigma_{z\,zul} = R_{eH} / S$ und $S = 1{,}6$.
+      b) Ermittle das Anzugsmoment $M_A$ bei $\mu_s = 0{,}15$ und $\mu_A = 0{,}12$.
+      c) Ermittle die Flächenpressung unter dem Schraubenkopf (TB 8-8).
+    bild: /bilder-pruefen/maschinenelemente/uebungen/schraubenverbindungen/htl-schrauben-7.png
+    bild_alt: "Seiltrommel mit Durchmesser l1 und Seil mit der Last F; acht Schrauben am Lochkreis l2."
+    bild_pruefen: true
+    ergebnis: 'a) M16 ($A_{s\,erf} = 95{,}5\,\text{mm}^2$), b) $M_A = 112{,}5\,\text{N m}$, c) $p = 243{,}2\,\text{N/mm}^2$'
+    loesungsweg: |
+      a)
+
+      $$
+      \begin{aligned}
+      F_{R\,ges} &= \frac{F \cdot l_1}{l_2} = \frac{42\,000\,\text{N} \cdot 560\,\text{mm}}{700\,\text{mm}} = 33\,600\,\text{N} \\
+      F_R &= \frac{33\,600\,\text{N}}{8} = 4200\,\text{N} \\
+      F_N &= \frac{F_R}{\mu} = \frac{4200\,\text{N}}{0{,}11} = 38\,182\,\text{N} \\[4pt]
+      \sigma_{z\,zul} &= \frac{R_{eH}}{S} = \frac{8 \cdot 8 \cdot 10\,\text{N/mm}^2}{1{,}6} = \frac{640\,\text{N/mm}^2}{1{,}6} = 400\,\text{N/mm}^2 \\
+      A_{s\,erf} &= \frac{38\,182\,\text{N}}{400\,\text{N/mm}^2} = 95{,}5\,\text{mm}^2
+      \end{aligned}
+      $$
+
+      M12 ist zu klein, M14 gehört zur Reihe 2 → gewählt **M16**.
+
+      b)
+
+      $$
+      \begin{aligned}
+      \rho' &= \arctan \frac{0{,}15}{\cos 30°} = 9{,}83°, \qquad \alpha = 2{,}48° \\[4pt]
+      M_A &= 38\,182\,\text{N} \cdot (\tan 12{,}31° \cdot 7{,}351\,\text{mm} + 0{,}7 \cdot 16\,\text{mm} \cdot 0{,}12) \\
+      &= 38\,182\,\text{N} \cdot (1{,}603\,\text{mm} + 1{,}344\,\text{mm}) \\
+      &= 112\,540\,\text{N mm} \approx 112{,}5\,\text{N m}
+      \end{aligned}
+      $$
+
+      c)
+
+      $$
+      p = \frac{F_N}{A_p} = \frac{38\,182\,\text{N}}{157\,\text{mm}^2} = 243{,}2\,\text{N/mm}^2
+      $$
