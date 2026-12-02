@@ -1,0 +1,50 @@
+---
+/**
+ * Bindet eine Simulation aus der Bibliothek ein (Simulations-Block).
+ *
+ * Astro kann nur Komponenten hydrieren, die in dieser Datei statisch importiert sind –
+ * deshalb hier eine explizite Liste statt eines dynamischen Zugriffs auf die Registry.
+ * Ein Test prüft, dass jede Simulation der Registry hier vorkommt.
+ */
+import type { SimulationName } from '../simulationen/registry';
+import Balkenlager from '../simulationen/technische-mechanik/Balkenlager.svelte';
+import Gleichgewichtslagen from '../simulationen/technische-mechanik/Gleichgewichtslagen.svelte';
+import Keil from '../simulationen/technische-mechanik/Keil.svelte';
+import KippenGleiten from '../simulationen/technische-mechanik/KippenGleiten.svelte';
+import Knickung from '../simulationen/technische-mechanik/Knickung.svelte';
+import Reibungsfaecher from '../simulationen/technische-mechanik/Reibungsfaecher.svelte';
+import SchiefeEbene from '../simulationen/technische-mechanik/SchiefeEbene.svelte';
+import Schnittgroessen from '../simulationen/technische-mechanik/Schnittgroessen.svelte';
+import Seilreibung from '../simulationen/technische-mechanik/Seilreibung.svelte';
+import Standsicherheit from '../simulationen/technische-mechanik/Standsicherheit.svelte';
+import Federschaltung from '../simulationen/maschinenelemente/Federschaltung.svelte';
+import Lagerlebensdauer from '../simulationen/maschinenelemente/Lagerlebensdauer.svelte';
+import Passung from '../simulationen/maschinenelemente/Passung.svelte';
+import Verspannung from '../simulationen/maschinenelemente/Verspannung.svelte';
+import Zahnradpaar from '../simulationen/maschinenelemente/Zahnradpaar.svelte';
+
+interface Props {
+  name: SimulationName;
+  props?: Record<string, string | number>;
+}
+
+const { name, props = {} } = Astro.props;
+// Die Props wurden beim Laden des Blocks gegen das Schema der Registry geprüft.
+const p = props as Record<string, never>;
+---
+
+{name === 'Balkenlager' && <Balkenlager client:visible {...p} />}
+{name === 'Gleichgewichtslagen' && <Gleichgewichtslagen client:visible {...p} />}
+{name === 'Keil' && <Keil client:visible {...p} />}
+{name === 'KippenGleiten' && <KippenGleiten client:visible {...p} />}
+{name === 'Knickung' && <Knickung client:visible {...p} />}
+{name === 'Reibungsfaecher' && <Reibungsfaecher client:visible {...p} />}
+{name === 'SchiefeEbene' && <SchiefeEbene client:visible {...p} />}
+{name === 'Schnittgroessen' && <Schnittgroessen client:visible {...p} />}
+{name === 'Seilreibung' && <Seilreibung client:visible {...p} />}
+{name === 'Standsicherheit' && <Standsicherheit client:visible {...p} />}
+{name === 'Federschaltung' && <Federschaltung client:visible {...p} />}
+{name === 'Lagerlebensdauer' && <Lagerlebensdauer client:visible {...p} />}
+{name === 'Passung' && <Passung client:visible {...p} />}
+{name === 'Verspannung' && <Verspannung client:visible {...p} />}
+{name === 'Zahnradpaar' && <Zahnradpaar client:visible {...p} />}
