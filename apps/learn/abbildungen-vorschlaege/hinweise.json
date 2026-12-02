@@ -80,6 +80,11 @@
   "/bilder-pruefen/technische-mechanik/02-grafische-methoden/03-vier-kraefte-verfahren-01.png": "Gleichgewicht neu berechnet: F_A ≈ 40,0 N, F₂ (Feder) ≈ 53,4 N, F_B ≈ 51,8 N. Die Bilder 02–05 sind dazu maßstäblich gezeichnet.",
   "/bilder-pruefen/technische-mechanik/02-grafische-methoden/04-resultierende-seileck-01.png": "Statt der vier kleinen Skizzen untereinander: vier Felder im Raster, je ein Schritt des Zusammenfassens.",
   "/bilder-pruefen/technische-mechanik/02-grafische-methoden/04-resultierende-seileck-05.png": "Seileck mit dem Pol aus Bild 04 konstruiert, die Seilstrahlen sind also exakt parallel zu den Polstrahlen. Die Hilfspfeile (S₀, S₁ … an den Knickpunkten) habe ich weggelassen; wenn du sie willst, ergänze ich sie.",
+  "/bilder-pruefen/technische-mechanik/08-festigkeitslehre/02-spannungen-03.png": "Im Original steht bei der Querkraft „(⊥ zum Schnitt)“ – das ist falsch, die Querkraft liegt in der Schnittebene. Ich habe „(∥ zum Schnitt)“ geschrieben (passt auch zur Beschreibung).",
+  "/bilder-pruefen/technische-mechanik/08-festigkeitslehre/03-belastungsarten-06.png": "Die kleinen 3D-Skizzen sind als einfache 2D-Symbole gezeichnet (Zylinder, Laschenverbindung, Stab, Platte).",
+  "/bilder-pruefen/technische-mechanik/08-festigkeitslehre/11-knickung-01.png": "Länge als l (klein, wie sonst im Skript) statt L. Bei Fall 3 schreibe ich wie im Original 2·π²·E·I/l² (genau wäre π²·E·I/(0,49·l²) ≈ 2,04·π²·E·I/l²). Die Knickform von Fall 3 ist die exakte Eigenform.",
+  "/bilder-pruefen/technische-mechanik/08-festigkeitslehre/12-vergleichsspannung-02.png": "Die Summenverteilung ist maßstäblich aus σ_N und σ_b addiert (Nulldurchgang bei einem Viertel der Höhe).",
+  "/bilder-pruefen/technische-mechanik/08-festigkeitslehre/12-vergleichsspannung-03.png": "τ_s als Parabel, τ_t linear; die Summenkurve ist punktweise addiert.",
   "/bilder-pruefen/maschinenelemente/02-normen-toleranzen/03-passungen-02.png": "Original stammt von einer Website (Wasserzeichen). Als Toleranzfeld-Schaubild statt Bauteilansicht gezeichnet.",
   "/bilder-pruefen/maschinenelemente/03-bolzen-stifte/01-bolzen-02.png": "Punkte A–D und Maße t_S/4 weggelassen (im Text nicht verwendet)."
 }
