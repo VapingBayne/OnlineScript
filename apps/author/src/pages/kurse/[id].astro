@@ -1,0 +1,256 @@
+---
+/**
+ * Kurs zusammenstellen: Abschnitte anlegen/umbenennen/verschieben, Bausteine hinzufügen,
+ * verschieben, entfernen. Offizielle Kurse bearbeitet nur der Admin (danach Lernseite neu bauen).
+ */
+import AppLayout from '../../layouts/AppLayout.astro';
+import StatusMarke from '../../components/StatusMarke.astro';
+import { zuSlug, type Status } from '../../lib/anzeige';
+import { istAdmin } from '../../lib/auth';
+import { neuNummerieren, verschieben } from '../../lib/reihenfolge';
+import { neubauAnstossen } from '../../lib/freigabe';
+
+const { db, profil } = Astro.locals;
+const id = Astro.params.id!;
+let meldung: { art: 'erfolg' | 'fehler' | 'info'; text: string } | null = null;
+
+const { data: kurs } = await db.from('kurse').select('id, titel, beschreibung, offiziell, sichtbarkeit, eigentuemer_id, slug').eq('id', id).maybeSingle();
+if (!kurs) return new Response('Kurs nicht gefunden', { status: 404 });
+const darf = kurs.eigentuemer_id === profil!.id || istAdmin(profil);
+
+if (Astro.request.method === 'POST' && darf) {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  const abschnitt = String(form.get('abschnitt') ?? '');
+  const baustein = String(form.get('baustein') ?? '');
+  let fehler: string | null = null;
+  if (aktion === 'abschnitt-neu') {
+    const titel = String(form.get('titel') ?? '').trim();
+    const { data: letzte } = await db.from('kurs_abschnitte').select('nummer').eq('kurs_id', id).order('nummer', { ascending: false }).limit(1);
+    const nummer = (letzte?.[0]?.nummer ?? 0) + 1;
+    const slug = zuSlug(titel) || `abschnitt-${nummer}`;
+    const jahrgang = Number(form.get('jahrgang')) || null;
+    const { error } = await db.from('kurs_abschnitte').insert({ kurs_id: id, nummer, titel, slug, jahrgang });
+    fehler = error ? (error.code === '23505' ? 'Einen Abschnitt mit diesem Namen gibt es schon.' : error.message) : null;
+  } else if (aktion === 'abschnitt-umbenennen') {
+    const { error } = await db.from('kurs_abschnitte').update({ titel: String(form.get('titel') ?? '').trim(), jahrgang: Number(form.get('jahrgang')) || null }).eq('id', abschnitt);
+    fehler = error?.message ?? null;
+  } else if (aktion === 'abschnitt-hoch' || aktion === 'abschnitt-runter') {
+    fehler = await verschieben(db, 'kurs_abschnitte', ['kurs_id', id], { id: abschnitt }, aktion === 'abschnitt-hoch' ? -1 : 1);
+  } else if (aktion === 'abschnitt-loeschen') {
+    const { error } = await db.from('kurs_abschnitte').delete().eq('id', abschnitt);
+    fehler = error?.message ?? null;
+    if (!error) await neuNummerieren(db, 'kurs_abschnitte', ['kurs_id', id], ['id']);
+  } else if (aktion === 'baustein-neu') {
+    const { data: letzte } = await db.from('kurs_eintraege').select('nummer').eq('abschnitt_id', abschnitt).order('nummer', { ascending: false }).limit(1);
+    const { error } = await db.from('kurs_eintraege').insert({ abschnitt_id: abschnitt, baustein_id: baustein, nummer: (letzte?.[0]?.nummer ?? 0) + 1 });
+    fehler = error ? (error.code === '23505' ? 'Dieser Baustein (oder einer mit gleichem Kurznamen) ist in diesem Abschnitt schon enthalten.' : error.message) : null;
+  } else if (aktion === 'baustein-hoch' || aktion === 'baustein-runter') {
+    fehler = await verschieben(db, 'kurs_eintraege', ['abschnitt_id', abschnitt], { abschnitt_id: abschnitt, baustein_id: baustein }, aktion === 'baustein-hoch' ? -1 : 1);
+  } else if (aktion === 'baustein-entfernen') {
+    const { error } = await db.from('kurs_eintraege').delete().eq('abschnitt_id', abschnitt).eq('baustein_id', baustein);
+    fehler = error?.message ?? null;
+    if (!error) await neuNummerieren(db, 'kurs_eintraege', ['abschnitt_id', abschnitt], ['abschnitt_id', 'baustein_id']);
+  } else if (aktion === 'neubau' && istAdmin(profil)) {
+    meldung = { art: 'info', text: await neubauAnstossen(`Kurs „${kurs.titel}“ geändert`) };
+  }
+  if (fehler) meldung = { art: 'fehler', text: fehler };
+  else if (!meldung) {
+    // nach erfolgreicher Änderung neu laden (kein erneutes Absenden beim Aktualisieren)
+    return Astro.redirect(`/kurse/${id}${abschnitt ? `#a-${abschnitt}` : ''}`);
+  }
+}
+
+const { data: abschnitte } = await db
+  .from('kurs_abschnitte')
+  .select('id, nummer, titel, jahrgang, kurs_eintraege(nummer, baustein:bausteine(id, titel, status, veroeffentlichte_version_id))')
+  .eq('kurs_id', id)
+  .order('nummer');
+type Eintrag = { nummer: number; baustein: { id: string; titel: string; status: string; veroeffentlichte_version_id: string | null } | null };
+
+// Bausteine zum Hinzufügen: Suche über ?suche= (freigegebene und eigene, RLS)
+const suche = Astro.url.searchParams.get('suche')?.trim() ?? '';
+const zielAbschnitt = Astro.url.searchParams.get('abschnitt') ?? '';
+const { data: treffer } = suche
+  ? await db.from('bausteine').select('id, titel, status, fach').ilike('titel', `%${suche.replace(/[%,()]/g, ' ')}%`).neq('status', 'gesperrt').order('titel').limit(30)
+  : { data: [] };
+---
+
+<AppLayout titel={kurs.titel} breit>
+  <p class="leise"><a href="/kurse">Kurse</a> ›</p>
+  <div class="kopfzeile">
+    <div>
+      <h1>{kurs.titel}</h1>
+      <p class="leise">{kurs.offiziell ? 'offizieller Kurs (Lernseite)' : `eigener Kurs · ${kurs.sichtbarkeit}`}</p>
+    </div>
+    {
+      kurs.offiziell && istAdmin(profil) && (
+        <form method="post">
+          <input type="hidden" name="aktion" value="neubau" />
+          <button type="submit">Lernseite neu bauen</button>
+        </form>
+      )
+    }
+  </div>
+  {kurs.beschreibung && <p>{kurs.beschreibung}</p>}
+  {meldung && <p class={`meldung ${meldung.art}`}>{meldung.text}</p>}
+  {!darf && <p class="meldung info">Diesen Kurs kannst du ansehen, aber nicht ändern.</p>}
+  {kurs.offiziell && darf && <p class="meldung info">Änderungen an offiziellen Kursen erscheinen auf der Lernseite nach dem nächsten Neubau.</p>}
+
+  {
+    (abschnitte ?? []).map((a, ai) => {
+      const eintraege = ((a.kurs_eintraege ?? []) as Eintrag[]).sort((x, y) => x.nummer - y.nummer);
+      return (
+        <section class="abschnitt" id={`a-${a.id}`}>
+          <header>
+            <h2>
+              {a.nummer}. {a.titel}
+              {a.jahrgang && <span class="leise"> · {a.jahrgang}. Jahrgang/Stufe</span>}
+            </h2>
+            {darf && (
+              <div class="knopfleiste">
+                <form method="post"><input type="hidden" name="abschnitt" value={a.id} /><button name="aktion" value="abschnitt-hoch" disabled={ai === 0} aria-label="Abschnitt nach oben">↑</button></form>
+                <form method="post"><input type="hidden" name="abschnitt" value={a.id} /><button name="aktion" value="abschnitt-runter" disabled={ai === (abschnitte ?? []).length - 1} aria-label="Abschnitt nach unten">↓</button></form>
+                <details class="umbenennen">
+                  <summary>umbenennen</summary>
+                  <form method="post" class="knopfleiste">
+                    <input type="hidden" name="abschnitt" value={a.id} />
+                    <input type="text" name="titel" value={a.titel} required aria-label="Titel" />
+                    <input type="number" name="jahrgang" value={a.jahrgang ?? ''} min="1" max="13" placeholder="Jahrgang" aria-label="Jahrgang" />
+                    <button name="aktion" value="abschnitt-umbenennen">Speichern</button>
+                  </form>
+                </details>
+                {eintraege.length === 0 && (
+                  <form method="post"><input type="hidden" name="abschnitt" value={a.id} /><button name="aktion" value="abschnitt-loeschen" class="gefahr">löschen</button></form>
+                )}
+              </div>
+            )}
+          </header>
+          <ol class="eintraege">
+            {eintraege.map((e, ei) =>
+              e.baustein ? (
+                <li>
+                  <span class="nr">{a.nummer}.{e.nummer}</span>
+                  <a href={`/bausteine/${e.baustein.id}`}>{e.baustein.titel}</a>
+                  <StatusMarke status={e.baustein.status as Status} veroeffentlicht={!!e.baustein.veroeffentlichte_version_id} />
+                  {darf && (
+                    <span class="knopfleiste aktionen">
+                      <form method="post"><input type="hidden" name="abschnitt" value={a.id} /><input type="hidden" name="baustein" value={e.baustein.id} /><button name="aktion" value="baustein-hoch" disabled={ei === 0} aria-label="nach oben">↑</button></form>
+                      <form method="post"><input type="hidden" name="abschnitt" value={a.id} /><input type="hidden" name="baustein" value={e.baustein.id} /><button name="aktion" value="baustein-runter" disabled={ei === eintraege.length - 1} aria-label="nach unten">↓</button></form>
+                      <form method="post"><input type="hidden" name="abschnitt" value={a.id} /><input type="hidden" name="baustein" value={e.baustein.id} /><button name="aktion" value="baustein-entfernen" class="gefahr" aria-label="aus dem Abschnitt entfernen">✕</button></form>
+                    </span>
+                  )}
+                </li>
+              ) : null,
+            )}
+          </ol>
+          {darf && (
+            <div class="hinzufuegen">
+              <form method="get" action={`#a-${a.id}`} class="knopfleiste">
+                <input type="hidden" name="abschnitt" value={a.id} />
+                <input type="search" name="suche" placeholder="Baustein suchen (Titel)" value={zielAbschnitt === a.id ? suche : ''} aria-label="Baustein suchen" />
+                <button type="submit">Suchen</button>
+                <a href={`/bausteine/neu?abschnitt=${a.id}`}>oder neuen Baustein anlegen</a>
+              </form>
+              {zielAbschnitt === a.id && suche && (
+                <ul class="treffer">
+                  {(treffer ?? []).length === 0 && <li class="leise">Nichts gefunden.</li>}
+                  {(treffer ?? []).map((t) => (
+                    <li>
+                      <form method="post" class="knopfleiste">
+                        <input type="hidden" name="abschnitt" value={a.id} />
+                        <input type="hidden" name="baustein" value={t.id} />
+                        <button name="aktion" value="baustein-neu">+ hinzufügen</button>
+                        <span>{t.titel}</span>
+                        <StatusMarke status={t.status as Status} />
+                      </form>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </section>
+      );
+    })
+  }
+
+  {
+    darf && (
+      <form method="post" class="knopfleiste neu">
+        <input type="hidden" name="aktion" value="abschnitt-neu" />
+        <input type="text" name="titel" required placeholder="Neuer Abschnitt, z. B. „Kräfte und Momente“" aria-label="Titel des neuen Abschnitts" />
+        <input type="number" name="jahrgang" min="1" max="13" placeholder="Jahrgang (optional)" aria-label="Jahrgang" />
+        <button type="submit" class="primaer">+ Abschnitt</button>
+      </form>
+    )
+  }
+</AppLayout>
+
+<style>
+  .abschnitt {
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .abschnitt header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .abschnitt h2 {
+    margin: 0.25rem 0;
+    font-size: 1.15rem;
+  }
+  .abschnitt form {
+    margin: 0;
+  }
+  .abschnitt button {
+    padding: 0.15rem 0.5rem;
+  }
+  .eintraege {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0;
+  }
+  .eintraege li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--flaeche-2);
+  }
+  .nr {
+    min-width: 2.5rem;
+    color: var(--text-leise);
+  }
+  .aktionen {
+    margin-left: auto;
+  }
+  .hinzufuegen {
+    margin-top: 0.5rem;
+  }
+  .hinzufuegen input[type='search'] {
+    width: auto;
+    min-width: 16rem;
+  }
+  .treffer {
+    list-style: none;
+    padding: 0;
+  }
+  .neu input[type='text'] {
+    width: auto;
+    flex: 1 1 18rem;
+  }
+  .neu input[type='number'] {
+    width: 10rem;
+  }
+  .umbenennen summary {
+    cursor: pointer;
+    color: var(--link);
+  }
+</style>

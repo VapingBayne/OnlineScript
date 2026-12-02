@@ -1,0 +1,188 @@
+---
+/** Arbeitsblatt zusammenstellen: Aufgaben suchen, hinzufügen, ordnen, entfernen */
+import AppLayout from '../../../layouts/AppLayout.astro';
+import { neuNummerieren, verschieben } from '../../../lib/reihenfolge';
+import { SCHULSTUFEN, ladeStammdaten } from '../../../lib/stammdaten';
+
+const { db } = Astro.locals;
+const id = Astro.params.id!;
+const { data: blatt } = await db.from('arbeitsblaetter').select('id, titel').eq('id', id).maybeSingle();
+if (!blatt) return new Response('Nicht gefunden', { status: 404 });
+let fehler = '';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  const aufgabe = String(form.get('aufgabe') ?? '');
+  let f: string | null = null;
+  if (aktion === 'titel') {
+    const { error } = await db.from('arbeitsblaetter').update({ titel: String(form.get('titel') ?? '').trim() }).eq('id', id);
+    f = error?.message ?? null;
+  } else if (aktion === 'hinzufuegen') {
+    const { data: letzte } = await db.from('arbeitsblatt_aufgaben').select('nummer').eq('arbeitsblatt_id', id).order('nummer', { ascending: false }).limit(1);
+    const { error } = await db.from('arbeitsblatt_aufgaben').insert({ arbeitsblatt_id: id, aufgabe_id: aufgabe, nummer: (letzte?.[0]?.nummer ?? 0) + 1 });
+    f = error ? (error.code === '23505' ? 'Diese Aufgabe ist schon auf dem Blatt.' : error.message) : null;
+  } else if (aktion === 'hoch' || aktion === 'runter') {
+    f = await verschieben(db, 'arbeitsblatt_aufgaben', ['arbeitsblatt_id', id], { arbeitsblatt_id: id, aufgabe_id: aufgabe }, aktion === 'hoch' ? -1 : 1);
+  } else if (aktion === 'entfernen') {
+    const { error } = await db.from('arbeitsblatt_aufgaben').delete().eq('arbeitsblatt_id', id).eq('aufgabe_id', aufgabe);
+    f = error?.message ?? null;
+    if (!error) await neuNummerieren(db, 'arbeitsblatt_aufgaben', ['arbeitsblatt_id', id], ['arbeitsblatt_id', 'aufgabe_id']);
+  } else if (aktion === 'loeschen') {
+    await db.from('arbeitsblatt_aufgaben').delete().eq('arbeitsblatt_id', id);
+    const { error } = await db.from('arbeitsblaetter').delete().eq('id', id);
+    if (!error) return Astro.redirect('/arbeitsblaetter');
+    f = error.message;
+  }
+  if (f) fehler = f;
+  else return Astro.redirect(`/arbeitsblaetter/${id}${Astro.url.search}`);
+}
+
+const { data: eintraege } = await db
+  .from('arbeitsblatt_aufgaben')
+  .select('nummer, aufgabe:aufgaben(id, schwierigkeit, version:aufgabe_versionen!aufgaben_aktuelle_version_fk(inhalt), online:aufgabe_versionen!aufgaben_veroeffentlichte_version_fk(inhalt))')
+  .eq('arbeitsblatt_id', id)
+  .order('nummer');
+type Zeile = { nummer: number; aufgabe: { id: string; schwierigkeit: number; version: { inhalt: { titel: string } } | null; online: { inhalt: { titel: string } } | null } | null };
+const liste = (eintraege ?? []) as unknown as Zeile[];
+const vorhanden = new Set(liste.map((e) => e.aufgabe?.id));
+
+// Suche im Pool
+const p = Astro.url.searchParams;
+const q = p.get('q')?.trim() ?? '';
+const fach = p.get('fach') ?? '';
+const stufe = Number(p.get('stufe')) || 0;
+const stammdaten = await ladeStammdaten(db);
+let suche = db
+  .from('aufgaben')
+  .select('id, schwierigkeit, version:aufgabe_versionen!aufgaben_aktuelle_version_fk!inner(inhalt), baustein:bausteine(titel)')
+  .neq('status', 'gesperrt')
+  .limit(40);
+if (q) suche = suche.ilike('version.inhalt->>titel', `%${q}%`);
+if (fach) suche = suche.eq('fach', fach);
+if (stufe) suche = suche.contains('schulstufen', [stufe]);
+const { data: treffer } = q || fach || stufe ? await suche : { data: [] };
+const STERNE = ['', '●○○', '●●○', '●●●'];
+---
+
+<AppLayout titel={blatt.titel} breit>
+  <p class="leise"><a href="/arbeitsblaetter">Arbeitsblätter</a> ›</p>
+  <div class="kopfzeile">
+    <form method="post" class="knopfleiste">
+      <input type="hidden" name="aktion" value="titel" />
+      <input type="text" name="titel" value={blatt.titel} required aria-label="Titel" class="titel" />
+      <button type="submit">Umbenennen</button>
+    </form>
+    <div class="knopfleiste">
+      <a class="knopf primaer" href={`/arbeitsblaetter/${id}/druck`} target="_blank" rel="noopener">Übungsblatt drucken ↗</a>
+      <a class="knopf" href={`/arbeitsblaetter/${id}/druck?loesungen=1`} target="_blank" rel="noopener">Lösungsblatt ↗</a>
+    </div>
+  </div>
+  {fehler && <p class="meldung fehler">{fehler}</p>}
+
+  <div class="spalten">
+    <section>
+      <h2>Auf dem Blatt ({liste.length})</h2>
+      {liste.length === 0 && <p class="leise">Noch leer – rechts Aufgaben suchen und hinzufügen.</p>}
+      <ol class="liste">
+        {
+          liste.map((e, i) =>
+            e.aufgabe ? (
+              <li>
+                <span>
+                  {e.nummer}. <a href={`/aufgaben/${e.aufgabe.id}?tab=vorschau`}>{(e.aufgabe.version ?? e.aufgabe.online)?.inhalt.titel}</a> <span class="leise">{STERNE[e.aufgabe.schwierigkeit]}</span>
+                </span>
+                <span class="knopfleiste">
+                  <form method="post"><input type="hidden" name="aufgabe" value={e.aufgabe.id} /><button name="aktion" value="hoch" disabled={i === 0} aria-label="nach oben">↑</button></form>
+                  <form method="post"><input type="hidden" name="aufgabe" value={e.aufgabe.id} /><button name="aktion" value="runter" disabled={i === liste.length - 1} aria-label="nach unten">↓</button></form>
+                  <form method="post"><input type="hidden" name="aufgabe" value={e.aufgabe.id} /><button name="aktion" value="entfernen" class="gefahr" aria-label="entfernen">✕</button></form>
+                </span>
+              </li>
+            ) : null,
+          )
+        }
+      </ol>
+      <form method="post" onsubmit="return confirm('Arbeitsblatt löschen? Die Aufgaben selbst bleiben erhalten.')">
+        <button name="aktion" value="loeschen" class="link-knopf">Arbeitsblatt löschen</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Aufgaben suchen</h2>
+      <form method="get" class="filter">
+        <label>Titel <input type="search" name="q" value={q} /></label>
+        <label
+          >Fach
+          <select name="fach">
+            <option value="">alle</option>
+            {stammdaten.faecher.map((f) => <option value={f.slug} selected={f.slug === fach}>{f.titel}</option>)}
+          </select>
+        </label>
+        <label
+          >Stufe
+          <select name="stufe">
+            <option value="">alle</option>
+            {SCHULSTUFEN.map((s) => <option value={s} selected={s === stufe}>{s}.</option>)}
+          </select>
+        </label>
+        <button type="submit">Suchen</button>
+      </form>
+      <ul class="liste">
+        {
+          (treffer ?? []).map((t) => (
+            <li>
+              <span>
+                <a href={`/aufgaben/${t.id}?tab=vorschau`} target="_blank" rel="noopener">{(t.version as { inhalt: { titel: string } }).inhalt.titel}</a>{' '}
+                <span class="leise">{STERNE[t.schwierigkeit]} {(t.baustein as { titel: string } | null)?.titel ?? ''}</span>
+              </span>
+              {vorhanden.has(t.id) ? (
+                <span class="leise">auf dem Blatt</span>
+              ) : (
+                <form method="post">
+                  <input type="hidden" name="aufgabe" value={t.id} />
+                  <button name="aktion" value="hinzufuegen">+ hinzufügen</button>
+                </form>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</AppLayout>
+
+<style>
+  .titel {
+    font-size: 1.3rem;
+    font-weight: 700;
+    min-width: 18rem;
+  }
+  .spalten {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 55rem) {
+    .spalten {
+      grid-template-columns: 1fr;
+    }
+  }
+  .liste {
+    list-style: none;
+    padding: 0;
+  }
+  .liste li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--flaeche-2);
+  }
+  .liste form {
+    margin: 0;
+  }
+  .liste button {
+    padding: 0.15rem 0.5rem;
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+/** Eigene Arbeitsblätter (Zusammenstellung von Aufgaben aus dem Pool) */
+import AppLayout from '../../layouts/AppLayout.astro';
+import { datum } from '../../lib/anzeige';
+
+const { db, profil } = Astro.locals;
+let fehler = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const titel = String(form.get('titel') ?? '').trim();
+  if (titel.length < 2) fehler = 'Bitte einen Titel angeben.';
+  else {
+    const { data, error } = await db.from('arbeitsblaetter').insert({ titel, eigentuemer_id: profil!.id }).select('id').single();
+    if (data) return Astro.redirect(`/arbeitsblaetter/${data.id}`);
+    fehler = error?.message ?? 'Anlegen fehlgeschlagen.';
+  }
+}
+const { data: blaetter } = await db
+  .from('arbeitsblaetter')
+  .select('id, titel, geaendert_am, arbeitsblatt_aufgaben(count)')
+  .eq('eigentuemer_id', profil!.id)
+  .order('geaendert_am', { ascending: false });
+---
+
+<AppLayout titel="Arbeitsblätter">
+  <p class="leise"><a href="/aufgaben">Aufgaben</a> ›</p>
+  <h1>Arbeitsblätter</h1>
+  <p class="leise">Stelle Aufgaben aus dem Pool zu einem Arbeitsblatt zusammen – mit Druckansicht (A4, Platz zum Rechnen) und Lösungsblatt.</p>
+  {fehler && <p class="meldung fehler">{fehler}</p>}
+  <form method="post" class="knopfleiste">
+    <input type="text" name="titel" required placeholder="Titel, z. B. „Wiederholung Auflagerkräfte“" aria-label="Titel des neuen Arbeitsblatts" style="max-width: 26rem" />
+    <button type="submit" class="primaer">+ Neues Arbeitsblatt</button>
+  </form>
+  <ul>
+    {
+      (blaetter ?? []).map((b) => (
+        <li>
+          <a href={`/arbeitsblaetter/${b.id}`}>{b.titel}</a>{' '}
+          <span class="leise">
+            · {(b.arbeitsblatt_aufgaben as { count: number }[])[0]?.count ?? 0} Aufgaben · {datum(b.geaendert_am)}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</AppLayout>

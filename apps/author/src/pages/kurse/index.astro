@@ -1,0 +1,110 @@
+---
+/** Kurse: eigene Zusammenstellungen und offizielle Kurse */
+import AppLayout from '../../layouts/AppLayout.astro';
+import { zuSlug } from '../../lib/anzeige';
+import { ladeStammdaten } from '../../lib/stammdaten';
+
+const { db, profil } = Astro.locals;
+const stammdaten = await ladeStammdaten(db);
+let fehler = '';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const titel = String(form.get('titel') ?? '').trim();
+  const basis = zuSlug(titel);
+  if (titel.length < 2 || !basis) fehler = 'Bitte einen Titel angeben.';
+  else {
+    // Kurs-Kurznamen sind global eindeutig → bei Bedarf Zähler anhängen
+    for (let i = 1; i <= 50; i++) {
+      const slug = i === 1 ? basis : `${basis}-${i}`;
+      const { data, error } = await db
+        .from('kurse')
+        .insert({
+          titel,
+          slug,
+          beschreibung: String(form.get('beschreibung') ?? '').trim() || null,
+          fach: String(form.get('fach') ?? '') || null,
+          eigentuemer_id: profil!.id,
+          sichtbarkeit: 'privat',
+        })
+        .select('id')
+        .single();
+      if (data) return Astro.redirect(`/kurse/${data.id}`);
+      if (error?.code !== '23505') {
+        fehler = error?.message ?? 'Anlegen fehlgeschlagen.';
+        break;
+      }
+    }
+  }
+}
+
+const { data: kurse } = await db
+  .from('kurse')
+  .select('id, titel, beschreibung, offiziell, sichtbarkeit, eigentuemer_id, kurs_abschnitte(count), farbe')
+  .order('offiziell', { ascending: false })
+  .order('reihenfolge')
+  .order('titel');
+const eigene = (kurse ?? []).filter((k) => k.eigentuemer_id === profil!.id && !k.offiziell);
+const offizielle = (kurse ?? []).filter((k) => k.offiziell);
+const andere = (kurse ?? []).filter((k) => !k.offiziell && k.eigentuemer_id !== profil!.id);
+const abschnitte = (k: { kurs_abschnitte: unknown }) => (k.kurs_abschnitte as { count: number }[])[0]?.count ?? 0;
+---
+
+<AppLayout titel="Kurse">
+  <h1>Kurse</h1>
+  <p class="leise">
+    Ein Kurs ist eine Zusammenstellung von Bausteinen in Abschnitten (z. B. Kapiteln). Eigene Kurse kannst du ohne
+    Prüfung aus freigegebenen und eigenen Bausteinen zusammenstellen. Klassen zuweisen kommt in einer späteren Ausbaustufe.
+  </p>
+  {fehler && <p class="meldung fehler">{fehler}</p>}
+
+  <h2>Meine Kurse</h2>
+  {eigene.length === 0 && <p class="leise">Noch keine eigenen Kurse.</p>}
+  <div class="karten">
+    {eigene.map((k) => <a class="karte" href={`/kurse/${k.id}`}><h3>{k.titel}</h3><p class="leise">{abschnitte(k)} Abschnitte · {k.sichtbarkeit}</p></a>)}
+  </div>
+  <details>
+    <summary><strong>+ Neuer Kurs</strong></summary>
+    <form method="post" class="formular">
+      <label>Titel <input type="text" name="titel" required minlength="2" /></label>
+      <label>Beschreibung (optional) <textarea name="beschreibung" rows="2"></textarea></label>
+      <label
+        >Fach
+        <select name="fach">
+          <option value="">–</option>
+          {stammdaten.faecher.map((f) => <option value={f.slug}>{f.titel}</option>)}
+        </select>
+      </label>
+      <div><button type="submit" class="primaer">Kurs anlegen</button></div>
+    </form>
+  </details>
+
+  <h2>Offizielle Kurse</h2>
+  <div class="karten">
+    {offizielle.map((k) => <a class="karte" href={`/kurse/${k.id}`} style={k.farbe ? `border-left: 5px solid ${k.farbe}` : undefined}><h3>{k.titel}</h3><p class="leise">{abschnitte(k)} Abschnitte</p></a>)}
+  </div>
+
+  {
+    andere.length > 0 && (
+      <>
+        <h2>Kurse anderer Lehrer</h2>
+        <div class="karten">
+          {andere.map((k) => <a class="karte" href={`/kurse/${k.id}`}><h3>{k.titel}</h3><p class="leise">{abschnitte(k)} Abschnitte</p></a>)}
+        </div>
+      </>
+    )
+  }
+</AppLayout>
+
+<style>
+  a.karte {
+    text-decoration: none;
+    color: inherit;
+  }
+  a.karte:hover {
+    border-color: var(--akzent);
+  }
+  details {
+    margin: 1rem 0;
+  }
+</style>

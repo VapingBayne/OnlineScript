@@ -1,0 +1,97 @@
+---
+/**
+ * Druckansicht eines Arbeitsblatts (A4, Platz zum Rechnen) – gleiche Komponenten und
+ * print.css wie die Lernseite. ?loesungen=1 zeigt das Lösungsblatt.
+ */
+import 'katex/dist/katex.min.css';
+import '@core/styles/global.css';
+import '@core/styles/print.css';
+import UebungDruck from '@core/components/exercises/UebungDruck.astro';
+import type { AufgabeInhalt } from '@core/schemas/inhalte';
+import { medienUrl } from '../../../lib/medien';
+
+const { db } = Astro.locals;
+const id = Astro.params.id!;
+const loesungen = Astro.url.searchParams.get('loesungen') === '1';
+const { data: blatt } = await db.from('arbeitsblaetter').select('titel').eq('id', id).maybeSingle();
+if (!blatt) return new Response('Nicht gefunden', { status: 404 });
+const { data: eintraege } = await db
+  .from('arbeitsblatt_aufgaben')
+  .select('nummer, aufgabe:aufgaben(slug, schwierigkeit, version:aufgabe_versionen!aufgaben_aktuelle_version_fk(inhalt), online:aufgabe_versionen!aufgaben_veroeffentlichte_version_fk(inhalt))')
+  .eq('arbeitsblatt_id', id)
+  .order('nummer');
+type Zeile = { nummer: number; aufgabe: { slug: string; schwierigkeit: number; version: { inhalt: AufgabeInhalt } | null; online: { inhalt: AufgabeInhalt } | null } | null };
+const zeilen = (eintraege ?? []) as unknown as Zeile[];
+const bildIds = zeilen.flatMap((e) => ((e.aufgabe?.version ?? e.aufgabe?.online)?.inhalt.bild ? [(e.aufgabe!.version ?? e.aufgabe!.online)!.inhalt.bild!] : []));
+const { data: pruefMedien } = bildIds.length ? await db.from('medien').select('id').in('id', bildIds).eq('pruefen', true) : { data: [] };
+const pruefen = new Set((pruefMedien ?? []).map((m) => m.id));
+const beispiele = zeilen.flatMap((e) => {
+  const inhalt = (e.aufgabe?.version ?? e.aufgabe?.online)?.inhalt;
+  if (!e.aufgabe || !inhalt) return [];
+  return [
+    {
+      id: e.aufgabe.slug,
+      titel: inhalt.titel,
+      schwierigkeit: e.aufgabe.schwierigkeit,
+      angabe: inhalt.angabe,
+      ergebnis: inhalt.ergebnis,
+      loesungsweg: inhalt.loesungsweg,
+      bild: inhalt.bild ? medienUrl(inhalt.bild) : undefined,
+      bild_alt: inhalt.bild_alt,
+      bild_pruefen: !!inhalt.bild && pruefen.has(inhalt.bild),
+    },
+  ];
+});
+---
+
+<!doctype html>
+<html lang="de-AT" class:list={{ 'mit-loesungen': loesungen }}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{blatt.titel}{loesungen ? ' – Lösungen' : ''}</title>
+  </head>
+  <body>
+    <div class="knopfreihe no-print">
+      <button type="button" class="knopf" id="drucken">Drucken</button>
+      {loesungen ? <a class="knopf sekundaer" href="?">Übungsblatt anzeigen</a> : <a class="knopf sekundaer" href="?loesungen=1">Lösungsblatt anzeigen</a>}
+    </div>
+    <div class="druckblatt">
+      <header class="druckkopf">
+        <div>
+          <h1>
+            {blatt.titel}
+            <span class="nur-angabe"> – Übungsblatt</span>
+            <span class="nur-loesung"> – Lösungsblatt</span>
+          </h1>
+        </div>
+        <div class="felder">
+          <span>Name:</span><span class="linie"></span>
+          <span>Klasse:</span><span class="linie"></span>
+          <span>Datum:</span><span class="linie"></span>
+        </div>
+      </header>
+      {beispiele.map((b, i) => <UebungDruck beispiel={b} nummer={i + 1} intern />)}
+    </div>
+    <script>
+      document.getElementById('drucken')?.addEventListener('click', () => window.print());
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0 auto;
+    max-width: var(--breite);
+    padding: 1rem;
+    background: var(--hintergrund);
+    color: var(--text);
+    font-family: var(--schrift);
+  }
+  .knopfreihe {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+</style>
