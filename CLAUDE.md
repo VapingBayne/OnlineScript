@@ -362,6 +362,20 @@ Zugriffsrechte ausschließlich über **Row Level Security** in Postgres, nicht n
    - Im Zweifel als `pruefen` markieren.
    - Ab der Migration in die Datenbank: `pruefen`-Bilder nur in den privaten Bucket, nie in `oeffentlich`.
      Beim Hochladen in der Autoren-App sind Alternativtext und die Bestätigung der Rechte Pflicht.
+   - **OFFEN – vor dem Live-Betrieb mit fremden Autoren klären (Haftung für Uploads anderer):** Der
+     Betreiber darf nicht für urheberrechtswidrige Inhalte haften, die andere Lehrer hochladen. Zu
+     bedenken und rechtlich prüfen lassen (Anwalt, ggf. Wirtschaftskammer):
+     - Nutzungsbedingungen für Autoren: Zusicherung, alle Rechte zu besitzen, und Freistellung des
+       Betreibers von Ansprüchen Dritter. Zustimmung beim ersten Login protokollieren.
+     - Pro Upload speichern, wer was wann hochgeladen und die Rechte bestätigt hat (`medien.hochgeladen_von`,
+       `rechte_bestaetigt`, Zeitstempel). Löschen nur als Markierung, damit der Nachweis bleibt.
+     - Meldefunktion („Inhalt melden“) auf der Lernseite und ein dokumentierter Ablauf, gemeldete Inhalte
+       sofort zu sperren (Notice-and-Takedown, Host-Provider-Privileg nach ECG/DSA).
+     - Achtung: Eine inhaltliche Prüfung durch den Admin vor der Freigabe kann dazu führen, dass der
+       Betreiber sich die Inhalte „zu eigen macht“ und das Host-Provider-Privileg verliert → die Prüfung
+       klar als fachliche Prüfung (Didaktik, Formeln) beschreiben, die Rechte bleiben beim Autor; die
+       genaue Gestaltung von einem Anwalt bestätigen lassen.
+     - Bei kommerziellem Betrieb (Abos) zusätzlich § 18c UrhG (Plattformen für geteilte Inhalte) prüfen.
 6. **Barrierefreiheit:** semantisches HTML, Tastaturbedienung, ausreichende Kontraste,
    Alternativtexte für Bilder.
 7. **Qualität:** TypeScript strict, keine `any` ohne Begründung. Berechnungslogik mit Vitest
