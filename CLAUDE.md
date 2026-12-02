@@ -87,12 +87,28 @@ Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz 
 
 ## Ordnerstruktur
 
+Monorepo mit npm workspaces. Aliase: `@/…` = `apps/lernen/src/…`, `@kern/…` = `packages/kern/src/…`.
+Eine gemeinsame `.env` im Projektordner für alle Apps. `npm run dev|build|test` im Projektordner.
+
 ```
 /
 ├─ CLAUDE.md
-├─ astro.config.mjs
+├─ package.json              # Workspaces, Skripte leiten an apps/lernen weiter
+├─ vitest.config.ts          # Tests aller Pakete
 ├─ .env.example              # alle Variablen mit Platzhaltern, OHNE echte Werte
-├─ src/
+├─ packages/kern/src/        # gemeinsam für Lernseite und Autoren-App
+│  ├─ schemas/inhalte.ts     # zod-Schemas (Fach, Kapitel, Unterkapitel, Quiz, Übungen)
+│  ├─ components/            # inhalt/ (Merksatz, Beispiel, Abbildung), quiz/, uebungen/,
+│  │                         # simulationen/<fach>/<Name>.svelte
+│  ├─ lib/                   # Berechnungen (mechanik/, maschinenelemente/), quiz, format, markdown, tex, urls
+│  └─ styles/                # global.css, print.css, simulation.css
+├─ apps/autor/               # Autoren-App (Phase 2, folgt)
+├─ betrieb/                  # Docker Compose für den eigenen Server (Phase 2, folgt)
+├─ apps/lernen/              # Lernseite (statisch)
+│  ├─ astro.config.mjs
+│  ├─ scripts/abbildungen-pruefen.mjs
+│  ├─ public/bilder/<fach>/…, public/bilder-pruefen/… (nicht in Git)
+│  └─ src/
 │  ├─ content/
 │  │  ├─ faecher/            # ein YAML/MD pro Fach (Titel, Beschreibung, Reihenfolge, Farbe)
 │  │  ├─ kapitel/
@@ -103,14 +119,10 @@ Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz 
 │  │  │  └─ <fach>/<kapitel>/<unterkapitel>.yaml   # Slugs ohne Nummern
 │  │  └─ uebungen/
 │  │     └─ <fach>/<kapitel>/<unterkapitel>.yaml
-│  ├─ content.config.ts      # Schemas (zod) für alle Collections
+│  ├─ content.config.ts      # Collections (Schemas aus @kern/schemas/inhalte)
 │  ├─ components/
 │  │  ├─ layout/             # Header, Sidebar, Breadcrumbs, Footer, Farbschema-Umschalter
-│  │  ├─ inhalt/             # Merksatz, Beispiel, Abbildung (in MDX ohne Import nutzbar)
-│  │  ├─ quiz/               # Quiz.svelte + Fragetypen
-│  │  ├─ uebungen/           # Übungsansicht, Lösungs-Toggle, Druckansicht
-│  │  └─ simulationen/
-│  │     └─ <fach>/<Name>.svelte
+│  │  └─ suche/
 │  ├─ layouts/
 │  ├─ pages/
 │  │  ├─ index.astro                         # Fachauswahl
@@ -120,13 +132,8 @@ Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz 
 │  │  ├─ [fach]/[kapitel]/[unterkapitel]/quiz.astro       # Quiz
 │  │  ├─ [fach]/[kapitel]/[unterkapitel]/uebungen.astro   # Übungen online
 │  │  └─ [fach]/[kapitel]/[unterkapitel]/druck.astro      # Druck (?loesungen=1 für Lösungsblatt)
-│  ├─ lib/                   # Hilfsfunktionen (Quiz-Auswertung, Einheiten, Formatierung)
-│  └─ styles/
-│     ├─ global.css
-│     └─ print.css
-├─ public/
-│  └─ bilder/<fach>/...
-└─ supabase/                 # erst ab Phase 2
+│  └─ lib/                   # inhalte.ts (Inhaltsbaum), krumen.ts (Brotkrumen)
+└─ supabase/                 # ab Phase 2
    ├─ migrations/
    └─ seed.sql
 ```

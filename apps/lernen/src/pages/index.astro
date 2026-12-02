@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ladeInhalte } from '@/lib/inhalte';
+import { pfad } from '@kern/lib/urls';
+
+const { faecher, kapitel } = await ladeInhalte();
+const anzahl = (fach: string) => kapitel.filter((k) => k.fach === fach).length;
+---
+
+<BaseLayout titel="Unterrichtsskripte" beschreibung="Interaktive Unterrichtsskripte mit Theorie, Simulationen, Quizzes und Übungen.">
+  <h1>Interaktive Unterrichtsskripte</h1>
+  <p class="leise">Theorie, Simulationen, Quizzes und Übungsbeispiele – wähle ein Fach.</p>
+
+  <ul class="kacheln">
+    {
+      faecher.map((f) => {
+        const n = anzahl(f.id);
+        return (
+          <li style={`--fach-farbe: ${f.data.farbe}`}>
+            <a href={pfad(f.id)}>
+              <h2>{f.data.titel}</h2>
+              <p>{f.data.beschreibung}</p>
+              <span class="badge">{n === 1 ? '1 Kapitel' : `${n} Kapitel`}</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .kacheln {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+
+  .kacheln a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--rand);
+    border-top: 6px solid var(--fach-farbe);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.1s ease;
+  }
+
+  .kacheln a:hover {
+    transform: translateY(-2px);
+    border-color: var(--fach-farbe);
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  p {
+    flex: 1;
+    color: var(--text-leise);
+  }
+
+  .badge {
+    align-self: flex-start;
+  }
+</style>

@@ -1,0 +1,248 @@
+---
+titel: Seilreibung und Bandbremse
+nummer: 10
+lernziele:
+  - die drei Fälle der Seilreibung unterscheiden
+  - die Euler-Eytelwein'sche Formel anwenden und die größere Seilkraft richtig zuordnen
+  - den Umschlingungswinkel im Bogenmaß angeben
+  - Seilkräfte beim Heben und Senken einer Last über eine feste Rolle berechnen
+  - Bandkräfte und Bremsmoment einer einfachen Bandbremse berechnen
+status: entwurf
+---
+
+import Seilreibung from '@kern/components/simulationen/technische-mechanik/Seilreibung.svelte';
+
+Unter **Seilreibung** versteht man die Reibung zwischen einer Rolle (einem Zylinder) und einem
+Seil, das die Rolle ganz oder teilweise umschlingt.
+
+## Drei Fälle
+
+<Abbildung src="/bilder/technische-mechanik/05-reibung/10-seilreibung-01.png" beschreibung="Drei Fälle der Seilreibung, jeweils Seil über eine Rolle mit zwei Massen: oben Rolle und Seil feststehend (F_1 = F_2 ohne Reibung); Mitte Rolle feststehend, Seil rutscht (F_1 größer als F_2); unten Rolle und Seil in Bewegung (F_1 größer als F_2). Am Umfang verteilte Normalkräfte ΔF_N und Reibungskräfte ΔF_R." />
+
+1. **Rolle und Seil stehen still**, z. B. ein Schiffstau, das um einen Poller gewickelt ist,
+   oder ein Pferd, das vor dem Saloon an einen Balken gebunden ist.
+2. **Rolle fest, Seil bewegt** (oder umgekehrt), z. B. beim Abseilen einer Person oder Last.
+3. **Rolle und Seil bewegen sich gemeinsam**, z. B. beim Riementrieb.
+
+Die Reibungs- und Normalkräfte zwischen Seil und Rolle denkt man sich als viele kleine Kräfte
+$\Delta F_R$ und $\Delta F_N$ entlang der Berührungsfläche verteilt.
+
+- In den Fällen 1 und 3 rechnet man mit der **Haftgrenze**: Aus $\Delta F_{R0} \le \mu_0 \cdot \Delta F_N$
+  lässt sich nur der Grenzzustand $\Delta F_{R0} = \mu_0 \cdot \Delta F_N$ berechnen.
+- Im Fall 2 rutscht das Seil, es gilt **Gleitreibung**: $\Delta F_R = \mu \cdot \Delta F_N$.
+
+## Euler-Eytelwein'sche Formel
+
+Alle drei Fälle werden mit **einer** Formel berechnet. Entscheidend ist, in welche Richtung sich
+das Seil relativ zur Rolle bewegt oder bewegen will (**Bewegungstendenz**).
+
+<Abbildung src="/bilder/technische-mechanik/05-reibung/10-seilreibung-02.png" beschreibung="Seil um eine Rolle mit dem Umschlingungswinkel α; die Bewegungstendenz zeigt in Richtung F_1, daher ist F_1 die größere Kraft." breite={340} />
+
+<Merksatz titel="Euler-Eytelwein">
+
+Zeigt $F_1$ in Richtung der Bewegungstendenz, ist $F_1$ die **größere** Kraft:
+
+$$
+F_1 = F_2 \cdot e^{\mu_0 \alpha}
+\qquad\text{bzw.}\qquad
+F_2 = \frac{F_1}{e^{\mu_0 \alpha}} = F_1 \cdot e^{-\mu_0 \alpha}
+$$
+
+$\mu_0$ … Haftreibungszahl (rutscht das Seil: Gleitreibungszahl $\mu$),
+$\alpha$ … Umschlingungswinkel im **Bogenmaß** (rad), $e = 2{,}718\ldots$ (Euler'sche Zahl)
+
+</Merksatz>
+
+<Abbildung src="/bilder/technische-mechanik/05-reibung/10-seilreibung-03.png" beschreibung="Seil um eine Rolle mit dem Umschlingungswinkel α; die Bewegungstendenz zeigt in Richtung F_2, daher ist F_2 die größere Kraft." breite={340} />
+
+Zeigt dagegen $F_2$ in Richtung der Bewegungstendenz, vertauschen sich die Rollen:
+$F_2 = F_1 \cdot e^{\mu_0 \alpha}$, also $F_2 \ge F_1$.
+
+Den Umschlingungswinkel rechnet man so ins Bogenmaß um:
+
+$$
+\alpha\,[\text{rad}] = \alpha\,[°] \cdot \frac{\pi}{180°}
+$$
+
+<Merksatz titel="Wichtig">
+
+Die Formel ist **unabhängig vom Radius** der Rolle – der Radius kommt in ihr gar nicht vor.
+In gewissen Grenzen gilt sie auch für nicht kreisförmige, konvexe Formen, z. B. für einen
+elliptischen Zylinder.
+
+</Merksatz>
+
+<Abbildung src="/bilder/technische-mechanik/05-reibung/10-seilreibung-04.png" beschreibung="Seil um einen elliptischen Zylinder mit Umschlingungswinkel α, Kräfte F_1 und F_2, Bewegungstendenz in Richtung F_1." breite={360} />
+
+Weil $\alpha$ im Exponenten steht, wächst die Wirkung **sehr schnell** mit der Zahl der Windungen.
+
+<Beispiel titel="Schiffstau am Poller">
+
+Ein Tau ist zweimal um einen Poller gewickelt ($\alpha = 2 \cdot 360° = 720°$), $\mu_0 = 0{,}3$.
+Das Schiff zieht mit $F_1 = 5000\,\text{N}$. Wie stark muss der Matrose am anderen Ende halten?
+
+$$
+\begin{aligned}
+\alpha &= 720° \cdot \frac{\pi}{180°} = 4\pi = 12{,}57\,\text{rad} \\
+e^{\mu_0 \alpha} &= e^{0{,}3 \cdot 12{,}57} = e^{3{,}770} = 43{,}4
+\end{aligned}
+$$
+
+Das Schiff zieht in Richtung $F_1$, also ist $F_1$ die größere Kraft:
+
+$$
+\begin{aligned}
+F_1 &= F_2 \cdot e^{\mu_0 \alpha} && \mid : e^{\mu_0 \alpha} \\
+F_2 &= \frac{F_1}{e^{\mu_0 \alpha}} \\
+&= \frac{5000\,\text{N}}{43{,}4} \\
+&= 115\,\text{N}
+\end{aligned}
+$$
+
+Mit zwei Windungen hält der Matrose die 5000 N mit nur rund 115 N.
+
+</Beispiel>
+
+## Heben und Senken einer Last über eine feste Rolle
+
+Eine Last $F_G$ hängt an einem Seil, das über eine **feststehende** Rolle geschlungen ist. Das
+freie Seilende ist unter dem Winkel $\beta$ zur Waagrechten geneigt.
+
+<Abbildung src="/bilder/technische-mechanik/05-reibung/10-seilreibung-05.png" beschreibung="Heben einer Last: Seil über eine feste Rolle, links das freie Seilende mit F_1 unter dem Winkel β zur Waagrechten, rechts hängt die Last F_G am Seil mit F_2; Umschlingungswinkel α." breite={320} />
+
+Der Umschlingungswinkel ist $\alpha = 90° + \beta$, im Bogenmaß:
+
+$$
+\alpha = (90° + \beta) \cdot \frac{\pi}{180°}
+$$
+
+**Heben der Last:** Das Seil bewegt sich relativ zur Rolle in Richtung $F_1$. Also ist $F_1$ die
+größere Kraft:
+
+$$
+F_1 = F_2 \cdot e^{\mu_0 \alpha} = F_G \cdot e^{\mu_0 \alpha}
+$$
+
+<Abbildung src="/bilder/technische-mechanik/05-reibung/10-seilreibung-06.png" beschreibung="Senken der Last: gleiche Anordnung wie beim Heben, das Seil bewegt sich jetzt in Richtung der Last F_2 = F_G." breite={320} />
+
+**Senken der Last:** Das Seil bewegt sich relativ zur Rolle in Richtung der Last, also in
+Richtung $F_2$. Jetzt ist $F_2 = F_G$ die größere Kraft:
+
+$$
+\begin{aligned}
+F_2 &= F_1 \cdot e^{\mu_0 \alpha} = F_G && \mid : e^{\mu_0 \alpha} \\
+F_1 &= \frac{F_G}{e^{\mu_0 \alpha}} = F_G \cdot e^{-\mu_0 \alpha}
+\end{aligned}
+$$
+
+<Beispiel titel="Last über eine feste Rolle">
+
+$F_G = 1000\,\text{N}$, $\beta = 45°$, $\mu_0 = 0{,}25$.
+
+$$
+\begin{aligned}
+\alpha &= (90° + 45°) \cdot \frac{\pi}{180°} = 135° \cdot \frac{\pi}{180°} = 2{,}356\,\text{rad} \\
+\mu_0 \cdot \alpha &= 0{,}25 \cdot 2{,}356 = 0{,}589 \\
+e^{\mu_0 \alpha} &= e^{0{,}589} = 1{,}802
+\end{aligned}
+$$
+
+**Heben:**
+
+$$
+F_1 = F_G \cdot e^{\mu_0 \alpha} = 1000\,\text{N} \cdot 1{,}802 = 1802\,\text{N}
+$$
+
+**Senken:**
+
+$$
+F_1 = \frac{F_G}{e^{\mu_0 \alpha}} = \frac{1000\,\text{N}}{1{,}802} = 555\,\text{N}
+$$
+
+Solange die Kraft am Seilende zwischen 555 N und 1802 N liegt, bewegt sich die Last nicht.
+
+</Beispiel>
+
+<Seilreibung client:visible last={1000} reibungszahl={0.25} umschlingung={135} />
+
+## Bandbremse
+
+Bei einer **Bandbremse** umschlingt ein Bremsband einen rotierenden Bremszylinder. Mit einem Hebel
+wird das Band an den Zylinder gepresst; die Reibung zwischen Band und Zylinder bewirkt das
+**Bremsmoment** $M_{Br}$.
+
+<Abbildung src="/bilder/technische-mechanik/05-reibung/10-seilreibung-07.png" beschreibung="Einfache Bandbremse: Bremstrommel mit Radius r und Mittelpunkt C dreht mit ω gegen den Uhrzeigersinn, Umschlingungswinkel α. Bandende 1 ist im Drehpunkt A des Hebels befestigt, Bandende 2 im Punkt B im Abstand a; am Hebelende im Abstand a + b wirkt die Handkraft F. Darunter der freigemachte Hebel mit F_1, F_2 und F sowie die freigemachte Trommel mit F_1 und F_2." />
+
+**Hebel** – Momentengleichgewicht um den Drehpunkt A ($F_1$ geht durch A):
+
+$$
+\begin{aligned}
+\textstyle\sum M_A = 0: \quad -F \cdot (a + b) + F_2 \cdot a &= 0 && \mid + F \cdot (a + b) \\
+F_2 \cdot a &= F \cdot (a + b) && \mid : a \\
+F_2 &= F \cdot \frac{a + b}{a}
+\end{aligned}
+$$
+
+**Band** – die Trommel zieht das Band in Richtung von Bandende 1, also ist $F_1$ die größere Kraft:
+
+$$
+F_1 = F_2 \cdot e^{\mu \alpha} = F \cdot \frac{a + b}{a} \cdot e^{\mu \alpha}
+$$
+
+**Bremsmoment** – die Differenz der Bandkräfte wirkt am Radius $r$:
+
+$$
+\begin{aligned}
+M_{Br} &= F_1 \cdot r - F_2 \cdot r \\
+&= r \cdot F \cdot \frac{a + b}{a} \cdot e^{\mu \alpha} - r \cdot F \cdot \frac{a + b}{a} && \mid r \cdot F \cdot \tfrac{a + b}{a} \text{ herausheben} \\
+&= r \cdot F \cdot \frac{a + b}{a} \cdot \left(e^{\mu \alpha} - 1\right)
+\end{aligned}
+$$
+
+<Merksatz titel="Achtung: Drehrichtung">
+
+Bei der einfachen Bandbremse ist die **Drehrichtung** wichtig. Dreht die Trommel umgekehrt, ist
+das Bandende am Hebel die gespannte Seite und das Bremsmoment wird viel kleiner:
+
+$$
+M_{Br} = r \cdot F \cdot \frac{a + b}{a} \cdot \left(1 - e^{-\mu \alpha}\right)
+$$
+
+</Merksatz>
+
+<Beispiel titel="Bandbremse">
+
+$F = 200\,\text{N}$, $a = 100\,\text{mm}$, $b = 400\,\text{mm}$, $r = 150\,\text{mm}$,
+$\mu = 0{,}3$, $\alpha = 270°$.
+
+$$
+\begin{aligned}
+F_2 &= F \cdot \frac{a + b}{a} = 200\,\text{N} \cdot \frac{500\,\text{mm}}{100\,\text{mm}} = 1000\,\text{N} \\[4pt]
+\alpha &= 270° \cdot \frac{\pi}{180°} = 4{,}712\,\text{rad} \\
+e^{\mu \alpha} &= e^{0{,}3 \cdot 4{,}712} = e^{1{,}414} = 4{,}111 \\[4pt]
+F_1 &= F_2 \cdot e^{\mu \alpha} = 1000\,\text{N} \cdot 4{,}111 = 4111\,\text{N}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+M_{Br} &= r \cdot (F_1 - F_2) \\
+&= 0{,}15\,\text{m} \cdot (4111\,\text{N} - 1000\,\text{N}) \\
+&= 0{,}15\,\text{m} \cdot 3111\,\text{N} \\
+&= 467\,\text{Nm}
+\end{aligned}
+$$
+
+Bei umgekehrter Drehrichtung:
+
+$$
+\begin{aligned}
+M_{Br} &= r \cdot F_2 \cdot \left(1 - e^{-\mu \alpha}\right) \\
+&= 0{,}15\,\text{m} \cdot 1000\,\text{N} \cdot (1 - 0{,}243) \\
+&= 114\,\text{Nm}
+\end{aligned}
+$$
+
+Das ist nur rund ein Viertel.
+
+</Beispiel>

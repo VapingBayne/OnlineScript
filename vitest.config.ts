@@ -4,10 +4,11 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@kern': fileURLToPath(new URL('./packages/kern/src', import.meta.url)),
+      '@': fileURLToPath(new URL('./apps/lernen/src', import.meta.url)),
     },
   },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['packages/*/src/**/*.test.ts', 'apps/*/src/**/*.test.ts'],
   },
 });

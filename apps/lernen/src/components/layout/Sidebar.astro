@@ -1,0 +1,305 @@
+---
+/**
+ * Kapitelnavigation eines Fachs (links): Kapitel → Unterkapitel → Quiz/Übungen.
+ * Am Handy/Tablet hochkant über einen Knopf ein- und ausklappbar.
+ */
+import { fachZu, kapitelDesFachs } from '@/lib/inhalte';
+import { gruppiereNachJahrgang } from '@kern/lib/kapitel';
+import { kapitelPfad, pfad, unterkapitelPfad } from '@kern/lib/urls';
+
+interface Props {
+  fach: string;
+  kapitel?: string;
+  unterkapitel?: string;
+}
+
+const { fach: fachId, kapitel: aktKapitel, unterkapitel: aktUnter } = Astro.props;
+const fach = await fachZu(fachId);
+const gruppen = gruppiereNachJahrgang(await kapitelDesFachs(fachId), (k) => k.eintrag.data);
+const pfadJetzt = Astro.url.pathname.replace(/\/?$/, '/');
+const seite = (href: string) => (pfadJetzt === href ? 'page' : undefined);
+---
+
+<aside class="sidebar no-print" data-sidebar>
+  <button type="button" class="sidebar-knopf" aria-expanded="false" aria-controls="sidebar-inhalt">
+    <span aria-hidden="true">☰</span> Kapitel
+  </button>
+
+  <nav id="sidebar-inhalt" class="sidebar-inhalt" aria-label={`Kapitel: ${fach.data.titel}`}>
+    <a class="fach" href={pfad(fach.id)} aria-current={seite(pfad(fach.id))}>
+      {fach.data.kurztitel ?? fach.data.titel}
+    </a>
+
+    {gruppen.length === 0 && <p class="leer">Noch keine Kapitel.</p>}
+
+    {
+      gruppen.map((g) => (
+        <section>
+          <h2>{g.jahrgang}. Jahrgang</h2>
+          <ol class="kapitel">
+            {g.kapitel.map((k) => {
+              const offen = k.slug === aktKapitel;
+              const href = kapitelPfad(k.fach, k.slug);
+              return (
+                <li>
+                  <details open={offen}>
+                    <summary class:list={{ aktiv: offen }}>
+                      <span class="nr">{k.eintrag.data.nummer}</span>
+                      <span>{k.eintrag.data.titel}</span>
+                    </summary>
+                    <ol class="unterkapitel">
+                      <li>
+                        <a href={href} aria-current={seite(href)} class="uebersicht">
+                          Übersicht
+                        </a>
+                      </li>
+                      {k.unterkapitel.map((u) => {
+                        const aktiv = offen && u.slug === aktUnter;
+                        const extras = [
+                          ...(u.quiz ? [{ label: 'Quiz', href: unterkapitelPfad(u, 'quiz') }] : []),
+                          ...(u.uebungen ? [{ label: 'Übungen', href: unterkapitelPfad(u, 'uebungen') }] : []),
+                        ];
+                        return (
+                          <li>
+                            <a
+                              href={unterkapitelPfad(u)}
+                              class:list={{ aktiv }}
+                              aria-current={aktiv ? (seite(unterkapitelPfad(u)) ?? 'true') : undefined}
+                            >
+                              <span class="nr">{u.nummer}</span>
+                              <span>
+                                {u.eintrag.data.titel}
+                                {u.eintrag.data.status === 'entwurf' && (
+                                  <span class="entwurf-punkt" title="Entwurf" aria-label="(Entwurf)" />
+                                )}
+                              </span>
+                            </a>
+                            {aktiv && extras.length > 0 && (
+                              <ul class="extras">
+                                {extras.map((x) => (
+                                  <li>
+                                    <a href={x.href} aria-current={seite(x.href)}>
+                                      {x.label}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </details>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))
+    }
+  </nav>
+</aside>
+
+<script>
+  for (const sidebar of document.querySelectorAll<HTMLElement>('[data-sidebar]')) {
+    const knopf = sidebar.querySelector<HTMLButtonElement>('.sidebar-knopf');
+    knopf?.addEventListener('click', () => {
+      const offen = sidebar.classList.toggle('ausgeklappt');
+      knopf.setAttribute('aria-expanded', String(offen));
+    });
+  }
+</script>
+
+<style>
+  .sidebar {
+    font-size: 0.93rem;
+  }
+
+  /* ---------- Handy / schmale Fenster: einklappbar über dem Inhalt */
+  .sidebar-knopf {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sidebar-inhalt {
+    display: none;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+  }
+
+  .sidebar.ausgeklappt .sidebar-inhalt {
+    display: block;
+  }
+
+  /* ---------- breite Fenster: feste Spalte links */
+  @media (min-width: 64rem) {
+    .sidebar {
+      position: sticky;
+      top: 0;
+      max-height: 100vh;
+      overflow-y: auto;
+      padding: 1.5rem 0.25rem 2rem 0;
+    }
+
+    .sidebar-knopf {
+      display: none;
+    }
+
+    .sidebar-inhalt {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+  }
+
+  /* ---------- Inhalt */
+  .fach {
+    display: block;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text);
+    text-decoration: none;
+    padding-left: 0.6rem;
+    border-left: 4px solid var(--fach-farbe);
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-leise);
+    margin: 1rem 0 0.35rem;
+  }
+
+  ol,
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+    line-height: 1.35;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '▸';
+    margin-left: auto;
+    color: var(--text-leise);
+    transition: transform 0.15s;
+  }
+
+  details[open] > summary::after {
+    transform: rotate(90deg);
+  }
+
+  summary:hover {
+    background: var(--flaeche-2);
+  }
+
+  summary.aktiv {
+    color: var(--text);
+  }
+
+  .nr {
+    flex-shrink: 0;
+    min-width: 1.6rem;
+    color: var(--text-leise);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .unterkapitel {
+    margin: 0.1rem 0 0.5rem 0.9rem;
+    border-left: 2px solid var(--rand);
+  }
+
+  .unterkapitel a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.28rem 0.6rem;
+    color: var(--text-leise);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+
+  .unterkapitel .nr {
+    min-width: 2rem;
+    font-size: 0.85em;
+  }
+
+  .unterkapitel a:hover {
+    color: var(--text);
+    background: var(--flaeche-2);
+  }
+
+  .unterkapitel a.aktiv,
+  .unterkapitel a[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+    border-left: 2px solid var(--fach-farbe);
+    margin-left: -2px;
+  }
+
+  .uebersicht {
+    font-style: italic;
+  }
+
+  .extras {
+    margin: 0 0 0.25rem 2.6rem;
+  }
+
+  .extras a {
+    padding: 0.18rem 0.6rem;
+    font-size: 0.9em;
+  }
+
+  .extras a[aria-current='page'] {
+    border-left: none;
+    margin-left: 0;
+    text-decoration: underline;
+  }
+
+  .entwurf-punkt {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: 0.35rem;
+    border-radius: 50%;
+    background: #d97706;
+    vertical-align: middle;
+  }
+
+  .leer {
+    color: var(--text-leise);
+  }
+</style>

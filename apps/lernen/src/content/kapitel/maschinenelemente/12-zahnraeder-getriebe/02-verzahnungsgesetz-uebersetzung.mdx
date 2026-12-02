@@ -1,0 +1,151 @@
+---
+titel: Verzahnungsgesetz, Übersetzung und Modul
+nummer: 2
+lernziele:
+  - das Verzahnungsgesetz wiedergeben
+  - die Übersetzung aus Drehzahlen, Durchmessern oder Zähnezahlen berechnen
+  - Teilkreis, Teilung und Modul erklären
+  - Kopfkreis, Fußkreis und Achsabstand eines Stirnradpaares berechnen
+dauer_min: 100
+status: entwurf
+---
+
+import Zahnradpaar from '@kern/components/simulationen/maschinenelemente/Zahnradpaar.svelte';
+
+## Verzahnungsgesetz
+
+Zwei Zahnräder sollen eine Drehbewegung mit **gleichbleibender** Übersetzung übertragen – das Abtriebsrad
+darf nicht ruckeln. Das gelingt nur mit passend geformten Zahnflanken.
+
+<Merksatz titel="Verzahnungsgesetz">
+Eine Verzahnung überträgt eine Drehbewegung mit konstanter Übersetzung, wenn die **gemeinsame Normale**
+$n$–$n$ in jedem Berührpunkt B zweier Zahnflanken durch den **Wälzpunkt C** geht.
+</Merksatz>
+
+Der Wälzpunkt C liegt auf der Verbindungslinie der beiden Radmittelpunkte – dort, wo sich die
+Wälzkreise (bei Nullrädern: die Teilkreise) berühren.
+
+## Übersetzung
+
+Im Wälzpunkt C haben beide Räder **dieselbe Umfangsgeschwindigkeit** – sie rollen ohne Schlupf
+aufeinander ab:
+
+$$
+\begin{aligned}
+v_1 &= v_2 \\
+d_1 \cdot \pi \cdot n_1 &= d_2 \cdot \pi \cdot n_2 && \mid : \pi \\
+d_1 \cdot n_1 &= d_2 \cdot n_2
+\end{aligned}
+$$
+
+<Merksatz titel="Übersetzung">
+
+$$
+i = \frac{n_1}{n_2} = \frac{\omega_1}{\omega_2} = \frac{d_2}{d_1} = \frac{z_2}{z_1}
+$$
+
+Index 1 … treibendes Rad (meist das kleine **Ritzel**), Index 2 … getriebenes Rad.
+$i > 1$: Übersetzung ins Langsame, $i < 1$: Übersetzung ins Schnelle.
+
+</Merksatz>
+
+Bei **mehrstufigen** Getrieben werden die Einzelübersetzungen multipliziert:
+$i_{ges} = i_1 \cdot i_2 \cdot i_3 \cdots$
+
+Das Drehmoment ändert sich (ohne Verluste) im umgekehrten Verhältnis wie die Drehzahl – die Leistung
+$P = M \cdot \omega$ bleibt gleich: $M_2 = M_1 \cdot i$. Mit dem Wirkungsgrad $\eta$ gilt
+$M_2 = M_1 \cdot i \cdot \eta$.
+
+## Teilkreis, Teilung und Modul
+
+Die **Zahnbreite** $b$ ist der Abstand der beiden Stirnflächen. Ein Stirnschnitt durch den Teilzylinder
+ergibt den **Teilkreis** mit dem Teilkreisdurchmesser $d$. Auf dem Teilkreis ist die **Teilung** $p$
+festgelegt – die Bogenlänge von einer Zahnflanke bis zur gleichgerichteten Flanke des nächsten Zahns.
+
+Der Teilkreisumfang setzt sich aus $z$ Teilungen zusammen:
+
+$$
+\begin{aligned}
+U &= d \cdot \pi = z \cdot p && \mid : \pi \\
+d &= z \cdot \frac{p}{\pi} = z \cdot m
+\end{aligned}
+$$
+
+<Merksatz titel="Modul">
+
+$$
+m = \frac{p}{\pi} = \frac{d}{z} \qquad (m \text{ in mm, genormt nach DIN 780})
+$$
+
+Alle Zahnräder, die miteinander kämmen sollen, müssen **denselben Modul** haben. Unterschiedliche
+Module – kein Eingriff möglich!
+
+</Merksatz>
+
+Genormte Module (Reihe 1, Auszug): 1 – 1,25 – 1,5 – 2 – 2,5 – 3 – 4 – 5 – 6 – 8 – 10 – 12 – 16 – 20 mm.
+
+## Hauptmaße eines Stirnrads
+
+Für Null-Räder mit Normalprofil (Bezugsprofil nach DIN 867) gilt:
+
+| Größe | Formel |
+| --- | --- |
+| Teilkreisdurchmesser | $d = z \cdot m$ |
+| Kopfhöhe | $h_a = m$ |
+| Fußhöhe | $h_f = 1{,}25 \cdot m$ (Kopfspiel $c = 0{,}25 \cdot m$) |
+| Zahnhöhe | $h = h_a + h_f = 2{,}25 \cdot m$ |
+| Kopfkreisdurchmesser | $d_a = d + 2 \cdot m = m \cdot (z + 2)$ |
+| Fußkreisdurchmesser | $d_f = d - 2{,}5 \cdot m = m \cdot (z - 2{,}5)$ |
+| Achsabstand (Außenradpaar) | $a = \dfrac{d_1 + d_2}{2} = \dfrac{m \cdot (z_1 + z_2)}{2}$ |
+
+Das **Kopfspiel** $c$ sorgt dafür, dass der Zahnkopf des einen Rades nicht am Zahngrund des anderen
+anstößt.
+
+<Beispiel titel="Stirnradpaar berechnen">
+
+Ein Ritzel mit $z_1 = 18$ Zähnen treibt ein Rad mit $z_2 = 54$ Zähnen an, Modul $m = 2\,\text{mm}$,
+Antriebsdrehzahl $n_1 = 1500\,\text{min}^{-1}$.
+
+**Übersetzung und Abtriebsdrehzahl:**
+
+$$
+\begin{aligned}
+i &= \frac{z_2}{z_1} = \frac{54}{18} = 3 \\
+n_2 &= \frac{n_1}{i} = \frac{1500\,\text{min}^{-1}}{3} = 500\,\text{min}^{-1}
+\end{aligned}
+$$
+
+**Durchmesser des Ritzels:**
+
+$$
+\begin{aligned}
+d_1 &= z_1 \cdot m = 18 \cdot 2\,\text{mm} = 36\,\text{mm} \\
+d_{a1} &= d_1 + 2 \cdot m = 36\,\text{mm} + 4\,\text{mm} = 40\,\text{mm} \\
+d_{f1} &= d_1 - 2{,}5 \cdot m = 36\,\text{mm} - 5\,\text{mm} = 31\,\text{mm}
+\end{aligned}
+$$
+
+**Durchmesser des Rades:**
+
+$$
+\begin{aligned}
+d_2 &= z_2 \cdot m = 54 \cdot 2\,\text{mm} = 108\,\text{mm} \\
+d_{a2} &= 108\,\text{mm} + 4\,\text{mm} = 112\,\text{mm} \\
+d_{f2} &= 108\,\text{mm} - 5\,\text{mm} = 103\,\text{mm}
+\end{aligned}
+$$
+
+**Achsabstand:**
+
+$$
+a = \frac{d_1 + d_2}{2} = \frac{36\,\text{mm} + 108\,\text{mm}}{2} = 72\,\text{mm}
+$$
+
+</Beispiel>
+
+## Simulation
+
+Verändere Modul und Zähnezahlen: Wie ändern sich Durchmesser, Achsabstand und Abtriebsdrehzahl? Was
+passiert, wenn das Ritzel mehr Zähne bekommt als das Rad?
+
+<Zahnradpaar client:visible modul={4} zaehne1={12} zaehne2={24} drehzahl={1200} />

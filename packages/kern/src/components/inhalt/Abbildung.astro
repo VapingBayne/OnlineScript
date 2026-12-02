@@ -1,0 +1,115 @@
+---
+/**
+ * Abbildung im Theorieteil.
+ *
+ * - ohne `src`: Platzhalter mit Beschreibung (Abbildung muss noch erstellt werden)
+ * - mit `src`: Bild aus public/ (eigene Abbildungen unter /bilder/<fach>/…)
+ * - mit `pruefen`: Abbildung sieht aus wie aus einem Fachbuch übernommen.
+ *   Liegt unter /bilder-pruefen/… (nicht in Git, nicht im Build). Wird nur
+ *   im Entwicklungsmodus mit Warnhinweis gezeigt, im Build als Platzhalter.
+ */
+import { dateiPfad } from '@kern/lib/urls';
+
+interface Props {
+  /** Was die Abbildung zeigt – dient auch als Alternativtext. */
+  beschreibung: string;
+  /** Bildunterschrift (optional) */
+  unterschrift?: string;
+  /** Pfad relativ zu public/, z. B. /bilder/technische-mechanik/xyz.png */
+  src?: string;
+  /** Urheberrecht prüfen (vermutlich aus einem Buch) */
+  pruefen?: boolean;
+  /** maximale Breite in px (optional, z. B. für kleine Skizzen) */
+  breite?: number;
+}
+
+const { beschreibung, unterschrift, src, pruefen = false, breite } = Astro.props;
+const anzeigen = src && (!pruefen || import.meta.env.DEV);
+const stil = breite ? `max-width: min(100%, ${breite}px)` : undefined;
+---
+
+{
+  anzeigen ? (
+    <figure class:list={['abbildung', { pruefen }]}>
+      {pruefen && (
+        <p class="warnung" role="note">
+          ⚠ Urheberrecht prüfen: sieht aus wie aus einem Fachbuch übernommen. Wird nicht veröffentlicht – bitte
+          durch eine eigene Abbildung ersetzen oder die Quelle klären.
+        </p>
+      )}
+      <img src={dateiPfad(src)} alt={beschreibung} loading="lazy" style={stil} />
+      {unterschrift && <figcaption>{unterschrift}</figcaption>}
+    </figure>
+  ) : (
+    <figure class="abbildung platzhalter" role="note" aria-label="Abbildung folgt">
+      <span class="symbol" aria-hidden="true">🖼</span>
+      <div>
+        <p class="titel">Abbildung folgt</p>
+        <p>{beschreibung}</p>
+      </div>
+    </figure>
+  )
+}
+
+<style>
+  .abbildung {
+    margin: 1.25rem 0;
+  }
+
+  .abbildung img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 0.5rem;
+  }
+
+  figcaption {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-leise);
+    margin-top: 0.35rem;
+  }
+
+  .pruefen {
+    border: 3px dashed var(--fehler);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+  }
+
+  .warnung {
+    margin: 0 0 0.5rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius);
+    background: var(--fehler-flaeche);
+    color: var(--fehler);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .platzhalter {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    border: 2px dashed var(--rand);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    color: var(--text-leise);
+    font-size: 0.92rem;
+  }
+
+  .platzhalter p {
+    margin: 0;
+  }
+
+  .platzhalter .titel {
+    font-weight: 700;
+  }
+
+  .symbol {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+</style>

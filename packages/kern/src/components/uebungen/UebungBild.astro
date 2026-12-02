@@ -1,0 +1,70 @@
+---
+/**
+ * Skizze zu einem Übungsbeispiel. Skizzen mit Buchverdacht (`pruefen`) werden
+ * nur im Entwicklungsmodus mit Warnhinweis gezeigt, im Build als Hinweistext.
+ */
+import { dateiPfad } from '@kern/lib/urls';
+
+interface Props {
+  src: string;
+  alt: string;
+  pruefen?: boolean;
+  /** Druckansicht: kompakter, ohne Bildschirm-Hintergrund */
+  druck?: boolean;
+}
+
+const { src, alt, pruefen = false, druck = false } = Astro.props;
+const anzeigen = !pruefen || import.meta.env.DEV;
+---
+
+{
+  anzeigen ? (
+    <figure class:list={['skizze', { pruefen, druck }]}>
+      {pruefen && <p class="warnung no-print">⚠ Urheberrecht prüfen – wird nicht veröffentlicht.</p>}
+      <img src={dateiPfad(src)} {alt} loading="lazy" />
+    </figure>
+  ) : (
+    <p class="ersatz">Skizze folgt: {alt}</p>
+  )
+}
+
+<style>
+  .skizze {
+    margin: 0 0 1rem;
+  }
+
+  .skizze img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 0.4rem;
+  }
+
+  .skizze.druck img {
+    max-height: 55mm;
+    padding: 0;
+  }
+
+  .pruefen {
+    border: 3px dashed var(--fehler);
+    border-radius: var(--radius);
+    padding: 0.4rem;
+  }
+
+  .warnung {
+    margin: 0 0 0.4rem;
+    color: var(--fehler);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .ersatz {
+    font-style: italic;
+    color: var(--text-leise);
+    border: 2px dashed var(--rand);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+titel: Schnittgrößen bei Streckenlasten
+nummer: 4
+lernziele:
+  - Streckenlasten für die Auflagerberechnung durch eine Ersatzkraft ersetzen
+  - beim Schnitt nur den abgeschnittenen Teil der Streckenlast berücksichtigen
+  - Querkraft- und Biegemomentverlauf eines Kragträgers mit Streckenlast berechnen
+  - lineare und quadratische Verläufe erkennen
+status: entwurf
+---
+
+import Schnittgroessen from '@kern/components/simulationen/technische-mechanik/Schnittgroessen.svelte';
+
+Balken und Träger werden oft nicht nur durch Einzelkräfte, sondern auch durch **Streckenlasten**
+belastet – etwa durch das Eigengewicht der Bauteile oder durch Auflagelasten wie Schnee oder
+Beläge. Die Streckenlast $q_S$ (Einheit N/m) ist meist **konstant** oder verläuft **linear**,
+grundsätzlich ist aber jeder Verlauf $q_S(z)$ möglich (siehe auch 3.5).
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/04-streckenlasten-01.png" beschreibung="Zwei Kragträger, links in A eingespannt: oben mit konstanter Streckenlast q_S über die ganze Länge, unten mit einer linear ansteigenden Streckenlast auf dem rechten Teil." breite={320} />
+
+## Beispiel: Kragträger mit konstanter Streckenlast
+
+Ein Kragträger der Länge $l$ ist in A eingespannt und trägt über die ganze Länge die konstante
+Streckenlast $q_S$.
+
+### 1. Auflagerreaktionen
+
+Für die Auflagerberechnung ersetzt man die Streckenlast durch ihre **Ersatzkraft**
+$F_E = q_S \cdot l$. Sie greift im **Schwerpunkt der Lastfläche** an, hier in der Mitte bei
+$\dfrac{l}{2}$.
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/04-streckenlasten-02.png" beschreibung="Oben: Kragträger mit konstanter Streckenlast q_S. Unten: freigemacht mit der Ersatzkraft F_E in der Mitte der rechteckigen Lastfläche (Länge l), den Auflagerkräften F_Ax, F_Ay und dem Einspannmoment M in A." breite={320} />
+
+$$
+\begin{aligned}
+\textstyle\sum F_z = 0&: \quad F_{Az} = 0 \\
+\textstyle\sum F_y = 0&: \quad F_{Ay} = -q_S \cdot l \\
+\textstyle\sum M = 0&: \quad M = q_S \cdot l \cdot \frac{l}{2} = q_S \cdot \frac{l^2}{2}
+\end{aligned}
+$$
+
+$F_{Ay}$ ist in der Skizze nach unten eingezeichnet. Das negative Ergebnis bedeutet: Die
+Auflagerkraft wirkt in Wirklichkeit **nach oben** – sie trägt die Last.
+
+### 2. Berechnungsabschnitte
+
+Ein neuer Abschnitt beginnt, wenn eine äußere Belastung (Einzelkraft, Streckenlast, Auflagerkraft)
+neu auftritt. Hier gibt es nur **einen** Abschnitt: $0 \le z \le l$.
+
+### 3. Schnitt und Gleichgewicht
+
+Den Träger an einer beliebigen Stelle $z$ schneiden. Das **rechte** Teilstück ist einfacher, weil
+dort keine Auflagerreaktionen vorkommen.
+
+<Merksatz titel="Wichtig">
+
+Beim Schnitt ersetzt man die Streckenlast wieder durch eine Ersatzkraft – aber **nur für den
+abgeschnittenen Teil** der Streckenlast. Für das rechte Teilstück der Länge $l - z$ ist
+
+$$
+F_E'' = q_S \cdot (l - z)
+$$
+
+mit dem Angriffspunkt in der Mitte dieses Teilstücks, also im Abstand $\dfrac{l - z}{2}$ von der
+Schnittstelle.
+
+</Merksatz>
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/04-streckenlasten-03.png" beschreibung="Schnitt an der Stelle z: links das Teilstück mit F_Ax, F_Ay, M und der Ersatzkraft F_E' der linken Teil-Streckenlast sowie den Schnittgrößen F_N, F_Q, M am Schnitt S; rechts das Teilstück mit der Ersatzkraft F_E'' und den entgegengesetzten Schnittgrößen." breite={460} />
+
+Gleichgewicht am rechten Teilstück:
+
+$$
+\begin{aligned}
+\textstyle\sum F_z = 0&: \quad F_N = 0 \\
+\textstyle\sum F_y = 0&: \quad F_Q - F_E'' = 0 \\
+\textstyle\sum M_S = 0&: \quad -M_B - F_E'' \cdot \frac{l - z}{2} = 0
+\end{aligned}
+$$
+
+**Querkraft:**
+
+$$
+\begin{aligned}
+F_Q - F_E'' &= 0 && \mid + F_E'' \\
+F_Q &= F_E'' \\
+F_Q &= q_S \cdot (l - z) \quad \text{(linearer Verlauf)}
+\end{aligned}
+$$
+
+**Biegemoment:**
+
+$$
+\begin{aligned}
+-M_B - F_E'' \cdot \frac{l - z}{2} &= 0 && \mid + M_B \\
+M_B &= -F_E'' \cdot \frac{l - z}{2} && \mid F_E'' = q_S \cdot (l - z) \\
+M_B &= -q_S \cdot (l - z) \cdot \frac{l - z}{2} \\
+M_B &= -q_S \cdot \frac{(l - z)^2}{2} \quad \text{(quadratischer Verlauf)}
+\end{aligned}
+$$
+
+### 4. Ergebnis als Diagramm
+
+<Abbildung src="/bilder/technische-mechanik/07-schnittgroessen/04-streckenlasten-04.png" beschreibung="Verläufe am Kragträger mit konstanter Streckenlast: F_N ist überall null. F_Q fällt linear vom Größtwert F_Qmax = q_S·l an der Einspannung auf 0 am freien Ende. M_B ist negativ und verläuft als Parabel vom Größtwert M_Bmax = −q_S·l²/2 an der Einspannung auf 0 am freien Ende." breite={320} />
+
+Die Größtwerte treten an der **Einspannung** ($z = 0$) auf:
+
+$$
+F_{Q\,max} = q_S \cdot l
+\qquad
+M_{B\,max} = -q_S \cdot \frac{l^2}{2}
+$$
+
+Das negative Biegemoment bedeutet: Der Kragträger wird **oben gezogen**.
+
+<Beispiel titel="Mit Zahlen">
+
+Ein Balkon-Kragträger mit $l = 3\,\text{m}$ trägt $q_S = 2\,\text{kN/m}$.
+
+$$
+\begin{aligned}
+F_{Q\,max} &= q_S \cdot l = 2\,\tfrac{\text{kN}}{\text{m}} \cdot 3\,\text{m} = 6\,\text{kN} \\[4pt]
+M_{B\,max} &= -q_S \cdot \frac{l^2}{2} = -2\,\tfrac{\text{kN}}{\text{m}} \cdot \frac{(3\,\text{m})^2}{2} \\
+&= -2\,\tfrac{\text{kN}}{\text{m}} \cdot 4{,}5\,\text{m}^2 \\
+&= -9\,\text{kNm}
+\end{aligned}
+$$
+
+In der Mitte ($z = 1{,}5\,\text{m}$) ist das Moment nur ein Viertel davon:
+
+$$
+M_B = -2\,\tfrac{\text{kN}}{\text{m}} \cdot \frac{(1{,}5\,\text{m})^2}{2} = -2{,}25\,\text{kNm}
+$$
+
+</Beispiel>
+
+## Einfeldträger mit Streckenlast
+
+In der Simulation lassen sich Einzelkraft und Streckenlast an einem Einfeldträger kombinieren.
+Setzt man $F = 0$, erhält man den Einfeldträger mit reiner Streckenlast: Die Querkraft verläuft
+linear von $+\dfrac{q l}{2}$ bis $-\dfrac{q l}{2}$, das Biegemoment ist eine Parabel mit dem
+Größtwert $M_{B\,max} = \dfrac{q \cdot l^2}{8}$ in der Trägermitte – genau dort, wo $F_Q = 0$ ist.
+
+<Schnittgroessen client:visible laenge={6} kraft={0} winkel={90} position={3} streckenlast={2} />

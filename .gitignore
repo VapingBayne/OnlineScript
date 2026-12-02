@@ -14,7 +14,7 @@ dist/
 unterlagen/
 
 # Abbildungen mit Verdacht auf Buchvorlage – nur lokal, nie veröffentlichen
-public/bilder-pruefen/
+**/public/bilder-pruefen/
 
 # Logs
 npm-debug.log*

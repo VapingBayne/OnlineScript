@@ -1,0 +1,60 @@
+---
+import 'katex/dist/katex.min.css';
+import '@kern/styles/global.css';
+import '@kern/styles/simulation.css';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import Sidebar from '@/components/layout/Sidebar.astro';
+import type { Krume } from '@/components/layout/typen';
+
+interface Props {
+  titel: string;
+  beschreibung?: string;
+  fachFarbe?: string;
+  krumen?: Krume[];
+  /** Fach-ID: blendet links die Kapitelnavigation ein */
+  fach?: string;
+  /** Slug des aktuellen Kapitels (Markierung in der Sidebar) */
+  kapitel?: string;
+  /** Slug des aktuellen Unterkapitels (Markierung in der Sidebar) */
+  unterkapitel?: string;
+}
+
+const { titel, beschreibung, fachFarbe, krumen, fach, kapitel, unterkapitel } = Astro.props;
+const seitentitel = titel === 'Unterrichtsskripte' ? titel : `${titel} · Unterrichtsskripte`;
+const stil = fachFarbe ? `--fach-farbe: ${fachFarbe}` : undefined;
+---
+
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitentitel}</title>
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    {beschreibung && <meta name="description" content={beschreibung} />}
+    <!-- Farbschema vor dem ersten Zeichnen setzen (kein Aufblitzen) -->
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('farbschema');
+        if (t === 'hell' || t === 'dunkel') {
+          document.documentElement.dataset.theme = t === 'hell' ? 'light' : 'dark';
+        }
+      } catch {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body style={stil}>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <Header />
+    <div class:list={['rahmen', { 'mit-sidebar': fach }]}>
+      {fach && <Sidebar fach={fach} kapitel={kapitel} unterkapitel={unterkapitel} />}
+      <main id="inhalt">
+        {krumen && <Breadcrumbs krumen={krumen} />}
+        <slot />
+      </main>
+    </div>
+    <Footer />
+  </body>
+</html>
