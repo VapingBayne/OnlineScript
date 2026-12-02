@@ -19,6 +19,7 @@
     "db:stop": "node scripts/supabase.mjs stop",
     "db:reset": "node scripts/supabase.mjs db reset",
     "db:test": "node scripts/supabase.mjs test db",
+    "import:inhalte": "tsx scripts/migration/import-content.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

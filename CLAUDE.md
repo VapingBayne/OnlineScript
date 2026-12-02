@@ -412,6 +412,7 @@ npm run db:start     # lokale Supabase starten
 npm run db:stop
 npm run db:reset     # Migrationen + seed.sql neu einspielen (Testkonten *@lokal.test, siehe seed.sql)
 npm run db:test      # RLS-Tests (supabase/tests/*.test.sql, pgTAP)
+npm run import:inhalte [-- --trocken]   # Dateien aus apps/learn/src/content → Supabase (mehrfach ausführbar)
 npm run supabase -- migration new <name>
 npm run supabase -- status   # URLs und lokale Schlüssel
 

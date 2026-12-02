@@ -248,8 +248,8 @@ create table public.bausteine (
   aktuelle_version_id uuid,
   veroeffentlichte_version_id uuid,
   erstellt_am timestamptz not null default now(),
-  geaendert_am timestamptz not null default now(),
-  unique (fach, slug)
+  geaendert_am timestamptz not null default now()
+  -- Slug ist nicht global eindeutig: eindeutig muss er nur innerhalb eines Kursabschnitts sein (URL)
 );
 comment on table public.bausteine is 'Wiederverwendbare Lerneinheiten (bisher Unterkapitel). Inhalt in baustein_versionen.';
 
@@ -367,6 +367,31 @@ create table public.kurs_eintraege (
   primary key (abschnitt_id, baustein_id),
   unique (abschnitt_id, nummer)
 );
+
+-- Innerhalb eines Abschnitts darf jeder Baustein-Slug nur einmal vorkommen (sonst wäre die URL mehrdeutig)
+create function public.pruefe_slug_im_abschnitt()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if exists (
+    select 1
+      from public.kurs_eintraege e
+      join public.bausteine b on b.id = e.baustein_id
+     where e.abschnitt_id = new.abschnitt_id
+       and e.baustein_id <> new.baustein_id
+       and b.slug = (select slug from public.bausteine where id = new.baustein_id)
+  ) then
+    raise exception 'Im Abschnitt gibt es schon einen Baustein mit diesem Slug.' using errcode = '23505';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger kurs_eintraege_slug before insert or update on public.kurs_eintraege
+  for each row execute function public.pruefe_slug_im_abschnitt();
 
 -- ----------------------------------------------------------------- Arbeitsblätter
 
