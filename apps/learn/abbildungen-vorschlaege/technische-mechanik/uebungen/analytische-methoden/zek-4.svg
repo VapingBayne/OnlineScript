@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" width="380" height="300" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Zentrales Kräftesystem mit fünf Kräften (30 N, 40 N, 50 N, 60 N, 70 N) und den Winkeln 90°, 122°, 28° und 72° zwischen den Wirklinien.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="380" height="300" fill="#fff"/>
+<circle cx="200" cy="150" r="40" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="4 3"/><circle cx="200" cy="150" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><line class="kr" x1="200" y1="70" x2="200" y2="147"/><line class="kr" x1="200" y1="150" x2="320" y2="150"/><line class="kr" x1="81.3" y1="224.2" x2="197.5" y2="151.6"/><line class="kr" x1="200" y1="150" x2="145" y2="245.3"/><line class="kr" x1="273.6" y1="231.7" x2="202" y2="152.2"/><text x="200" y="58" text-anchor="middle" class="klein" fill="#c0392b">30 N</text><text x="340" y="142" text-anchor="middle" class="klein" fill="#c0392b">40 N</text><text x="64.8" y="229.5" text-anchor="middle" class="klein" fill="#c0392b">60 N</text><text x="128" y="265.4" text-anchor="middle" class="klein" fill="#c0392b">70 N</text><text x="295" y="250.1" text-anchor="middle" class="klein" fill="#c0392b">50 N</text><path d="M252,150 A52,52 0 0 0 200,98" fill="none" stroke="#111" stroke-width="1.1"/><text x="246.7" y="108.3" text-anchor="middle" class="klein">90°</text><path d="M200,98 A52,52 0 0 0 155.9,177.6" fill="none" stroke="#111" stroke-width="1.1"/><text x="142.3" y="123" text-anchor="middle" class="klein">122°</text><path d="M149.1,181.8 A60,60 0 0 0 170,202" fill="none" stroke="#111" stroke-width="1.1"/><text x="147.2" y="209.7" text-anchor="middle" class="klein">28°</text><path d="M174,195 A52,52 0 0 0 234.8,188.6" fill="none" stroke="#111" stroke-width="1.1"/><text x="206.9" y="220.6" text-anchor="middle" class="klein">72°</text>
+</svg>

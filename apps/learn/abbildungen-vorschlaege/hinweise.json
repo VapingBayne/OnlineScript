@@ -93,6 +93,14 @@
   "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-450.png": "Vereinfachte Skizze (Fahrzeug als Umriss), Maße und Kräfte wie im Original. Gilt auch für st-452, st-454, st-htl-1 und st-htl-2.",
   "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-454.png": "Maßstäblich mit α = 25°, l = 5,2 m, l_E = 1 m und L = 10 m aus der Angabe.",
   "/bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-htl-1.png": "Die Angabe sagt beim Fahrgestell „1,2 m dahinter“ – gezeichnet wie im Original: S₂ 1,2 m hinter der Vorderachse. Bitte Angabe und Bild abgleichen.",
+  "/bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-82.png": "Sicherheitsventil stark vereinfacht (Rohr, Ventilteller, Hebel, Bock, Feder). Die Maße l₀, l₁, l₂ sind wie im Original von der Ventilachse aus gemessen.",
+  "/bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-88.png": "Im Original fehlt die Last F (abgeschnitten); ich habe sie am Auslegerende eingezeichnet.",
+  "/bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-94.png": "Pedalform vereinfacht; die Fußkraft F steht senkrecht auf der strichpunktierten Achse A–Pedal wie im Original.",
+  "/bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-95.png": "Hubkarren vereinfacht (Rahmen, Rad, Kiste); Maße l₁, l₂, l₃ wie im Original.",
+  "/bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-4.png": "Statt der Clipart-Grafiken (Arm, Schubkarre, Schraubenschlüssel – Herkunft unklar) einfache eigene Umrisse. Gilt auch für moment-5, moment-6 und moment-9. Falls die Originale von dir sind, kannst du sie auch freigeben.",
+  "/bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-8.png": "Wahrscheinlich eine eigene Zeichnung – dann einfach das Original freigeben.",
+  "/bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/str-htl-1.png": "str-htl-1 und str-htl-2 sind identisch (vermutlich eigene Schularbeitsskizze) – ich habe beide gleich neu gezeichnet. Wenn das Original von dir ist, freigeben statt ersetzen.",
+  "/bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/trig-1.png": "Die Dreiecksskizzen trig-1 bis trig-3 sind vermutlich eigene Zeichnungen (wie moment-8) – bitte prüfen, ggf. Original freigeben.",
   "/bilder-pruefen/maschinenelemente/02-normen-toleranzen/03-passungen-02.png": "Original stammt von einer Website (Wasserzeichen). Als Toleranzfeld-Schaubild statt Bauteilansicht gezeichnet.",
   "/bilder-pruefen/maschinenelemente/03-bolzen-stifte/01-bolzen-02.png": "Punkte A–D und Maße t_S/4 weggelassen (im Text nicht verwendet)."
 }

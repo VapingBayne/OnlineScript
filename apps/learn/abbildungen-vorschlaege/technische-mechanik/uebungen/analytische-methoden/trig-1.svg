@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="360" height="280" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Dreieck mit Höhe h; links Seite z und Winkel α, rechts Seite y und Winkel β, Grundseite geteilt in w und x, oben die Winkel δ (links der Höhe) und γ (rechts der Höhe).</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="360" height="280" fill="#fff"/>
+<polygon points="40,230 320,230 130,30" fill="#eef2f7" stroke="#111" stroke-width="2"/><line class="dd" x1="130" y1="30" x2="130" y2="230"/><polyline points="142,230 142,218 130,218" fill="none" stroke="#111" stroke-width="1"/><circle cx="135.4" cy="224.6" r="1.4" fill="#111"/><text x="72.2" y="129.3" text-anchor="middle" class="f"><tspan font-style="italic">z</tspan></text><text x="235.1" y="125.4" text-anchor="middle" class="f"><tspan font-style="italic">y</tspan></text><text x="138" y="140" class="f"><tspan font-style="italic">h</tspan></text><path d="M66,230 A26,26 0 0 0 50.7,206.3" fill="none" stroke="#111" stroke-width="1.1"/><text x="71.9" y="214.4" text-anchor="middle" class="klein"><tspan font-style="italic">α</tspan></text><path d="M302.1,211.2 A26,26 0 0 0 294,230" fill="none" stroke="#111" stroke-width="1.1"/><text x="285.1" y="220" text-anchor="middle" class="klein"><tspan font-style="italic">β</tspan></text><path d="M116,61 A34,34 0 0 0 130,64" fill="none" stroke="#111" stroke-width="1.1"/><text x="120.3" y="80" text-anchor="middle" class="klein"><tspan font-style="italic">δ</tspan></text><path d="M130,64 A34,34 0 0 0 153.4,54.6" fill="none" stroke="#111" stroke-width="1.1"/><text x="147.1" y="77.7" text-anchor="middle" class="klein"><tspan font-style="italic">γ</tspan></text><line class="d" x1="40" y1="236" x2="40" y2="265"/><line class="d" x1="130" y1="236" x2="130" y2="265"/><line class="ms" x1="40" y1="260" x2="130" y2="260"/><text x="85" y="255" text-anchor="middle" class="klein"><tspan font-style="italic">w</tspan></text><line class="d" x1="320" y1="236" x2="320" y2="265"/><line class="ms" x1="130" y1="260" x2="320" y2="260"/><text x="225" y="255" text-anchor="middle" class="klein"><tspan font-style="italic">x</tspan></text>
+</svg>

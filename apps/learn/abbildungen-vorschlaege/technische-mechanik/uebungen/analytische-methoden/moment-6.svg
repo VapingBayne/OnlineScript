@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" width="460" height="310" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Schubkarre (vereinfacht) mit Drehpunkt D, Gewichtskräften F₁ (Schutt, Abstand l₁) und F₃ (Eigengewicht, Abstand l₃) und Hubkraft F₂ im Abstand l₂, alle Abstände von D gemessen.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="460" height="310" fill="#fff"/>
+<defs><marker id="g" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#1f7a3a"/></marker><marker id="bl" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#1f5f99"/></marker></defs><path d="M60,90 L280,90 L240,150 L120,150 Z" fill="#555" stroke="#111" stroke-width="1.6"/><path d="M80,90 Q140,60 200,70 Q240,62 262,90 Z" fill="#8a7f72" stroke="#111"/><line x1="80" y1="180" x2="420" y2="128" stroke="#333" stroke-width="5" stroke-linecap="round"/><line x1="200" y1="150" x2="230" y2="200" stroke="#333" stroke-width="4"/><line x1="230" y1="200" x2="260" y2="200" stroke="#333" stroke-width="4"/><circle cx="80" cy="180" r="26" fill="#333"/><circle cx="80" cy="180" r="10" fill="#ddd"/><circle cx="80" cy="180" r="3" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="30" y="172" class="f" >D</text><line class="kr" x1="170" y1="20" x2="170" y2="130"/><text x="176" y="40" class="kf" >F<tspan class="s" dy="4">1</tspan></text><line x1="210" y1="20" x2="210" y2="140" stroke="#1f5f99" stroke-width="3" marker-end="url(#bl)"/><text x="218" y="36" class="f bt" font-weight="bold" >F<tspan class="s" dy="4">3</tspan></text><line x1="420" y1="126" x2="420" y2="24" stroke="#1f7a3a" stroke-width="3" marker-end="url(#g)"/><text x="428" y="50" class="f" fill="#1f7a3a" font-weight="bold" >F<tspan class="s" dy="4">2</tspan></text><rect x="40" y="206" width="400" height="8" fill="url(#h)"/><line class="l" x1="40" y1="206" x2="440" y2="206"/><line class="d" x1="80" y1="180" x2="80" y2="300"/><line class="d" x1="170" y1="130" x2="170" y2="240"/><line class="d" x1="210" y1="140" x2="210" y2="268"/><line class="d" x1="420" y1="128" x2="420" y2="300"/><line class="ms" x1="80" y1="236" x2="170" y2="236"/><text x="125" y="231" text-anchor="middle" class="klein"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">1</tspan><tspan dy="-4"> </tspan></text><line class="ms" x1="80" y1="264" x2="210" y2="264"/><text x="145" y="259" text-anchor="middle" class="klein"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">3</tspan><tspan dy="-4"> </tspan></text><line class="ms" x1="80" y1="294" x2="420" y2="294"/><text x="250" y="289" text-anchor="middle" class="klein"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">2</tspan><tspan dy="-4"> </tspan></text>
+</svg>
