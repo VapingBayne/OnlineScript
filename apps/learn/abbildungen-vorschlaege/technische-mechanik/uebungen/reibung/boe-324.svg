@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 505" width="330" height="505" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Blockzange an einer Kette: zwei Spreizen K unter dem Winkel α zur Waagrechten, die gekreuzten Hebel sind im Bolzen B gelagert, die Klemmflächen A halten den Block. Maße l1 (B bis K), l2 (Höhe von B über den Klemmflächen) und l3 (Abstand der Klemmflächen).</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="330" height="505" fill="#fff"/>
+<rect class="ko" x="155" y="390" width="90" height="80"/><path d="M256.9,87.5 L200,300 C140,340 105,370 125,418 L151,418" fill="none" stroke="#333" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="145" y="406" width="10" height="26" fill="#dfe6ee" stroke="#111" stroke-width="1.4"/><path d="M143.1,87.5 L200,300 C260,340 295,370 275,418 L249,418" fill="none" stroke="#333" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="245" y="406" width="10" height="26" fill="#dfe6ee" stroke="#111" stroke-width="1.4"/><circle cx="200" cy="300" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="210" y="306" class="f" >B</text><text x="159" y="440" class="f" >A</text><text x="229" y="440" class="f" >A</text><line class="l" x1="143.1" y1="87.5" x2="200" y2="72.2"/><line class="l" x1="256.9" y1="87.5" x2="200" y2="72.2"/><circle cx="143.1" cy="87.5" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="256.9" cy="87.5" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="151.1" y="109.5" class="f" >K</text><text x="234.9" y="109.5" class="f" >K</text><ellipse cx="200" cy="64.2" rx="5" ry="7" fill="none" stroke="#111" stroke-width="1.5"/><ellipse cx="200" cy="51.2" rx="2.5" ry="7" fill="none" stroke="#111" stroke-width="1.5"/><ellipse cx="200" cy="38.2" rx="5" ry="7" fill="none" stroke="#111" stroke-width="1.5"/><ellipse cx="200" cy="25.2" rx="2.5" ry="7" fill="none" stroke="#111" stroke-width="1.5"/><line class="d" x1="93.1" y1="87.5" x2="143.1" y2="87.5"/><path class="d" d="M105.1,87.5 A38,38 0 0 1 106.4,77.7"/><text x="89.1" y="85.5" class="f" >α</text><line class="ms" x1="232.8" y1="308.8" x2="289.8" y2="96.3"/><text x="271.3" y="202.5" class="f" >l<tspan class="s" dy="4">1</tspan></text><line class="d" x1="204" y1="300" x2="236.8" y2="308.8"/><line class="d" x1="256.9" y1="87.5" x2="293.8" y2="96.3"/><line class="d" x1="196" y1="300" x2="60" y2="300"/><line class="d" x1="153" y1="412" x2="60" y2="412"/><line class="ms" x1="68" y1="300" x2="68" y2="412"/><text x="42" y="360" class="f" >l<tspan class="s" dy="4">2</tspan></text><line class="d" x1="155" y1="472" x2="155" y2="500"/><line class="d" x1="245" y1="472" x2="245" y2="500"/><line class="ms" x1="155" y1="494" x2="245" y2="494"/><text x="194" y="488" class="f" >l<tspan class="s" dy="4">3</tspan></text>
+</svg>
