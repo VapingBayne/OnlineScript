@@ -1,0 +1,15 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { istAutor } from '../lib/auth';
+
+if (istAutor(Astro.locals.profil)) return Astro.redirect('/');
+---
+
+<AppLayout titel="Freischaltung ausstehend">
+  <h1>Konto wartet auf Freischaltung</h1>
+  <p>
+    Danke für die Anmeldung, {Astro.locals.profil?.anzeigename}! Ein Admin muss dein Konto noch als Autor
+    freischalten. Danach kannst du hier Bausteine, Aufgaben und Kurse erstellen.
+  </p>
+  <p class="leise">Wenn das länger dauert, melde dich bitte beim Betreiber der Plattform.</p>
+</AppLayout>

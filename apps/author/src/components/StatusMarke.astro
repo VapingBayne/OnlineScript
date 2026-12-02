@@ -1,0 +1,13 @@
+---
+import { STATUS_LABEL, type Status } from '../lib/anzeige';
+
+interface Props {
+  status: Status;
+  /** es gibt eine veröffentlichte Version (auch wenn gerade ein neuer Entwurf existiert) */
+  veroeffentlicht?: boolean;
+}
+const { status, veroeffentlicht = false } = Astro.props;
+---
+
+<span class={`status status-${status}`}>{STATUS_LABEL[status]}</span>
+{veroeffentlicht && status !== 'freigegeben' && <span class="status status-freigegeben" title="Eine ältere Version ist online">online</span>}

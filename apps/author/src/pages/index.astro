@@ -1,0 +1,111 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import StatusMarke from '../components/StatusMarke.astro';
+import { datum, type Status } from '../lib/anzeige';
+import { istAdmin } from '../lib/auth';
+
+const { db, profil } = Astro.locals;
+const ich = profil!.id;
+
+const [eigene, eingereicht, protokoll] = await Promise.all([
+  db
+    .from('bausteine')
+    .select('id, titel, status, veroeffentlichte_version_id, geaendert_am')
+    .eq('eigentuemer_id', ich)
+    .order('geaendert_am', { ascending: false })
+    .limit(10),
+  istAdmin(profil)
+    ? db.from('bausteine').select('id', { count: 'exact', head: true }).eq('status', 'eingereicht')
+    : Promise.resolve({ count: 0 }),
+  db
+    .from('freigabe_protokoll')
+    .select('objekt_typ, objekt_id, aktion, kommentar, am')
+    .in('aktion', ['zurueckgewiesen', 'freigegeben', 'gesperrt'])
+    .neq('von', ich)
+    .order('am', { ascending: false })
+    .limit(5),
+]);
+const aufgabenEingereicht = istAdmin(profil)
+  ? (await db.from('aufgaben').select('id', { count: 'exact', head: true }).eq('status', 'eingereicht')).count ?? 0
+  : 0;
+const zuPruefen = (eingereicht.count ?? 0) + aufgabenEingereicht;
+const aktion = { zurueckgewiesen: 'zurückgewiesen', freigegeben: 'freigegeben', gesperrt: 'gesperrt' } as Record<string, string>;
+---
+
+<AppLayout titel="Übersicht">
+  <div class="kopfzeile">
+    <h1>Hallo, {profil!.anzeigename}</h1>
+    <div class="knopfleiste">
+      <a class="knopf primaer" href="/bausteine/neu">+ Neuer Baustein</a>
+      <a class="knopf" href="/aufgaben/neu">+ Neue Aufgabe</a>
+    </div>
+  </div>
+
+  {
+    istAdmin(profil) && (
+      <p class={`meldung ${zuPruefen > 0 ? 'warnung' : 'info'}`}>
+        {zuPruefen > 0 ? (
+          <>
+            <strong>{zuPruefen}</strong> {zuPruefen === 1 ? 'Inhalt wartet' : 'Inhalte warten'} auf deine Prüfung –{' '}
+            <a href="/pruefung">zur Prüfung</a>
+          </>
+        ) : (
+          'Keine Inhalte warten auf Prüfung.'
+        )}
+      </p>
+    )
+  }
+
+  {
+    (protokoll.data ?? []).length > 0 && (
+      <section>
+        <h2>Rückmeldungen</h2>
+        <ul>
+          {(protokoll.data ?? []).map((p) => (
+            <li>
+              <a href={`/${p.objekt_typ === 'baustein' ? 'bausteine' : p.objekt_typ === 'aufgabe' ? 'aufgaben' : 'kurse'}/${p.objekt_id}`}>
+                {p.objekt_typ}
+              </a>{' '}
+              {aktion[p.aktion]} am {datum(p.am)}
+              {p.kommentar && <>: „{p.kommentar}“</>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section>
+    <h2>Meine zuletzt bearbeiteten Bausteine</h2>
+    {
+      (eigene.data ?? []).length === 0 ? (
+        <p class="leise">
+          Noch keine eigenen Bausteine. <a href="/bausteine/neu">Ersten Baustein anlegen</a>
+        </p>
+      ) : (
+        <table class="tabelle">
+          <thead>
+            <tr>
+              <th>Titel</th>
+              <th>Status</th>
+              <th>geändert</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(eigene.data ?? []).map((b) => (
+              <tr>
+                <td>
+                  <a href={`/bausteine/${b.id}`}>{b.titel}</a>
+                </td>
+                <td>
+                  <StatusMarke status={b.status as Status} veroeffentlicht={!!b.veroeffentlichte_version_id} />
+                </td>
+                <td>{datum(b.geaendert_am)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+  </section>
+</AppLayout>

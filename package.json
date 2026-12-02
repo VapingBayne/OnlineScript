@@ -21,7 +21,10 @@
     "db:test": "node scripts/supabase.mjs test db",
     "import:inhalte": "tsx scripts/migration/import-content.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:typen": "node scripts/supabase.mjs gen types typescript --schema public > packages/core/src/lib/database.types.ts",
+    "dev:autor": "npm run dev -w @online-script/author",
+    "build:autor": "npm run build -w @online-script/author"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.120.0",

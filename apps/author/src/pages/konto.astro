@@ -1,0 +1,46 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+
+const { profil, benutzer, db } = Astro.locals;
+let fehler = '';
+let gespeichert = false;
+
+if (Astro.request.method === 'POST' && profil) {
+  const form = await Astro.request.formData();
+  const anzeigename = String(form.get('anzeigename') ?? '').trim();
+  if (anzeigename.length < 2 || anzeigename.length > 80) fehler = 'Der Name braucht 2 bis 80 Zeichen.';
+  else {
+    const { error } = await db.from('profile').update({ anzeigename }).eq('id', profil.id);
+    if (error) fehler = error.message;
+    else {
+      profil.anzeigename = anzeigename;
+      gespeichert = true;
+    }
+  }
+}
+const hinweis = Astro.url.searchParams.get('hinweis');
+const rollen = { admin: 'Admin', autor: 'Autor/in', nutzer: 'noch nicht freigeschaltet' };
+---
+
+<AppLayout titel="Mein Konto">
+  <h1>Mein Konto</h1>
+  {hinweis === 'passwort' && <p class="meldung erfolg">Das neue Passwort ist gespeichert.</p>}
+  {gespeichert && <p class="meldung erfolg">Gespeichert.</p>}
+  {fehler && <p class="meldung fehler" role="alert">{fehler}</p>}
+  <dl>
+    <dt>E-Mail</dt>
+    <dd>{benutzer?.email}</dd>
+    <dt>Rolle</dt>
+    <dd>{profil ? rollen[profil.rolle] : '–'}</dd>
+    <dt>Nutzungsbedingungen</dt>
+    <dd>{profil?.bedingungen_version ? `Fassung ${profil.bedingungen_version} akzeptiert` : 'noch nicht akzeptiert'} (<a href="/bedingungen">ansehen</a>)</dd>
+  </dl>
+  <form method="post" class="formular">
+    <label>
+      Angezeigter Name
+      <input type="text" name="anzeigename" value={profil?.anzeigename} required minlength="2" maxlength="80" />
+    </label>
+    <div><button type="submit">Name speichern</button></div>
+  </form>
+  <p><a href="/passwort-neu">Passwort ändern</a></p>
+</AppLayout>

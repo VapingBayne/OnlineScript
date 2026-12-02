@@ -1,0 +1,80 @@
+---
+/**
+ * Konto anlegen. Neue Konten haben die Rolle „nutzer“ und können erst Inhalte erstellen,
+ * wenn ein Admin sie als Autor freischaltet (/benutzer).
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import { MIN_PASSWORT_LAENGE, authFehler } from '../lib/auth';
+
+let fehler = '';
+let erledigt = false;
+let email = '';
+let anzeigename = '';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  email = String(form.get('email') ?? '').trim();
+  anzeigename = String(form.get('anzeigename') ?? '').trim();
+  const passwort = String(form.get('passwort') ?? '');
+  const wiederholung = String(form.get('wiederholung') ?? '');
+  if (anzeigename.length < 2) fehler = 'Bitte einen Namen angeben (mindestens 2 Zeichen).';
+  else if (passwort.length < MIN_PASSWORT_LAENGE) fehler = `Das Passwort braucht mindestens ${MIN_PASSWORT_LAENGE} Zeichen.`;
+  else if (passwort !== wiederholung) fehler = 'Die beiden Passwörter stimmen nicht überein.';
+  else {
+    const { data, error } = await Astro.locals.db.auth.signUp({
+      email,
+      password: passwort,
+      options: { data: { anzeigename }, emailRedirectTo: new URL('/auth/callback', Astro.url).href },
+    });
+    if (error) fehler = authFehler(error.message, error.code);
+    else if (data.session) return Astro.redirect('/bedingungen');
+    else erledigt = true;
+  }
+}
+---
+
+<AppLayout titel="Konto anlegen" schlicht>
+  <h1>Konto anlegen</h1>
+  {
+    erledigt ? (
+      <p class="meldung erfolg">
+        Fast geschafft: Wir haben dir eine E-Mail geschickt. Bitte bestätige deine Adresse über den Link darin und
+        melde dich dann an.
+      </p>
+    ) : (
+      <>
+        <p class="leise">
+          Nach dem Anlegen schaltet dich ein Admin als Autor frei. Erst dann kannst du Inhalte erstellen.
+        </p>
+        {fehler && (
+          <p class="meldung fehler" role="alert">
+            {fehler}
+          </p>
+        )}
+        <form method="post" class="formular">
+          <label>
+            Name (wird anderen Autoren angezeigt)
+            <input type="text" name="anzeigename" required minlength="2" maxlength="80" value={anzeigename} />
+          </label>
+          <label>
+            E-Mail
+            <input type="email" name="email" required autocomplete="username" value={email} />
+          </label>
+          <label>
+            Passwort
+            <input type="password" name="passwort" required minlength={MIN_PASSWORT_LAENGE} autocomplete="new-password" />
+            <span class="hinweis">Mindestens {MIN_PASSWORT_LAENGE} Zeichen. Ein kurzer Satz ist leicht zu merken.</span>
+          </label>
+          <label>
+            Passwort wiederholen
+            <input type="password" name="wiederholung" required autocomplete="new-password" />
+          </label>
+          <button type="submit" class="primaer">
+            Konto anlegen
+          </button>
+        </form>
+      </>
+    )
+  }
+  <p><a href="/anmelden">Zur Anmeldung</a></p>
+</AppLayout>

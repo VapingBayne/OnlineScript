@@ -1,0 +1,84 @@
+---
+/**
+ * Nutzungsbedingungen für Autoren. Die Zustimmung wird mit Fassung und Zeitpunkt in der
+ * Datenbank gespeichert (akzeptiere_bedingungen). ENTWURF – vor dem Betrieb mit fremden
+ * Autoren rechtlich prüfen lassen (siehe CLAUDE.md, Regel 5).
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import { BEDINGUNGEN_VERSION, sicheresZiel } from '../lib/auth';
+
+const ziel = sicheresZiel(Astro.url.searchParams.get('ziel'));
+const profil = Astro.locals.profil;
+let fehler = '';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (form.get('zustimmung') !== 'ja') fehler = 'Bitte bestätige, dass du die Bedingungen gelesen hast.';
+  else {
+    const { error } = await Astro.locals.db.rpc('akzeptiere_bedingungen', { p_version: BEDINGUNGEN_VERSION });
+    if (error) fehler = `Speichern fehlgeschlagen: ${error.message}`;
+    else return Astro.redirect(ziel);
+  }
+}
+const bereitsAkzeptiert = profil?.bedingungen_version === BEDINGUNGEN_VERSION;
+---
+
+<AppLayout titel="Nutzungsbedingungen">
+  <h1>Nutzungsbedingungen für Autorinnen und Autoren</h1>
+  <p class="leise">Fassung {BEDINGUNGEN_VERSION}</p>
+  {
+    profil?.bedingungen_version && !bereitsAkzeptiert && (
+      <p class="meldung info">Die Bedingungen wurden geändert. Bitte lies sie und stimme der neuen Fassung zu.</p>
+    )
+  }
+
+  <ol>
+    <li>
+      <strong>Rechte an Inhalten.</strong> Du lädst nur Texte, Abbildungen und Dateien hoch, die du selbst erstellt
+      hast oder für die du die nötigen Nutzungsrechte besitzt. Abbildungen aus Fachbüchern, Normen oder fremden
+      Unterlagen gehören nicht hierher, auch nicht abfotografiert oder abgezeichnet.
+    </li>
+    <li>
+      <strong>Verantwortung.</strong> Für die Inhalte, die du hochlädst, bist du verantwortlich. Werden Ansprüche Dritter
+      wegen deiner Inhalte gegen den Betreiber erhoben, stellst du den Betreiber davon frei.
+    </li>
+    <li>
+      <strong>Nachweis.</strong> Bei jedem Upload wird gespeichert, wer ihn wann hochgeladen und die Rechte bestätigt hat.
+      Gelöschte Dateien bleiben als Nachweis markiert erhalten.
+    </li>
+    <li>
+      <strong>Fachliche Prüfung.</strong> Vor der Veröffentlichung prüft ein Admin Inhalte fachlich und didaktisch
+      (z. B. Formeln, Rechenwege). Das ist keine Prüfung der Rechte – die Rechte bleiben bei dir.
+    </li>
+    <li>
+      <strong>Sperren.</strong> Gemeldete oder offensichtlich rechtswidrige Inhalte können jederzeit gesperrt werden.
+    </li>
+    <li>
+      <strong>Datenschutz.</strong> Keine personenbezogenen Daten von Schülerinnen und Schülern in Inhalten (Namen, Fotos,
+      Noten).
+    </li>
+  </ol>
+  <p class="meldung warnung">
+    Entwurf: Diese Bedingungen sind noch nicht rechtlich geprüft und werden vor dem Betrieb mit weiteren Autoren
+    überarbeitet.
+  </p>
+
+  {fehler && <p class="meldung fehler" role="alert">{fehler}</p>}
+  {
+    bereitsAkzeptiert ? (
+      <p class="meldung erfolg">Du hast dieser Fassung zugestimmt.</p>
+    ) : (
+      <form method="post" class="formular">
+        <label class="checkbox">
+          <input type="checkbox" name="zustimmung" value="ja" required />
+          Ich habe die Nutzungsbedingungen gelesen und stimme ihnen zu.
+        </label>
+        <div>
+          <button type="submit" class="primaer">
+            Zustimmen und weiter
+          </button>
+        </div>
+      </form>
+    )
+  }
+</AppLayout>

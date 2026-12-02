@@ -1,0 +1,48 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { authFehler } from '../lib/auth';
+
+let fehler = '';
+let gesendet = false;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const email = String(form.get('email') ?? '').trim();
+  const { error } = await Astro.locals.db.auth.resetPasswordForEmail(email, {
+    redirectTo: new URL('/auth/callback?ziel=/passwort-neu', Astro.url).href,
+  });
+  // Aus Datenschutzgründen nicht verraten, ob es die Adresse gibt – nur echte Fehler melden
+  if (error && error.code?.startsWith('over_')) fehler = authFehler(error.message, error.code);
+  else gesendet = true;
+}
+---
+
+<AppLayout titel="Passwort vergessen" schlicht>
+  <h1>Passwort vergessen</h1>
+  {
+    gesendet ? (
+      <p class="meldung erfolg">
+        Wenn es zu dieser Adresse ein Konto gibt, ist jetzt eine E-Mail mit einem Link unterwegs. Über den Link
+        legst du ein neues Passwort fest.
+      </p>
+    ) : (
+      <>
+        {fehler && (
+          <p class="meldung fehler" role="alert">
+            {fehler}
+          </p>
+        )}
+        <form method="post" class="formular">
+          <label>
+            E-Mail
+            <input type="email" name="email" required autocomplete="username" autofocus />
+          </label>
+          <button type="submit" class="primaer">
+            Link zum Zurücksetzen schicken
+          </button>
+        </form>
+      </>
+    )
+  }
+  <p><a href="/anmelden">Zur Anmeldung</a></p>
+</AppLayout>

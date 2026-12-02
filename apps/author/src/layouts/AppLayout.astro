@@ -1,0 +1,83 @@
+---
+/**
+ * Grundlayout der Autoren-App: gleiche Styles wie die Lernseite (damit Vorschauen exakt
+ * passen), dazu eine schlanke Navigation.
+ */
+import 'katex/dist/katex.min.css';
+import '@core/styles/global.css';
+import '@core/styles/simulation.css';
+import '../styles/author.css';
+import { istAdmin } from '../lib/auth';
+
+interface Props {
+  titel: string;
+  /** ohne Navigation (Anmeldeseiten) */
+  schlicht?: boolean;
+  /** breite Arbeitsfläche (Editor) */
+  breit?: boolean;
+}
+
+const { titel, schlicht = false, breit = false } = Astro.props;
+const { profil } = Astro.locals;
+const pfad = Astro.url.pathname;
+const aktiv = (p: string) => (p === '/' ? pfad === '/' : pfad.startsWith(p));
+
+const links = [
+  { href: '/', label: 'Übersicht' },
+  { href: '/bausteine', label: 'Bausteine' },
+  { href: '/aufgaben', label: 'Aufgaben' },
+  { href: '/kurse', label: 'Kurse' },
+  { href: '/medien', label: 'Medien' },
+  ...(istAdmin(profil)
+    ? [
+        { href: '/pruefung', label: 'Prüfung' },
+        { href: '/benutzer', label: 'Benutzer' },
+      ]
+    : []),
+];
+---
+
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{titel} · Autoren-App</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+    {
+      !schlicht && profil && (
+        <header class="app-kopf">
+          <a class="marke" href="/">
+            Autoren-App
+          </a>
+          <nav aria-label="Hauptnavigation">
+            <ul>
+              {links.map((l) => (
+                <li>
+                  <a href={l.href} aria-current={aktiv(l.href) ? 'page' : undefined}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div class="konto">
+            <a href="/konto">{profil.anzeigename}</a>
+            <form method="post" action="/abmelden">
+              <button type="submit" class="link-knopf">
+                Abmelden
+              </button>
+            </form>
+          </div>
+        </header>
+      )
+    }
+    <main id="inhalt" class:list={['app-inhalt', { schlicht, breit }]}>
+      <slot />
+    </main>
+  </body>
+</html>

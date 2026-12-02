@@ -1,0 +1,41 @@
+---
+/** Neues Passwort festlegen (nach dem Link aus der E-Mail oder im eigenen Konto). */
+import AppLayout from '../layouts/AppLayout.astro';
+import { MIN_PASSWORT_LAENGE, authFehler } from '../lib/auth';
+
+if (!Astro.locals.benutzer) return Astro.redirect('/anmelden?hinweis=link');
+
+let fehler = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const passwort = String(form.get('passwort') ?? '');
+  const wiederholung = String(form.get('wiederholung') ?? '');
+  if (passwort.length < MIN_PASSWORT_LAENGE) fehler = `Das Passwort braucht mindestens ${MIN_PASSWORT_LAENGE} Zeichen.`;
+  else if (passwort !== wiederholung) fehler = 'Die beiden Passwörter stimmen nicht überein.';
+  else {
+    const { error } = await Astro.locals.db.auth.updateUser({ password: passwort });
+    if (error) fehler = authFehler(error.message, error.code);
+    else {
+      await Astro.locals.db.auth.signOut({ scope: 'others' });
+      return Astro.redirect('/konto?hinweis=passwort');
+    }
+  }
+}
+---
+
+<AppLayout titel="Neues Passwort" schlicht>
+  <h1>Neues Passwort</h1>
+  {fehler && <p class="meldung fehler" role="alert">{fehler}</p>}
+  <form method="post" class="formular">
+    <label>
+      Neues Passwort
+      <input type="password" name="passwort" required minlength={MIN_PASSWORT_LAENGE} autocomplete="new-password" autofocus />
+      <span class="hinweis">Mindestens {MIN_PASSWORT_LAENGE} Zeichen.</span>
+    </label>
+    <label>
+      Passwort wiederholen
+      <input type="password" name="wiederholung" required autocomplete="new-password" />
+    </label>
+    <button type="submit" class="primaer">Passwort speichern</button>
+  </form>
+</AppLayout>
