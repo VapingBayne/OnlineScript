@@ -13,6 +13,8 @@ const WURZEL = path.resolve(import.meta.dirname, '..');
 const KAPITEL_DIR = path.join(WURZEL, 'src/content/chapters');
 const UEBUNGEN_DIR = path.join(WURZEL, 'src/content/exercises');
 const PUBLIC = path.join(WURZEL, 'public');
+/** Neu gezeichnete Vorschläge (SVG) zum Vergleich, gleicher Pfad wie unter public/bilder-pruefen/ */
+const VORSCHLAEGE = path.join(WURZEL, 'abbildungen-vorschlaege');
 const AUSGABE = path.join(WURZEL, 'abbildungen-pruefen.html');
 
 /** @param {string} p */
@@ -122,6 +124,8 @@ for (const e of eintraege) {
   e.vorhanden = e.src ? await existiert(path.join(PUBLIC, e.src)) : false;
   e.ersatz = ersatzPfad(e.src);
   e.ersatzVorhanden = await existiert(path.join(PUBLIC, e.ersatz));
+  e.vorschlag = e.src.replace(/^\/bilder-pruefen\//, 'abbildungen-vorschlaege/').replace(/\.(png|jpe?g)$/i, '.svg');
+  e.vorschlagVorhanden = await existiert(path.join(WURZEL, e.vorschlag));
 }
 
 const sortNr = (nr) => nr.split('.').map((x) => Number(x) || 0);
@@ -143,17 +147,49 @@ for (const e of eintraege) {
 const anzahlTheorie = eintraege.filter((e) => e.art === 'Theorie').length;
 const anzahlUebung = eintraege.length - anzahlTheorie;
 
+/** Auswahl pro Abbildung (wird im Browser gespeichert und als JSON exportiert) */
+const entscheidung = (e) => `
+      <fieldset class="entscheidung">
+        <legend>Entscheidung</legend>
+        <label><input type="radio" name="e-${esc(e.src)}" value="" checked /> offen</label>
+        <label><input type="radio" name="e-${esc(e.src)}" value="uebernehmen" ${e.vorschlagVorhanden ? '' : 'disabled'} /> ✔ übernehmen</label>
+        <label><input type="radio" name="e-${esc(e.src)}" value="ueberarbeiten" ${e.vorschlagVorhanden ? '' : 'disabled'} /> ✎ überarbeiten</label>
+        <label><input type="radio" name="e-${esc(e.src)}" value="cad" /> ⚙ mache ich selbst (CAD)</label>
+        <textarea rows="2" placeholder="Anmerkung (z. B. was am Vorschlag zu ändern ist)" aria-label="Anmerkung"></textarea>
+      </fieldset>`;
+
+const info = (e) => `
+      <div class="ort"><span class="art ${e.art === 'Übung' ? 'uebung' : ''}">${e.art}</span> ${esc(e.fach)} · ${esc(e.nr)} ${esc(e.unterkapitel)}</div>
+      <div class="beschreibung">${esc(e.beschreibung)}</div>
+      <div class="pfade leise"><code>${esc(e.src)}</code> in <code>${esc(e.quelle)}</code></div>`;
+
+const bild = (src, alt) => `<a href="${esc(src)}" target="_blank"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" /></a>`;
+
+/** Gegenüberstellung Original ↔ neu gezeichneter Vorschlag */
+const vergleich = (e) => `
+  <article class="vergleich" data-id="${esc(e.src)}">
+    ${info(e)}
+    <div class="paar">
+      <figure><figcaption>Original (nicht veröffentlichen)</figcaption>${e.vorhanden ? bild(`public${e.src}`, 'Original') : '<span class="fehlt">Datei fehlt</span>'}</figure>
+      <figure><figcaption>Vorschlag (SVG)</figcaption>${bild(e.vorschlag, 'Vorschlag')}</figure>
+    </div>
+    ${entscheidung(e)}
+  </article>`;
+
 const zeile = (e) => `
   <tr data-id="${esc(e.src)}">
-    <td class="haken"><input type="checkbox" aria-label="erledigt" /></td>
-    <td class="vorschau">${e.vorhanden ? `<a href="public${esc(e.src)}" target="_blank"><img src="public${esc(e.src)}" alt="" loading="lazy" /></a>` : '<span class="fehlt">Datei fehlt</span>'}</td>
-    <td>
-      <div class="ort"><span class="art ${e.art === 'Übung' ? 'uebung' : ''}">${e.art}</span> ${esc(e.nr)} ${esc(e.unterkapitel)}</div>
-      <div class="beschreibung">${esc(e.beschreibung)}</div>
-      <div class="pfade"><code>${esc(e.src)}</code><br />→ neu: <code>${esc(e.ersatz)}</code>${e.ersatzVorhanden ? ' <strong class="ok">(schon vorhanden – nur noch einbinden)</strong>' : ''}</div>
-      <div class="pfade leise">in <code>${esc(e.quelle)}</code></div>
-    </td>
+    <td class="vorschau">${e.vorhanden ? bild(`public${e.src}`, '') : '<span class="fehlt">Datei fehlt</span>'}</td>
+    <td>${info(e)}${entscheidung(e)}</td>
   </tr>`;
+
+const mitVorschlag = eintraege.filter((e) => e.vorschlagVorhanden);
+const ohneVorschlag = eintraege.filter((e) => !e.vorschlagVorhanden);
+const gruppenOhne = new Map();
+for (const e of ohneVorschlag) {
+  const g = `${e.fach}|${e.kapitelNr}|${e.kapitel}`;
+  if (!gruppenOhne.has(g)) gruppenOhne.set(g, []);
+  gruppenOhne.get(g).push(e);
+}
 
 const html = `<!doctype html>
 <html lang="de-AT">
@@ -162,57 +198,134 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Abbildungen nachzeichnen</title>
 <style>
-  :root { color-scheme: light dark; --rand: #ccc; --leise: #666; }
-  @media (prefers-color-scheme: dark) { :root { --rand: #444; --leise: #aaa; } }
-  body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 1rem; line-height: 1.4; }
+  :root { color-scheme: light dark; --rand: #ccc; --leise: #666; --flaeche: #f6f8fa; }
+  @media (prefers-color-scheme: dark) { :root { --rand: #444; --leise: #aaa; --flaeche: #1d2125; } }
+  body { font-family: system-ui, sans-serif; max-width: 1200px; margin: 0 auto; padding: 1rem; line-height: 1.4; }
   h2 { margin-top: 2.5rem; border-bottom: 2px solid var(--rand); padding-bottom: .25rem; }
   table { border-collapse: collapse; width: 100%; }
   td { border-bottom: 1px solid var(--rand); padding: .6rem .4rem; vertical-align: top; }
-  .haken { width: 2rem; } .haken input { width: 1.3rem; height: 1.3rem; }
   .vorschau { width: 200px; } .vorschau img { max-width: 200px; max-height: 150px; background: #fff; border: 1px solid var(--rand); }
   .ort { font-weight: 600; } .beschreibung { margin: .25rem 0; }
   .pfade { font-size: .8rem; } .leise { color: var(--leise); }
   .art { font-size: .75rem; padding: .05rem .4rem; border-radius: 3px; background: #2471a3; color: #fff; }
   .art.uebung { background: #b9770e; }
-  .fehlt { color: #c0392b; } .ok { color: #1e8449; }
-  tr.erledigt { opacity: .4; }
+  .fehlt { color: #c0392b; }
   .anleitung { background: color-mix(in srgb, #2471a3 10%, transparent); padding: .75rem 1rem; border-radius: 6px; }
+  .leiste { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center;
+    background: Canvas; border-bottom: 1px solid var(--rand); padding: .5rem 0; }
+  .leiste button, .leiste label.knopf { font: inherit; padding: .35rem .8rem; border: 1px solid var(--rand); border-radius: 6px; background: var(--flaeche); cursor: pointer; }
+  .leiste .zaehler span { margin-right: .75rem; white-space: nowrap; }
+  .vergleich { border: 1px solid var(--rand); border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0; }
+  .paar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: .75rem 0; }
+  @media (max-width: 50rem) { .paar { grid-template-columns: minmax(0, 1fr); } }
+  .paar figure { margin: 0; } .paar figcaption { font-size: .85rem; color: var(--leise); margin-bottom: .25rem; }
+  .paar img { max-width: 100%; max-height: 420px; background: #fff; border: 1px solid var(--rand); display: block; }
+  .entscheidung { border: 0; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; align-items: center; }
+  .entscheidung legend { font-weight: 600; float: left; margin-right: .5rem; padding: 0; }
+  .entscheidung label { white-space: nowrap; cursor: pointer; }
+  .entscheidung label:has(input:disabled) { opacity: .4; cursor: default; }
+  .entscheidung textarea { flex: 1 1 100%; font: inherit; padding: .3rem .5rem; }
+  [data-wahl="uebernehmen"] { border-left: 6px solid #1e8449; background: color-mix(in srgb, #1e8449 7%, transparent); }
+  [data-wahl="ueberarbeiten"] { border-left: 6px solid #b9770e; background: color-mix(in srgb, #b9770e 8%, transparent); }
+  [data-wahl="cad"] { border-left: 6px solid #2471a3; background: color-mix(in srgb, #2471a3 7%, transparent); }
+  .meldung { font-size: .9rem; color: var(--leise); }
 </style>
 </head>
 <body>
 <h1>Abbildungen nachzeichnen</h1>
 <p>${eintraege.length} Abbildungen sind als <code>pruefen</code> markiert (Verdacht auf Buch- oder Fremdvorlage):
-${anzahlTheorie} in der Theorie, ${anzahlUebung} in den Übungen. Stand: ${new Date().toLocaleString('de-AT')}</p>
+${anzahlTheorie} in der Theorie, ${anzahlUebung} in den Übungen. Davon <strong>${mitVorschlag.length} neu gezeichnet</strong> und bereit zur Prüfung.
+Stand: ${new Date().toLocaleString('de-AT')}</p>
 <div class="anleitung">
-  <strong>So wird eine Abbildung ersetzt:</strong>
+  <strong>So geht's:</strong>
   <ol>
-    <li>Neu zeichnen (am besten als SVG) und unter dem angegebenen Pfad „neu“ in <code>public/bilder/…</code> speichern.</li>
-    <li>In der Inhaltsdatei <code>src</code> bzw. <code>bild</code> auf den neuen Pfad ändern und bei Theorie-Abbildungen <code>pruefen</code> entfernen.</li>
-    <li>Wenn eine Abbildung doch unbedenklich ist (z. B. selbst gezeichnet): Datei nach <code>public/bilder/…</code> verschieben und genauso umstellen.</li>
+    <li>Oben unter „Neu gezeichnet“ Original und Vorschlag vergleichen und pro Bild wählen:
+      <strong>✔ übernehmen</strong>, <strong>✎ überarbeiten</strong> (in der Anmerkung schreiben, was zu ändern ist)
+      oder <strong>⚙ mache ich selbst (CAD)</strong>. „CAD“ geht auch bei den Bildern weiter unten ohne Vorschlag.</li>
+    <li>Die Auswahl merkt sich dieser Browser automatisch. Wenn du fertig bist: <strong>„Entscheidungen speichern“</strong> –
+      die Datei <code>abbildungen-entscheidungen.json</code> in den Ordner <code>apps/learn/</code> legen und Claude Bescheid geben.
+      Übernommene Bilder werden dann eingebunden (Markierung <code>pruefen</code> entfällt), zu überarbeitende neu gezeichnet.</li>
+    <li>Am anderen Rechner: „Entscheidungen laden“ und die Datei auswählen.</li>
   </ol>
-  Die Haken werden nur in diesem Browser gespeichert. Übersicht neu erzeugen: <code>npm run abbildungen</code>.
+  Übersicht neu erzeugen: <code>npm run abbildungen</code>.
 </div>
-${[...gruppen.entries()]
+
+<div class="leiste">
+  <button type="button" id="speichern">💾 Entscheidungen speichern</button>
+  <label class="knopf">📂 Entscheidungen laden <input type="file" id="laden" accept="application/json,.json" hidden /></label>
+  <span class="zaehler" aria-live="polite"></span>
+  <span class="meldung" role="status"></span>
+</div>
+
+${
+  mitVorschlag.length
+    ? `<h2>Neu gezeichnet – bitte prüfen <span class="leise">(${mitVorschlag.length})</span></h2>
+${mitVorschlag.map(vergleich).join('\n')}`
+    : ''
+}
+
+<h2>Noch ohne Vorschlag <span class="leise">(${ohneVorschlag.length})</span></h2>
+${[...gruppenOhne.entries()]
   .map(([g, liste]) => {
     const [fach, nr, titel] = g.split('|');
-    return `<h2>${esc(fach)} · Kapitel ${nr}: ${esc(titel)} <span class="leise">(${liste.length})</span></h2>
+    return `<h3>${esc(fach)} · Kapitel ${nr}: ${esc(titel)} <span class="leise">(${liste.length})</span></h3>
 <table>${liste.map(zeile).join('')}</table>`;
   })
   .join('\n')}
 <script>
-  const SPEICHER = 'abbildungen-erledigt';
-  let erledigt = [];
-  try { erledigt = JSON.parse(localStorage.getItem(SPEICHER) || '[]'); } catch {}
-  for (const tr of document.querySelectorAll('tr[data-id]')) {
-    const box = tr.querySelector('input');
-    const setze = () => tr.classList.toggle('erledigt', box.checked);
-    box.checked = erledigt.includes(tr.dataset.id); setze();
-    box.addEventListener('change', () => {
-      setze();
-      erledigt = [...document.querySelectorAll('tr[data-id]')].filter((t) => t.querySelector('input').checked).map((t) => t.dataset.id);
-      try { localStorage.setItem(SPEICHER, JSON.stringify(erledigt)); } catch {}
-    });
+  const SPEICHER = 'abbildungen-entscheidungen';
+  /** @type {Record<string, {wahl: string, anmerkung: string}>} */
+  let daten = {};
+  try { daten = JSON.parse(localStorage.getItem(SPEICHER) || '{}'); } catch {}
+  const elemente = [...document.querySelectorAll('[data-id]')];
+  const zaehler = document.querySelector('.zaehler');
+  const meldung = document.querySelector('.meldung');
+
+  function anzeigen() {
+    for (const el of elemente) {
+      const d = daten[el.dataset.id] || { wahl: '', anmerkung: '' };
+      for (const r of el.querySelectorAll('input[type=radio]')) r.checked = r.value === (d.wahl || '');
+      el.querySelector('textarea').value = d.anmerkung || '';
+      el.dataset.wahl = d.wahl || '';
+    }
+    const n = (w) => Object.values(daten).filter((d) => d.wahl === w).length;
+    zaehler.innerHTML = '<span>✔ ' + n('uebernehmen') + ' übernehmen</span><span>✎ ' + n('ueberarbeiten') +
+      ' überarbeiten</span><span>⚙ ' + n('cad') + ' CAD</span>';
   }
+  function merken() {
+    try { localStorage.setItem(SPEICHER, JSON.stringify(daten)); } catch {}
+    anzeigen();
+  }
+  for (const el of elemente) {
+    const id = el.dataset.id;
+    const aktualisieren = () => {
+      const wahl = el.querySelector('input[type=radio]:checked')?.value || '';
+      const anmerkung = el.querySelector('textarea').value.trim();
+      if (wahl || anmerkung) daten[id] = { wahl, anmerkung }; else delete daten[id];
+      merken();
+    };
+    el.addEventListener('change', aktualisieren);
+  }
+  document.getElementById('speichern').addEventListener('click', () => {
+    const inhalt = JSON.stringify({ stand: new Date().toISOString(), entscheidungen: daten }, null, 2);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([inhalt], { type: 'application/json' }));
+    a.download = 'abbildungen-entscheidungen.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    meldung.textContent = 'Gespeichert – Datei nach apps/learn/ legen.';
+  });
+  document.getElementById('laden').addEventListener('change', async (ev) => {
+    const datei = ev.target.files[0];
+    if (!datei) return;
+    try {
+      const json = JSON.parse(await datei.text());
+      daten = json.entscheidungen || {};
+      merken();
+      meldung.textContent = 'Geladen: ' + Object.keys(daten).length + ' Entscheidungen.';
+    } catch { meldung.textContent = 'Die Datei konnte nicht gelesen werden.'; }
+  });
+  anzeigen();
 </script>
 </body>
 </html>

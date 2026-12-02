@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 320" width="270" height="320" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Parallelschaltung: Zwei Federn R1 und R2 stehen nebeneinander unter einer gemeinsamen Platte, auf die die Kraft F im Abstand x von R1 und y von R2 drückt; Federwege s1 und s2, Auflagerkräfte F1 und F2.</title>
+  <defs>
+    <marker id="kraft" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="mass" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="schraffur" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <style>
+      .feder { fill: none; stroke: #1f6fb2; stroke-width: 2.2; stroke-linejoin: round; }
+      .kraft { stroke: #c0392b; stroke-width: 3; marker-end: url(#kraft); }
+      .mass { stroke: #444; stroke-width: 1; marker-start: url(#mass); marker-end: url(#mass); }
+      .hilf { stroke: #444; stroke-width: 0.8; }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+    </style>
+  </defs>
+  <rect width="270" height="320" fill="#fff"/>
+
+  <!-- Boden -->
+  <rect x="35" y="230" width="190" height="10" fill="url(#schraffur)"/>
+  <line x1="35" y1="230" x2="225" y2="230" stroke="#111" stroke-width="1.6"/>
+
+  <!-- unbelastete Lage der Platte -->
+  <line x1="35" y1="50" x2="235" y2="50" stroke="#777" stroke-width="1" stroke-dasharray="5 3"/>
+  <!-- Platte -->
+  <rect x="45" y="66" width="170" height="8" fill="#dfe6ee" stroke="#111" stroke-width="1.6"/>
+
+  <!-- Federn -->
+  <polyline class="feder" points="80,74 80,86 94,94 66,108 94,122 66,136 94,150 66,164 94,178 66,192 94,206 80,214 80,230"/>
+  <polyline class="feder" points="180,74 180,86 194,94 166,108 194,122 166,136 194,150 166,164 194,178 166,192 194,206 180,214 180,230"/>
+  <text x="50" y="158" class="f">R<tspan class="s" dy="4">1</tspan></text>
+  <text x="200" y="158" class="f">R<tspan class="s" dy="4">2</tspan></text>
+
+  <!-- Last -->
+  <line class="kraft" x1="120" y1="10" x2="120" y2="64"/>
+  <text x="127" y="28" class="kf">F</text>
+
+  <!-- Federwege -->
+  <line class="hilf" x1="22" y1="66" x2="44" y2="66"/>
+  <line class="mass" x1="30" y1="50" x2="30" y2="66"/>
+  <text x="25" y="62" text-anchor="end" class="f">s<tspan class="s" dy="4">1</tspan></text>
+  <line class="hilf" x1="216" y1="66" x2="248" y2="66"/>
+  <line class="mass" x1="240" y1="50" x2="240" y2="66"/>
+  <text x="245" y="62" class="f">s<tspan class="s" dy="4">2</tspan></text>
+
+  <!-- Auflagerkräfte -->
+  <line class="kraft" x1="80" y1="282" x2="80" y2="232"/>
+  <line class="kraft" x1="180" y1="282" x2="180" y2="232"/>
+  <text x="60" y="275" class="kf" text-anchor="end">F<tspan class="s" dy="4">1</tspan></text>
+  <text x="200" y="275" class="kf">F<tspan class="s" dy="4">2</tspan></text>
+
+  <!-- Abstände -->
+  <line class="hilf" x1="120" y1="66" x2="120" y2="308" stroke-dasharray="4 3"/>
+  <line class="mass" x1="80" y1="300" x2="120" y2="300"/>
+  <text x="100" y="295" text-anchor="middle" class="f">x</text>
+  <line class="mass" x1="120" y1="300" x2="180" y2="300"/>
+  <text x="150" y="295" text-anchor="middle" class="f">y</text>
+</svg>

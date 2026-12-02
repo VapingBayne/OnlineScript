@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 340" width="380" height="340" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Wanddrehkran: senkrechte Säule mit Halslager A oben und Spurlager B unten im Abstand l1 = 3,6 m; Ausleger mit der Last F = 30 kN im Abstand l2 = 3 m von der Säulenachse.</title>
+  <defs>
+    <marker id="kraft" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="mass" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="schraffur" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <style>
+      .stab { stroke: #111; stroke-width: 5; stroke-linecap: round; }
+      .linie { stroke: #111; stroke-width: 1.6; fill: none; }
+      .mass { stroke: #444; stroke-width: 1; marker-start: url(#mass); marker-end: url(#mass); }
+      .hilf { stroke: #444; stroke-width: 0.8; }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+    </style>
+  </defs>
+  <rect width="380" height="340" fill="#fff"/>
+
+  <!-- Wand -->
+  <rect x="76" y="40" width="10" height="270" fill="url(#schraffur)"/>
+  <line class="linie" x1="86" y1="40" x2="86" y2="310"/>
+
+  <!-- Säule -->
+  <line class="stab" x1="110" y1="50" x2="110" y2="286"/>
+
+  <!-- Halslager A (nimmt nur waagrechte Kräfte auf) -->
+  <rect x="98" y="60" width="24" height="20" fill="none" stroke="#111" stroke-width="1.6"/>
+  <line class="linie" x1="86" y1="70" x2="98" y2="70"/>
+  <text x="130" y="76" class="f">A</text>
+
+  <!-- Spurlager B (nimmt waagrechte und senkrechte Kräfte auf) -->
+  <path class="linie" d="M97,272 L97,292 L123,292 L123,272"/>
+  <rect x="92" y="292" width="36" height="9" fill="url(#schraffur)"/>
+  <line class="linie" x1="88" y1="292" x2="132" y2="292"/>
+  <text x="130" y="282" class="f">B</text>
+
+  <!-- Ausleger -->
+  <line class="stab" x1="110" y1="56" x2="290" y2="56"/>
+  <line class="stab" x1="110" y1="250" x2="290" y2="56"/>
+  <circle cx="290" cy="56" r="6" fill="#fff" stroke="#111" stroke-width="1.6"/>
+
+  <!-- Last F -->
+  <line x1="290" y1="62" x2="290" y2="140" stroke="#c0392b" stroke-width="3.5" marker-end="url(#kraft)"/>
+  <text x="300" y="112" fill="#c0392b" font-weight="bold"><tspan class="f">F</tspan> = 30 kN</text>
+
+  <!-- Maße -->
+  <line class="hilf" x1="110" y1="46" x2="110" y2="14"/><line class="hilf" x1="290" y1="48" x2="290" y2="14"/>
+  <line class="mass" x1="110" y1="20" x2="290" y2="20"/>
+  <text x="200" y="15" text-anchor="middle"><tspan class="f">l</tspan><tspan class="s" dy="4">2</tspan><tspan dy="-4"> = 3 m</tspan></text>
+  <line class="hilf" x1="96" y1="70" x2="30" y2="70"/><line class="hilf" x1="92" y1="286" x2="30" y2="286"/>
+  <line class="mass" x1="40" y1="70" x2="40" y2="286"/>
+  <text transform="translate(34 178) rotate(-90)" text-anchor="middle"><tspan class="f">l</tspan><tspan class="s" dy="4">1</tspan><tspan dy="-4"> = 3,6 m</tspan></text>
+</svg>

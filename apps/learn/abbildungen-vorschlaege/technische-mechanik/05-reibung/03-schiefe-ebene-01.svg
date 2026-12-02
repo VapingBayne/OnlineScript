@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" width="660" height="350" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Körper auf der schiefen Ebene mit Neigung α, Bewegungstendenz hangabwärts: Gewichtskraft F_G mit den Komponenten F_Gx und F_Gy, Normalkraft F_N, Haftreibungskraft F_R0 hangaufwärts, Ersatzkraft F_E senkrecht nach oben; Winkel ρ0 zwischen F_N und F_E. Rechts das Krafteck aus F_G, F_N und F_R0 mit ρ0 = α.</title>
+  <defs>
+    <marker id="kraft" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="komp" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#d98880"/></marker>
+    <marker id="pfeil" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <style>
+      .kraft { stroke: #c0392b; stroke-width: 3; marker-end: url(#kraft); }
+      .komp { stroke: #d98880; stroke-width: 1.8; stroke-dasharray: 5 3; marker-end: url(#komp); }
+      .linie { stroke: #111; stroke-width: 1.6; fill: none; }
+      .duenn { stroke: #555; stroke-width: 1; fill: none; }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .kk { fill: #c0392b; font-style: italic; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="660" height="350" fill="#fff"/>
+
+  <!-- Keil (schiefe Ebene) -->
+  <polygon points="60,120 420,288 60,288" fill="#eceff3"/>
+  <line class="linie" x1="60" y1="120" x2="420" y2="288"/>
+  <line class="linie" x1="60" y1="288" x2="440" y2="288"/>
+  <path class="duenn" d="M360,288 A60,60 0 0 1 365.6,262.6"/>
+  <text x="340" y="280" class="f">α</text>
+
+  <!-- Körper -->
+  <polygon points="182.9,177.2 282.5,223.7 307.9,169.3 208.3,122.8" fill="#dfe6ee" stroke="#111" stroke-width="1.6"/>
+  <circle cx="232.7" cy="167.5" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+  <text x="212" y="160" class="f frei">S</text>
+
+  <!-- Bewegungstendenz -->
+  <line x1="320" y1="150" x2="370" y2="173.3" stroke="#1f5f99" stroke-width="2" marker-end="url(#pfeil)"/>
+  <text x="330" y="138" fill="#1f5f99" font-size="13">Bewegungstendenz</text>
+
+  <!-- Gewichtskraft (WL durch S) und Komponenten -->
+  <line class="kraft" x1="232.7" y1="62" x2="232.7" y2="198"/>
+  <text x="240" y="60" class="kf">F<tspan class="s" dy="4">G</tspan></text>
+  <line class="komp" x1="232.7" y1="62" x2="284.8" y2="86.3"/>
+  <text x="288" y="92" class="kk">F<tspan class="s" dy="4">Gx</tspan></text>
+  <line class="komp" x1="232.7" y1="62" x2="180.5" y2="173.7"/>
+  <text x="172" y="112" class="kk frei">F<tspan class="s" dy="4">Gy</tspan></text>
+
+  <!-- Normalkraft, Haftreibungskraft, Ersatzkraft im Berührpunkt -->
+  <line class="kraft" x1="232.7" y1="200.6" x2="266.5" y2="128.1"/>
+  <text x="270" y="140" class="kf frei">F<tspan class="s" dy="4">N</tspan></text>
+  <line class="kraft" x1="232.7" y1="200.6" x2="182" y2="177"/>
+  <text x="150" y="203" class="kf frei">F<tspan class="s" dy="4">R0</tspan></text>
+  <line x1="232.7" y1="322" x2="232.7" y2="204" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="7 4" marker-end="url(#kraft)"/>
+  <text x="240" y="318" class="kf">F<tspan class="s" dy="4">E</tspan></text>
+  <line class="duenn" x1="232.7" y1="200.6" x2="207" y2="255.7" stroke-dasharray="5 3"/>
+  <path class="duenn" d="M232.7,248.6 A48,48 0 0 1 212.4,244.1"/>
+  <text x="205" y="272" class="f frei">ρ<tspan class="s" dy="4">0</tspan></text>
+
+  <!-- Achsen -->
+  <line x1="470" y1="250" x2="506.2" y2="266.9" stroke="#111" stroke-width="1.4" marker-end="url(#pfeil)"/>
+  <line x1="470" y1="250" x2="486.9" y2="213.8" stroke="#111" stroke-width="1.4" marker-end="url(#pfeil)"/>
+  <text x="510" y="282" class="f">x</text><text x="484" y="207" class="f">y</text>
+
+  <!-- Krafteck -->
+  <text x="560" y="30" text-anchor="middle" fill="#555" font-size="13">Krafteck</text>
+  <line class="kraft" x1="540" y1="60" x2="540" y2="181"/>
+  <line class="kraft" x1="540" y1="181" x2="586.5" y2="81.3"/>
+  <line class="kraft" x1="586.5" y1="81.3" x2="541.5" y2="60.6"/>
+  <text x="516" y="126" class="kf">F<tspan class="s" dy="4">G</tspan></text>
+  <text x="570" y="146" class="kf">F<tspan class="s" dy="4">N</tspan></text>
+  <text x="566" y="60" class="kf">F<tspan class="s" dy="4">R0</tspan></text>
+  <path class="duenn" d="M540,141 A40,40 0 0 1 556.9,144.7"/>
+  <text x="548" y="210" class="f">ρ<tspan class="s" dy="4">0</tspan><tspan dy="-4" font-style="normal"> = α</tspan></text>
+  <line class="duenn" x1="548" y1="148" x2="560" y2="196" stroke-dasharray="2 2"/>
+</svg>

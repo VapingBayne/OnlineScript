@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Stabiles Gleichgewicht: Quader kippt um die Kante D, hängender Körper unter dem Drehpunkt D, Kugel in einer Mulde. Bei einer Auslenkung wird der Schwerpunkt S jeweils gehoben (Schwerpunktsweg); Gewichtskraft F_G.</title>
+  <defs>
+    <marker id="kraft" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="weg" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <pattern id="schraffur" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <style>
+      .koerper { fill: #eef2f7; stroke: #111; stroke-width: 1.6; }
+      .boden { fill: url(#schraffur); stroke: none; }
+      .linie { stroke: #111; stroke-width: 1.6; fill: none; }
+      .kraft { stroke: #c0392b; stroke-width: 3; marker-end: url(#kraft); }
+      .weg { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#weg); }
+      .weg2 { marker-start: url(#weg); }
+      .wegtext { fill: #1f5f99; font-size: 13px; }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="760" height="300" fill="#fff"/>
+
+  <!-- ===== a) Quader kippt um Kante D ===== -->
+  <rect class="boden" x="20" y="220" width="220" height="12"/>
+  <line class="linie" x1="20" y1="220" x2="240" y2="220"/>
+  <rect class="koerper" x="60" y="120" width="130" height="100"/>
+  <line x1="125" y1="170" x2="190" y2="220" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>
+  <path class="weg" d="M125,170 A82,82 0 0 1 188,138.1"/>
+  <text x="150" y="108" text-anchor="middle" class="wegtext">Schwerpunktsweg</text>
+  <line class="kraft" x1="125" y1="170" x2="125" y2="240"/>
+  <circle cx="125" cy="170" r="4.5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="104" y="166" class="f frei">S</text>
+  <text x="132" y="236" class="kf frei">F<tspan class="s" dy="4">G</tspan></text>
+  <circle cx="190" cy="220" r="4.5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="198" y="212" class="f">D</text>
+  <text x="130" y="282" text-anchor="middle">Kippen um die Kante <tspan class="f">D</tspan></text>
+
+  <!-- ===== b) hängender Körper ===== -->
+  <rect class="boden" x="330" y="40" width="100" height="12"/>
+  <line class="linie" x1="330" y1="52" x2="430" y2="52"/>
+  <polyline class="linie" points="366,52 380,70 394,52"/>
+  <line class="linie" x1="380" y1="70" x2="380" y2="120"/>
+  <rect class="koerper" x="345" y="120" width="70" height="80"/>
+  <path class="weg weg2" d="M337.7,149.5 A90,90 0 0 0 422.3,149.5"/>
+  <text x="430" y="132" class="wegtext">Schwerpunktsweg</text>
+  <line class="kraft" x1="380" y1="160" x2="380" y2="232"/>
+  <circle cx="380" cy="160" r="4.5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="388" y="178" class="f frei">S</text>
+  <text x="387" y="228" class="kf">F<tspan class="s" dy="4">G</tspan></text>
+  <circle cx="380" cy="70" r="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="390" y="78" class="f">D</text>
+  <text x="380" y="282" text-anchor="middle">hängender Körper</text>
+
+  <!-- ===== c) Kugel in einer Mulde ===== -->
+  <path class="boden" d="M540,198.6 A200,200 0 0 0 720,198.6 L720,240 L540,240 Z"/>
+  <path class="linie" d="M540,198.6 A200,200 0 0 0 720,198.6"/>
+  <circle class="koerper" cx="630" cy="198" r="22"/>
+  <path class="weg weg2" d="M563.3,185 A178,178 0 0 0 696.7,185"/>
+  <text x="630" y="150" text-anchor="middle" class="wegtext">Schwerpunktsweg</text>
+  <line class="kraft" x1="630" y1="198" x2="630" y2="262"/>
+  <circle cx="630" cy="198" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="612" y="195" class="f frei">S</text>
+  <text x="637" y="258" class="kf frei">F<tspan class="s" dy="4">G</tspan></text>
+  <text x="630" y="282" text-anchor="middle">Kugel in einer Mulde</text>
+</svg>
