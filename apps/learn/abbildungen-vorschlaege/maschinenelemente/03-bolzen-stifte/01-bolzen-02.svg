@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" width="400" height="360" font-family="Arial, Helvetica, sans-serif" font-size="15">
-  <title>Bolzenverbindung im Schnitt: Gabel mit den Wangendicken t_G, dazwischen die Stange mit der Dicke t_S und dem Augendurchmesser D, Bolzendurchmesser d. Die Stange belastet den Bolzen mit F (gleichmäßige Pressung), die Gabelwangen stützen je mit F/2.</title>
+  <title>Bolzenverbindung im Schnitt: Gabel mit den Wangendicken t_G, dazwischen die Stange mit der Dicke t_S und dem Augendurchmesser D, Bolzendurchmesser d. Die Stange belastet den Bolzen mit F (gleichmäßige Pressung), die Gabelwangen stützen je mit F/2; die Stange liegt ohne Spalt zwischen den Gabelwangen, ihre Pressung auf den Bolzen ist in zwei Hälften zu je F/2 eingezeichnet.</title>
   <defs>
     <marker id="kraft" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
     <marker id="last" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
@@ -28,8 +28,8 @@
   <rect class="gabel" x="260" y="182" width="50" height="48"/>
 
   <!-- Stange -->
-  <rect class="stange" x="150" y="110" width="100" height="28"/>
-  <path class="stange" d="M150,182 L250,182 L250,210 L220,210 L220,300 L180,300 L180,210 L150,210 Z"/>
+  <rect class="stange" x="140" y="110" width="120" height="28"/>
+  <path class="stange" d="M140,182 L260,182 L260,210 L220,210 L220,300 L180,300 L180,210 L140,210 Z"/>
 
   <!-- Bolzen (nicht geschnitten) mit Scheiben und Splinten -->
   <rect x="62" y="138" width="276" height="44" fill="#fff" stroke="#111" stroke-width="1.8"/>
@@ -50,6 +50,8 @@
     <line x1="98" y1="212" x2="98" y2="184"/><line x1="111" y1="212" x2="111" y2="184"/><line x1="124" y1="212" x2="124" y2="184"/><line x1="136" y1="212" x2="136" y2="184"/>
     <line x1="264" y1="212" x2="264" y2="184"/><line x1="276" y1="212" x2="276" y2="184"/><line x1="289" y1="212" x2="289" y2="184"/><line x1="302" y1="212" x2="302" y2="184"/>
   </g>
+  <text x="172" y="102" text-anchor="middle" class="kf frei">F<tspan font-style="normal" font-weight="normal">/2</tspan></text>
+  <text x="228" y="102" text-anchor="middle" class="kf frei">F<tspan font-style="normal" font-weight="normal">/2</tspan></text>
   <text x="115" y="252" text-anchor="middle" class="kf">F<tspan font-style="normal" font-weight="normal">/2</tspan></text>
   <text x="285" y="252" text-anchor="middle" class="kf">F<tspan font-style="normal" font-weight="normal">/2</tspan></text>
 
@@ -66,19 +68,18 @@
   <!-- Maße -->
   <g class="hilf">
     <line x1="90" y1="58" x2="90" y2="22"/><line x1="140" y1="58" x2="140" y2="22"/>
-    <line x1="150" y1="108" x2="150" y2="22"/><line x1="250" y1="108" x2="250" y2="22"/>
-    <line x1="260" y1="58" x2="260" y2="22"/><line x1="310" y1="58" x2="310" y2="22"/>
+        <line x1="260" y1="58" x2="260" y2="22"/><line x1="310" y1="58" x2="310" y2="22"/>
   </g>
   <line class="mass" x1="90" y1="30" x2="140" y2="30"/>
   <text x="115" y="24" text-anchor="middle" class="f">t<tspan class="s" dy="4">G</tspan></text>
-  <line class="mass" x1="150" y1="30" x2="250" y2="30"/>
+  <line class="mass" x1="140" y1="30" x2="260" y2="30"/>
   <text x="200" y="24" text-anchor="middle" class="f">t<tspan class="s" dy="4">S</tspan></text>
   <line class="mass" x1="260" y1="30" x2="310" y2="30"/>
   <text x="285" y="24" text-anchor="middle" class="f">t<tspan class="s" dy="4">G</tspan></text>
   <line class="hilf" x1="340" y1="138" x2="372" y2="138"/><line class="hilf" x1="340" y1="182" x2="372" y2="182"/>
   <line class="mass" x1="364" y1="138" x2="364" y2="182"/>
   <text x="372" y="165" class="f">d</text>
-  <line class="hilf" x1="148" y1="110" x2="28" y2="110" stroke-dasharray="4 3"/><line class="hilf" x1="148" y1="210" x2="28" y2="210" stroke-dasharray="4 3"/>
+  <line class="hilf" x1="88" y1="110" x2="28" y2="110" stroke-dasharray="4 3"/><line class="hilf" x1="88" y1="210" x2="28" y2="210" stroke-dasharray="4 3"/>
   <line class="mass" x1="36" y1="110" x2="36" y2="210"/>
   <text x="30" y="166" text-anchor="end" class="f">D</text>
 </svg>

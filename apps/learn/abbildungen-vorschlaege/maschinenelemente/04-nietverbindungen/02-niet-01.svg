@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="Arial, Helvetica, sans-serif" font-size="15">
-  <title>Nietverbindung im Schnitt vor dem Schlagen: Klemmlänge Σt (zwei Bleche), Nietlänge l, Überstand l_ü für den Schließkopf, Schaftdurchmesser d und Lochdurchmesser d1. a) Halbrundkopf als Schließkopf (strichliert), b) Senkkopf als Schließkopf mit Senktiefe t_s.</title>
+  <title>Nietverbindung im Schnitt vor dem Schlagen: Klemmlänge Σt (zwei Bleche), Nietlänge l, Überstand l_ü für den Schließkopf, Nietdurchmesser d1 und Lochdurchmesser d. a) Halbrundkopf als Schließkopf (strichliert), b) Senkkopf als Schließkopf; t_s reicht von der Berührungsebene der Bleche bis zur Senkung (Fase).</title>
   <defs>
     <marker id="mass" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
     <pattern id="schraffurA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
@@ -34,11 +34,10 @@
   <text x="312" y="105" class="f">l<tspan class="s" dy="4">ü</tspan></text>
   <line class="mass" x1="306" y1="140" x2="306" y2="200"/>
   <text x="312" y="175">Σ<tspan class="f">t</tspan></text>
-  <line class="hilf" x1="152" y1="138" x2="152" y2="108"/><line class="hilf" x1="188" y1="138" x2="188" y2="108"/>
-  <line class="mass" x1="130" y1="114" x2="152" y2="114"/><line class="mass" x1="210" y1="114" x2="188" y2="114"/>
+  <line x1="132" y1="114" x2="154" y2="114" stroke="#444" stroke-width="1" marker-end="url(#mass)"/><line x1="208" y1="114" x2="186" y2="114" stroke="#444" stroke-width="1" marker-end="url(#mass)"/>
   <text x="214" y="118" class="f">d<tspan class="s" dy="4">1</tspan></text>
-  <line class="hilf" x1="154" y1="236" x2="154" y2="262"/><line class="hilf" x1="186" y1="236" x2="186" y2="262"/>
-  <line class="mass" x1="154" y1="256" x2="186" y2="256"/>
+  <line class="hilf" x1="152" y1="200" x2="152" y2="262"/><line class="hilf" x1="188" y1="200" x2="188" y2="262"/>
+  <line class="mass" x1="152" y1="256" x2="188" y2="256"/>
   <text x="170" y="276" text-anchor="middle" class="f">d</text>
   <text x="170" y="312" text-anchor="middle">a) Halbrundkopf als Schließkopf</text>
 
@@ -59,11 +58,11 @@
   <text x="672" y="125" class="f">l<tspan class="s" dy="4">ü</tspan></text>
   <line class="mass" x1="666" y1="140" x2="666" y2="200"/>
   <text x="672" y="175">Σ<tspan class="f">t</tspan></text>
-  <line class="hilf" x1="408" y1="155" x2="440" y2="155" stroke-dasharray="3 2"/>
-  <line class="mass" x1="430" y1="140" x2="430" y2="155"/>
-  <text x="424" y="153" text-anchor="end" class="f" font-size="13">t<tspan class="s" dy="4">s</tspan></text>
-  <line class="hilf" x1="504" y1="236" x2="504" y2="262"/><line class="hilf" x1="536" y1="236" x2="536" y2="262"/>
-  <line class="mass" x1="504" y1="256" x2="536" y2="256"/>
+  <line class="hilf" x1="440" y1="155" x2="502" y2="155" stroke-dasharray="3 2"/>
+  <line x1="450" y1="135" x2="450" y2="155" stroke="#444" stroke-width="1" marker-end="url(#mass)"/><line x1="450" y1="190" x2="450" y2="170" stroke="#444" stroke-width="1" marker-end="url(#mass)"/><line class="hilf" x1="450" y1="155" x2="450" y2="170"/>
+  <text x="444" y="167" text-anchor="end" class="f" font-size="13">t<tspan class="s" dy="4">s</tspan></text>
+  <line class="hilf" x1="502" y1="200" x2="502" y2="262"/><line class="hilf" x1="538" y1="200" x2="538" y2="262"/>
+  <line class="mass" x1="502" y1="256" x2="538" y2="256"/>
   <text x="520" y="276" text-anchor="middle" class="f">d</text>
   <text x="520" y="312" text-anchor="middle">b) Senkkopf als Schließkopf</text>
 </svg>

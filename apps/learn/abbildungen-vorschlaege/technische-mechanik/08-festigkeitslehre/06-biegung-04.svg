@@ -2,6 +2,8 @@
   <title>Eingespannter Flachstab mit Breite b und Höhe h, am Ende eine Kraft F; der Stab biegt sich nach unten durch.</title>
   <defs>
     <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kg" viewBox="0 0 18 13" refX="17" refY="6.5" markerWidth="18" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L18,6.5 L0,13 z" fill="#c0392b"/></marker>
+    <marker id="kgg" viewBox="0 0 26 18" refX="24" refY="9" markerWidth="26" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L26,9 L0,18 z" fill="#c0392b"/></marker>
     <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
     <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
     <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
@@ -12,6 +14,8 @@
     <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
     <style>
       .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krg { stroke: #c0392b; stroke-width: 3; marker-end: url(#kg); fill: none; }
+      .krdg { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#kg); fill: none; }
       .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
       .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
       .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
