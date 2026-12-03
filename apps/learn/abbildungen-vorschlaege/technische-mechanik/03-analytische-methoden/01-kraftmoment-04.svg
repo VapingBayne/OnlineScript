@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 270" width="390" height="270" font-family="Arial, Helvetica, sans-serif" font-size="15">
-  <title>Eingespannte Welle mit einem Hebel der Länge l: Die Kraft F_T am Hebelende verdreht die Welle mit dem Torsionsmoment M_T = F_T · l.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 310" width="470" height="310" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Eingespannte Welle mit einem Hebel der Länge l senkrecht zur Wellenachse: Die Kraft F_T wirkt senkrecht zum Hebel und verdreht die Welle mit dem Torsionsmoment M_T = F_T · l.</title>
   <defs>
     <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kg" viewBox="0 0 18 13" refX="17" refY="6.5" markerWidth="18" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L18,6.5 L0,13 z" fill="#c0392b"/></marker>
+    <marker id="kgg" viewBox="0 0 26 18" refX="24" refY="9" markerWidth="26" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L26,9 L0,18 z" fill="#c0392b"/></marker>
     <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
     <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
     <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
@@ -12,6 +14,8 @@
     <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
     <style>
       .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krg { stroke: #c0392b; stroke-width: 3; marker-end: url(#kg); fill: none; }
+      .krdg { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#kg); fill: none; }
       .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
       .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
       .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
@@ -30,6 +34,6 @@
       .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
     </style>
   </defs>
-  <rect width="390" height="270" fill="#fff"/>
-<path d="M300,20 L380,20 L380,250 L300,250 Z" fill="url(#h)" stroke="none"/><line class="l" x1="300" y1="20" x2="300" y2="250"/><path d="M120,114 L300,114 L300,166 L120,166" fill="#eef2f7" stroke="#111" stroke-width="1.6"/><ellipse cx="120" cy="140" rx="9" ry="26" fill="#dfe6ee" stroke="#111" stroke-width="1.6"/><line class="mi" x1="60" y1="140" x2="320" y2="140"/><line x1="120" y1="140" x2="50" y2="195" stroke="#333" stroke-width="6" stroke-linecap="round"/><line class="kr" x1="50" y1="105" x2="50" y2="191"/><text x="58" y="125" class="kf" >F<tspan class="s" dy="4">T</tspan></text><line class="d" x1="120" y1="140" x2="110" y2="240"/><line class="d" x1="50" y1="199" x2="46" y2="245"/><line class="ms" x1="47" y1="235" x2="112" y2="232"/><text x="70" y="261" class="f" >l</text><path class="bw" d="M170,100 A16,40 0 1 1 170,180"/><text x="196" y="96" class="f" >M<tspan class="s" dy="4">T</tspan></text>
+  <rect width="470" height="310" fill="#fff"/>
+<polygon points="348.1,8.7 448.1,8.7 448.1,158.7 348.1,158.7" fill="url(#h)" stroke="#111" stroke-width="1.2"/><circle cx="388.1" cy="78.7" r="26" fill="#dfe6ee" stroke="#111" stroke-width="1.2"/><polygon points="223.8,212 401.9,100.8 374.3,56.7 196.2,168" fill="#eef2f7" stroke="none"/><line class="l" x1="223.8" y1="212" x2="401.9" y2="100.8"/><line class="l" x1="196.2" y1="168" x2="374.3" y2="56.7"/><circle cx="210" cy="190" r="26" fill="#dfe6ee" stroke="#111" stroke-width="1.6"/><line class="mi" x1="176.1" y1="211.2" x2="413.5" y2="62.8"/><line x1="210" y1="190" x2="60" y2="190" stroke="#333" stroke-width="7" stroke-linecap="round"/><circle cx="210" cy="190" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><line class="kr" x1="60" y1="194" x2="60" y2="285"/><text x="30" y="260" class="kf" >F<tspan class="s" dy="4">T</tspan></text><polyline class="d" points="73,194 73,207 60,207"/><circle cx="66" cy="200" r="1.4" fill="#111"/><polyline class="d" points="194,190 180.4,198.5 196.4,198.5"/><line class="d" x1="60" y1="182" x2="60" y2="102"/><line class="d" x1="210" y1="162" x2="210" y2="102"/><line class="ms" x1="60" y1="110" x2="210" y2="110"/><text x="135" y="105" text-anchor="middle"><tspan font-style="italic">l</tspan></text><path class="bw" d="M255.3,182 A46,46 0 0 0 165.6,178.1"/><text x="148" y="150" class="f bt" >M<tspan class="s" dy="4">T</tspan></text>
 </svg>

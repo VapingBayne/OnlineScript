@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 560 380" width="560" height="380" font-family="Arial, Helvetica, sans-serif" font-size="15">
   <title>Kraftmoment: Körper mit Bezugspunkt D und Kraft F; der Wirkabstand l steht rechtwinklig auf der Wirklinie von F; Drehsinn im Uhrzeigersinn (negativ).</title>
   <defs>
     <marker id="kraft" viewBox="0 0 14 10" refX="13" refY="5" markerWidth="14" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L14,5 L0,10 z" fill="#c0392b"/></marker>
     <marker id="pfeil" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#1f5f99"/></marker>
   </defs>
-  <rect width="560" height="340" fill="#fff"/>
+  <rect y="-40" width="560" height="380" fill="#fff"/>
 
   <!-- Körper -->
   <path d="M90,150 C120,60 300,40 420,70 C520,95 520,230 450,270 C370,310 200,300 140,260 C80,225 70,190 90,150 Z" fill="#eef2f7" stroke="#111" stroke-width="1.6"/>
 
   <!-- Wirklinie von F -->
-  <line x1="104" y1="327.7" x2="291" y2="3.8" stroke="#111" stroke-width="1.2"/>
-  <text transform="translate(233 78) rotate(-60)">WL von <tspan font-style="italic">F</tspan></text>
+  <line x1="104" y1="327.7" x2="313.4" y2="-35" stroke="#111" stroke-width="1.2"/>
+  <text transform="translate(304 34) rotate(-60)" font-size="16" paint-order="stroke" stroke="#fff" stroke-width="4px">WL von <tspan font-style="italic">F</tspan></text>
 
   <!-- Wirkabstand l (rechtwinklig zur WL) -->
   <line x1="400" y1="190" x2="237.6" y2="96.2" stroke="#111" stroke-width="1.4" stroke-dasharray="7 4"/>
