@@ -83,9 +83,8 @@ beispiele:
       2. Stelle die Gleichgewichtsbedingungen auf.
       3. Wie lang darf die Führungsbuchse höchstens sein, damit der Tisch allein durch Reibung in Ruhe gehalten
          wird?
-    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/reib-bohrtisch.png
+    bild: /bilder/technische-mechanik/uebungen/reibung/reib-bohrtisch.svg
     bild_alt: "Bohrtisch mit Führungsbuchse der Länge l3 an einer Säule mit Durchmesser d, Werkstückkraft F im Abstand l2 und Gewichtskraft F_G im Abstand l1 von der Säulenachse."
-    bild_pruefen: true
     ergebnis: '$F_N = 2500\,\text{N}$, $l_{3,max} = 96\,\text{mm}$'
     loesungsweg: |
       **Freimachen:** $F$ und $F_G$ wollen den Tisch verkanten. Die Buchse liegt deshalb nur an zwei Kanten an der

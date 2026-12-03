@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" width="400" height="270" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Waagrechter Konsolträger mit Gelenk A, Einzelkraft F in der Mitte, Streckenlast F' und einer schrägen Strebe vom Trägerende zum Wandpunkt B.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="400" height="270" fill="#fff"/>
+<rect x="40" y="80" width="30" height="170" fill="url(#h)" stroke="#111"/><line x1="70" y1="80" x2="330" y2="80" stroke="#333" stroke-width="7" stroke-linecap="butt"/><line x1="70" y1="80" x2="330" y2="80" stroke="#fff" stroke-width="3" stroke-linecap="butt"/><circle cx="70" cy="80" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="50" y="72" class="f" >A</text><line stroke="#333" stroke-width="4" x1="110" y1="220" x2="330" y2="80"/><circle cx="110" cy="220" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="330" cy="80" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><line class="l" x1="70" y1="220" x2="110" y2="220"/><text x="118" y="236" class="f" >B</text><text x="230" y="170" class="klein f" transform="rotate(-34 230 170)">Strebe</text><polygon points="70,76 70,58 330,58 330,76" fill="#f6dcd8" stroke="#c0392b" stroke-width="1.2"/><line class="kl" x1="70" y1="58" x2="70" y2="75"/><line class="kl" x1="88.6" y1="58" x2="88.6" y2="75"/><line class="kl" x1="107.1" y1="58" x2="107.1" y2="75"/><line class="kl" x1="125.7" y1="58" x2="125.7" y2="75"/><line class="kl" x1="144.3" y1="58" x2="144.3" y2="75"/><line class="kl" x1="162.9" y1="58" x2="162.9" y2="75"/><line class="kl" x1="181.4" y1="58" x2="181.4" y2="75"/><line class="kl" x1="200" y1="58" x2="200" y2="75"/><line class="kl" x1="218.6" y1="58" x2="218.6" y2="75"/><line class="kl" x1="237.1" y1="58" x2="237.1" y2="75"/><line class="kl" x1="255.7" y1="58" x2="255.7" y2="75"/><line class="kl" x1="274.3" y1="58" x2="274.3" y2="75"/><line class="kl" x1="292.9" y1="58" x2="292.9" y2="75"/><line class="kl" x1="311.4" y1="58" x2="311.4" y2="75"/><line class="kl" x1="330" y1="58" x2="330" y2="75"/><text x="110" y="54" class="kf" >F'</text><line class="kr" x1="200" y1="20" x2="200" y2="56"/><text x="206" y="52" class="kf" >F</text><line class="d" x1="70" y1="56" x2="70" y2="25"/><line class="d" x1="200" y1="16" x2="200" y2="35"/><line class="ms" x1="70" y1="30" x2="200" y2="30"/><text x="135" y="25" text-anchor="middle" class="klein"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">1</tspan><tspan dy="-4"> </tspan></text><line class="d" x1="330" y1="56" x2="330" y2="25"/><line class="ms" x1="200" y1="30" x2="330" y2="30"/><text x="265" y="25" text-anchor="middle" class="klein"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">1</tspan><tspan dy="-4"> </tspan></text><line class="d" x1="334" y1="80" x2="375" y2="80"/><line class="d" x1="116" y1="220" x2="375" y2="220"/><line class="ms" x1="370" y1="80" x2="370" y2="220"/><text x="365" y="150" text-anchor="middle" class="klein" transform="rotate(-90 365 150)"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">2</tspan><tspan dy="-4"> </tspan></text><line class="d" x1="70" y1="252" x2="70" y2="245"/><line class="d" x1="110" y1="226" x2="110" y2="255"/><line class="ms" x1="70" y1="250" x2="110" y2="250"/><text x="90" y="245" text-anchor="middle" class="klein"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">3</tspan><tspan dy="-4"> </tspan></text>
+</svg>

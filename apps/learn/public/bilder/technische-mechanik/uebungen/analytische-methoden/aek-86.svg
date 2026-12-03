@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 310" width="340" height="310" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Senkrechte Säule mit Fußgelenk C, Kraft F am Kopf A unter α, Halteseil von der Säule schräg zum Bodenpunkt B.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="340" height="310" fill="#fff"/>
+<rect x="100" y="256" width="190" height="8" fill="url(#h)"/><line class="l" x1="100" y1="256" x2="290" y2="256"/><line x1="250" y1="40" x2="250" y2="240" stroke="#333" stroke-width="6" stroke-linecap="butt"/><line x1="250" y1="40" x2="250" y2="240" stroke="#fff" stroke-width="2" stroke-linecap="butt"/><polygon points="250,240 240,256 260,256" fill="#fff" stroke="#111" stroke-width="1.4"/><rect x="234" y="256" width="32" height="6" fill="url(#h)"/><line class="l" x1="234" y1="256" x2="266" y2="256"/><circle cx="250" cy="240" r="3" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="264" y="258" class="f" >C</text><polygon points="130,240 120,256 140,256" fill="#fff" stroke="#111" stroke-width="1.4"/><rect x="114" y="256" width="32" height="6" fill="url(#h)"/><line class="l" x1="114" y1="256" x2="146" y2="256"/><circle cx="130" cy="240" r="3" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="108" y="254" class="f" >B</text><line stroke="#555" stroke-width="2" x1="130" y1="240" x2="250" y2="120"/><circle cx="250" cy="40" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="230" y="36" class="f" >A</text><line class="kr" x1="250" y1="40" x2="310.6" y2="75"/><text x="322" y="90" class="kf" >F</text><line class="d" x1="250" y1="40" x2="330" y2="40"/><path d="M289.8,63 A46,46 0 0 0 296,40" fill="none" stroke="#111" stroke-width="1.1"/><text x="306" y="60" text-anchor="middle" class="klein"><tspan font-style="italic">α</tspan></text><text x="166" y="196" class="klein f" transform="rotate(-50 166 196)">Seil</text><text x="258" y="180" class="klein f">Säule</text><line class="d" x1="250" y1="40" x2="65" y2="40"/><line class="d" x1="250" y1="120" x2="65" y2="120"/><line class="ms" x1="70" y1="40" x2="70" y2="120"/><text x="65" y="80" text-anchor="middle" class="klein" transform="rotate(-90 65 80)"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">1</tspan><tspan dy="-4"> </tspan></text><line class="d" x1="130" y1="240" x2="65" y2="240"/><line class="ms" x1="70" y1="120" x2="70" y2="240"/><text x="65" y="180" text-anchor="middle" class="klein" transform="rotate(-90 65 180)"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">2</tspan><tspan dy="-4"> </tspan></text><line class="d" x1="130" y1="262" x2="130" y2="295"/><line class="d" x1="250" y1="262" x2="250" y2="295"/><line class="ms" x1="130" y1="290" x2="250" y2="290"/><text x="190" y="285" text-anchor="middle" class="klein"><tspan font-style="italic">l</tspan><tspan class="s" dy="4">3</tspan><tspan dy="-4"> </tspan></text>
+</svg>

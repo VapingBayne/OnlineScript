@@ -9,9 +9,8 @@ beispiele:
 
       Bestimme die Resultierende $F_r$ und ihren spitzen Winkel $\alpha_r$ zur größeren Kraft –
       zeichnerisch ($m_F = 20\,\text{N/cm}$) und rechnerisch.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/zek-1.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/zek-1.svg
     bild_alt: "Zwei Kräfte in einem Punkt: 110 N waagrecht nach rechts, 75 N schräg nach links oben, eingeschlossener Winkel 120°."
-    bild_pruefen: true
     ergebnis: '$F_r = 97{,}3\,\text{N}$, $\alpha_r = 41{,}9°$ zur Kraft $F_1$'
     loesungsweg: |
       $F_1$ liegt auf der x-Achse ($\alpha_1 = 0°$), $F_2$ unter $\alpha_2 = 120°$.
@@ -45,9 +44,8 @@ beispiele:
       und ist um $20°$ gegen die Bewegungsrichtung geneigt (eines nach links, eines nach rechts).
 
       Wie groß ist die Zugkraft $F_z$ in Bewegungsrichtung?
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/zek-2.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/zek-2.svg
     bild_alt: "Schlitten in Draufsicht, zwei Seilkräfte F_S symmetrisch unter je 20° zur Bewegungsrichtung, resultierende Zugkraft F_z in Bewegungsrichtung."
-    bild_pruefen: true
     ergebnis: '$F_z = 1128\,\text{N}$'
     loesungsweg: |
       Die Komponenten quer zur Bewegungsrichtung heben sich auf (symmetrische Anordnung).
@@ -98,9 +96,8 @@ beispiele:
 
       Bestimme Betrag, spitzen Richtungswinkel zur Waagrechten und Quadrant der Resultierenden –
       zeichnerisch ($m_F = 10\,\text{N/cm}$) und zur Kontrolle rechnerisch.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/zek-4.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/zek-4.svg
     bild_alt: "Zentrales Kräftesystem mit fünf Kräften (30 N, 40 N, 50 N, 60 N, 70 N) und den Winkeln 90°, 122°, 28° und 72° zwischen den Wirklinien."
-    bild_pruefen: true
     ergebnis: '$F_r = 31{,}2\,\text{N}$, $\alpha_r = 44°$ unter der Waagrechten, IV. Quadrant'
     loesungsweg: |
       | $i$ | $F_i$ [N] | $\alpha_i$ [°] | $F_{ix}$ [N] | $F_{iy}$ [N] |
@@ -163,9 +160,8 @@ beispiele:
 
       Berechne die Resultierende $F_R$ und ihren Winkel $\alpha_R$ zur positiven x-Achse. Überprüfe das Ergebnis
       mit einem Kräfteplan ($M_F = 200\,\text{N/cm}$).
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-8.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/moment-8.svg
     bild_alt: "Drei Kräfte in einem Punkt: F1 waagrecht nach rechts, F2 unter α1 darüber, F3 nach links oben, α2 zwischen F2 und F3."
-    bild_pruefen: true
     ergebnis: '$F_R = 1501\,\text{N}$, $\alpha_R = 53{,}4°$'
     loesungsweg: |
       Richtungswinkel von der positiven x-Achse: $F_1$: 0°, $F_2$: 35°, $F_3$: $35° + 110° = 145°$.

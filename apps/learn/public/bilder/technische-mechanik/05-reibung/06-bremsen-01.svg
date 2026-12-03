@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" width="400" height="340" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Backenbremse: Trommel mit Radius r und Mittelpunkt C dreht mit ω (Moment M) gegen den Uhrzeigersinn; links und rechts je ein Bremshebel mit Bremsbacke, unten in A bzw. B gelagert, oben mit der Kraft F an die Trommel gedrückt.</title>
+  <defs>
+    <marker id="kraft" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="pfeil" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <pattern id="schraffur" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <style>
+      .linie { stroke: #111; stroke-width: 1.6; fill: none; }
+      .mitte { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .teil { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .f { font-style: italic; }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="400" height="340" fill="#fff"/>
+
+  <!-- Trommel -->
+  <circle cx="200" cy="190" r="80" fill="#f4f6f9" stroke="#111" stroke-width="1.8"/>
+  <line class="mitte" x1="88" y1="190" x2="312" y2="190"/>
+  <line class="mitte" x1="200" y1="96" x2="200" y2="284"/>
+  <line stroke="#111" stroke-width="1.2" x1="200" y1="190" x2="280" y2="190"/>
+  <text x="246" y="183" class="f frei">r</text>
+  <circle cx="200" cy="190" r="3" fill="#111"/>
+  <text x="180" y="208" class="f frei">C</text>
+
+  <!-- Drehsinn -->
+  <path d="M247.5,107.7 A95,95 0 0 0 152.5,107.7" fill="none" stroke="#1f5f99" stroke-width="2" marker-end="url(#pfeil)"/>
+  <text x="200" y="88" text-anchor="middle" fill="#1f5f99" class="f">ω, M</text>
+
+  <!-- Bremsbacken mit Belag -->
+  <path class="teil" d="M100,150 L123.9,150 A86,86 0 0 0 123.9,230 L100,230 Z"/>
+  <path d="M123.9,150 A86,86 0 0 0 123.9,230" fill="none" stroke="#8a6d3b" stroke-width="6"/>
+  <path class="teil" d="M300,150 L276.1,150 A86,86 0 0 1 276.1,230 L300,230 Z"/>
+  <path d="M276.1,150 A86,86 0 0 1 276.1,230" fill="none" stroke="#8a6d3b" stroke-width="6"/>
+
+  <!-- Hebel -->
+  <rect class="teil" x="92" y="40" width="9" height="260"/>
+  <rect class="teil" x="299" y="40" width="9" height="260"/>
+
+  <!-- Lager A und B -->
+  <polygon class="linie" points="96.5,300 84,318 109,318"/>
+  <rect x="78" y="318" width="37" height="8" fill="url(#schraffur)"/>
+  <line class="linie" x1="76" y1="318" x2="117" y2="318"/>
+  <circle cx="96.5" cy="300" r="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="76" y="305" text-anchor="end" class="f">A</text>
+  <polygon class="linie" points="303.5,300 291,318 316,318"/>
+  <rect x="285" y="318" width="37" height="8" fill="url(#schraffur)"/>
+  <line class="linie" x1="283" y1="318" x2="324" y2="318"/>
+  <circle cx="303.5" cy="300" r="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="324" y="305" class="f">B</text>
+
+  <!-- Betätigungskräfte -->
+  <line x1="101" y1="52" x2="152" y2="52" stroke="#c0392b" stroke-width="3" marker-end="url(#kraft)"/>
+  <text x="158" y="58" class="kf">F</text>
+  <line x1="299" y1="52" x2="248" y2="52" stroke="#c0392b" stroke-width="3" marker-end="url(#kraft)"/>
+  <text x="242" y="58" text-anchor="end" class="kf">F</text>
+</svg>

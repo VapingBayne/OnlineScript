@@ -8,9 +8,8 @@ beispiele:
       Gesamthöhe beträgt $65\,\text{mm}$.
 
       Ermittle den Schwerpunktsabstand $y_0$ von der oberen Kante.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-201.png
+    bild: /bilder/technische-mechanik/uebungen/schwerpunktslehre/fl-201.svg
     bild_alt: "T-Profil mit Flansch 50 × 18 mm, Steg 15 mm breit, Gesamthöhe 65 mm, Schwerpunktsabstand y0 von oben."
-    bild_pruefen: true
     ergebnis: '$y_0 = 23{,}3\,\text{mm}$'
     loesungsweg: |
       Bezugsachse: Oberkante; $x_0 = 0$ (Symmetrie).
@@ -100,9 +99,8 @@ beispiele:
       Querschnittsoberkante.
 
       Ermittle den Schwerpunktsabstand $y_0$ von der Unterkante.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-204.png
+    bild: /bilder/technische-mechanik/uebungen/schwerpunktslehre/fl-204.svg
     bild_alt: "Rechteckquerschnitt 200 × 360 mm mit rechteckiger Aussparung 140 × 240 mm, 90 mm unter der Oberkante."
-    bild_pruefen: true
     ergebnis: '$y_0 = 206{,}3\,\text{mm}$'
     loesungsweg: |
       Ausgesparte Flächen werden **abgezogen** (negative Fläche).
@@ -265,9 +263,8 @@ beispiele:
 
       *Hinweis:* Schwerpunkt einer Halbkugel $\tfrac{3}{8} R$ von der ebenen Fläche, eines Kegelstumpfs
       $\tfrac{h}{4} \cdot \tfrac{R^2 + 2Rr + 3r^2}{R^2 + Rr + r^2}$ von der großen Grundfläche.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/fl-k44.png
+    bild: /bilder/technische-mechanik/uebungen/schwerpunktslehre/fl-k44.svg
     bild_alt: "Drehkörper aus Halbkugel R 20 unten, Zylinder Ø 40 und Kegelstumpf Ø 40 auf Ø 20 oben, Gesamthöhe 60 mm."
-    bild_pruefen: true
     ergebnis: '$y_0 = 29{,}4\,\text{mm}$'
     loesungsweg: |
       Bei Körpern treten die **Volumina** an die Stelle der Flächen.

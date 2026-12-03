@@ -342,9 +342,8 @@ beispiele:
       2. Berechne die Kraft $F$ zum Anschieben.
       3. Berechne die Kraft $F$ zum Weiterschieben.
       4. Bis zu welcher Höhe $h$ darf $F$ jeweils angreifen, ohne dass der Kasten um die vordere Kante A kippt?
-    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/reib-kasten.png
+    bild: /bilder/technische-mechanik/uebungen/reibung/reib-kasten.svg
     bild_alt: "Kasten mit Breite a und Höhe b auf rauem Boden, Gewichtskraft im Schwerpunkt S, waagrechte Kraft F in der Höhe h, Kippkante A unten links."
-    bild_pruefen: true
     ergebnis: '$F_{an} = 300\,\text{N}$, $F_{weiter} = 260\,\text{N}$; $h_{max} = 1{,}67\,\text{m}$ (Anschieben) bzw. $1{,}92\,\text{m}$ (Weiterschieben)'
     loesungsweg: |
       **Freimachen:** $F_G$ im Schwerpunkt, $F$ waagrecht in der Höhe $h$, am Boden $F_N$ nach oben und die
@@ -399,9 +398,8 @@ beispiele:
 
       Welche Kraft $F$ ist nötig, um den Stempel gleichförmig nach unten zu bewegen? Die Gewichtskraft des
       Stempels wird vernachlässigt.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/boe-315.png
+    bild: /bilder/technische-mechanik/uebungen/reibung/boe-315.svg
     bild_alt: "Stempel in Längs- und Querschnitt, oben und unten je vier Federbacken rundherum, Kraft F von oben."
-    bild_pruefen: true
     ergebnis: '$F = 48\,\text{N}$'
     loesungsweg: |
       Bei gleichförmiger Bewegung muss $F$ genau die Summe aller Reibungskräfte aufbringen.

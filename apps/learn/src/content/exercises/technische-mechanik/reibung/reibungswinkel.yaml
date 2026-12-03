@@ -10,9 +10,8 @@ beispiele:
       1. Mache den Block frei.
       2. Berechne die Mindestkraft $F$, mit der die Haftreibung überwunden wird.
       3. Bei welchem Winkel $\alpha$ wird $F$ am kleinsten?
-    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/reib-block.png
+    bild: /bilder/technische-mechanik/uebungen/reibung/reib-block.svg
     bild_alt: "Block auf rauer Ebene mit Gewichtskraft F_G, Zugkraft F schräg nach oben unter dem Winkel α."
-    bild_pruefen: true
     ergebnis: '$F \approx 20{,}7\,\text{N}$; Minimum bei $\alpha = \rho_0 = 11{,}31°$ ($F_{min} \approx 19{,}6\,\text{N}$)'
     loesungsweg: |
       **Freimachen:** $F$ schräg nach oben, $F_G$ nach unten, $F_N$ nach oben, $F_{R0}$ gegen die
@@ -95,9 +94,8 @@ beispiele:
       2. Welche Haftreibungszahl $\mu_{01}$ zwischen Zange und Palette ist mindestens nötig, damit die Zange
          nicht abrutscht?
       3. Welche Masse $m$ (Kiste und Palette) kann mit $F$ höchstens gezogen werden?
-    bild: /bilder-pruefen/technische-mechanik/uebungen/reibung/reib-greifzange.png
+    bild: /bilder/technische-mechanik/uebungen/reibung/reib-greifzange.svg
     bild_alt: "Greifzange mit Kette und Ring, Zugkraft F nach links, Kettenstränge unter α, gekreuzte Arme mit Gelenk C, Backen A und B klemmen eine Palette; darunter Kiste auf Palette."
-    bild_pruefen: true
     ergebnis: '$F_K = 173{,}2\,\text{N}$, $F_N = 226{,}6\,\text{N}$, $\mu_{01} \geq 0{,}66$, $m_{max} \approx 76{,}5\,\text{kg}$'
     loesungsweg: |
       **Kette (Ring):** Zwei Strangkräfte $F_K$ unter $\alpha = 60°$ zur Senkrechten halten $F$ das Gleichgewicht.

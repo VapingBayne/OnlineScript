@@ -8,9 +8,8 @@ beispiele:
       Vorderachse B). Der Schwerpunkt des Staplers liegt $l_E = 1{,}3\,\text{m}$ hinter B, die Last $l = 0{,}8\,\text{m}$ vor B.
 
       Wie groß sind 1. die Stützkräfte $F_A$ und $F_B$ an den Radpaaren, 2. die Standsicherheit $S_{St}$?
-    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-450.png
+    bild: /bilder/technische-mechanik/uebungen/schwerpunktslehre/st-450.svg
     bild_alt: "Gabelstapler mit Hinterachse A und Vorderachse B, Eigengewicht F_GE im Abstand l_E hinter B und Last F_G im Abstand l vor B."
-    bild_pruefen: true
     ergebnis: '$F_A = 26{,}8\,\text{kN}$, $F_B = 51{,}7\,\text{kN}$, $S_{St} = 2{,}71$'
     loesungsweg: |
       $$
@@ -54,9 +53,8 @@ beispiele:
 
       Ermittle 1. die Summe der Standmomente, 2. die Summe der Kippmomente, 3. die Standsicherheit,
       4. dieselben Größen für den unbelasteten Kran.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-452.png
+    bild: /bilder/technische-mechanik/uebungen/schwerpunktslehre/st-452.svg
     bild_alt: "Säulendrehkran auf einem Betonfundament (3 m breit, Kippkante K) mit Gegengewicht S2, Tragwerk S1, Laufkatze S3 mit Last 7,5 t, Säule S4 und Fundament S5."
-    bild_pruefen: true
     ergebnis: |
       1. $\sum M_{St} = 1298{,}6\,\text{kNm}$, 2. $\sum M_{Ki} = 494{,}4\,\text{kNm}$, 3. $S_{St} = 2{,}63$
 
@@ -196,9 +194,8 @@ beispiele:
 
       Welche Nutzlast $F$ darf höchstens gehoben werden, wenn die Standsicherheit $S = 1{,}3$ nicht unterschritten werden
       darf?
-    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/st-htl-2.png
+    bild: /bilder/technische-mechanik/uebungen/schwerpunktslehre/st-htl-2.svg
     bild_alt: "Schlepper mit Hecklader; Last F im Abstand l3 und Ladegerät F_G2 im Abstand l2 hinter der Hinterachse, Schlepper F_G1 im Abstand l1 von der Vorderachse, Radstand l4."
-    bild_pruefen: true
     ergebnis: '$F = 2{,}52\,\text{kN}$ (entspricht $m = 257\,\text{kg}$)'
     loesungsweg: |
       Kippkante ist die Hinterachse. $F_{G1}$ liegt $l_4 - l_1 = 0{,}84\,\text{m}$ vor der Kippkante.

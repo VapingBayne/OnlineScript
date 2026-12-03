@@ -66,9 +66,8 @@ beispiele:
       $25\,\text{mm}$ tief ist und unten halbkreisförmig endet.
 
       Berechne den Schwerpunktsabstand $y_0$ der Umrisslinie von der Unterkante.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-432.png
+    bild: /bilder/technische-mechanik/uebungen/schwerpunktslehre/li-432.svg
     bild_alt: "U-förmige Fläche 25 × 32 mm mit Schlitz 12 mm breit und 25 mm tief, unten halbkreisförmig."
-    bild_pruefen: true
     ergebnis: '$y_0 = 15{,}5\,\text{mm}$'
     loesungsweg: |
       Halbkreismittelpunkt: $32 - 25 + 6 = 13\,\text{mm}$ über der Unterkante. Für eine Hälfte:
@@ -95,9 +94,8 @@ beispiele:
       gerundet. Von oben ist eine $120\,\text{mm}$ breite und $60\,\text{mm}$ tiefe Aussparung herausgeschnitten.
 
       Berechne den Schwerpunktsabstand $y_0$ der Umrisslinie von der Unterkante.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-433.png
+    bild: /bilder/technische-mechanik/uebungen/schwerpunktslehre/li-433.svg
     bild_alt: "U-förmige Fläche 200 × 100 mm mit gerundeten unteren Ecken und einer Aussparung 120 × 60 mm von oben."
-    bild_pruefen: true
     ergebnis: '$y_0 = 45{,}8\,\text{mm}$'
     loesungsweg: |
       | Linie | $l_i$ [mm] | $y_i$ [mm] | $l_i y_i$ [mm²] |
@@ -179,9 +177,8 @@ beispiele:
       Mittelpunkt $15\,\text{mm}$ von der geraden Kante entfernt auf der Symmetrieachse liegt.
 
       Berechne den Schwerpunktsabstand $x_0$ der Begrenzungslinien von der geraden Kante.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/schwerpunktslehre/li-436.png
+    bild: /bilder/technische-mechanik/uebungen/schwerpunktslehre/li-436.svg
     bild_alt: "Halbkreisfläche R 25 mit gerader Kante links und einem Loch Ø 10 im Abstand 15 mm."
-    bild_pruefen: true
     ergebnis: '$x_0 = 10{,}8\,\text{mm}$'
     loesungsweg: |
       | Linie | $l_i$ [mm] | $x_i$ [mm] | $l_i x_i$ [mm²] |

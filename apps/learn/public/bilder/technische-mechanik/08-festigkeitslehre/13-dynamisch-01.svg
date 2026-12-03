@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 385" width="580" height="385" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Idealisierte dynamische Beanspruchung: Die Spannung σ schwingt sinusförmig über der Zeit zwischen σ_min = σ_u und σ_max = σ_o. Eingezeichnet sind die Mittelspannung σ_m, die Spannungsamplitude σ_a (zweimal σ_a ergibt die Schwingbreite) und die Dauer eines Schwingspiels.</title>
+  <defs>
+    <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
+    <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="m" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern>
+    <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
+    <style>
+      .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
+      .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
+      .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
+      .bw { stroke: #1f5f99; stroke-width: 2; marker-end: url(#b); fill: none; }
+      .bwd { stroke: #1f5f99; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#b); }
+      .bt { fill: #1f5f99; }
+      .ko { fill: #dfe6ee; stroke: #111; stroke-width: 1.6; }
+      .l { stroke: #111; stroke-width: 1.6; fill: none; }
+      .d { stroke: #555; stroke-width: 1; fill: none; }
+      .dd { stroke: #555; stroke-width: 1; fill: none; stroke-dasharray: 5 3; }
+      .mi { stroke: #555; stroke-width: 0.9; stroke-dasharray: 14 3 2 3; }
+      .ms { stroke: #444; stroke-width: 1; marker-start: url(#m); marker-end: url(#m); }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .klein { font-size: 13px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="580" height="385" fill="#fff"/>
+<line x1="70" y1="330" x2="70" y2="25" class="l" marker-end="url(#s)"/><line x1="50" y1="330" x2="560" y2="330" class="l" marker-end="url(#s)"/><text x="42" y="36" class="f" font-size="20" >σ</text><text x="552" y="354" class="f" font-size="18" >t</text><polyline points="110,165 114.5,159.1 119,153.3 123.5,147.5 128,141.8 132.5,136.3 137,131 141.5,125.8 146,120.9 150.5,116.3 155,112 159.5,108 164,104.3 168.5,101.1 173,98.2 177.5,95.7 182,93.7 186.5,92.1 191,90.9 195.5,90.2 200,90 204.5,90.2 209,90.9 213.5,92.1 218,93.7 222.5,95.7 227,98.2 231.5,101.1 236,104.3 240.5,108 245,112 249.5,116.3 254,120.9 258.5,125.8 263,131 267.5,136.3 272,141.8 276.5,147.5 281,153.3 285.5,159.1 290,165 294.5,170.9 299,176.7 303.5,182.5 308,188.2 312.5,193.7 317,199 321.5,204.2 326,209.1 330.5,213.7 335,218 339.5,222 344,225.7 348.5,228.9 353,231.8 357.5,234.3 362,236.3 366.5,237.9 371,239.1 375.5,239.8 380,240 384.5,239.8 389,239.1 393.5,237.9 398,236.3 402.5,234.3 407,231.8 411.5,228.9 416,225.7 420.5,222 425,218 429.5,213.7 434,209.1 438.5,204.2 443,199 447.5,193.7 452,188.2 456.5,182.5 461,176.7 465.5,170.9 470,165" fill="none" stroke="#1f5f99" stroke-width="3"/><line class="dd" x1="60" y1="165" x2="540" y2="165"/><line class="d" x1="200" y1="90" x2="520" y2="90"/><line class="d" x1="300" y1="240" x2="540" y2="240"/><line class="ms" x1="200" y1="330" x2="200" y2="90"/><text x="192" y="210" text-anchor="middle" class="klein" transform="rotate(-90 192 210)"><tspan font-style="italic">σ</tspan><tspan class="s" dy="4">max</tspan><tspan dy="-4"> </tspan>= <tspan font-style="italic">σ</tspan><tspan class="s" dy="4">o</tspan><tspan dy="-4"> </tspan></text><line class="ms" x1="300" y1="330" x2="300" y2="240"/><text x="292" y="285" text-anchor="middle" class="klein" transform="rotate(-90 292 285)"><tspan font-style="italic">σ</tspan><tspan class="s" dy="4">min</tspan><tspan dy="-4"> </tspan>= <tspan font-style="italic">σ</tspan><tspan class="s" dy="4">u</tspan><tspan dy="-4"> </tspan></text><line class="ms" x1="400" y1="90" x2="400" y2="165"/><text x="392" y="127.5" text-anchor="middle" class="klein" transform="rotate(-90 392 127.5)"><tspan font-style="italic">σ</tspan><tspan class="s" dy="4">a</tspan><tspan dy="-4"> </tspan></text><line class="ms" x1="400" y1="165" x2="400" y2="240"/><text x="392" y="202.5" text-anchor="middle" class="klein" transform="rotate(-90 392 202.5)"><tspan font-style="italic">σ</tspan><tspan class="s" dy="4">a</tspan><tspan dy="-4"> </tspan></text><line class="ms" x1="492" y1="90" x2="492" y2="240"/><text x="510" y="165" text-anchor="middle" class="klein" transform="rotate(-90 510 165)">2<tspan font-style="italic">σ</tspan><tspan class="s" dy="4">a</tspan><tspan dy="-4"> </tspan></text><line class="ms" x1="538" y1="165" x2="538" y2="330"/><text x="556" y="247.5" text-anchor="middle" class="klein" transform="rotate(-90 556 247.5)"><tspan font-style="italic">σ</tspan><tspan class="s" dy="4">m</tspan><tspan dy="-4"> </tspan></text><line class="d" x1="110" y1="336" x2="110" y2="372"/><line class="d" x1="470" y1="336" x2="470" y2="372"/><line class="ms" x1="110" y1="365" x2="470" y2="365"/><text x="290" y="360" text-anchor="middle">1 Schwingspiel</text>
+</svg>

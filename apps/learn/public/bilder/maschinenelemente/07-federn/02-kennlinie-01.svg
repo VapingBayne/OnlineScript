@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 395" width="600" height="395" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Kraft-Weg-Kennlinien einer Feder: progressive Kennlinie (steigt immer steiler), lineare Kennlinie (Gerade mit Neigungswinkel α) und degressive Kennlinie (wird flacher). Zwischen s1 und s2 ist die Federungsarbeit W als Fläche unter der linearen Kennlinie schraffiert; dazu F1, F2, ΔF und Δs.</title>
+  <defs>
+    <marker id="achse" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
+    <marker id="mass" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#444"/></marker>
+    <pattern id="schraffur" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#c0392b" stroke-width="1.2"/></pattern>
+    <style>
+      .achse { stroke: #111; stroke-width: 1.6; marker-end: url(#achse); }
+      .mass { stroke: #444; stroke-width: 1; marker-start: url(#mass); marker-end: url(#mass); }
+      .hilf { stroke: #777; stroke-width: 0.9; stroke-dasharray: 5 3; }
+      .f { font-style: italic; }
+      .s { font-size: 11px; }
+      .frei { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="600" height="395" fill="#fff"/>
+
+  <!-- Federungsarbeit W -->
+  <polygon points="200,320 200,225 330,130 330,320" fill="url(#schraffur)" stroke="none"/>
+  <polygon points="200,320 200,225 330,130 330,320" fill="#c0392b" fill-opacity="0.08" stroke="#c0392b" stroke-width="1"/>
+  <text x="290" y="270" class="f frei" font-size="18" font-weight="bold" fill="#c0392b">W</text>
+
+  <!-- Hilfslinien -->
+  <line class="hilf" x1="35" y1="225" x2="200" y2="225"/>
+  <line class="hilf" x1="10" y1="130" x2="330" y2="130"/>
+  <line class="hilf" x1="200" y1="225" x2="200" y2="350"/>
+  <line class="hilf" x1="330" y1="130" x2="330" y2="375"/>
+  <line class="hilf" x1="70" y1="320" x2="70" y2="375"/>
+
+  <!-- Achsen -->
+  <line class="achse" x1="70" y1="320" x2="560" y2="320"/>
+  <line class="achse" x1="70" y1="320" x2="70" y2="20"/>
+  <text x="560" y="342" class="f" text-anchor="end">s</text>
+  <text x="80" y="28" class="f">F</text>
+
+  <!-- Kennlinien -->
+  <path d="M70,320 C180,285 255,180 290,30" fill="none" stroke="#9a5b00" stroke-width="2.6"/>
+  <line x1="70" y1="320" x2="420" y2="64.2" stroke="#111" stroke-width="2.6"/>
+  <path d="M70,320 C150,228 320,180 530,160" fill="none" stroke="#1f6fb2" stroke-width="2.6"/>
+  <text x="298" y="44" fill="#9a5b00">progressive Kennlinie</text>
+  <text x="428" y="70">lineare Kennlinie</text>
+  <text x="440" y="190" fill="#1f6fb2">degressive Kennlinie</text>
+
+  <!-- Neigungswinkel -->
+  <path d="M120,320 A50,50 0 0 0 110.4,290.5" fill="none" stroke="#111" stroke-width="1.2"/>
+  <text x="125" y="306" class="f">α</text>
+
+  <!-- Maße Weg -->
+  <line class="mass" x1="70" y1="345" x2="200" y2="345"/>
+  <text x="135" y="340" text-anchor="middle" class="f">s<tspan class="s" dy="4">1</tspan></text>
+  <line class="mass" x1="200" y1="345" x2="330" y2="345"/>
+  <text x="265" y="340" text-anchor="middle"><tspan>Δ</tspan><tspan class="f">s</tspan></text>
+  <line class="mass" x1="70" y1="370" x2="330" y2="370"/>
+  <text x="200" y="365" text-anchor="middle" class="f">s<tspan class="s" dy="4">2</tspan></text>
+
+  <!-- Maße Kraft -->
+  <line class="mass" x1="45" y1="320" x2="45" y2="225"/>
+  <text transform="translate(40 272) rotate(-90)" text-anchor="middle" class="f">F<tspan class="s" dy="4">1</tspan></text>
+  <line class="mass" x1="45" y1="225" x2="45" y2="130"/>
+  <text transform="translate(40 178) rotate(-90)" text-anchor="middle">Δ<tspan class="f">F</tspan></text>
+  <line class="mass" x1="20" y1="320" x2="20" y2="130"/>
+  <text transform="translate(15 225) rotate(-90)" text-anchor="middle" class="f">F<tspan class="s" dy="4">2</tspan></text>
+  <line class="hilf" x1="10" y1="320" x2="70" y2="320"/>
+</svg>

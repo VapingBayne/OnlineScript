@@ -197,9 +197,8 @@ beispiele:
 
       Gesucht sind a) die erforderliche Zugkraft $F$, b) der Betrag der Stützkraft $F_A$ im Drehpunkt,
       c) ihr Winkel $\alpha$ zur Waagrechten.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-83.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/aek-83.svg
     bild_alt: "Winkelhebel mit Drehpunkt; der waagrechte Arm trägt F1 nach unten, der schräge Arm (Winkel β zwischen den Armen) wird waagrecht mit F gezogen."
-    bild_pruefen: true
     ergebnis: 'a) $F = 577{,}4\,\text{N}$, b) $F_A = 763{,}8\,\text{N}$, c) $\alpha = 40{,}89°$'
     loesungsweg: |
       Armlänge $l$. Der schräge Arm steht $60°$ über der Waagrechten, sein Ende liegt $l \cdot \sin 60°$ über dem
@@ -238,9 +237,8 @@ beispiele:
       $\alpha = 45°$ schräg nach links unten an.
 
       Gesucht sind a) die Kraft in der Stange BC, b) die Stützkraft in A, c) ihr Winkel zur Stange AC.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-84.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/aek-84.svg
     bild_alt: "Waagrechte Stange AC mit Lager A links, in der Mitte die schräge Kraft F unter α, rechts in C eine senkrechte Pendelstütze zum Lager B."
-    bild_pruefen: true
     ergebnis: 'a) $F_B = 353{,}6\,\text{N}$, b) $F_A = 790{,}6\,\text{N}$, c) $26{,}57°$'
     loesungsweg: |
       BC ist eine Pendelstütze – ihre Kraft wirkt senkrecht.
@@ -282,9 +280,8 @@ beispiele:
 
       a) Wie liegt die Wirklinie von $F_A$? b) Wie groß ist $F_A$? c) Wie groß ist $F_B$?
       d) Wie groß sind die Komponenten $F_{Bx}$ und $F_{By}$?
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-85.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/aek-85.svg
     bild_alt: "Tür an einer Wand in zwei Stützhaken A und B im Abstand l1, Gewichtskraft F_G im Abstand l2 von der Wand."
-    bild_pruefen: true
     ergebnis: 'a) waagrecht, b) $F_A = 480\,\text{N}$, c) $F_B = 933\,\text{N}$, d) $F_{Bx} = 480\,\text{N}$, $F_{By} = 800\,\text{N}$'
     loesungsweg: |
       Haken A nimmt nur waagrechte Kräfte auf → Wirklinie von $F_A$ waagrecht.
@@ -318,9 +315,8 @@ beispiele:
       $l_1 = 0{,}9\,\text{m}$ höher.
 
       Gesucht sind a) die Seilkraft $F_B$, b) die Stützkraft $F_C$, c) der Winkel von $F_C$ zur Waagrechten.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-86.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/aek-86.svg
     bild_alt: "Senkrechte Säule mit Fußgelenk C, Kraft F am Kopf A unter α, Halteseil von der Säule schräg zum Bodenpunkt B."
-    bild_pruefen: true
     ergebnis: 'a) $F_B = 5{,}47\,\text{kN}$, b) $F_C = 5{,}557\,\text{kN}$, c) $73{,}71°$'
     loesungsweg: |
       $F_x = 2{,}2 \sin 60° = 1{,}905\,\text{kN}$ (nach rechts), $F_y = -2{,}2 \cos 60° = -1{,}1\,\text{kN}$.
@@ -366,9 +362,8 @@ beispiele:
       $l_1 = 1\,\text{m}$ vor dem Kopfende.
 
       Gesucht sind a) die Kettenkraft $F_k$, b) die Stützkraft $F_A$, c) ihre Komponenten $F_{Ax}$ und $F_{Ay}$.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-87.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/aek-87.svg
     bild_alt: "Waagrechter Ausleger mit Lager A an der Wand, Last F und einer schrägen Haltekette vom Kopfende zur Wand."
-    bild_pruefen: true
     ergebnis: 'a) $F_k = 13{,}42\,\text{kN}$, b) $F_A = 12{,}17\,\text{kN}$, c) $F_{Ax} = 12\,\text{kN}$, $F_{Ay} = 2\,\text{kN}$'
     loesungsweg: |
       Kette: waagrecht 4 m, senkrecht 2 m, Länge $\sqrt{20}\,\text{m} = 4{,}472\,\text{m}$.
@@ -407,9 +402,8 @@ beispiele:
       $l_2 = 0{,}65\,\text{m}$.
 
       Gesucht sind a) $F_A$, b) $F_B$, c) die Komponenten $F_{Bx}$ und $F_{By}$.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-88.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/aek-88.svg
     bild_alt: "Drehkran mit Halslager A und Spurlager B im Abstand l2 und der Last F im Abstand l1."
-    bild_pruefen: true
     ergebnis: 'a) $F_A = 18{,}46\,\text{kN}$, b) $F_B = 19{,}93\,\text{kN}$, c) $F_{Bx} = 18{,}46\,\text{kN}$, $F_{By} = 7{,}5\,\text{kN}$'
     loesungsweg: |
       $$
@@ -441,9 +435,8 @@ beispiele:
       die Konsole $l_3 = 2{,}1\,\text{m}$ über B.
 
       Gesucht sind a) $F_A$, b) $F_B$, c) der Winkel von $F_B$ zur Waagrechten.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-89.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/aek-89.svg
     bild_alt: "Senkrechte Säule mit Fußlager B, Kopfführung A und einer Konsole mit der Last F."
-    bild_pruefen: true
     ergebnis: 'a) $F_A = 1{,}329\,\text{kN}$, b) $F_B = 6{,}439\,\text{kN}$, c) $78{,}09°$'
     loesungsweg: |
       Die Höhe der Konsole spielt für die Momente keine Rolle, nur der waagrechte Abstand $l_1$.
@@ -477,9 +470,8 @@ beispiele:
       Tisch an; sein unteres Lager liegt $500\,\text{mm}$ rechts und $300\,\text{mm}$ unter dem oberen Angriffspunkt.
 
       Gesucht sind a) die Kolbenkraft $F_k$, b) die Lagerkraft $F_s$, c) ihr Winkel zur Waagrechten.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-91.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/aek-91.svg
     bild_alt: "Waagrechter Klapptisch mit Schwenklager rechts, Last F und schräg darunter angreifendem Hydraulikzylinder, Maße in mm."
-    bild_pruefen: true
     ergebnis: 'a) $F_k = 24{,}99\,\text{kN}$, b) $F_s = 21{,}45\,\text{kN}$, c) $2{,}29°$'
     loesungsweg: |
       Zylinderrichtung: 500 mm waagrecht, 300 mm senkrecht → Einheitsvektor $(-0{,}857;\ 0{,}514)$.
@@ -837,9 +829,8 @@ beispiele:
       $l_3 = 1{,}2\,\text{m}$.
 
       Gesucht sind a) $F_A$, b) $F_B$ mit Komponenten, c) der Winkel von $F_B$ zur Waagrechten.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/aek-107.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/aek-107.svg
     bild_alt: "Wanddrehkran (Fachwerk) mit Halslager A, Spurlager B, Eigengewicht F_G und Last F."
-    bild_pruefen: true
     ergebnis: 'a) $F_A = 40{,}33\,\text{kN}$, b) $F_B = 49{,}1\,\text{kN}$ ($40{,}33\,\text{kN}$; $28\,\text{kN}$), c) $34{,}77°$'
     loesungsweg: |
       Momente um B (Kräfte in kN, Längen in m):

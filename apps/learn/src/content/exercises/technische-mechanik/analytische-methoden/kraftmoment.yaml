@@ -149,9 +149,8 @@ beispiele:
       $l_2 = 0{,}32\,\text{m}$ entfernt.
 
       Berechne die Kraft $F_2$, die der Bizeps aufbringen muss, und welcher Masse $m_2$ das entspräche.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-4.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/moment-4.svg
     bild_alt: "Angewinkelter Arm mit Drehpunkt D im Ellbogen, Muskelkraft F2 nach oben im Abstand l1, Gewichtskraft F1 an der Hand um l2 weiter außen."
-    bild_pruefen: true
     ergebnis: '$F_1 = 294{,}3\,\text{N}$, $F_2 = 2648{,}7\,\text{N}$, $m_2 = 270\,\text{kg}$'
     loesungsweg: |
       $$
@@ -280,9 +279,8 @@ beispiele:
       um $l_2 = 30\,\text{cm}$ weiter außen an.
 
       Wie groß muss die Handkraft $F_1$ sein, und welcher Masse $m_1$ entspricht sie?
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/moment-9.png
+    bild: /bilder/technische-mechanik/uebungen/analytische-methoden/moment-9.png
     bild_alt: "Verstellbarer Schraubenschlüssel mit Drehpunkt D an der Schraube, Kraft F2 an den Backen im Abstand l1, Handkraft F1 am Griff um l2 weiter außen."
-    bild_pruefen: true
     ergebnis: '$F_1 = 282{,}0\,\text{N}$, $m_1 = 28{,}7\,\text{kg}$'
     loesungsweg: |
       $$
