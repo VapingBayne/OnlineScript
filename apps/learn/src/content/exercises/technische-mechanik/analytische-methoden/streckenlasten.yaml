@@ -320,7 +320,7 @@ beispiele:
 
       a) Mache den Träger frei. b) Gib die Abstände der Ersatzkräfte vom Festlager an. c) Berechne die Ersatzkräfte.
       d) Stelle die drei Gleichgewichtsbedingungen auf. e) Berechne die Auflagerreaktionen.
-    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/str-htl-2.png
+    bild: /bilder-pruefen/technische-mechanik/uebungen/analytische-methoden/str-htl-1.png
     bild_alt: "Auskragender Träger mit Rechtecklast q1, schräger Kraft F1 unter α, Kraft F2 über dem rechten Lager und Dreieckslast q2 am Kragarm; Feldlängen je a."
     bild_pruefen: true
     ergebnis: |

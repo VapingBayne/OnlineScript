@@ -121,6 +121,27 @@ for (const datei of (await dateien(UEBUNGEN_DIR)).sort()) {
   }
 }
 
+// ------------------------------------------------------------------ Mehrfach verwendete Bilder
+// Ein Bild, das an mehreren Stellen verwendet wird, erscheint nur einmal; die weiteren Stellen
+// werden beim ersten Eintrag aufgelistet.
+{
+  /** @type {Map<string, any>} */
+  const erste = new Map();
+  const eindeutig = [];
+  for (const e of eintraege) {
+    const vorhanden = e.src ? erste.get(e.src) : undefined;
+    if (vorhanden) {
+      vorhanden.weitere.push(e);
+      continue;
+    }
+    e.weitere = [];
+    if (e.src) erste.set(e.src, e);
+    eindeutig.push(e);
+  }
+  eintraege.length = 0;
+  eintraege.push(...eindeutig);
+}
+
 // ------------------------------------------------------------------ Status
 for (const e of eintraege) {
   e.vorhanden = e.src ? await existiert(path.join(PUBLIC, e.src)) : false;
@@ -162,6 +183,7 @@ const entscheidung = (e) => `
 
 const info = (e) => `
       <div class="ort"><span class="art ${e.art === 'Übung' ? 'uebung' : ''}">${e.art}</span> ${esc(e.fach)} · ${esc(e.nr)} ${esc(e.unterkapitel)}</div>
+      ${e.weitere.map((w) => `<div class="ort">auch: ${esc(w.nr)} ${esc(w.unterkapitel)}</div>`).join('')}
       <div class="beschreibung">${esc(e.beschreibung)}</div>
       <div class="pfade leise"><code>${esc(e.src)}</code> in <code>${esc(e.quelle)}</code></div>`;
 
