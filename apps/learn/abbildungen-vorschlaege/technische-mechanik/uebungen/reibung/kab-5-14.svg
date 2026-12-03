@@ -2,6 +2,8 @@
   <title>Körper auf einer um 38° geneigten Ebene; die Kraft F greift von unten rechts hangaufwärts in Richtung Schwerpunkt S an. Ihre Wirklinie ist um 12° gegen die Ebene geneigt (flacher als die Ebene), sodass F den Körper gegen die Ebene drückt.</title>
   <defs>
     <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kg" viewBox="0 0 18 13" refX="17" refY="6.5" markerWidth="18" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L18,6.5 L0,13 z" fill="#c0392b"/></marker>
+    <marker id="kgg" viewBox="0 0 26 18" refX="24" refY="9" markerWidth="26" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L26,9 L0,18 z" fill="#c0392b"/></marker>
     <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
     <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
     <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
@@ -12,6 +14,8 @@
     <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
     <style>
       .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krg { stroke: #c0392b; stroke-width: 3; marker-end: url(#kg); fill: none; }
+      .krdg { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#kg); fill: none; }
       .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
       .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
       .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
@@ -31,5 +35,5 @@
     </style>
   </defs>
   <rect width="400" height="250" fill="#fff"/>
-<line class="l" x1="20" y1="230" x2="360" y2="230"/><g transform="rotate(38 330 230)"><rect x="0" y="230" width="330" height="10" fill="url(#h)"/></g><line class="l" x1="330" y1="230" x2="70" y2="26.8"/><path class="d" d="M260,230 A70,70 0 0 1 274.8,186.9"/><text x="218" y="216" >38°</text><polygon class="ko" points="239.4,159.2 152.7,91.5 195.8,36.3 282.5,104"/><circle cx="217.6" cy="97.8" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="209.6" y="87.8" class="f" >S</text><line class="kr" x1="361.4" y1="167.9" x2="273.3" y2="124.9"/><text x="357.4" y="191.9" class="kf" >F</text><line class="dd" x1="217.6" y1="97.8" x2="273.3" y2="124.9"/><line class="dd" x1="217.6" y1="97.8" x2="335.8" y2="190.1"/><path class="d" d="M312.1,171.6 A120,120 0 0 0 325.4,150.4"/><text x="341.6" y="161.8" >12°</text>
+<line class="l" x1="20" y1="230" x2="360" y2="230"/><g transform="rotate(38 330 230)"><rect x="0" y="230" width="330" height="10" fill="url(#h)"/></g><line class="l" x1="330" y1="230" x2="70" y2="26.8"/><path class="d" d="M260,230 A70,70 0 0 1 274.8,186.9"/><text x="218" y="216" >38°</text><polygon class="ko" points="239.4,159.2 152.7,91.5 195.8,36.3 282.5,104"/><circle cx="217.6" cy="97.8" r="3.5" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="209.6" y="87.8" class="f" >S</text><line class="kr" x1="361.4" y1="167.9" x2="273.3" y2="124.9"/><text x="357.4" y="191.9" class="kf" >F</text><line class="dd" x1="217.6" y1="97.8" x2="273.3" y2="124.9"/><line class="dd" x1="217.6" y1="97.8" x2="353.1" y2="203.7"/><path class="d" d="M335.8,190.1 A150,150 0 0 0 352.4,163.5"/><text x="332.9" y="174.8" text-anchor="middle" font-size="13">12°</text>
 </svg>

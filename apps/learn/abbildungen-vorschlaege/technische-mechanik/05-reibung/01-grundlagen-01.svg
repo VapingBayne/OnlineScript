@@ -2,6 +2,8 @@
   <title>Messung von Reibungskräften mit einer Federwaage: a) Körper bleibt in Ruhe, an der Unterlage wirkt die Haftreibungskraft F_R0; b) Körper gleitet mit konstanter Geschwindigkeit v, es wirkt die Gleitreibungskraft F_R. Jeweils Gewichtskraft F_G, Normalkraft F_N und Zugkraft F.</title>
   <defs>
     <marker id="k" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="kg" viewBox="0 0 18 13" refX="17" refY="6.5" markerWidth="18" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L18,6.5 L0,13 z" fill="#c0392b"/></marker>
+    <marker id="kgg" viewBox="0 0 26 18" refX="24" refY="9" markerWidth="26" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L26,9 L0,18 z" fill="#c0392b"/></marker>
     <marker id="kl" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
     <marker id="b" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1f5f99"/></marker>
     <marker id="s" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#111"/></marker>
@@ -12,6 +14,8 @@
     <pattern id="oel" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f6e7b0"/><circle cx="2.5" cy="2.5" r="0.9" fill="#a58a2a"/></pattern>
     <style>
       .kr { stroke: #c0392b; stroke-width: 3; marker-end: url(#k); fill: none; }
+      .krg { stroke: #c0392b; stroke-width: 3; marker-end: url(#kg); fill: none; }
+      .krdg { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#kg); fill: none; }
       .krd { stroke: #c0392b; stroke-width: 2.2; stroke-dasharray: 7 4; marker-end: url(#k); fill: none; }
       .kl { stroke: #c0392b; stroke-width: 1.4; marker-end: url(#kl); }
       .kf { fill: #c0392b; font-style: italic; font-weight: bold; }
@@ -38,8 +42,8 @@
   <line class="l" x1="170" y1="110" x2="190" y2="110"/><rect x="193" y="101" width="54" height="18" rx="9" fill="#fff" stroke="#111" stroke-width="1.4"/><polyline points="190,110 198,110 201.66666666666666,105 209,115 216.33333333333334,105 223.66666666666666,115 231,105 238.33333333333331,115 242,110 250,110" fill="none" stroke="#1f6fb2" stroke-width="1.5"/><line class="l" x1="250" y1="110" x2="268" y2="110"/>
   <line class="kr" x1="268" y1="110" x2="318" y2="110"/><text x="300" y="102" class="kf" >F</text>
   <line class="kr" x1="110" y1="50" x2="110" y2="137"/><text x="116" y="72" class="kf frei" >F<tspan class="s" dy="4">G</tspan></text>
-  <line class="kr" x1="110" y1="192" x2="110" y2="143"/><text x="116" y="178" class="kf" >F<tspan class="s" dy="4">N</tspan></text>
-  <line class="kr" x1="106" y1="146" x2="56" y2="146"/><text x="44" y="170" class="kf" >F<tspan class="s" dy="4">R0</tspan></text>
+  <line class="kr" x1="110" y1="192" x2="110" y2="141"/><text x="116" y="178" class="kf" >F<tspan class="s" dy="4">N</tspan></text>
+  <line class="kr" x1="108" y1="140" x2="56" y2="140"/><text x="44" y="166" class="kf" >F<tspan class="s" dy="4">R0</tspan></text>
   <text x="165" y="22" text-anchor="middle">a) Körper bleibt in Ruhe</text>
   <rect x="360" y="140" width="310" height="9" fill="url(#h)"/><line class="l" x1="360" y1="140" x2="670" y2="140"/>
   <rect class="ko" x="400" y="80" width="120" height="60"/>
@@ -47,7 +51,7 @@
   <line class="l" x1="520" y1="110" x2="540" y2="110"/><rect x="543" y="101" width="54" height="18" rx="9" fill="#fff" stroke="#111" stroke-width="1.4"/><polyline points="540,110 548,110 551.6666666666666,105 559,115 566.3333333333334,105 573.6666666666666,115 581,105 588.3333333333334,115 592,110 600,110" fill="none" stroke="#1f6fb2" stroke-width="1.5"/><line class="l" x1="600" y1="110" x2="618" y2="110"/>
   <line class="kr" x1="618" y1="110" x2="668" y2="110"/><text x="650" y="102" class="kf" >F</text>
   <line class="kr" x1="460" y1="50" x2="460" y2="137"/><text x="466" y="72" class="kf frei" >F<tspan class="s" dy="4">G</tspan></text>
-  <line class="kr" x1="460" y1="192" x2="460" y2="143"/><text x="466" y="178" class="kf" >F<tspan class="s" dy="4">N</tspan></text>
-  <line class="kr" x1="456" y1="146" x2="406" y2="146"/><text x="394" y="170" class="kf" >F<tspan class="s" dy="4">R</tspan></text>
+  <line class="kr" x1="460" y1="192" x2="460" y2="141"/><text x="466" y="178" class="kf" >F<tspan class="s" dy="4">N</tspan></text>
+  <line class="kr" x1="458" y1="140" x2="406" y2="140"/><text x="394" y="166" class="kf" >F<tspan class="s" dy="4">R</tspan></text>
   <text x="515" y="22" text-anchor="middle">b) Gleiten mit konstanter Geschwindigkeit</text>
 </svg>
