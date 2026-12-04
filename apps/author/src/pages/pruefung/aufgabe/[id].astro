@@ -52,7 +52,7 @@ const felder: [keyof AufgabeInhalt, string][] = [['titel', 'Titel'], ['angabe', 
 const fehlt = aufgabeMaengel(a);
 ---
 
-<AppLayout titel={`Prüfung: ${neu?.titel ?? a.slug}`} breit>
+<AppLayout titel={`Prüfung: ${neu?.titel ?? a.slug}`}>
   <p class="leise"><a href="/pruefung">Prüfung</a> ›</p>
   <h1>{neu?.titel ?? a.slug}</h1>
   <p class="leise">von {a.eigentuemerName} · {online ? `Änderung (online: Version ${online.nummer})` : 'erstmalige Veröffentlichung'}{a.baustein && <> · Übung zu „{a.baustein.titel}“</>}</p>

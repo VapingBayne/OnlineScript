@@ -74,7 +74,7 @@ const letzteRueckweisung = (protokoll.data ?? []).find((p) => p.aktion === 'zuru
 const titel = inhalt.titel || a.slug;
 ---
 
-<AppLayout titel={titel} breit>
+<AppLayout titel={titel}>
   <p class="leise"><a href="/aufgaben">Aufgaben</a> ›{a.baustein && <> <a href={`/bausteine/${a.baustein.id}`}>{a.baustein.titel}</a> ›</>}</p>
   <div class="kopfzeile">
     <div>

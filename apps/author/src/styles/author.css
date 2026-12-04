@@ -85,21 +85,19 @@ body {
   margin: 0;
 }
 
+/* alle Seiten so breit wie die Lernseite (und der Kopf) */
 .app-inhalt {
-  max-width: var(--breite);
+  max-width: calc(var(--seiten-breite) + 2 * var(--abstand));
   /* body ist ein Flex-Container: ohne feste Breite würden breite Formeln/Tabellen das Layout aufweiten */
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 1.25rem 1rem 3rem;
+  padding: 1.25rem var(--abstand) 3rem;
 }
+/* nur der Skizzen-Editor braucht mehr Platz */
 .app-inhalt.breit {
   max-width: 80rem;
-}
-.app-inhalt.seitenbreit {
-  max-width: calc(var(--seiten-breite) + 2 * var(--abstand));
-  padding-inline: var(--abstand);
 }
 .app-inhalt.schlicht {
   max-width: 26rem;

@@ -106,7 +106,7 @@ const LABEL = { neu: 'neu', weg: 'entfernt', geaendert: 'geändert', gleich: 'un
 const pruefenBilder = neu.flatMap((x) => (x.typ === 'abbildung' ? [x] : x.typ === 'beispiel' ? x.inhalt.filter((u) => u.typ === 'abbildung') : [])).filter((x) => x.pruefen).length;
 ---
 
-<AppLayout titel={`Prüfung: ${b.titel}`} breit>
+<AppLayout titel={`Prüfung: ${b.titel}`}>
   <p class="leise"><a href="/pruefung">Prüfung</a> ›</p>
   <div class="kopfzeile">
     <div>

@@ -58,7 +58,7 @@ const skizzeZu = new Map((skizzen ?? []).map((s) => [s.medium_id, s.id]));
 const kb = (n: number | null) => (n ? `${new Intl.NumberFormat('de-AT', { maximumFractionDigits: 0 }).format(n / 1024)} kB` : '');
 ---
 
-<AppLayout titel="Medien" breit>
+<AppLayout titel="Medien">
   <h1>Medien</h1>
   {meldung && <p class={`meldung ${meldung.art}`}>{meldung.text}</p>}
 

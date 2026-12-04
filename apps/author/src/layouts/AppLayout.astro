@@ -13,13 +13,11 @@ interface Props {
   titel: string;
   /** ohne Navigation (Anmeldeseiten) */
   schlicht?: boolean;
-  /** breite Arbeitsfläche (Editor) */
+  /** breite Arbeitsfläche (nur Skizzen-Editor); sonst gilt die Breite der Lernseite */
   breit?: boolean;
-  /** gleiche Breite wie die Lernseite (Startseite) */
-  seitenbreit?: boolean;
 }
 
-const { titel, schlicht = false, breit = false, seitenbreit = false } = Astro.props;
+const { titel, schlicht = false, breit = false } = Astro.props;
 const { profil } = Astro.locals;
 const pfad = Astro.url.pathname;
 const aktiv = (p: string) => (p === '/' ? pfad === '/' : pfad.startsWith(p));
@@ -99,7 +97,7 @@ const links = [
         </header>
       )
     }
-    <main id="inhalt" class:list={['app-inhalt', { schlicht, breit, seitenbreit }]}>
+    <main id="inhalt" class:list={['app-inhalt', { schlicht, breit }]}>
       <slot />
     </main>
   </body>
