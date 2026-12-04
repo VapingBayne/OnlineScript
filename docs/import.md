@@ -29,7 +29,12 @@ Der Block-Typ existiert bereits; braucht nur einen vereinfachten Ablauf „PDF h
 ## Zwischenlösung (nächster Schritt): Admin-Upload, Aufbereitung am Entwicklungsrechner
 
 Beschlossen am 04.12.2026. **Umgesetzt: Punkte 1–3** (Migration `20261204140000_unterlagen.sql`, Seite
-`/unterlagen`, `npm run unterlagen:holen`); offen: Punkt 5 (Import). Für PDFs von Kolleg:innen, bevor die automatische
+`/unterlagen`, `npm run unterlagen:holen`); offen: Punkt 5 (Import).
+**Änderung 04.12.2026:** Die Lehrkräfte laden ihre Unterlagen selbst hoch (Migration
+`20261204220000_unterlagen_selbst_hochladen.sql`): Urheber:in = wer hochlädt, sieht nur die eigenen; der
+Admin sieht alle und setzt den Status. Das Einverständnis (Nutzung durch die Schule zeitlich unbegrenzt,
+auch nach Ausscheiden oder Schulwechsel, keine entgeltliche Weitergabe) wird mit seiner Fassung gespeichert.
+Die Felder Urheber:in/Name im Formular entfallen; alte Einträge behalten `urheber_name`. Für PDFs von Kolleg:innen, bevor die automatische
 Umwandlung existiert. Gleicher Weg wie bei den eigenen Skripten, nur mit Upload in der Autoren-App.
 
 1. **Migration `unterlagen`** (nur Admin, RLS): `titel`, `fach_id`, Urheber:in (`profil_id` oder

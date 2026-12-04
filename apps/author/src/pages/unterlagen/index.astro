@@ -1,15 +1,18 @@
 ---
 /**
- * Unterlagen (nur Admin): PDFs von Kolleg:innen hochladen und den Stand der Aufbereitung verfolgen.
+ * Unterlagen: Lehrkräfte laden ihre PDFs selbst hoch und sehen den Stand der Aufbereitung;
+ * der Admin sieht alle Unterlagen und setzt den Status.
  * Aufbereitet wird am Entwicklungsrechner: `npm run unterlagen:holen` lädt offene Unterlagen nach
  * unterlagen/eingang/<id>/, danach Aufbereitung und Import als Entwurf (docs/import.md).
  */
 import AppLayout from '../../layouts/AppLayout.astro';
 import FachAuswahl from '../../components/FachAuswahl.astro';
 import { datum } from '../../lib/anzeige';
-import { istAdmin } from '../../lib/auth';
+import { istAdmin, istAutor } from '../../lib/auth';
 import { ladeStammdaten } from '../../lib/stammdaten';
 import {
+  EINVERSTAENDNIS,
+  NUTZUNGSRECHTE,
   STATUS_WECHSEL,
   UNTERLAGE_STATUS_LABEL,
   unterlageAusFormular,
@@ -19,7 +22,8 @@ import {
 } from '../../lib/unterlagen';
 
 const { db, profil } = Astro.locals;
-if (!istAdmin(profil)) return Astro.redirect('/');
+if (!istAutor(profil)) return Astro.redirect('/');
+const admin = istAdmin(profil);
 
 let meldung: { art: 'erfolg' | 'fehler'; text: string } | null = null;
 
@@ -33,12 +37,17 @@ if (Astro.request.method === 'POST') {
     else {
       try {
         await unterlageHochladen(db, profil!.id, daten);
-        meldung = { art: 'erfolg', text: `„${daten.titel}“ hochgeladen. Abholen am Entwicklungsrechner mit npm run unterlagen:holen.` };
+        meldung = {
+          art: 'erfolg',
+          text: admin
+            ? `„${daten.titel}“ hochgeladen. Abholen am Entwicklungsrechner mit npm run unterlagen:holen.`
+            : `Danke! „${daten.titel}“ ist hochgeladen. Sobald die Unterlage aufbereitet ist, findest du die Bausteine als Entwurf unter „Bausteine“.`,
+        };
       } catch (e) {
         meldung = { art: 'fehler', text: (e as Error).message };
       }
     }
-  } else if (aktion === 'status') {
+  } else if (aktion === 'status' && admin) {
     const id = String(form.get('id'));
     const neu = String(form.get('status')) as UnterlageStatus;
     const { data: alt } = await db.from('unterlagen').select('status').eq('id', id).maybeSingle();
@@ -53,7 +62,8 @@ if (Astro.request.method === 'POST') {
   }
 }
 
-const filter = Astro.url.searchParams.get('status') ?? 'aktiv';
+// Lehrkräfte sehen standardmäßig alle eigenen Unterlagen, der Admin die offenen und laufenden
+const filter = Astro.url.searchParams.get('status') ?? (admin ? 'aktiv' : 'alle');
 let abfrage = db
   .from('unterlagen')
   .select('id, titel, fach, urheber_id, urheber_name, kurs_id, notiz, dateiname, groesse_bytes, status, hochgeladen_am, kurse(titel)')
@@ -65,7 +75,9 @@ else if (filter in UNTERLAGE_STATUS_LABEL) abfrage = abfrage.eq('status', filter
 const [stammdaten, { data: unterlagen }, { data: personen }, { data: kurse }] = await Promise.all([
   ladeStammdaten(db),
   abfrage,
-  db.from('profile').select('id, anzeigename').in('rolle', ['admin', 'autor']).order('anzeigename'),
+  admin
+    ? db.from('profile').select('id, anzeigename').in('rolle', ['admin', 'autor']).order('anzeigename')
+    : Promise.resolve({ data: [] as { id: string; anzeigename: string }[] }),
   db.from('kurse').select('id, titel, offiziell').order('offiziell', { ascending: false }).order('titel'),
 ]);
 const name = new Map((personen ?? []).map((p) => [p.id, p.anzeigename]));
@@ -81,12 +93,22 @@ const filterOptionen = [
 
 <AppLayout titel="Unterlagen">
   <h1>Unterlagen</h1>
-  <p class="leise">
-    PDFs von Kolleg:innen, die als Bausteine aufbereitet werden. Die Dateien bleiben privat. Am Entwicklungsrechner holt{' '}
-    <code>npm run unterlagen:holen</code> offene Unterlagen ab, danach werden sie aufbereitet und als{' '}
-    <strong>Entwurf</strong> importiert, Eigentümer:in ist die Urheberin / der Urheber. Eingereicht und freigegeben wird
-    wie bei jedem Baustein.
-  </p>
+  {
+    admin ? (
+      <p class="leise">
+        PDFs, die Lehrkräfte selbst hochgeladen haben und die als Bausteine aufbereitet werden. Die Dateien bleiben privat. Am
+        Entwicklungsrechner holt <code>npm run unterlagen:holen</code> offene Unterlagen ab, danach werden sie aufbereitet und
+        als <strong>Entwurf</strong> importiert, Eigentümer:in ist die Urheberin / der Urheber. Eingereicht und freigegeben
+        wird wie bei jedem Baustein.
+      </p>
+    ) : (
+      <p class="leise">
+        Hast du ein eigenes Skript als PDF? Lade es hier hoch – es wird für die Plattform aufbereitet (Theorie, Formeln,
+        Quizzes, Übungen). Die Bausteine gehören dann dir und erscheinen als <strong>Entwurf</strong> unter „Bausteine“; du
+        kannst sie überarbeiten und zur Prüfung einreichen. Die Datei selbst sehen nur du und der Admin.
+      </p>
+    )
+  }
   {meldung && <p class={`meldung ${meldung.art}`} role={meldung.art === 'fehler' ? 'alert' : undefined}>{meldung.text}</p>}
 
   <section class="hochladen" aria-labelledby="hochladen-titel">
@@ -115,25 +137,8 @@ const filterOptionen = [
         Fach
         <FachAuswahl stammdaten={stammdaten} leer="– bitte wählen –" />
       </label>
-      <fieldset>
-        <legend>Urheber:in</legend>
-        <div class="formular">
-          <label>
-            Konto in der Autoren-App
-            <select name="urheber_id">
-              <option value="">– noch kein Konto (Namen unten eintragen) –</option>
-              {(personen ?? []).map((p) => <option value={p.id}>{p.anzeigename}</option>)}
-            </select>
-          </label>
-          <label>
-            Name (wenn noch kein Konto)
-            <input type="text" name="urheber_name" placeholder="z. B. Mag. Maria Muster" />
-            <span class="hinweis">Beim Import gehören die Bausteine dann vorerst dir; später auf das Konto übertragen.</span>
-          </label>
-        </div>
-      </fieldset>
       <label>
-        In Kurs
+        Gewünschter Kurs
         <select name="kurs_id">
           <option value="">neuer Kurs aus dem Fach</option>
           {
@@ -150,24 +155,21 @@ const filterOptionen = [
       <label>Notiz (optional) <textarea name="notiz" rows="2" placeholder="z. B. nur Kapitel 3–5, Jahrgang 2"></textarea></label>
       <div class="nutzungsrechte" id="nutzungsrechte">
         <h3>Nutzungsrechte</h3>
-        <p>
-          Die Plattform wird kostenlos zur Verfügung gestellt, und die Unterlagen werden für sie umfangreich aufbereitet
-          (Gliederung, Formeln, Abbildungen, Simulationen, Quizzes, Übungen). Damit die Plattform für Lehrkräfte dauerhaft
-          kostenlos bleiben und weiterentwickelt werden kann, dürfen die aufbereiteten Inhalte auch Dritten (z. B. anderen
-          Schulen oder externen Lernenden) entgeltlich zur Verfügung gestellt werden.
+        {NUTZUNGSRECHTE.map((absatz) => <p>{absatz}</p>)}
+        <p class="hinweis">
+          Abbildungen werden zunächst als „Urheberrecht prüfen“ übernommen und erst veröffentlicht, wenn die Rechte geklärt
+          sind (z. B. bei Bildern aus Fachbüchern).
         </p>
-        <p>Für die Urheberin / den Urheber selbst und ihre bzw. seine Schülerinnen und Schüler bleibt die Nutzung kostenlos.</p>
       </div>
       <label class="checkbox">
         <input type="checkbox" name="einverstaendnis" value="ja" required aria-describedby="nutzungsrechte" />
-        Die Urheberin / der Urheber hat die Unterlagen selbst erstellt (bzw. besitzt die Rechte daran) und ist mit der
-        Aufbereitung, der Veröffentlichung und der Nutzung wie unter „Nutzungsrechte“ beschrieben – auch der entgeltlichen
-        Weitergabe an Dritte – einverstanden. Abbildungen werden trotzdem als „Urheberrecht prüfen“ übernommen.
+        {EINVERSTAENDNIS}
       </label>
       <div><button type="submit" class="primaer">Hochladen</button></div>
     </form>
   </section>
 
+  <h2>{admin ? 'Alle Unterlagen' : 'Meine Unterlagen'}</h2>
   <form class="filter" method="get">
     <label>
       Status
@@ -187,8 +189,8 @@ const filterOptionen = [
             <tr>
               <th>Titel</th>
               <th>Fach</th>
-              <th>Urheber:in</th>
-              <th>In Kurs</th>
+              {admin && <th>Urheber:in</th>}
+              <th>Kurs</th>
               <th>Hochgeladen</th>
               <th>Status</th>
             </tr>
@@ -204,20 +206,22 @@ const filterOptionen = [
                   {u.notiz && <p class="hinweis">{u.notiz}</p>}
                 </td>
                 <td>{u.fach ? (fachTitel.get(u.fach) ?? u.fach) : '–'}</td>
-                <td>{u.urheber_id ? (name.get(u.urheber_id) ?? 'Konto') : `${u.urheber_name} (ohne Konto)`}</td>
+                {admin && <td>{u.urheber_id ? (name.get(u.urheber_id) ?? 'Konto') : `${u.urheber_name} (ohne Konto)`}</td>}
                 <td>{u.kurs_id ? (u.kurse as { titel: string } | null)?.titel : <span class="leise">neuer Kurs</span>}</td>
                 <td>{datum(u.hochgeladen_am)}</td>
                 <td>
                   <span class={`status unterlage-${u.status}`}>{UNTERLAGE_STATUS_LABEL[u.status as UnterlageStatus]}</span>
-                  <form method="post" class="wechsel">
-                    <input type="hidden" name="aktion" value="status" />
-                    <input type="hidden" name="id" value={u.id} />
-                    {STATUS_WECHSEL[u.status as UnterlageStatus].map((s) => (
-                      <button type="submit" name="status" value={s} class="link-knopf">
-                        → {UNTERLAGE_STATUS_LABEL[s]}
-                      </button>
-                    ))}
-                  </form>
+                  {admin && (
+                    <form method="post" class="wechsel">
+                      <input type="hidden" name="aktion" value="status" />
+                      <input type="hidden" name="id" value={u.id} />
+                      {STATUS_WECHSEL[u.status as UnterlageStatus].map((s) => (
+                        <button type="submit" name="status" value={s} class="link-knopf">
+                          → {UNTERLAGE_STATUS_LABEL[s]}
+                        </button>
+                      ))}
+                    </form>
+                  )}
                 </td>
               </tr>
             ))}

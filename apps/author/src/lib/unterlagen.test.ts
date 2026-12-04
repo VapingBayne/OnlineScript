@@ -8,8 +8,6 @@ const gueltig = (anders: Partial<UnterlageDaten> = {}): UnterlageDaten => ({
   datei: pdf(),
   titel: 'Skript Fertigungstechnik',
   fach: 'maschinenelemente',
-  urheberId: '',
-  urheberName: 'Maria Muster',
   kursId: '',
   einverstaendnis: true,
   notiz: '',
@@ -19,7 +17,6 @@ const gueltig = (anders: Partial<UnterlageDaten> = {}): UnterlageDaten => ({
 describe('unterlagePruefen', () => {
   it('akzeptiert vollständige Angaben', () => {
     expect(unterlagePruefen(gueltig())).toBeNull();
-    expect(unterlagePruefen(gueltig({ urheberId: 'abc', urheberName: '' }))).toBeNull();
   });
 
   it('verlangt ein PDF bis 50 MB', () => {
@@ -30,8 +27,7 @@ describe('unterlagePruefen', () => {
     expect(unterlagePruefen(gueltig({ datei: pdf('Skript.PDF', 10, '') }))).toBeNull();
   });
 
-  it('verlangt Urheber:in, Einverständnis und ein Fach für einen neuen Kurs', () => {
-    expect(unterlagePruefen(gueltig({ urheberName: '' }))).toMatch(/Urheber/);
+  it('verlangt Einverständnis und ein Fach für einen neuen Kurs', () => {
     expect(unterlagePruefen(gueltig({ einverstaendnis: false }))).toMatch(/einverstanden/);
     expect(unterlagePruefen(gueltig({ fach: '' }))).toMatch(/Fach/);
     expect(unterlagePruefen(gueltig({ fach: '', kursId: 'kurs-1' }))).toBeNull();
@@ -43,11 +39,11 @@ describe('unterlageAusFormular', () => {
     const form = new FormData();
     form.set('datei', pdf());
     form.set('titel', '  Skript  ');
-    form.set('urheber_name', ' Maria ');
+    form.set('notiz', ' nur Kapitel 3 ');
     form.set('einverstaendnis', 'ja');
     const d = unterlageAusFormular(form);
     expect(d.titel).toBe('Skript');
-    expect(d.urheberName).toBe('Maria');
+    expect(d.notiz).toBe('nur Kapitel 3');
     expect(d.einverstaendnis).toBe(true);
     expect(d.datei?.name).toBe('skript.pdf');
   });

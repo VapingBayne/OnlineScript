@@ -1,10 +1,13 @@
-/** Liefert das PDF einer Unterlage aus – nur für den Admin (RLS auf „unterlagen“ und Storage). */
+/**
+ * Liefert das PDF einer Unterlage aus – dem Admin und der Lehrkraft, die sie hochgeladen hat
+ * (RLS auf „unterlagen“ und Storage entscheiden).
+ */
 import type { APIRoute } from 'astro';
-import { istAdmin } from '../../lib/auth';
+import { istAutor } from '../../lib/auth';
 
 export const GET: APIRoute = async ({ params, locals }) => {
   const { db, profil } = locals;
-  if (!istAdmin(profil)) return new Response('Nicht erlaubt', { status: 403 });
+  if (!istAutor(profil)) return new Response('Nicht erlaubt', { status: 403 });
   const { data: u } = await db.from('unterlagen').select('pfad, dateiname').eq('id', params.id!).maybeSingle();
   if (!u) return new Response('Nicht gefunden', { status: 404 });
 

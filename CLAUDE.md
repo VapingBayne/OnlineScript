@@ -334,8 +334,13 @@ medien(id, pfad, bucket, alt, urheber, rechte_bestaetigt, pruefen, hochgeladen_v
 - **Fächer** verwaltet der Admin unter `/faecher`. Die Schultypen eines Fachs und die Schultypen der
   Lehrkraft (Konto → „Ich unterrichte an“) grenzen die Fachauswahl ein (`FachAuswahl.astro`,
   `teileFaecher` in `lib/stammdaten.ts`). Leere Liste = passt überall.
-- **Unterlagen** (PDFs von Kolleg:innen) lädt der Admin unter `/unterlagen` hoch (Tabelle `unterlagen`,
-  nur Admin; Datei im privaten Bucket unter `<admin-id>/unterlagen/`). `npm run unterlagen:holen` lädt
+- **Unterlagen** (PDFs von Kolleg:innen) lädt jede Lehrkraft unter `/unterlagen` **selbst** hoch
+  (seit 04.12.2026; Urheber:in = wer hochlädt, sieht nur die eigenen; Admin sieht alle und setzt den Status).
+  Datei im privaten Bucket unter `<benutzer-id>/unterlagen/`. Einverständnis: Nutzung durch die Schule
+  zeitlich unbegrenzt, auch nach Ausscheiden oder Schulwechsel; **keine** entgeltliche Weitergabe
+  (kommerzielle Seite nur mit eigenen bzw. neu erstellten Inhalten). Wortlaut und Fassung in
+  `apps/author/src/lib/unterlagen.ts` (`UNTERLAGEN_FASSUNG` bei Textänderung erhöhen, wird je Unterlage
+  gespeichert). `npm run unterlagen:holen` lädt
   offene Unterlagen nach `unterlagen/eingang/<id>/` (PDF + `info.json`) und setzt sie auf `in_arbeit`.
 - **Nächster Schritt:** Import aus `unterlagen/aufbereitet/<id>/` (Plan in `docs/import.md`,
   Abschnitt „Zwischenlösung“, Punkt 5).

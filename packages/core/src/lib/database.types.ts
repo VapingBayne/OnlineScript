@@ -426,14 +426,14 @@ isOneToOne: false
                   ]
                 },"unterlagen": {
                   Row: {
-                    "dateiname": string,"einverstaendnis": boolean,"fach": string | null,"geaendert_am": string,"groesse_bytes": number | null,"hochgeladen_am": string,"hochgeladen_von": string,"id": string,"kurs_id": string | null,"notiz": string | null,"pfad": string,"status": string,"titel": string,"urheber_id": string | null,"urheber_name": string | null
+                    "dateiname": string,"einverstaendnis": boolean,"einverstaendnis_fassung": string | null,"fach": string | null,"geaendert_am": string,"groesse_bytes": number | null,"hochgeladen_am": string,"hochgeladen_von": string,"id": string,"kurs_id": string | null,"notiz": string | null,"pfad": string,"status": string,"titel": string,"urheber_id": string | null,"urheber_name": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "dateiname": string,"einverstaendnis": boolean,"fach"?: string | null,"geaendert_am"?: string,"groesse_bytes"?: number | null,"hochgeladen_am"?: string,"hochgeladen_von": string,"id"?: string,"kurs_id"?: string | null,"notiz"?: string | null,"pfad": string,"status"?: string,"titel": string,"urheber_id"?: string | null,"urheber_name"?: string | null
+                    "dateiname": string,"einverstaendnis": boolean,"einverstaendnis_fassung"?: string | null,"fach"?: string | null,"geaendert_am"?: string,"groesse_bytes"?: number | null,"hochgeladen_am"?: string,"hochgeladen_von": string,"id"?: string,"kurs_id"?: string | null,"notiz"?: string | null,"pfad": string,"status"?: string,"titel": string,"urheber_id"?: string | null,"urheber_name"?: string | null
                   }
                   Update: {
-                    "dateiname"?: string,"einverstaendnis"?: boolean,"fach"?: string | null,"geaendert_am"?: string,"groesse_bytes"?: number | null,"hochgeladen_am"?: string,"hochgeladen_von"?: string,"id"?: string,"kurs_id"?: string | null,"notiz"?: string | null,"pfad"?: string,"status"?: string,"titel"?: string,"urheber_id"?: string | null,"urheber_name"?: string | null
+                    "dateiname"?: string,"einverstaendnis"?: boolean,"einverstaendnis_fassung"?: string | null,"fach"?: string | null,"geaendert_am"?: string,"groesse_bytes"?: number | null,"hochgeladen_am"?: string,"hochgeladen_von"?: string,"id"?: string,"kurs_id"?: string | null,"notiz"?: string | null,"pfad"?: string,"status"?: string,"titel"?: string,"urheber_id"?: string | null,"urheber_name"?: string | null
                   }
                   Relationships: [
                     {

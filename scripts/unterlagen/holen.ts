@@ -38,7 +38,7 @@ let abfrage = db
   .from('unterlagen')
   // zwei Fremdschlüssel auf „profile“ (Urheber:in, hochgeladen von) → Beziehung ausdrücklich benennen
   .select(
-    'id, titel, fach, urheber_id, urheber_name, kurs_id, notiz, pfad, dateiname, status, hochgeladen_am, faecher(titel), kurse(slug, titel, offiziell), urheber:profile!unterlagen_urheber_id_fkey(anzeigename)',
+    'id, titel, fach, urheber_id, urheber_name, kurs_id, notiz, pfad, dateiname, status, hochgeladen_am, einverstaendnis_fassung, faecher(titel), kurse(slug, titel, offiziell), urheber:profile!unterlagen_urheber_id_fkey(anzeigename)',
   )
   .order('hochgeladen_am');
 abfrage = NUR_ID ? abfrage.eq('id', NUR_ID) : abfrage.eq('status', 'offen');
@@ -69,6 +69,8 @@ for (const u of unterlagen) {
     notiz: u.notiz,
     datei: u.dateiname,
     hochgeladen_am: u.hochgeladen_am,
+    // Fassung des Einverständnistexts, den die Lehrkraft beim Hochladen bestätigt hat (null = alter Ablauf über den Admin)
+    einverstaendnis_fassung: u.einverstaendnis_fassung,
   };
 
   console.log(`▸ ${u.titel}  (${u.id})`);

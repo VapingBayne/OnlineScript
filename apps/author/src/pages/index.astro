@@ -81,7 +81,12 @@ const gruppen: { titel: string; kacheln: Kachel[] }[] = [
     kacheln: [
       { href: '/medien', titel: 'Medien', text: 'Bilder und Downloads hochladen und verwalten.', icon: ICON.medien },
       { href: '/skizzen', titel: 'Skizzen', text: 'Schemaskizzen für Mechanik, Elektrotechnik und Bauteile zeichnen.', icon: ICON.skizzen },
-      ...(admin ? [{ href: '/unterlagen', titel: 'Unterlagen', text: 'PDFs von Kolleg:innen zum Aufbereiten.', icon: ICON.unterlagen }] : []),
+      {
+        href: '/unterlagen',
+        titel: 'Unterlagen',
+        text: admin ? 'Hochgeladene Skripte (PDF) der Lehrkräfte aufbereiten.' : 'Eigene Skripte (PDF) hochladen und aufbereiten lassen.',
+        icon: ICON.unterlagen,
+      },
     ],
   },
 ];

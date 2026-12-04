@@ -1,10 +1,27 @@
 /**
- * Unterlagen (PDFs von Kolleg:innen): Prüfen und Hochladen durch den Admin.
+ * Unterlagen (PDFs von Lehrkräften): Prüfen und Hochladen durch die Lehrkraft selbst.
  * Aufbereitet werden sie am Entwicklungsrechner (npm run unterlagen:holen, siehe docs/import.md).
  */
 import type { Db } from './supabase';
 
 export const UNTERLAGEN_MAX_GROESSE = 50 * 1024 * 1024;
+
+/**
+ * Fassung des Einverständnistexts; wird mit jeder Unterlage gespeichert (Nachweis).
+ * Bei jeder inhaltlichen Änderung von NUTZUNGSRECHTE oder EINVERSTAENDNIS erhöhen.
+ */
+export const UNTERLAGEN_FASSUNG = '2026-12';
+
+/** Erläuterung der Nutzungsrechte (Absätze), angezeigt über dem Einverständnis */
+export const NUTZUNGSRECHTE = [
+  'Deine Unterlagen werden für die Plattform aufbereitet (Gliederung, Formeln, Abbildungen, Simulationen, Quizzes, Übungen) und stehen danach den Lehrkräften und Schülerinnen und Schülern der Schule zur Verfügung.',
+  'Damit der Unterricht verlässlich planbar bleibt, gilt dieses Nutzungsrecht zeitlich unbegrenzt – auch wenn du die Schule verlässt oder an eine andere Schule wechselst.',
+  'Du behältst dein Urheberrecht und kannst deine Unterlagen weiterhin selbst frei verwenden. Für dich und deine Schülerinnen und Schüler ist die Nutzung kostenlos.',
+] as const;
+
+/** Wortlaut des Pflicht-Häkchens */
+export const EINVERSTAENDNIS =
+  'Ich habe die Unterlagen selbst erstellt bzw. besitze die Rechte daran. Ich bin einverstanden, dass sie wie unter „Nutzungsrechte“ beschrieben aufbereitet, veröffentlicht und von der Schule genutzt werden – auch nach meinem Ausscheiden oder einem Schulwechsel.';
 
 export type UnterlageStatus = 'offen' | 'in_arbeit' | 'uebernommen' | 'verworfen';
 
@@ -27,10 +44,6 @@ export interface UnterlageDaten {
   datei: File | null;
   titel: string;
   fach: string;
-  /** Profil-ID der Urheberin / des Urhebers oder leer */
-  urheberId: string;
-  /** freier Name, wenn es noch kein Konto gibt */
-  urheberName: string;
   /** Kurs-ID oder leer = neuer Kurs aus dem Fach */
   kursId: string;
   einverstaendnis: boolean;
@@ -44,8 +57,6 @@ export function unterlageAusFormular(form: FormData): UnterlageDaten {
     datei: datei instanceof File ? datei : null,
     titel: text('titel'),
     fach: text('fach'),
-    urheberId: text('urheber_id'),
-    urheberName: text('urheber_name'),
     kursId: text('kurs_id'),
     einverstaendnis: form.get('einverstaendnis') === 'ja',
     notiz: text('notiz'),
@@ -61,8 +72,7 @@ export function unterlagePruefen(d: UnterlageDaten): string | null {
   if (d.datei.size > UNTERLAGEN_MAX_GROESSE) return 'Die Datei ist größer als 50 MB.';
   if (d.titel.length < 2) return 'Bitte einen Titel angeben.';
   if (!d.fach && !d.kursId) return 'Bitte ein Fach wählen (für den neuen Kurs).';
-  if (!d.urheberId && d.urheberName.length < 2) return 'Bitte die Urheberin / den Urheber wählen oder den Namen eintragen.';
-  if (!d.einverstaendnis) return 'Bitte bestätigen, dass die Urheberin / der Urheber einverstanden ist.';
+  if (!d.einverstaendnis) return 'Bitte bestätige, dass du mit der Nutzung einverstanden bist.';
   return null;
 }
 
@@ -79,12 +89,12 @@ export function dateinameBereinigen(name: string): string {
 }
 
 /**
- * Lädt das PDF in den privaten Bucket (Ordner des Admins) und legt den Eintrag an.
- * Schlägt der Eintrag fehl, wird die Datei wieder entfernt.
+ * Lädt das PDF in den privaten Bucket (eigener Ordner) und legt den Eintrag an; Urheber:in ist,
+ * wer hochlädt. Schlägt der Eintrag fehl, wird die Datei wieder entfernt.
  */
-export async function unterlageHochladen(db: Db, adminId: string, d: UnterlageDaten): Promise<string> {
+export async function unterlageHochladen(db: Db, benutzerId: string, d: UnterlageDaten): Promise<string> {
   const datei = d.datei!;
-  const pfad = `${adminId}/unterlagen/${crypto.randomUUID()}.pdf`;
+  const pfad = `${benutzerId}/unterlagen/${crypto.randomUUID()}.pdf`;
   const { error: fehlerUpload } = await db.storage
     .from('privat')
     .upload(pfad, datei, { contentType: 'application/pdf', upsert: false });
@@ -95,15 +105,15 @@ export async function unterlageHochladen(db: Db, adminId: string, d: UnterlageDa
     .insert({
       titel: d.titel,
       fach: d.fach || null,
-      urheber_id: d.urheberId || null,
-      urheber_name: d.urheberId ? null : d.urheberName,
+      urheber_id: benutzerId,
       kurs_id: d.kursId || null,
       einverstaendnis: true,
+      einverstaendnis_fassung: UNTERLAGEN_FASSUNG,
       notiz: d.notiz || null,
       pfad,
       dateiname: dateinameBereinigen(datei.name),
       groesse_bytes: datei.size,
-      hochgeladen_von: adminId,
+      hochgeladen_von: benutzerId,
     })
     .select('id')
     .single();
