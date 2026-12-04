@@ -22,7 +22,7 @@ interface Props {
 }
 
 const { titel, beschreibung, fachFarbe, krumen, fach, kapitel, unterkapitel } = Astro.props;
-const seitentitel = titel === 'Unterrichtsskripte' ? titel : `${titel} · Unterrichtsskripte`;
+const seitentitel = titel === 'OnlineScript' ? titel : `${titel} · OnlineScript`;
 const stil = fachFarbe ? `--fach-farbe: ${fachFarbe}` : undefined;
 ---
 

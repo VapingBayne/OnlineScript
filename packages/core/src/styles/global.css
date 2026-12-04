@@ -12,12 +12,13 @@
   --schrift: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --schrift-mono: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
 
-  --hintergrund: #ffffff;
-  --flaeche: #f4f5f7;
-  --flaeche-2: #e8eaee;
+  /* Hellmodus bewusst nicht reinweiß (blendet weniger); Druck bleibt weiß (print.css) */
+  --hintergrund: #eceef1;
+  --flaeche: #e2e5e9;
+  --flaeche-2: #d5d9df;
   --text: #1b1f24;
-  --text-leise: #535b66;
-  --rand: #d0d5dc;
+  --text-leise: #4b525c;
+  --rand: #c3c9d1;
   --akzent: #1d4ed8;
   --akzent-text: #ffffff;
   --link: #1d4ed8;
@@ -47,8 +48,12 @@
   --sim-koerper: #e2e8f0;
 
   --radius: 0.5rem;
+  /* Breite des Lesetexts (Inhaltsspalte neben der Sidebar) */
   --breite: 52rem;
   --sidebar-breite: 16rem;
+  --sidebar-abstand: 3rem;
+  /* Breite aller Seiten und des Seitenkopfs: Sidebar + Abstand + Inhaltsspalte */
+  --seiten-breite: calc(var(--sidebar-breite) + var(--sidebar-abstand) + var(--breite));
   --abstand: 1rem;
 
   /* wird pro Fach überschrieben */
@@ -157,7 +162,7 @@ body {
 .rahmen {
   flex: 1;
   width: 100%;
-  max-width: calc(var(--breite) + 2 * var(--abstand));
+  max-width: calc(var(--seiten-breite) + 2 * var(--abstand));
   margin: 0 auto;
   padding: 0 var(--abstand);
 }
@@ -174,10 +179,9 @@ main {
 
 @media (min-width: 64rem) {
   .rahmen.mit-sidebar {
-    max-width: calc(var(--breite) + var(--sidebar-breite) + 3rem + 2 * var(--abstand));
     display: grid;
     grid-template-columns: var(--sidebar-breite) minmax(0, 1fr);
-    gap: 3rem;
+    gap: var(--sidebar-abstand);
     align-items: start;
   }
 

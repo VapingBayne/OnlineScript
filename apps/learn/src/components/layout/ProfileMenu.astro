@@ -1,0 +1,105 @@
+---
+/**
+ * Profilmenü rechts oben. Derzeit nur Einstellungen (Farbschema), da die Lernseite
+ * noch keine Anmeldung hat. Ab Phase 3 kommen hier Anmelden/Abmelden und das Profil dazu.
+ */
+import FarbschemaUmschalter from './FarbschemaUmschalter.astro';
+---
+
+<details class="profil" data-profilmenue>
+  <summary aria-label="Profil und Einstellungen" title="Profil und Einstellungen">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <path d="M4.5 20.5c1.2-3.8 4.2-5.8 7.5-5.8s6.3 2 7.5 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+  </summary>
+  <div class="menue">
+    <h2 class="menue-titel">Einstellungen</h2>
+    <div class="eintrag">
+      <span class="beschriftung" id="profil-farbschema">Darstellung</span>
+      <FarbschemaUmschalter labelledby="profil-farbschema" />
+    </div>
+  </div>
+</details>
+
+<script>
+  // Menü schließen bei Klick außerhalb oder mit Escape
+  for (const menue of document.querySelectorAll<HTMLDetailsElement>('[data-profilmenue]')) {
+    document.addEventListener('click', (e) => {
+      if (menue.open && !menue.contains(e.target as Node)) menue.open = false;
+    });
+    menue.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menue.open) {
+        menue.open = false;
+        menue.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .profil {
+    position: relative;
+  }
+
+  summary {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--rand);
+    border-radius: 999px;
+    background: var(--hintergrund);
+    color: var(--text-leise);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover,
+  .profil[open] summary {
+    color: var(--text);
+    border-color: var(--text-leise);
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--akzent);
+    outline-offset: 2px;
+  }
+
+  .menue {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    width: min(17rem, calc(100vw - 2 * var(--abstand)));
+    padding: 0.75rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+  }
+
+  .menue-titel {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-leise);
+  }
+
+  .eintrag {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .beschriftung {
+    font-size: 0.95rem;
+  }
+</style>

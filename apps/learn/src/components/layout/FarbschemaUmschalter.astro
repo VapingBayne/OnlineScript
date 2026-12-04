@@ -3,19 +3,32 @@
  * Umschalter Automatisch / Hell / Dunkel. Die Wahl wird lokal im Browser
  * gespeichert (localStorage, keine personenbezogenen Daten).
  */
+interface Props {
+  /** ID der sichtbaren Beschriftung der Gruppe */
+  labelledby?: string;
+}
+
+const { labelledby } = Astro.props;
+
 const optionen = [
-  { wert: 'auto', symbol: '◐', text: 'Automatisch (wie System)' },
-  { wert: 'hell', symbol: '☀', text: 'Hell' },
-  { wert: 'dunkel', symbol: '☾', text: 'Dunkel' },
+  { wert: 'auto', symbol: '◐', text: 'Auto', titel: 'Automatisch (wie System)' },
+  { wert: 'hell', symbol: '☀', text: 'Hell', titel: 'Hell' },
+  { wert: 'dunkel', symbol: '☾', text: 'Dunkel', titel: 'Dunkel' },
 ] as const;
 ---
 
-<div class="farbschema" role="group" aria-label="Farbschema" data-farbschema>
+<div
+  class="farbschema"
+  role="group"
+  aria-label={labelledby ? undefined : 'Farbschema'}
+  aria-labelledby={labelledby}
+  data-farbschema
+>
   {
     optionen.map((o) => (
-      <button type="button" data-wert={o.wert} aria-pressed={o.wert === 'auto' ? 'true' : 'false'} title={o.text}>
+      <button type="button" data-wert={o.wert} aria-pressed={o.wert === 'auto' ? 'true' : 'false'} title={o.titel}>
         <span aria-hidden="true">{o.symbol}</span>
-        <span class="visually-hidden">{o.text}</span>
+        <span>{o.text}</span>
       </button>
     ))
   }
@@ -59,22 +72,26 @@ const optionen = [
 
 <style>
   .farbschema {
-    display: inline-flex;
+    display: flex;
     border: 1px solid var(--rand);
-    border-radius: 999px;
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--hintergrund);
   }
 
   button {
-    display: inline-grid;
-    place-items: center;
-    min-width: 2.5rem;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
     min-height: 2.25rem;
+    padding: 0 0.5rem;
+    font: inherit;
+    font-size: 0.9rem;
     border: 0;
     background: transparent;
     color: var(--text-leise);
-    font-size: 1rem;
     cursor: pointer;
   }
 
