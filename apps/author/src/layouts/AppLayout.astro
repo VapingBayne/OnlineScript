@@ -8,6 +8,7 @@ import '@core/styles/global.css';
 import '@core/styles/simulation.css';
 import '../styles/author.css';
 import { istAdmin } from '../lib/auth';
+import { APP_NAME } from '../lib/marke';
 
 interface Props {
   titel: string;
@@ -23,7 +24,7 @@ const pfad = Astro.url.pathname;
 const aktiv = (p: string) => (p === '/' ? pfad === '/' : pfad.startsWith(p));
 
 // Die Bereiche (Bausteine, Kurse, Medien …) erreicht man über die Kacheln der Startseite
-// (Klick auf „Autoren-App“).
+// (Klick auf den App-Namen links oben).
 const links = [
   ...(istAdmin(profil) ? [{ href: '/benutzer', label: 'Benutzer' }] : []),
   { href: '/hilfe', label: 'Hilfe' },
@@ -36,7 +37,7 @@ const links = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>{titel} · Autoren-App</title>
+    <title>{titel} · {APP_NAME}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -46,7 +47,7 @@ const links = [
         <header class="app-kopf">
           <div class="innen">
             <a class="marke" href="/">
-              Autoren-App
+              {APP_NAME}
             </a>
             <nav aria-label="Hauptnavigation">
               <ul>

@@ -1,6 +1,7 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
 import { authFehler, sicheresZiel } from '../lib/auth';
+import { APP_NAME } from '../lib/marke';
 
 const ziel = sicheresZiel(Astro.url.searchParams.get('ziel'));
 let fehler = '';
@@ -26,7 +27,7 @@ const hinweise: Record<string, string> = {
 ---
 
 <AppLayout titel="Anmelden" schlicht>
-  <h1>Autoren-App</h1>
+  <h1>{APP_NAME}</h1>
   <p class="leise">Anmeldung für Lehrerinnen und Lehrer, die Inhalte erstellen.</p>
   {hinweis && hinweise[hinweis] && <p class="meldung info">{hinweise[hinweis]}</p>}
   {fehler && <p class="meldung fehler" role="alert">{fehler}</p>}
