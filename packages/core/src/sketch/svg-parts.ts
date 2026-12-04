@@ -32,12 +32,14 @@ export const FUELLUNGEN = {
   grau: KOERPER,
   weiss: '#fff',
   schraffiert: 'url(#sk-s)',
+  schraffiert2: 'url(#sk-s2)',
   keine: 'none',
 } as const;
 export const FUELL_OPTIONEN = [
   ['grau', 'grau'],
   ['weiss', 'weiß'],
   ['schraffiert', 'schraffiert (Schnitt)'],
+  ['schraffiert2', 'schraffiert, Gegenrichtung (Nachbarteil)'],
   ['keine', 'keine'],
 ] as const;
 export const fuellung = (name: unknown): string =>
@@ -57,7 +59,7 @@ export const STAERKE_OPTIONEN = [
 ] as const;
 
 /** gemeinsame Definitionen (Schraffuren, Schrift-Hof) – einmal pro SVG */
-export const DEFS = `<defs><pattern id="sk-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern><pattern id="sk-s" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern><style>.sk-frei{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}</style></defs>`;
+export const DEFS = `<defs><pattern id="sk-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#555" stroke-width="1"/></pattern><pattern id="sk-s" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern><pattern id="sk-s2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f3efe6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#555" stroke-width="1"/></pattern><style>.sk-frei{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}</style></defs>`;
 
 export const esc = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

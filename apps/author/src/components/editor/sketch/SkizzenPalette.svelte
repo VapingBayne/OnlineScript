@@ -13,7 +13,7 @@
     onwahl: (typ: string | null) => void;
   }
   let { aktiv, bereich, onwahl }: Props = $props();
-  const gruppen = $derived(GRUPPEN.filter((g) => bereich === 'alle' || !g.bereich || g.bereich === bereich));
+  const gruppen = $derived(GRUPPEN.filter((g) => bereich === 'alle' || !g.bereiche || g.bereiche.includes(bereich)));
 
   /** Vorschaubild je Symbol (ohne Beschriftung, außer beim Text) */
   const symbole = SYMBOLE.map((def) => {

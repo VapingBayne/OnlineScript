@@ -106,6 +106,37 @@ describe('Elektrotechnik', () => {
   });
 });
 
+describe('Bauteile', () => {
+  it('Welle mit Absatz: Umriss springt am Absatz vom großen auf den kleinen Durchmesser', () => {
+    const el = neuesElement('welle', [0, 0]);
+    el.props = { ...el.props, l1: 100, d1: 40, l2: 60, d2: 20, fasen: false };
+    const svg = elementSvg(el);
+    expect(svg).toContain('-80,-20 20,-20 20,-10 80,-10');
+    const b = elementGrenzen(el)!;
+    expect(b.x2 - b.x1).toBeGreaterThan(160);
+  });
+  it('ohne Absatz ist die Welle ein einfacher Zylinder', () => {
+    const el = neuesElement('welle', [0, 0]);
+    el.props = { ...el.props, l1: 100, d1: 40, l2: 0, fasen: false };
+    expect(elementSvg(el)).toContain('points="-50,-20 50,-20 50,20 -50,20"');
+  });
+  it('Platte mit Bohrung im Schnitt besteht aus zwei schraffierten Teilen', () => {
+    const el = neuesElement('platte', [0, 0]);
+    el.props = { ...el.props, bohrung: 20 };
+    const svg = elementSvg(el);
+    expect(svg.match(/url\(#sk-s\)/g)?.length).toBe(2);
+  });
+  it('Niet vor dem Schlagen hat einen Überstand statt des Schließkopfs', () => {
+    const el = neuesElement('niet', [0, 0]);
+    const vorher = elementGrenzen({ ...el, props: { ...el.props, schliesskopf: 'ohne' } })!;
+    const nachher = elementGrenzen(el)!;
+    expect(vorher.y2).toBeGreaterThan(nachher.y2);
+  });
+  it('Fachgebiet „bauteile“ ist gültig', () => {
+    expect(skizzeLesen({ version: 1, bereich: 'bauteile', elemente: [] }).bereich).toBe('bauteile');
+  });
+});
+
 describe('Schema', () => {
   const kraft: SkizzenElement = { id: 'e1', typ: 'kraft', punkte: [[0, 0], [0, 50]], drehung: 0, spiegeln: false, props: { name: 'F_A' } };
 

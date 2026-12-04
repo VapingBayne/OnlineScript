@@ -8,9 +8,10 @@
 import { z } from 'astro/zod';
 import { MECHANIK } from './symbols/mechanics';
 import { ELEKTROTECHNIK } from './symbols/electrical';
+import { BAUTEILE } from './symbols/machine-parts';
 import type { Bereich, Feld, Gruppe, Props, SymbolDef, Wert } from './types';
 
-export const SYMBOLE: readonly SymbolDef[] = [...MECHANIK, ...ELEKTROTECHNIK];
+export const SYMBOLE: readonly SymbolDef[] = [...MECHANIK, ...ELEKTROTECHNIK, ...BAUTEILE];
 
 const NACH_TYP = new Map(SYMBOLE.map((s) => [s.typ, s]));
 
@@ -19,18 +20,21 @@ export const symbolDef = (typ: string): SymbolDef | undefined => NACH_TYP.get(ty
 export const BEREICHE: readonly { id: Bereich; label: string }[] = [
   { id: 'mechanik', label: 'Mechanik' },
   { id: 'elektrotechnik', label: 'Elektrotechnik' },
+  { id: 'bauteile', label: 'Bauteile' },
 ];
 
-/** Gruppen der Symbolleiste; ohne Bereich = in allen Fachgebieten angeboten */
-export const GRUPPEN: readonly { id: Gruppe; label: string; bereich?: Bereich }[] = [
-  { id: 'koerper', label: 'Körper', bereich: 'mechanik' },
-  { id: 'lager', label: 'Lager', bereich: 'mechanik' },
-  { id: 'kraefte', label: 'Kräfte', bereich: 'mechanik' },
-  { id: 'hilfsmittel', label: 'Hilfsmittel', bereich: 'mechanik' },
-  { id: 'et-bauteile', label: 'Bauelemente', bereich: 'elektrotechnik' },
-  { id: 'et-quellen', label: 'Quellen', bereich: 'elektrotechnik' },
-  { id: 'et-leitungen', label: 'Leitungen', bereich: 'elektrotechnik' },
-  { id: 'et-mess', label: 'Messen, Zählpfeile', bereich: 'elektrotechnik' },
+/** Gruppen der Symbolleiste mit den Fachgebieten, in denen sie angeboten werden (ohne = in allen) */
+export const GRUPPEN: readonly { id: Gruppe; label: string; bereiche?: readonly Bereich[] }[] = [
+  { id: 'bt-teile', label: 'Bauteile', bereiche: ['bauteile'] },
+  { id: 'bt-verbindung', label: 'Verbindungselemente', bereiche: ['bauteile'] },
+  { id: 'koerper', label: 'Körper, Grundformen', bereiche: ['mechanik', 'bauteile'] },
+  { id: 'lager', label: 'Lager', bereiche: ['mechanik'] },
+  { id: 'kraefte', label: 'Kräfte', bereiche: ['mechanik'] },
+  { id: 'hilfsmittel', label: 'Hilfsmittel', bereiche: ['mechanik', 'bauteile'] },
+  { id: 'et-bauteile', label: 'Bauelemente', bereiche: ['elektrotechnik'] },
+  { id: 'et-quellen', label: 'Quellen', bereiche: ['elektrotechnik'] },
+  { id: 'et-leitungen', label: 'Leitungen', bereiche: ['elektrotechnik'] },
+  { id: 'et-mess', label: 'Messen, Zählpfeile', bereiche: ['elektrotechnik'] },
   { id: 'beschriftung', label: 'Beschriftung' },
 ];
 

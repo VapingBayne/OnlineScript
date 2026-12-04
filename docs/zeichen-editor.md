@@ -1,6 +1,6 @@
 # Zeichen-Editor für Schemaskizzen – Anforderungen
 
-Stand: 04.12.2026 · Status: **Etappen 1 (Grundgerüst), 2 (Mechanik) und 4 (Elektrotechnik) umgesetzt**
+Stand: 04.12.2026 · Status: **Etappen 1–4 umgesetzt** (Grundgerüst, Mechanik, Bauteile, Elektrotechnik)
 
 **Zeitpunkt:** in Phase 2 vorgezogen (Entscheidung 04.12.2026). Die erste Installation erfolgt in der
 HTL in einem gesperrten Umfeld; deren Prüfung dauert ohnehin länger, der Editor wird parallel gebaut.
@@ -75,19 +75,21 @@ keine Berechnung, kein 3D, kein Freihandzeichnen.
 |---|---|---|
 | 1 | Grundgerüst: Menüpunkt „Skizzen“ mit Ordnern, Zeichenfläche, Raster, Einrasten, Auswahl, Drehen, Spiegeln, Rückgängig, Speichern als JSON + SVG-Medium | ✔ 04.12.2026 |
 | 2 | Mechanik: Körper, Lager, Kräfte, Hilfsmittel, Beschriftung | ✔ 04.12.2026 |
-| 3 | Einfache Bauteile (Welle, Bolzen, Niet, Schraube, Scheibe, Platte – Ansicht/Schnitt) | offen |
+| 3 | Einfache Bauteile (Welle, Bolzen, Niet, Schraube, Scheibe, Platte – Ansicht/Schnitt) | ✔ 04.12.2026 |
 | 4 | Elektrotechnik-Grundausstattung (Zweipole, Quellen, rechtwinklige Leitungen, Knoten, Kreuzung, Messgeräte, Zählpfeile) | ✔ 04.12.2026 |
 
 ## Technik
 
-- **Ein Editor für beide Fachgebiete:** Beim Anlegen wählt man Mechanik oder Elektrotechnik
-  (`skizze.bereich`); die Symbolleiste zeigt dann nur dessen Gruppen, umschaltbar auf „alle Symbole“.
-  Gleiche Bedienung, gemischte Skizzen möglich.
+- **Ein Editor für alle Fachgebiete:** Beim Anlegen wählt man Mechanik, Elektrotechnik oder Bauteile
+  (`skizze.bereich`); die Symbolleiste zeigt dann nur dessen Gruppen (`GRUPPEN[].bereiche`),
+  umschaltbar auf „alle Symbole“. Gleiche Bedienung, gemischte Skizzen möglich.
+- **Bauteile** (Welle mit Absatz, Bolzen, Platte/Blech, Niet, Schraube mit Mutter, Scheibe) sind
+  Ein-Punkt-Symbole mit Maßen als Feldern; Ansicht oder Schnitt über die Füllung, für Nachbarteile
+  im Schnitt die Gegenschraffur („schraffiert, Gegenrichtung“), Mittellinien zuschaltbar.
 - **ET-Zweipole** haben zwei Griffpunkte = Anschlüsse (Schaltzeichen in der Mitte, Zuleitungen füllen
   den Rest); Leitungen verlaufen immer rechtwinklig über einen Eckpunkt.
 - **Kern** `packages/core/src/sketch/`: `schema.ts` (zod), `registry.ts` + `symbols/mechanics.ts`,
-  `symbols/electrical.ts`
-  (Symbole), `render.ts` (Skizze → SVG, auf den Inhalt zugeschnitten, weißer Hintergrund),
+  `symbols/electrical.ts`, `symbols/machine-parts.ts` (Symbole), `render.ts` (Skizze → SVG, auf den Inhalt zugeschnitten, weißer Hintergrund),
   `edit.ts` (Drehen, Spiegeln, Duplizieren, Einrast-Ziele), `geometry.ts`. Tests: `sketch.test.ts`.
 - **Neues Symbol:** Eintrag in `symbols/<gebiet>.ts` (Zeichenfunktion, Griffpunkte, Anker, Felder),
   in `SYMBOLE` aufnehmen – Formular, Prüfschema und Symbolleiste entstehen daraus.

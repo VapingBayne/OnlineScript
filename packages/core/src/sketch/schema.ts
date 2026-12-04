@@ -22,7 +22,7 @@ export const skizzeSchema = z
   .object({
     version: z.literal(1),
     // ältere Skizzen ohne Angabe sind Mechanik-Skizzen
-    bereich: z.enum(['mechanik', 'elektrotechnik']).default('mechanik'),
+    bereich: z.enum(['mechanik', 'elektrotechnik', 'bauteile']).default('mechanik'),
     breite: z.number().int().min(200).max(4000).default(800),
     hoehe: z.number().int().min(150).max(4000).default(500),
     raster: z.number().int().min(5).max(50).default(10),

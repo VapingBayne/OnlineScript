@@ -18,7 +18,7 @@ export interface SkizzenElement {
 }
 
 /** Fachgebiet der Skizze: bestimmt, welche Symbole die Leiste zuerst anbietet */
-export type Bereich = 'mechanik' | 'elektrotechnik';
+export type Bereich = 'mechanik' | 'elektrotechnik' | 'bauteile';
 
 export interface Skizze {
   version: 1;
@@ -45,6 +45,8 @@ export type Gruppe =
   | 'et-quellen'
   | 'et-leitungen'
   | 'et-mess'
+  | 'bt-teile'
+  | 'bt-verbindung'
   | 'beschriftung';
 
 /** Zeichenkontext: Punkte und Eigenschaften (mit Standardwerten ergänzt) */

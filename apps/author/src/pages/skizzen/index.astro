@@ -8,6 +8,7 @@ import SkizzenOrdnerBaum from '../../components/SkizzenOrdnerBaum.astro';
 import { datum } from '../../lib/anzeige';
 import { ordnerBaum, ordnerOptionen, ordnerPfad, vorschauUrl, type Ordner } from '../../lib/skizzen';
 import { LEERE_SKIZZE } from '@core/sketch/schema';
+import { BEREICHE } from '@core/sketch/registry';
 import type { Json } from '@core/lib/database.types';
 
 const { db, profil } = Astro.locals;
@@ -42,7 +43,8 @@ if (Astro.request.method === 'POST') {
   switch (aktion) {
     case 'skizze_neu': {
       const titel = String(form.get('titel') ?? '').trim() || 'Neue Skizze';
-      const bereich = form.get('bereich') === 'elektrotechnik' ? 'elektrotechnik' : 'mechanik';
+      const gewaehlt = String(form.get('bereich'));
+      const bereich = BEREICHE.some((b) => b.id === gewaehlt) ? gewaehlt : 'mechanik';
       const { data, error } = await db
         .from('skizzen')
         .insert({ eigentuemer_id: profil!.id, ordner_id: ziel(form.get('ordner')), titel: titel.slice(0, 120), daten: { ...LEERE_SKIZZE, bereich } as unknown as NonNullable<Json> })
@@ -188,7 +190,7 @@ const ortName = (id: string | null) => (id ? ordnerListe.find((o) => o.id === id
                 <legend>Welcher Editor?</legend>
                 <label class="bereich">
                   <input type="radio" name="bereich" value="mechanik" checked />
-                  <span class="bild" aria-hidden="true">⚙</span>
+                  <span class="bild" aria-hidden="true">⚖</span>
                   <strong>Mechanik</strong>
                   <span class="hinweis">Lageskizzen, Freikörperbilder, Kräfte, Lager, Maße</span>
                 </label>
@@ -197,6 +199,12 @@ const ortName = (id: string | null) => (id ? ordnerListe.find((o) => o.id === id
                   <span class="bild" aria-hidden="true">⚡</span>
                   <strong>Elektrotechnik</strong>
                   <span class="hinweis">Schaltungen, Bauelemente, Quellen, Zählpfeile</span>
+                </label>
+                <label class="bereich">
+                  <input type="radio" name="bereich" value="bauteile" />
+                  <span class="bild" aria-hidden="true">⚙</span>
+                  <strong>Bauteile</strong>
+                  <span class="hinweis">Welle, Bolzen, Niet, Schraube, Scheibe, Platte – Ansicht oder Schnitt</span>
                 </label>
               </fieldset>
               <label>
@@ -327,7 +335,7 @@ const ortName = (id: string | null) => (id ? ordnerListe.find((o) => o.id === id
                 </a>
                 <h3>{papierkorb ? s.titel : <a href={`/skizzen/${s.id}`}>{s.titel}</a>}</h3>
                 <p class="hinweis">
-                  {s.bereich === 'elektrotechnik' ? 'Elektrotechnik' : 'Mechanik'} · {datum(s.geaendert_am)}
+                  {BEREICHE.find((b) => b.id === s.bereich)?.label ?? 'Mechanik'} · {datum(s.geaendert_am)}
                   {(q || papierkorb) && ` · ${ortName(s.ordner_id)}`}
                 </p>
                 {papierkorb ? (
@@ -377,7 +385,7 @@ const ortName = (id: string | null) => (id ? ordnerListe.find((o) => o.id === id
 
 <style>
   .neu-dialog {
-    width: min(34rem, calc(100vw - 2rem));
+    width: min(40rem, calc(100vw - 2rem));
     padding: 1.25rem;
     border: 1px solid var(--rand);
     border-radius: var(--radius);
@@ -394,7 +402,7 @@ const ortName = (id: string | null) => (id ? ordnerListe.find((o) => o.id === id
   }
   .bereiche {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
     gap: 0.6rem;
   }
   .bereich {
