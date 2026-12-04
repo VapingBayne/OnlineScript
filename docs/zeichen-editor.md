@@ -2,8 +2,8 @@
 
 Stand: 03.12.2026 · Status: **Anforderungen festgelegt (vom Autor bestätigt)**
 
-**Zeitpunkt:** erst wenn das Grundgerüst (Autorensystem, Phase 2) fertig ist und der Autor damit in
-seiner Klasse im Live-Betrieb ist. Bis dahin nichts davon vorbauen.
+**Zeitpunkt:** in Phase 2 vorgezogen (Entscheidung 04.12.2026). Die erste Installation erfolgt in der
+HTL in einem gesperrten Umfeld; deren Prüfung dauert ohnehin länger, der Editor wird parallel gebaut.
 
 ## Ziel
 

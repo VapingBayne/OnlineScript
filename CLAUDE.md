@@ -32,7 +32,7 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
 | Phase | Inhalt |
 |-------|--------|
 | 1 | Statische Seite: Fachauswahl, Fachseiten, Kapitel, Simulationen, Quizzes (Auswertung im Browser), Übungen mit Druck- und Lösungsansicht. Kein Login. ✔ |
-| 2 | **Autorensystem:** Inhalte in Supabase, Web-App für Lehrer (Login, Block-Editor, Medien, Simulationen aus Bibliothek, Quiz-/Übungseditor), Prüfung und Freigabe durch Admin, Lernseite wird bei Freigabe neu gebaut. |
+| 2 | **Autorensystem:** Inhalte in Supabase, Web-App für Lehrer (Login, Block-Editor, Medien, Simulationen aus Bibliothek, Quiz-/Übungseditor, Zeichen-Editor für Schemaskizzen), Prüfung und Freigabe durch Admin, Lernseite wird bei Freigabe neu gebaut. |
 | 3 | Schulen, Klassen, Speicherung von Quiz-Ergebnissen, Freigabe von Lösungen/Kapiteln pro Klasse, Lehrer-Dashboard. |
 | 4 | Stripe-Abos für Kursteilnehmer und Lehrerlizenzen, geschützte Premium-Inhalte. |
 
@@ -57,6 +57,11 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
 - **Metadaten** an Bausteinen und Aufgaben (österreichisches Schulsystem): Schulstufe 1–13, Schultyp
   (Volksschule, Mittelschule, AHS-Unterstufe/-Oberstufe, PTS, Berufsschule, HTL, HAK, HLW, BAfEP,
   Fachschule …, erweiterbare Tabelle), Fach, Schlagworte, Lehrplanbezug, Dauer, Schwierigkeit.
+- **Zeichen-Editor** (Anforderungen `docs/zeichen-editor.md`): einfache Schemaskizzen für Mechanik
+  (Lageskizzen, Freikörperbilder, einfache Bauteile) und ET-Grundschaltungen, **kein CAD**. Skizze
+  semantisch als JSON (zod) + SVG, Symbole über eine erweiterbare Registry. Teil von Phase 2, weil die
+  erste Installation in der HTL (gesperrtes Umfeld) ohnehin eine längere Prüfung braucht. Die
+  Schülerfunktion „Freimachen“ folgt frühestens in Phase 3.
 
 ---
 
@@ -335,7 +340,7 @@ medien(id, pfad, bucket, alt, urheber, rechte_bestaetigt, pruefen, hochgeladen_v
 
 ## Geplante Erweiterungen (Ideen, Details in `docs/`)
 
-- `docs/zeichen-editor.md` – Zeichen-Editor für Schemaskizzen (nach Phase 2, Anforderungen bestätigt)
+- `docs/zeichen-editor.md` – Zeichen-Editor für Schemaskizzen (in Phase 2 vorgezogen, Anforderungen bestätigt)
 - `docs/erscheinungsbild-schultypen.md` – eigenes Erscheinungsbild (Theme-CSS, Abbildungen) je Schultyp/Schulstufe
 - `docs/lernspiele.md` – HTML-basierte Lernspiele auf der Lernseite
 - `docs/instanzen.md` – Betrieb in zwei Instanzen (privat online, HTL-KI-Server)
