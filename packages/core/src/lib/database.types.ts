@@ -366,6 +366,64 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"skizzen": {
+                  Row: {
+                    "alt": string,"daten": NonNullable<Json>,"eigentuemer_id": string,"erstellt_am": string,"geaendert_am": string,"geloescht_am": string | null,"id": string,"medium_id": string | null,"ordner_id": string | null,"titel": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alt"?: string,"daten"?: NonNullable<Json>,"eigentuemer_id": string,"erstellt_am"?: string,"geaendert_am"?: string,"geloescht_am"?: string | null,"id"?: string,"medium_id"?: string | null,"ordner_id"?: string | null,"titel": string
+                  }
+                  Update: {
+                    "alt"?: string,"daten"?: NonNullable<Json>,"eigentuemer_id"?: string,"erstellt_am"?: string,"geaendert_am"?: string,"geloescht_am"?: string | null,"id"?: string,"medium_id"?: string | null,"ordner_id"?: string | null,"titel"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "skizzen_eigentuemer_id_fkey"
+      columns: ["eigentuemer_id"]
+isOneToOne: false
+      referencedRelation: "profile"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "skizzen_medium_id_fkey"
+      columns: ["medium_id"]
+isOneToOne: false
+      referencedRelation: "medien"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "skizzen_ordner_id_fkey"
+      columns: ["ordner_id"]
+isOneToOne: false
+      referencedRelation: "skizzen_ordner"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"skizzen_ordner": {
+                  Row: {
+                    "eigentuemer_id": string,"eltern_id": string | null,"erstellt_am": string,"id": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "eigentuemer_id": string,"eltern_id"?: string | null,"erstellt_am"?: string,"id"?: string,"name": string
+                  }
+                  Update: {
+                    "eigentuemer_id"?: string,"eltern_id"?: string | null,"erstellt_am"?: string,"id"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "skizzen_ordner_eigentuemer_id_fkey"
+      columns: ["eigentuemer_id"]
+isOneToOne: false
+      referencedRelation: "profile"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "skizzen_ordner_eltern_id_fkey"
+      columns: ["eltern_id"]
+isOneToOne: false
+      referencedRelation: "skizzen_ordner"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"unterlagen": {
                   Row: {
                     "dateiname": string,"einverstaendnis": boolean,"fach": string | null,"geaendert_am": string,"groesse_bytes": number | null,"hochgeladen_am": string,"hochgeladen_von": string,"id": string,"kurs_id": string | null,"notiz": string | null,"pfad": string,"status": string,"titel": string,"urheber_id": string | null,"urheber_name": string | null
