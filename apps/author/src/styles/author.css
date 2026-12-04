@@ -20,13 +20,35 @@ body {
 }
 
 .app-kopf {
+  border-bottom: 1px solid var(--rand);
+  background: var(--flaeche);
+}
+/* gleiche Breite wie der Seitenkopf der Lernseite */
+.app-kopf .innen {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1.5rem;
-  padding: 0.6rem 1rem;
-  border-bottom: 1px solid var(--rand);
-  background: var(--flaeche);
+  max-width: calc(var(--seiten-breite) + 2 * var(--abstand));
+  margin: 0 auto;
+  padding: 0.6rem var(--abstand);
+}
+.rund-knopf {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--rand);
+  border-radius: 999px;
+  background: var(--hintergrund);
+  color: var(--text-leise);
+  cursor: pointer;
+}
+.rund-knopf:hover,
+.rund-knopf[aria-current='page'] {
+  color: var(--text);
+  border-color: var(--text-leise);
 }
 .app-kopf .marke {
   font-weight: 700;
@@ -71,6 +93,10 @@ body {
 }
 .app-inhalt.breit {
   max-width: 80rem;
+}
+.app-inhalt.seitenbreit {
+  max-width: calc(var(--seiten-breite) + 2 * var(--abstand));
+  padding-inline: var(--abstand);
 }
 .app-inhalt.schlicht {
   max-width: 26rem;
