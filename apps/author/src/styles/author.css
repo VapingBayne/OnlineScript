@@ -72,8 +72,11 @@ body {
   color: var(--text);
   border-bottom: 2px solid var(--akzent);
 }
-.app-kopf .konto {
+/* Benutzer, Hilfe und die Konto-Symbole stehen rechts */
+.app-kopf nav {
   margin-left: auto;
+}
+.app-kopf .konto {
   display: flex;
   gap: 0.75rem;
   align-items: center;
