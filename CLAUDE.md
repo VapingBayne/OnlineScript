@@ -81,6 +81,10 @@ ausdrücklich verlangt. Architektur aber so halten, dass spätere Phasen ohne Um
 - **Phase 4:** Stripe Billing (lokal im Testmodus, Webhooks über `stripe listen`)
 - **Hosting:** eigener Linux-Server mit Docker (Anleitung `deploy/README.md`): Supabase self-hosted,
   Autoren-App (Node), Build-Dienst (baut die Lernseite nach Freigaben neu), Caddy (HTTPS, statische Lernseite).
+- **Zwei Instanzen** (Details und offene Punkte `docs/instanzen.md`): eine private Instanz online und eine
+  auf dem KI-Server der HTL (nur im Schulnetz, Anmeldung über Active Directory, eigenes Branding, nur die
+  benötigten Schulstufen/-typen). Für die HTL ist ein Fork angedacht. Instanzspezifisches deshalb über
+  Konfiguration lösen (Umgebungsvariablen, Stammdaten, Theme-CSS), damit der Fork leicht abgleichbar bleibt.
 
 Neue Abhängigkeiten nur hinzufügen, wenn sie klar nötig sind – vorher kurz begründen.
 
@@ -290,8 +294,8 @@ Quizzes und Übungen behalten ihre bisherigen Felder (eigene Tabellen, versionie
 ### Datenmodell Autorensystem
 
 ```
-profile(id = auth.users.id, anzeigename, rolle_global)          -- admin | autor | nutzer
-faecher(id, slug, titel, farbe)                                  -- Metadatum, z. B. maschinenelemente, deutsch
+profile(id = auth.users.id, anzeigename, rolle_global, schultypen text[])  -- admin | autor | nutzer
+faecher(id, slug, titel, farbe, schultypen text[], aktiv)        -- Metadatum, z. B. maschinenelemente, deutsch
 schultypen(id, slug, titel, land, schulstufe_von, schulstufe_bis, reihenfolge)  -- AT vorbelegt, erweiterbar
 
 -- Bausteine: wiederverwendbare Lerneinheiten (bisher Unterkapitel)
@@ -318,6 +322,21 @@ medien(id, pfad, bucket, alt, urheber, rechte_bestaetigt, pruefen, hochgeladen_v
 - RLS: Autoren bearbeiten nur eigene Entwürfe (bzw. die von Mitautoren); nur `admin` setzt `freigegeben`;
   eigene, private Kurse aus freigegebenen Bausteinen darf jeder Lehrer ohne Freigabe zusammenstellen.
   Der Build liest mit dem Service-Key ausschließlich freigegebene Inhalte. Service-Key nie im Browser.
+- **Offizielle Kurse** erscheinen auf der Lernseite als Fächer. Nur der Admin setzt `offiziell`
+  (Knopf auf der Kursseite, Trigger `kurs_schuetzen`).
+- **Fächer** verwaltet der Admin unter `/faecher`. Die Schultypen eines Fachs und die Schultypen der
+  Lehrkraft (Konto → „Ich unterrichte an“) grenzen die Fachauswahl ein (`FachAuswahl.astro`,
+  `teileFaecher` in `lib/stammdaten.ts`). Leere Liste = passt überall.
+- **Nächster Schritt:** Admin-Upload von PDFs der Kolleg:innen und Aufbereitung am Entwicklungsrechner
+  (Plan in `docs/import.md`, Abschnitt „Zwischenlösung“).
+
+## Geplante Erweiterungen (Ideen, Details in `docs/`)
+
+- `docs/zeichen-editor.md` – Zeichen-Editor für Schemaskizzen (nach Phase 2, Anforderungen bestätigt)
+- `docs/erscheinungsbild-schultypen.md` – eigenes Erscheinungsbild (Theme-CSS, Abbildungen) je Schultyp/Schulstufe
+- `docs/lernspiele.md` – HTML-basierte Lernspiele auf der Lernseite
+- `docs/instanzen.md` – Betrieb in zwei Instanzen (privat online, HTL-KI-Server)
+- `docs/import.md` – Unterlagen (PDF …) hochladen und per Sprachmodell automatisch in einen Baustein-Entwurf umwandeln
 
 ## Datenmodell (Phase 3/4 – nur zur Orientierung, noch NICHT umsetzen)
 
@@ -380,6 +399,8 @@ Zugriffsrechte ausschließlich über **Row Level Security** in Postgres, nicht n
        klar als fachliche Prüfung (Didaktik, Formeln) beschreiben, die Rechte bleiben beim Autor; die
        genaue Gestaltung von einem Anwalt bestätigen lassen.
      - Bei kommerziellem Betrieb (Abos) zusätzlich § 18c UrhG (Plattformen für geteilte Inhalte) prüfen.
+     - Kommerzielle Nutzung von Inhalten der Kolleg:innen (z. B. von der HTL-Instanz) nur mit eingeräumten
+       Nutzungsrechten – offene Punkte in `docs/instanzen.md`.
 6. **Barrierefreiheit:** semantisches HTML, Tastaturbedienung, ausreichende Kontraste,
    Alternativtexte für Bilder.
 7. **Qualität:** TypeScript strict, keine `any` ohne Begründung. Berechnungslogik mit Vitest
@@ -421,6 +442,11 @@ npm run import:inhalte [-- --trocken]   # Dateien aus apps/learn/src/content →
 npm run supabase -- migration new <name>
 npm run supabase -- status   # URLs und lokale Schlüssel
 npm run db:typen     # TypeScript-Typen aus dem Schema (packages/core/src/lib/database.types.ts) nach Migrationen
+#   (entfernt die Kopfzeile „Automatisch erzeugt …“ – danach wieder einfügen)
+npm run supabase -- migration up   # neue Migrationen einspielen, ohne die Datenbank zu leeren
+# Neuer Rechner / nach git pull: npm install → .env aus .env.example (lokale Schlüssel: npm run supabase -- status)
+#   → npm run db:start → npm run db:reset (oder migration up) → npm run import:inhalte
+# WSL beendet sich im Leerlauf und stoppt damit Supabase → bei „fetch failed“ db:start erneut ausführen.
 # db:test erwartet eine frische Datenbank (nach db:reset); danach Inhalte neu importieren.
 
 # Autoren-App (http://localhost:4322, Anmeldung mit den Testkonten aus seed.sql)
