@@ -9,6 +9,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import remarkRehype from 'remark-rehype';
 import rehypeKatex from 'rehype-katex';
+import { katexOptionen, remarkBruecheGross } from './katex-optionen';
 import rehypeStringify from 'rehype-stringify';
 import remarkSmartypants from 'remark-smartypants';
 import { toString } from 'mdast-util-to-string';
@@ -55,9 +56,10 @@ export async function markdownZuHtmlMitIds(text: string, slugger: Slugger): Prom
     .use(remarkGfm)
     .use(remarkSmartypants)
     .use(remarkMath)
+    .use(remarkBruecheGross)
     .use(remarkUeberschriftenIds, { slugger })
     .use(remarkRehype)
-    .use(rehypeKatex)
+    .use(rehypeKatex, katexOptionen())
     .use(rehypeStringify);
   return String(await p.process(text));
 }
@@ -76,8 +78,9 @@ const prozessor = unified()
   .use(remarkParse)
   .use(remarkGfm)
   .use(remarkMath)
+    .use(remarkBruecheGross)
   .use(remarkRehype)
-  .use(rehypeKatex)
+  .use(rehypeKatex, katexOptionen())
   .use(rehypeStringify);
 
 /** Markdown-Block → HTML (mit Absätzen) */
