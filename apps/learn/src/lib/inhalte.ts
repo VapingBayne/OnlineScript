@@ -10,6 +10,7 @@ import {
   zerlegeUnterkapitelId,
   zerlegeZusatzId,
 } from '@core/lib/kapitel';
+import { countSimulations } from '@core/lib/simulations-count';
 
 export type FachEintrag = CollectionEntry<'faecher'>;
 export type QuizEintrag = CollectionEntry<'quizzes'>;
@@ -22,6 +23,8 @@ export interface UnterkapitelInfo {
   slug: string;
   /** z. B. "3.6" */
   nummer: string;
+  /** Anzahl der Simulationen auf der Theorieseite */
+  simulationen: number;
   quiz?: QuizEintrag;
   uebungen?: UebungenEintrag;
 }
@@ -99,6 +102,7 @@ async function lade(): Promise<Inhalte> {
       kapitel,
       slug,
       nummer: `${k.eintrag.data.nummer}.${eintrag.data.nummer}`,
+      simulationen: countSimulations({ bloecke: eintrag.data.bloecke, body: eintrag.body }),
     };
     unterNach.set(schluessel, info);
     if (zeigeEntwuerfe || eintrag.data.status === 'fertig') k.unterkapitel.push(info);

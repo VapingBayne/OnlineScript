@@ -52,6 +52,11 @@ const gruppen = gruppiereNachJahrgang(kapitel, (k) => k.eintrag.data);
                       <span class="leise">{u.nummer}</span> {u.eintrag.data.titel}
                     </a>
                     {u.eintrag.data.status === 'entwurf' && <span class="badge entwurf">Entwurf</span>}
+                    {u.simulationen > 0 && (
+                      <span class="badge simulation">
+                        <span aria-hidden="true">▶</span> {u.simulationen === 1 ? 'Simulation' : `${u.simulationen} Simulationen`}
+                      </span>
+                    )}
                     {u.quiz && <span class="badge">Quiz</span>}
                     {u.uebungen && <span class="badge">Übungen</span>}
                   </li>
@@ -132,6 +137,15 @@ const gruppen = gruppiereNachJahrgang(kapitel, (k) => k.eintrag.data);
 
   .unterkapitel .badge {
     font-size: 0.7rem;
+  }
+
+  /* Simulationen hervorheben: Rahmen in der Fachfarbe */
+  .badge.simulation {
+    box-shadow: inset 0 0 0 1.5px var(--fach-farbe);
+  }
+
+  .badge.simulation span {
+    font-size: 0.85em;
   }
 
   @media (max-width: 30rem) {
