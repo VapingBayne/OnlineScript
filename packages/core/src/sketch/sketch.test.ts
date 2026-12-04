@@ -132,6 +132,17 @@ describe('Bauteile', () => {
     const nachher = elementGrenzen(el)!;
     expect(vorher.y2).toBeGreaterThan(nachher.y2);
   });
+  it('Kugellager: Ringe gegensinnig schraffiert, Kugeln ungeschnitten, passt auf die Welle', () => {
+    const el = neuesElement('kugellager', [0, 0]);
+    const svg = elementSvg(el);
+    expect(svg.match(/url\(#sk-s\)/g)?.length).toBe(2);
+    expect(svg.match(/url\(#sk-s2\)/g)?.length).toBe(2);
+    expect(svg.match(/<circle[^>]*fill="#fff"/g)?.length).toBe(2);
+    // Bohrung 40 = Standarddurchmesser der Welle → Anker auf der Wellenoberfläche
+    expect(elementAnker(el)).toContainEqual([0, -20]);
+    const halb = elementGrenzen({ ...el, props: { ...el.props, beideSeiten: false } })!;
+    expect(halb.y2).toBeLessThan(5);
+  });
   it('Fachgebiet „bauteile“ ist gültig', () => {
     expect(skizzeLesen({ version: 1, bereich: 'bauteile', elemente: [] }).bereich).toBe('bauteile');
   });

@@ -495,4 +495,106 @@ const platte: SymbolDef = {
   },
 };
 
-export const BAUTEILE: SymbolDef[] = [welle, bolzen, platte, niet, schraube, scheibe];
+/* ---------------------------------------------------------------- Kugellager (Rillenkugellager im Schnitt) */
+
+function lagerGeo(k: Kontext) {
+  const b = zahl(k, 'breite') / 2;
+  const ri = zahl(k, 'd') / 2;
+  // Außendurchmesser mindestens etwas größer als die Bohrung
+  const ra = Math.max(zahl(k, 'D') / 2, ri + 6);
+  const h = ra - ri;
+  const rm = (ri + ra) / 2;
+  const rk = Math.min(0.3 * h, b * 0.8);
+  const hr = 0.35 * h;
+  const seiten: (1 | -1)[] = ja(k, 'beideSeiten') ? [-1, 1] : [-1];
+  return { b, ri, ra, h, rm, rk, hr, seiten };
+}
+
+const kugellager: SymbolDef = {
+  typ: 'kugellager',
+  label: 'Kugellager (Rillenkugellager im Schnitt)',
+  kurz: 'Kugellager',
+  gruppe: 'bt-teile',
+  punkte: 1,
+  start: [[0, 0]],
+  felder: [
+    mass('d', 'Bohrung d (Innendurchmesser)', 40),
+    mass('D', 'Außendurchmesser D', 80),
+    mass('breite', 'Breite B', 22),
+    {
+      art: 'auswahl',
+      name: 'darstellung',
+      label: 'Darstellung',
+      optionen: [
+        ['ausfuehrlich', 'ausführlich (Ringe und Kugel)'],
+        ['vereinfacht', 'vereinfacht (Rechteck mit Kreuz)'],
+      ],
+      standard: 'ausfuehrlich',
+    },
+    {
+      art: 'auswahl',
+      name: 'fuellung',
+      label: 'Füllung der Ringe',
+      optionen: [
+        ['schraffiert', 'schraffiert (Schnitt)'],
+        ['grau', 'grau'],
+        ['weiss', 'weiß'],
+      ],
+      standard: 'schraffiert',
+    },
+    { art: 'schalter', name: 'tauschen', label: 'Schraffurrichtung der Ringe tauschen', standard: false },
+    { art: 'schalter', name: 'beideSeiten', label: 'beide Seiten (aus = nur obere Hälfte)', standard: true },
+    fMitte,
+  ],
+  zeichnen: (k) => {
+    const g = lagerGeo(k);
+    const schnitt = txt(k, 'fuellung') === 'schraffiert';
+    const tausch = ja(k, 'tauschen');
+    const fAussen = schnitt ? fuellung(tausch ? 'schraffiert2' : 'schraffiert') : fuellung(k.props.fuellung);
+    const fInnen = schnitt ? fuellung(tausch ? 'schraffiert' : 'schraffiert2') : fuellung(k.props.fuellung);
+    const rect = (y1: number, y2: number, fill: string) =>
+      `<rect x="${n(-g.b)}" y="${n(Math.min(y1, y2))}" width="${n(2 * g.b)}" height="${n(Math.abs(y2 - y1))}" rx="1.5" fill="${fill}" ${KANTE}/>`;
+    let s = '';
+    for (const v of g.seiten) {
+      if (txt(k, 'darstellung') === 'vereinfacht') {
+        // vereinfachte Darstellung: Umriss mit frei stehendem, aufrechtem Kreuz
+        const a = Math.min(g.b, g.h / 2) * 0.6;
+        const ym = v * g.rm;
+        s += `<rect x="${n(-g.b)}" y="${n(Math.min(v * g.ri, v * g.ra))}" width="${n(2 * g.b)}" height="${n(g.h)}" fill="#fff" ${KANTE}/>`;
+        s += linie([-a, ym], [a, ym], KANTE) + linie([0, ym - a], [0, ym + a], KANTE);
+        continue;
+      }
+      s += rect(v * g.ra, v * (g.ra - g.hr), fAussen);
+      s += rect(v * g.ri, v * (g.ri + g.hr), fInnen);
+      // Wälzkörper werden nicht geschnitten – die weiße Kugel deckt die Laufrillen ab
+      s += `<circle cx="0" cy="${n(v * g.rm)}" r="${n(g.rk)}" fill="#fff" ${KANTE}/>`;
+    }
+    return s + (ja(k, 'mittellinie') ? waagrechteMitte(-g.b, g.b) : '');
+  },
+  anker: (k) => {
+    const g = lagerGeo(k);
+    const p: P[] = [[0, 0], [-g.b, 0], [g.b, 0]];
+    for (const v of g.seiten) {
+      p.push([-g.b, v * g.ri], [g.b, v * g.ri], [-g.b, v * g.ra], [g.b, v * g.ra], [0, v * g.ri], [0, v * g.ra], [0, v * g.rm]);
+    }
+    return p;
+  },
+  kanten: (k) => {
+    const g = lagerGeo(k);
+    return g.seiten.flatMap((v) =>
+      kantenAus([
+        [-g.b, v * g.ri],
+        [g.b, v * g.ri],
+        [g.b, v * g.ra],
+        [-g.b, v * g.ra],
+      ]),
+    );
+  },
+  grenzen: (k) => {
+    const g = lagerGeo(k);
+    const unten = g.seiten.length === 2 ? g.ra : 0;
+    return { x1: -g.b - 7, y1: -g.ra - 1, x2: g.b + 7, y2: unten + 1 };
+  },
+};
+
+export const BAUTEILE: SymbolDef[] = [welle, bolzen, platte, kugellager, niet, schraube, scheibe];

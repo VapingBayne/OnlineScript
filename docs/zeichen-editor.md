@@ -83,7 +83,8 @@ keine Berechnung, kein 3D, kein Freihandzeichnen.
 - **Ein Editor für alle Fachgebiete:** Beim Anlegen wählt man Mechanik, Elektrotechnik oder Bauteile
   (`skizze.bereich`); die Symbolleiste zeigt dann nur dessen Gruppen (`GRUPPEN[].bereiche`),
   umschaltbar auf „alle Symbole“. Gleiche Bedienung, gemischte Skizzen möglich.
-- **Bauteile** (Welle mit Absatz, Bolzen, Platte/Blech, Niet, Schraube mit Mutter, Scheibe) sind
+- **Bauteile** (Welle mit Absatz, Bolzen, Platte/Blech, Kugellager im Schnitt – ausführlich oder
+  vereinfacht –, Niet, Schraube mit Mutter, Scheibe) sind
   Ein-Punkt-Symbole mit Maßen als Feldern; Ansicht oder Schnitt über die Füllung, für Nachbarteile
   im Schnitt die Gegenschraffur („schraffiert, Gegenrichtung“), Mittellinien zuschaltbar.
 - **ET-Zweipole** haben zwei Griffpunkte = Anschlüsse (Schaltzeichen in der Mitte, Zuleitungen füllen
