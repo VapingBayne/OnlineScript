@@ -340,6 +340,12 @@ medien(id, pfad, bucket, alt, urheber, rechte_bestaetigt, pruefen, hochgeladen_v
 - `docs/lernspiele.md` – HTML-basierte Lernspiele auf der Lernseite
 - `docs/instanzen.md` – Betrieb in zwei Instanzen (privat online, HTL-KI-Server)
 - `docs/import.md` – Unterlagen (PDF …) hochladen und per Sprachmodell automatisch in einen Baustein-Entwurf umwandeln
+- **Git-Arbeitsablauf für den Live-Betrieb – VOR dem ersten Deployment einrichten** (egal ob private
+  Instanz oder HTL-Server): Der Autor arbeitet an 3 PCs und will jederzeit pushen/pullen können, auch
+  wenn eine Version live läuft. Geplant: Server spielt nur `main` ein (`deploy/update.sh`), täglicher
+  Austausch zwischen den PCs über einen Zweig `entwicklung`, Übernahme nach `main` erst nach
+  `build` + `test`, dringende Fixes direkt auf `main` und zurück nach `entwicklung` mergen. Bis dahin
+  wird weiter direkt auf `main` gearbeitet. Beim ersten Deployment aktiv darauf hinweisen und einrichten.
 
 ## Datenmodell (Phase 3/4 – nur zur Orientierung, noch NICHT umsetzen)
 
