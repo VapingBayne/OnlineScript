@@ -28,7 +28,8 @@ Der Block-Typ existiert bereits; braucht nur einen vereinfachten Ablauf „PDF h
 
 ## Zwischenlösung (nächster Schritt): Admin-Upload, Aufbereitung am Entwicklungsrechner
 
-Beschlossen am 04.12.2026, **Umsetzung offen**. Für PDFs von Kolleg:innen, bevor die automatische
+Beschlossen am 04.12.2026. **Umgesetzt: Punkte 1–3** (Migration `20261204140000_unterlagen.sql`, Seite
+`/unterlagen`, `npm run unterlagen:holen`); offen: Punkt 5 (Import). Für PDFs von Kolleg:innen, bevor die automatische
 Umwandlung existiert. Gleicher Weg wie bei den eigenen Skripten, nur mit Upload in der Autoren-App.
 
 1. **Migration `unterlagen`** (nur Admin, RLS): `titel`, `fach_id`, Urheber:in (`profil_id` oder

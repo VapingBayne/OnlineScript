@@ -20,6 +20,7 @@
     "db:reset": "node scripts/supabase.mjs db reset",
     "db:test": "node scripts/supabase.mjs test db",
     "import:inhalte": "tsx scripts/migration/import-content.ts",
+    "unterlagen:holen": "tsx scripts/unterlagen/holen.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "db:typen": "node scripts/supabase.mjs gen types typescript --schema public > packages/core/src/lib/database.types.ts",

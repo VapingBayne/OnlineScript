@@ -11,7 +11,7 @@ dist/
 !.env.example
 
 # Rohunterlagen (OneNote-Exporte, PDFs, Scans) – nur lokal, nicht veröffentlichen
-unterlagen/
+/unterlagen/
 
 # Abbildungen mit Verdacht auf Buchvorlage – nur lokal, nie veröffentlichen
 **/public/bilder-pruefen/

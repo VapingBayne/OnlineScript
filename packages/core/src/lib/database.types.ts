@@ -366,6 +366,44 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"unterlagen": {
+                  Row: {
+                    "dateiname": string,"einverstaendnis": boolean,"fach": string | null,"geaendert_am": string,"groesse_bytes": number | null,"hochgeladen_am": string,"hochgeladen_von": string,"id": string,"kurs_id": string | null,"notiz": string | null,"pfad": string,"status": string,"titel": string,"urheber_id": string | null,"urheber_name": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "dateiname": string,"einverstaendnis": boolean,"fach"?: string | null,"geaendert_am"?: string,"groesse_bytes"?: number | null,"hochgeladen_am"?: string,"hochgeladen_von": string,"id"?: string,"kurs_id"?: string | null,"notiz"?: string | null,"pfad": string,"status"?: string,"titel": string,"urheber_id"?: string | null,"urheber_name"?: string | null
+                  }
+                  Update: {
+                    "dateiname"?: string,"einverstaendnis"?: boolean,"fach"?: string | null,"geaendert_am"?: string,"groesse_bytes"?: number | null,"hochgeladen_am"?: string,"hochgeladen_von"?: string,"id"?: string,"kurs_id"?: string | null,"notiz"?: string | null,"pfad"?: string,"status"?: string,"titel"?: string,"urheber_id"?: string | null,"urheber_name"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "unterlagen_fach_fkey"
+      columns: ["fach"]
+isOneToOne: false
+      referencedRelation: "faecher"
+      referencedColumns: ["slug"]
+    },{
+      foreignKeyName: "unterlagen_hochgeladen_von_fkey"
+      columns: ["hochgeladen_von"]
+isOneToOne: false
+      referencedRelation: "profile"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "unterlagen_kurs_id_fkey"
+      columns: ["kurs_id"]
+isOneToOne: false
+      referencedRelation: "kurse"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "unterlagen_urheber_id_fkey"
+      columns: ["urheber_id"]
+isOneToOne: false
+      referencedRelation: "profile"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {

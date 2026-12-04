@@ -327,8 +327,11 @@ medien(id, pfad, bucket, alt, urheber, rechte_bestaetigt, pruefen, hochgeladen_v
 - **Fächer** verwaltet der Admin unter `/faecher`. Die Schultypen eines Fachs und die Schultypen der
   Lehrkraft (Konto → „Ich unterrichte an“) grenzen die Fachauswahl ein (`FachAuswahl.astro`,
   `teileFaecher` in `lib/stammdaten.ts`). Leere Liste = passt überall.
-- **Nächster Schritt:** Admin-Upload von PDFs der Kolleg:innen und Aufbereitung am Entwicklungsrechner
-  (Plan in `docs/import.md`, Abschnitt „Zwischenlösung“).
+- **Unterlagen** (PDFs von Kolleg:innen) lädt der Admin unter `/unterlagen` hoch (Tabelle `unterlagen`,
+  nur Admin; Datei im privaten Bucket unter `<admin-id>/unterlagen/`). `npm run unterlagen:holen` lädt
+  offene Unterlagen nach `unterlagen/eingang/<id>/` (PDF + `info.json`) und setzt sie auf `in_arbeit`.
+- **Nächster Schritt:** Import aus `unterlagen/aufbereitet/<id>/` (Plan in `docs/import.md`,
+  Abschnitt „Zwischenlösung“, Punkt 5).
 
 ## Geplante Erweiterungen (Ideen, Details in `docs/`)
 
@@ -437,6 +440,7 @@ npm run db:stop
 npm run db:reset     # Migrationen + seed.sql neu einspielen (Testkonten *@lokal.test, siehe seed.sql)
 npm run db:test      # RLS-Tests (supabase/tests/*.test.sql, pgTAP)
 npm run import:inhalte [-- --trocken]   # Dateien aus apps/learn/src/content → Supabase (mehrfach ausführbar)
+npm run unterlagen:holen [-- --trocken] [-- --id <id>]   # offene Unterlagen → unterlagen/eingang/<id>/
 # Lernseite aus der Datenbank bauen: INHALTE_QUELLE=datenbank in der .env (Standard: dateien).
 # Ergebnis ist seitengleich mit dem Build aus den Dateien (285 Seiten, geprüft am 02.12.2026).
 npm run supabase -- migration new <name>

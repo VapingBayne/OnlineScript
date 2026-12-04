@@ -1,0 +1,227 @@
+---
+/**
+ * Unterlagen (nur Admin): PDFs von Kolleg:innen hochladen und den Stand der Aufbereitung verfolgen.
+ * Aufbereitet wird am Entwicklungsrechner: `npm run unterlagen:holen` lädt offene Unterlagen nach
+ * unterlagen/eingang/<id>/, danach Aufbereitung und Import als Entwurf (docs/import.md).
+ */
+import AppLayout from '../../layouts/AppLayout.astro';
+import FachAuswahl from '../../components/FachAuswahl.astro';
+import { datum } from '../../lib/anzeige';
+import { istAdmin } from '../../lib/auth';
+import { ladeStammdaten } from '../../lib/stammdaten';
+import {
+  STATUS_WECHSEL,
+  UNTERLAGE_STATUS_LABEL,
+  unterlageAusFormular,
+  unterlageHochladen,
+  unterlagePruefen,
+  type UnterlageStatus,
+} from '../../lib/unterlagen';
+
+const { db, profil } = Astro.locals;
+if (!istAdmin(profil)) return Astro.redirect('/');
+
+let meldung: { art: 'erfolg' | 'fehler'; text: string } | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  if (aktion === 'hochladen') {
+    const daten = unterlageAusFormular(form);
+    const fehler = unterlagePruefen(daten);
+    if (fehler) meldung = { art: 'fehler', text: fehler };
+    else {
+      try {
+        await unterlageHochladen(db, profil!.id, daten);
+        meldung = { art: 'erfolg', text: `„${daten.titel}“ hochgeladen. Abholen am Entwicklungsrechner mit npm run unterlagen:holen.` };
+      } catch (e) {
+        meldung = { art: 'fehler', text: (e as Error).message };
+      }
+    }
+  } else if (aktion === 'status') {
+    const id = String(form.get('id'));
+    const neu = String(form.get('status')) as UnterlageStatus;
+    const { data: alt } = await db.from('unterlagen').select('status').eq('id', id).maybeSingle();
+    if (!alt || !STATUS_WECHSEL[alt.status as UnterlageStatus]?.includes(neu)) {
+      meldung = { art: 'fehler', text: 'Dieser Statuswechsel ist nicht möglich.' };
+    } else {
+      const { error } = await db.from('unterlagen').update({ status: neu }).eq('id', id);
+      meldung = error
+        ? { art: 'fehler', text: error.message }
+        : { art: 'erfolg', text: `Status auf „${UNTERLAGE_STATUS_LABEL[neu]}“ gesetzt.` };
+    }
+  }
+}
+
+const filter = Astro.url.searchParams.get('status') ?? 'aktiv';
+let abfrage = db
+  .from('unterlagen')
+  .select('id, titel, fach, urheber_id, urheber_name, kurs_id, notiz, dateiname, groesse_bytes, status, hochgeladen_am, kurse(titel)')
+  .order('hochgeladen_am', { ascending: false })
+  .limit(200);
+if (filter === 'aktiv') abfrage = abfrage.in('status', ['offen', 'in_arbeit']);
+else if (filter in UNTERLAGE_STATUS_LABEL) abfrage = abfrage.eq('status', filter);
+
+const [stammdaten, { data: unterlagen }, { data: personen }, { data: kurse }] = await Promise.all([
+  ladeStammdaten(db),
+  abfrage,
+  db.from('profile').select('id, anzeigename').in('rolle', ['admin', 'autor']).order('anzeigename'),
+  db.from('kurse').select('id, titel, offiziell').order('offiziell', { ascending: false }).order('titel'),
+]);
+const name = new Map((personen ?? []).map((p) => [p.id, p.anzeigename]));
+const fachTitel = new Map(stammdaten.faecher.map((f) => [f.slug, f.titel]));
+const mb = (n: number | null) =>
+  n ? `${new Intl.NumberFormat('de-AT', { maximumFractionDigits: 1 }).format(n / 1024 / 1024)} MB` : '';
+const filterOptionen = [
+  ['aktiv', 'offen und in Arbeit'],
+  ...Object.entries(UNTERLAGE_STATUS_LABEL),
+  ['alle', 'alle'],
+];
+---
+
+<AppLayout titel="Unterlagen" breit>
+  <h1>Unterlagen</h1>
+  <p class="leise">
+    PDFs von Kolleg:innen, die als Bausteine aufbereitet werden. Die Dateien bleiben privat. Am Entwicklungsrechner holt
+    <code>npm run unterlagen:holen</code> offene Unterlagen ab, danach werden sie aufbereitet und als
+    <strong>Entwurf</strong> importiert, Eigentümer:in ist die Urheberin / der Urheber. Eingereicht und freigegeben wird
+    wie bei jedem Baustein.
+  </p>
+  {meldung && <p class={`meldung ${meldung.art}`} role={meldung.art === 'fehler' ? 'alert' : undefined}>{meldung.text}</p>}
+
+  <details open={(unterlagen ?? []).length === 0}>
+    <summary><strong>PDF hochladen</strong></summary>
+    <form method="post" enctype="multipart/form-data" class="formular">
+      <input type="hidden" name="aktion" value="hochladen" />
+      <label>PDF (max. 50 MB) <input type="file" name="datei" required accept="application/pdf,.pdf" /></label>
+      <label>Titel <input type="text" name="titel" required minlength="2" placeholder="z. B. Skript Fertigungstechnik 2. Jahrgang" /></label>
+      <label>
+        Fach
+        <FachAuswahl stammdaten={stammdaten} leer="– bitte wählen –" />
+      </label>
+      <fieldset>
+        <legend>Urheber:in</legend>
+        <div class="formular">
+          <label>
+            Konto in der Autoren-App
+            <select name="urheber_id">
+              <option value="">– noch kein Konto (Namen unten eintragen) –</option>
+              {(personen ?? []).map((p) => <option value={p.id}>{p.anzeigename}</option>)}
+            </select>
+          </label>
+          <label>
+            Name (wenn noch kein Konto)
+            <input type="text" name="urheber_name" placeholder="z. B. Mag. Maria Muster" />
+            <span class="hinweis">Beim Import gehören die Bausteine dann vorerst dir; später auf das Konto übertragen.</span>
+          </label>
+        </div>
+      </fieldset>
+      <label>
+        In Kurs
+        <select name="kurs_id">
+          <option value="">neuer Kurs aus dem Fach</option>
+          {
+            (kurse ?? []).map((k) => (
+              <option value={k.id}>
+                {k.titel}
+                {k.offiziell && ' (offiziell)'}
+              </option>
+            ))
+          }
+        </select>
+        <span class="hinweis">Neue Bausteine werden an den Kurs angehängt, Bestehendes wird nicht überschrieben.</span>
+      </label>
+      <label>Notiz (optional) <textarea name="notiz" rows="2" placeholder="z. B. nur Kapitel 3–5, Jahrgang 2"></textarea></label>
+      <label class="checkbox">
+        <input type="checkbox" name="einverstaendnis" value="ja" required />
+        Die Urheberin / der Urheber hat die Unterlagen selbst erstellt (bzw. besitzt die Rechte daran) und ist mit der
+        Aufbereitung und Veröffentlichung einverstanden. Abbildungen werden trotzdem als „Urheberrecht prüfen“ übernommen.
+      </label>
+      <div><button type="submit" class="primaer">Hochladen</button></div>
+    </form>
+  </details>
+
+  <form class="filter" method="get">
+    <label>
+      Status
+      <select name="status">
+        {filterOptionen.map(([wert, text]) => <option value={wert} selected={wert === filter}>{text}</option>)}
+      </select>
+    </label>
+    <button type="submit">Filtern</button>
+  </form>
+
+  {(unterlagen ?? []).length === 0 && <p class="leise">Keine Unterlagen in dieser Ansicht.</p>}
+  {
+    (unterlagen ?? []).length > 0 && (
+      <div class="tabellen-rahmen">
+        <table class="tabelle">
+          <thead>
+            <tr>
+              <th>Titel</th>
+              <th>Fach</th>
+              <th>Urheber:in</th>
+              <th>In Kurs</th>
+              <th>Hochgeladen</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(unterlagen ?? []).map((u) => (
+              <tr>
+                <td>
+                  <a href={`/unterlagen/${u.id}`} target="_blank" rel="noopener">
+                    {u.titel}
+                  </a>
+                  <span class="leise"> · {mb(u.groesse_bytes)}</span>
+                  {u.notiz && <p class="hinweis">{u.notiz}</p>}
+                </td>
+                <td>{u.fach ? (fachTitel.get(u.fach) ?? u.fach) : '–'}</td>
+                <td>{u.urheber_id ? (name.get(u.urheber_id) ?? 'Konto') : `${u.urheber_name} (ohne Konto)`}</td>
+                <td>{u.kurs_id ? (u.kurse as { titel: string } | null)?.titel : <span class="leise">neuer Kurs</span>}</td>
+                <td>{datum(u.hochgeladen_am)}</td>
+                <td>
+                  <span class={`status unterlage-${u.status}`}>{UNTERLAGE_STATUS_LABEL[u.status as UnterlageStatus]}</span>
+                  <form method="post" class="wechsel">
+                    <input type="hidden" name="aktion" value="status" />
+                    <input type="hidden" name="id" value={u.id} />
+                    {STATUS_WECHSEL[u.status as UnterlageStatus].map((s) => (
+                      <button type="submit" name="status" value={s} class="link-knopf">
+                        → {UNTERLAGE_STATUS_LABEL[s]}
+                      </button>
+                    ))}
+                  </form>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+</AppLayout>
+
+<style>
+  details {
+    margin: 1rem 0 1.5rem;
+  }
+  .wechsel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.6rem;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+  }
+  .unterlage-in_arbeit {
+    background: var(--warnung-flaeche);
+    color: var(--warnung);
+  }
+  .unterlage-uebernommen {
+    background: var(--erfolg-flaeche);
+    color: var(--erfolg);
+  }
+  .unterlage-verworfen {
+    background: var(--fehler-flaeche);
+    color: var(--fehler);
+  }
+</style>
