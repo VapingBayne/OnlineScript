@@ -534,6 +534,8 @@ const moment: SymbolDef = {
 /* ---------------------------------------------------------------- Hilfsmittel */
 
 const MASS = '#444';
+/** Strichstärke der Maßhilfslinien (auch im Maß selbst) */
+const MASS_HILF = 0.9;
 
 function massGeo(k: Kontext) {
   const [a, b] = zwei(k);
@@ -597,7 +599,7 @@ const mass: SymbolDef = {
   ],
   zeichnen: (k) => {
     const { a, b, A, B } = massGeo(k);
-    const attr = strichAttr(MASS, 0.9);
+    const attr = strichAttr(MASS, MASS_HILF);
     let s = '';
     for (const [p, q] of [
       [a, A],
@@ -630,6 +632,23 @@ const mass: SymbolDef = {
     const { a, b, A, B } = massGeo(k);
     return boxAus([a, b, A, B], 6);
   },
+};
+
+/** einzelne Maßhilfslinie (z. B. für Maße an schrägen Kanten oder Bezugslinien) */
+const masshilfslinie: SymbolDef = {
+  typ: 'masshilfslinie',
+  label: 'Maßhilfslinie',
+  gruppe: 'hilfsmittel',
+  punkte: 2,
+  start: [
+    [0, 0],
+    [0, -50],
+  ],
+  felder: [],
+  zeichnen: (k) => linie(...zwei(k), strichAttr(MASS, MASS_HILF)),
+  anker: zweiAnker,
+  kanten: zweiKante,
+  grenzen: (k) => boxAus(zwei(k), 2),
 };
 
 function winkelGeo(k: Kontext) {
@@ -914,6 +933,7 @@ export const MECHANIK: SymbolDef[] = [
   streckenlast,
   moment,
   mass,
+  masshilfslinie,
   winkel,
   punkt,
   linienSymbol('linie', 'Linie', 'voll', 'mittel', 'schwarz', [
