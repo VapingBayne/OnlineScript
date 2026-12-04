@@ -148,10 +148,21 @@ const filterOptionen = [
         <span class="hinweis">Neue Bausteine werden an den Kurs angehängt, Bestehendes wird nicht überschrieben.</span>
       </label>
       <label>Notiz (optional) <textarea name="notiz" rows="2" placeholder="z. B. nur Kapitel 3–5, Jahrgang 2"></textarea></label>
+      <div class="nutzungsrechte" id="nutzungsrechte">
+        <h3>Nutzungsrechte</h3>
+        <p>
+          Die Plattform wird kostenlos zur Verfügung gestellt, und die Unterlagen werden für sie umfangreich aufbereitet
+          (Gliederung, Formeln, Abbildungen, Simulationen, Quizzes, Übungen). Damit die Plattform für Lehrkräfte dauerhaft
+          kostenlos bleiben und weiterentwickelt werden kann, dürfen die aufbereiteten Inhalte auch Dritten (z. B. anderen
+          Schulen oder externen Lernenden) entgeltlich zur Verfügung gestellt werden.
+        </p>
+        <p>Für die Urheberin / den Urheber selbst und ihre bzw. seine Schülerinnen und Schüler bleibt die Nutzung kostenlos.</p>
+      </div>
       <label class="checkbox">
-        <input type="checkbox" name="einverstaendnis" value="ja" required />
+        <input type="checkbox" name="einverstaendnis" value="ja" required aria-describedby="nutzungsrechte" />
         Die Urheberin / der Urheber hat die Unterlagen selbst erstellt (bzw. besitzt die Rechte daran) und ist mit der
-        Aufbereitung und Veröffentlichung einverstanden. Abbildungen werden trotzdem als „Urheberrecht prüfen“ übernommen.
+        Aufbereitung, der Veröffentlichung und der Nutzung wie unter „Nutzungsrechte“ beschrieben – auch der entgeltlichen
+        Weitergabe an Dritte – einverstanden. Abbildungen werden trotzdem als „Urheberrecht prüfen“ übernommen.
       </label>
       <div><button type="submit" class="primaer">Hochladen</button></div>
     </form>
@@ -256,6 +267,23 @@ const filterOptionen = [
   .hochladen h2 {
     margin: 0 0 0.75rem;
     font-size: 1.15rem;
+  }
+  .nutzungsrechte {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--akzent);
+    border-radius: var(--radius);
+    background: var(--hinweis-flaeche);
+    font-size: 0.92rem;
+  }
+  .nutzungsrechte h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+  }
+  .nutzungsrechte p {
+    margin: 0 0 0.4rem;
+  }
+  .nutzungsrechte p:last-child {
+    margin-bottom: 0;
   }
   .ablage {
     position: relative;
