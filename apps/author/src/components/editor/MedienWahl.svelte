@@ -65,6 +65,9 @@
   <button type="button" onclick={() => (offen = !offen)} aria-expanded={offen}>
     {gewaehlt ? 'Andere Datei wählen' : art === 'bild' ? 'Bild wählen oder hochladen' : 'Datei wählen oder hochladen'}
   </button>
+  {#if art === 'bild'}
+    <a class="skizze-link" href="/skizzen" target="_blank" rel="noopener">Skizze zeichnen ↗</a>
+  {/if}
 
   {#if offen}
     <div class="dialog">

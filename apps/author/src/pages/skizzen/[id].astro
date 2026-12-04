@@ -1,0 +1,46 @@
+---
+/** Zeichen-Editor für eine Skizze */
+import AppLayout from '../../layouts/AppLayout.astro';
+import SkizzenEditor from '../../components/editor/sketch/SkizzenEditor.svelte';
+import { skizzeLesen } from '@core/sketch/schema';
+import { ordnerPfad } from '../../lib/skizzen';
+
+const { db, profil } = Astro.locals;
+const { data: s } = await db
+  .from('skizzen')
+  .select('id, titel, alt, daten, medium_id, ordner_id, eigentuemer_id, geloescht_am')
+  .eq('id', Astro.params.id!)
+  .maybeSingle();
+if (!s || s.geloescht_am) return new Response('Skizze nicht gefunden', { status: 404 });
+const eigene = s.eigentuemer_id === profil!.id;
+
+const { data: ordner } = eigene ? await db.from('skizzen_ordner').select('id, name, eltern_id').eq('eigentuemer_id', profil!.id) : { data: [] };
+const pfad = ordnerPfad(ordner ?? [], s.ordner_id);
+---
+
+<AppLayout titel={`Skizze: ${s.titel}`} breit>
+  <nav class="krumen" aria-label="Ordnerpfad">
+    <a href="/skizzen">Skizzen</a>
+    {
+      pfad.map((o) => (
+        <>
+          <span aria-hidden="true"> › </span>
+          <a href={`/skizzen?ordner=${o.id}`}>{o.name}</a>
+        </>
+      ))
+    }
+  </nav>
+  {
+    eigene ? (
+      <SkizzenEditor client:only="svelte" id={s.id} titel={s.titel} alt={s.alt} daten={skizzeLesen(s.daten)} mediumId={s.medium_id} />
+    ) : (
+      <p class="meldung info">Diese Skizze gehört einer anderen Lehrkraft und kann nur von ihr bearbeitet werden.</p>
+    )
+  }
+</AppLayout>
+
+<style>
+  .krumen {
+    margin-bottom: 0.6rem;
+  }
+</style>

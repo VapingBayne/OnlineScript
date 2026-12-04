@@ -1,0 +1,87 @@
+<script lang="ts">
+  /** Symbolleiste: Symbole nach Gruppen, Klick wählt das Symbol zum Einfügen */
+  import { GRUPPEN, SYMBOLE } from '@core/sketch/registry';
+  import { elementGrenzen, elementSvg } from '@core/sketch/render';
+  import { neuesElement } from '@core/sketch/edit';
+
+  interface Props {
+    aktiv: string | null;
+    onwahl: (typ: string | null) => void;
+  }
+  let { aktiv, onwahl }: Props = $props();
+
+  /** Vorschaubild je Symbol (ohne Beschriftung, außer beim Text) */
+  const symbole = SYMBOLE.map((def) => {
+    const el = neuesElement(def.typ, [0, 0]);
+    el.props = { ...el.props, name: '', text: def.typ === 'text' ? 'Abc' : def.typ === 'hinweislinie' ? 'T' : '' };
+    const b = elementGrenzen(el) ?? { x1: -10, y1: -10, x2: 10, y2: 10 };
+    const rand = 4;
+    return {
+      def,
+      svg: elementSvg(el),
+      viewBox: `${b.x1 - rand} ${b.y1 - rand} ${b.x2 - b.x1 + 2 * rand} ${b.y2 - b.y1 + 2 * rand}`,
+    };
+  });
+</script>
+
+<div class="palette" role="toolbar" aria-label="Symbole" aria-orientation="vertical">
+  {#each GRUPPEN as g (g.id)}
+    {@const liste = symbole.filter((s) => s.def.gruppe === g.id)}
+    {#if liste.length > 0}
+      <h3>{g.label}</h3>
+      <div class="raster">
+        {#each liste as s (s.def.typ)}
+          <button
+            type="button"
+            class:aktiv={aktiv === s.def.typ}
+            aria-pressed={aktiv === s.def.typ}
+            title={`${s.def.label} – auf die Zeichenfläche tippen, um es einzufügen`}
+            onclick={() => onwahl(aktiv === s.def.typ ? null : s.def.typ)}
+          >
+            <svg viewBox={s.viewBox} width="44" height="30" aria-hidden="true" font-family="Arial, Helvetica, sans-serif" font-size="15">
+              {@html s.svg}
+            </svg>
+            <span>{s.def.label}</span>
+          </button>
+        {/each}
+      </div>
+    {/if}
+  {/each}
+</div>
+
+<style>
+  .palette {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+  }
+  h3 {
+    margin: 0.5rem 0 0.1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-leise);
+  }
+  .raster {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+  button {
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    padding: 0.3rem 0.2rem;
+    font-size: 0.75rem;
+    line-height: 1.1;
+  }
+  button svg {
+    background: #fff;
+    border-radius: 3px;
+  }
+  button.aktiv {
+    outline: 2px solid var(--akzent);
+    outline-offset: -2px;
+    background: var(--flaeche-2);
+  }
+</style>

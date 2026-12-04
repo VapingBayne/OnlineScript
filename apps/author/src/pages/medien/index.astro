@@ -50,6 +50,11 @@ let abfrage = db
 if (!alle) abfrage = abfrage.eq('hochgeladen_von', profil!.id);
 if (q) abfrage = abfrage.ilike('alt', `%${q}%`);
 const { data: medien } = await abfrage;
+// Bilder aus dem Zeichen-Editor: Link zurück zur Skizze
+const { data: skizzen } = (medien ?? []).length
+  ? await db.from('skizzen').select('id, medium_id').in('medium_id', (medien ?? []).map((m) => m.id)).is('geloescht_am', null)
+  : { data: [] };
+const skizzeZu = new Map((skizzen ?? []).map((s) => [s.medium_id, s.id]));
 const kb = (n: number | null) => (n ? `${new Intl.NumberFormat('de-AT', { maximumFractionDigits: 0 }).format(n / 1024)} kB` : '');
 ---
 
@@ -92,6 +97,12 @@ const kb = (n: number | null) => (n ? `${new Intl.NumberFormat('de-AT', { maximu
           <p class="hinweis">
             {datum(m.hochgeladen_am)} · {kb(m.groesse_bytes)} · {m.bucket === 'oeffentlich' ? 'veröffentlicht' : 'privat'}
             {m.pruefen && <strong class="pruefen"> · Urheberrecht prüfen</strong>}
+            {skizzeZu.has(m.id) && (
+              <>
+                {' · '}
+                <a href={`/skizzen/${skizzeZu.get(m.id)}`}>Skizze bearbeiten</a>
+              </>
+            )}
           </p>
           <form method="post" onsubmit="return confirm('Datei als gelöscht markieren? Sie wird nirgends mehr angezeigt.')">
             <input type="hidden" name="aktion" value="loeschen" />

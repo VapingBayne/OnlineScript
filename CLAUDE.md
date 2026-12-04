@@ -116,9 +116,11 @@ englisch vergeben; bestehende deutsche Namen werden nur bei ohnehin nötigen Än
 │  ├─ components/            # content/ (Merksatz, Beispiel, Abbildung), blocks/ (Block-Renderer),
 │  │                         # quiz/, exercises/, simulations/<fach>/<Name>.svelte + registry.ts
 │  ├─ lib/                   # Berechnungen (mechanics/, machine-elements/), quiz, format, markdown, tex, urls
+│  ├─ sketch/                # Zeichen-Editor: schema, registry + symbols/<gebiet>.ts, render (SVG), edit, geometry
 │  └─ styles/                # global.css, print.css, simulation.css
 ├─ apps/author/src/          # Autoren-App (SSR): pages/ (bausteine, aufgaben, kurse, arbeitsblaetter,
-│                            # medien, pruefung, benutzer, api/), components/editor/ (Svelte-Editoren),
+│                            # medien, skizzen, pruefung, benutzer, api/), components/editor/ (Svelte-Editoren,
+│                            # sketch/ = Zeichen-Editor),
 │                            # lib/ (supabase, auth, freigabe, medien …), middleware.ts (Anmeldung, Rollen)
 ├─ deploy/                   # Dockerfile, docker-compose.yml, Caddyfile, build-service/, update.sh, backup.sh
 ├─ apps/learn/               # Lernseite (statisch)

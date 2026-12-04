@@ -1,0 +1,466 @@
+---
+/**
+ * Skizzen (Zeichen-Editor): persönliche Ordner, Skizzen anlegen, verschieben, kopieren, löschen.
+ * Gelöschte Skizzen liegen im Papierkorb und lassen sich wiederherstellen.
+ */
+import AppLayout from '../../layouts/AppLayout.astro';
+import SkizzenOrdnerBaum from '../../components/SkizzenOrdnerBaum.astro';
+import { datum } from '../../lib/anzeige';
+import { ordnerBaum, ordnerOptionen, ordnerPfad, vorschauUrl, type Ordner } from '../../lib/skizzen';
+import { LEERE_SKIZZE } from '@core/sketch/schema';
+import type { Json } from '@core/lib/database.types';
+
+const { db, profil } = Astro.locals;
+const p = Astro.url.searchParams;
+const q = p.get('q')?.trim() ?? '';
+const papierkorb = p.get('papierkorb') === '1';
+const meldungText = p.get('meldung');
+let meldung: { art: 'erfolg' | 'fehler'; text: string } | null = meldungText
+  ? { art: p.get('art') === 'fehler' ? 'fehler' : 'erfolg', text: meldungText }
+  : null;
+
+const { data: ordnerDaten } = await db.from('skizzen_ordner').select('id, name, eltern_id').eq('eigentuemer_id', profil!.id);
+const ordnerListe: Ordner[] = ordnerDaten ?? [];
+const angefragt = p.get('ordner');
+const ordnerId = angefragt && ordnerListe.some((o) => o.id === angefragt) ? angefragt : null;
+
+const ziel = (wert: FormDataEntryValue | null) => {
+  const id = String(wert ?? '');
+  return ordnerListe.some((o) => o.id === id) ? id : null;
+};
+const dbFehler = (e: { code?: string; message: string }) =>
+  e.code === '23505' ? 'Einen Ordner mit diesem Namen gibt es hier schon.' : e.message;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  const id = String(form.get('id') ?? '');
+  let fehler: string | null = null;
+  let erfolg = '';
+  let zurueck = ordnerId;
+
+  switch (aktion) {
+    case 'skizze_neu': {
+      const titel = String(form.get('titel') ?? '').trim() || 'Neue Skizze';
+      const { data, error } = await db
+        .from('skizzen')
+        .insert({ eigentuemer_id: profil!.id, ordner_id: ziel(form.get('ordner')), titel: titel.slice(0, 120), daten: LEERE_SKIZZE as unknown as NonNullable<Json> })
+        .select('id')
+        .single();
+      if (data) return Astro.redirect(`/skizzen/${data.id}`);
+      fehler = error?.message ?? 'Anlegen fehlgeschlagen.';
+      break;
+    }
+    case 'ordner_neu': {
+      const name = String(form.get('name') ?? '').trim();
+      const { data, error } = await db
+        .from('skizzen_ordner')
+        .insert({ eigentuemer_id: profil!.id, eltern_id: ziel(form.get('eltern')), name })
+        .select('id')
+        .single();
+      if (error) fehler = dbFehler(error);
+      else {
+        erfolg = `Ordner „${name}“ angelegt.`;
+        zurueck = data.id;
+      }
+      break;
+    }
+    case 'ordner_umbenennen': {
+      const name = String(form.get('name') ?? '').trim();
+      const { error } = await db.from('skizzen_ordner').update({ name }).eq('id', id);
+      if (error) fehler = dbFehler(error);
+      else erfolg = 'Ordner umbenannt.';
+      break;
+    }
+    case 'ordner_verschieben': {
+      const { error } = await db.from('skizzen_ordner').update({ eltern_id: ziel(form.get('ziel')) }).eq('id', id);
+      if (error) fehler = dbFehler(error);
+      else erfolg = 'Ordner verschoben.';
+      break;
+    }
+    case 'ordner_loeschen': {
+      const [{ count: unter }, { count: skizzen }] = await Promise.all([
+        db.from('skizzen_ordner').select('id', { count: 'exact', head: true }).eq('eltern_id', id),
+        db.from('skizzen').select('id', { count: 'exact', head: true }).eq('ordner_id', id).is('geloescht_am', null),
+      ]);
+      if ((unter ?? 0) + (skizzen ?? 0) > 0) {
+        fehler = 'Der Ordner ist nicht leer. Bitte zuerst die Skizzen und Unterordner verschieben oder löschen.';
+      } else {
+        const eltern = ordnerListe.find((o) => o.id === id)?.eltern_id ?? null;
+        // gelöschte Skizzen im Papierkorb behalten ihren Inhalt, verlieren nur den Ordner
+        await db.from('skizzen').update({ ordner_id: null }).eq('ordner_id', id);
+        const { error } = await db.from('skizzen_ordner').delete().eq('id', id);
+        if (error) fehler = error.message;
+        else {
+          erfolg = 'Ordner gelöscht.';
+          zurueck = eltern;
+        }
+      }
+      break;
+    }
+    case 'skizze_verschieben': {
+      const { error } = await db.from('skizzen').update({ ordner_id: ziel(form.get('ziel')) }).eq('id', id);
+      if (error) fehler = error.message;
+      else erfolg = 'Skizze verschoben.';
+      break;
+    }
+    case 'skizze_duplizieren': {
+      const { data: s } = await db.from('skizzen').select('titel, alt, daten, ordner_id').eq('id', id).maybeSingle();
+      if (!s) fehler = 'Skizze nicht gefunden.';
+      else {
+        const { error } = await db.from('skizzen').insert({
+          eigentuemer_id: profil!.id,
+          ordner_id: s.ordner_id,
+          titel: `${s.titel} (Kopie)`.slice(0, 120),
+          alt: s.alt,
+          daten: s.daten,
+        });
+        if (error) fehler = error.message;
+        else erfolg = 'Kopie angelegt (ohne Bild – beim ersten Speichern entsteht ein eigenes).';
+      }
+      break;
+    }
+    case 'skizze_loeschen': {
+      const { error } = await db.from('skizzen').update({ geloescht_am: new Date().toISOString() }).eq('id', id);
+      if (error) fehler = error.message;
+      else erfolg = 'Skizze in den Papierkorb verschoben.';
+      break;
+    }
+    case 'skizze_wiederherstellen': {
+      const { error } = await db.from('skizzen').update({ geloescht_am: null }).eq('id', id);
+      if (error) fehler = error.message;
+      else erfolg = 'Skizze wiederhergestellt.';
+      break;
+    }
+  }
+
+  if (fehler) meldung = { art: 'fehler', text: fehler };
+  else {
+    const u = new URLSearchParams();
+    if (papierkorb) u.set('papierkorb', '1');
+    else if (zurueck) u.set('ordner', zurueck);
+    if (erfolg) u.set('meldung', erfolg);
+    return Astro.redirect(`/skizzen?${u}`, 303);
+  }
+}
+
+const baum = ordnerBaum(ordnerListe);
+const pfad = ordnerPfad(ordnerListe, ordnerId);
+const unterordner = ordnerListe.filter((o) => o.eltern_id === ordnerId).sort((a, b) => a.name.localeCompare(b.name, 'de-AT', { numeric: true }));
+const aktuellerOrdner = pfad.at(-1) ?? null;
+
+let abfrage = db
+  .from('skizzen')
+  .select('id, titel, ordner_id, medium_id, geaendert_am, geloescht_am')
+  .eq('eigentuemer_id', profil!.id)
+  .order('geaendert_am', { ascending: false })
+  .limit(300);
+abfrage = papierkorb ? abfrage.not('geloescht_am', 'is', null) : abfrage.is('geloescht_am', null);
+if (q) abfrage = abfrage.ilike('titel', `%${q}%`);
+else if (!papierkorb) abfrage = ordnerId ? abfrage.eq('ordner_id', ordnerId) : abfrage.is('ordner_id', null);
+const { data: skizzen } = await abfrage;
+
+// Anzahl der Skizzen je Ordner (für den Baum)
+const { data: alleOrte } = await db.from('skizzen').select('ordner_id').eq('eigentuemer_id', profil!.id).is('geloescht_am', null);
+const anzahl: Record<string, number> = {};
+let ohneOrdner = 0;
+for (const s of alleOrte ?? []) {
+  if (s.ordner_id) anzahl[s.ordner_id] = (anzahl[s.ordner_id] ?? 0) + 1;
+  else ohneOrdner++;
+}
+const ortName = (id: string | null) => (id ? ordnerListe.find((o) => o.id === id)?.name ?? '' : 'Oberste Ebene');
+---
+
+<AppLayout titel="Skizzen" breit>
+  <div class="kopfzeile">
+    <h1>Skizzen</h1>
+    {
+      !papierkorb && (
+        <form method="post" class="knopfleiste neu">
+          <input type="hidden" name="aktion" value="skizze_neu" />
+          <input type="hidden" name="ordner" value={ordnerId ?? ''} />
+          <input type="text" name="titel" placeholder="Titel der neuen Skizze" aria-label="Titel der neuen Skizze" maxlength="120" />
+          <button type="submit" class="primaer">+ Neue Skizze</button>
+        </form>
+      )
+    }
+  </div>
+  {meldung && <p class={`meldung ${meldung.art}`} role="status">{meldung.text}</p>}
+
+  <div class="skizzen-layout">
+    <nav class="ordner-baum" aria-label="Ordner">
+      <a href="/skizzen" aria-current={!ordnerId && !papierkorb && !q ? 'page' : undefined}>
+        <span aria-hidden="true">🗂</span> Oberste Ebene {ohneOrdner > 0 && <span class="anzahl">{ohneOrdner}</span>}
+      </a>
+      <SkizzenOrdnerBaum knoten={baum} aktuell={papierkorb || q ? null : ordnerId} anzahl={anzahl} />
+      <a href="/skizzen?papierkorb=1" class="papierkorb" aria-current={papierkorb ? 'page' : undefined}>
+        <span aria-hidden="true">🗑</span> Papierkorb
+      </a>
+      {
+        !papierkorb && (
+          <form method="post" class="formular ordner-neu">
+            <input type="hidden" name="aktion" value="ordner_neu" />
+            <input type="hidden" name="eltern" value={ordnerId ?? ''} />
+            <label>
+              Neuer Ordner {aktuellerOrdner ? `in „${aktuellerOrdner.name}“` : ''}
+              <input type="text" name="name" required maxlength="80" />
+            </label>
+            <button type="submit">Ordner anlegen</button>
+          </form>
+        )
+      }
+    </nav>
+
+    <section class="inhalt" aria-label="Skizzen">
+      <form class="filter" method="get" role="search">
+        <label>Suche in allen Ordnern <input type="search" name="q" value={q} placeholder="Titel" /></label>
+        <button type="submit">Suchen</button>
+      </form>
+
+      {
+        papierkorb ? (
+          <h2>Papierkorb</h2>
+        ) : q ? (
+          <h2>Suchergebnis für „{q}“</h2>
+        ) : (
+          <nav class="krumen" aria-label="Ordnerpfad">
+            <a href="/skizzen">Oberste Ebene</a>
+            {pfad.map((o) => (
+              <>
+                <span aria-hidden="true"> › </span>
+                <a href={`/skizzen?ordner=${o.id}`} aria-current={o.id === ordnerId ? 'page' : undefined}>
+                  {o.name}
+                </a>
+              </>
+            ))}
+          </nav>
+        )
+      }
+
+      {
+        aktuellerOrdner && !q && !papierkorb && (
+          <details class="ordner-aktionen">
+            <summary>Ordner „{aktuellerOrdner.name}“ bearbeiten</summary>
+            <div class="knopfleiste">
+              <form method="post" class="knopfleiste">
+                <input type="hidden" name="aktion" value="ordner_umbenennen" />
+                <input type="hidden" name="id" value={aktuellerOrdner.id} />
+                <input type="text" name="name" value={aktuellerOrdner.name} required maxlength="80" aria-label="Neuer Name" />
+                <button type="submit">Umbenennen</button>
+              </form>
+              <form method="post" class="knopfleiste">
+                <input type="hidden" name="aktion" value="ordner_verschieben" />
+                <input type="hidden" name="id" value={aktuellerOrdner.id} />
+                <select name="ziel" aria-label="Verschieben nach">
+                  <option value="">Oberste Ebene</option>
+                  {ordnerOptionen(ordnerListe, aktuellerOrdner.id).map((o) => (
+                    <option value={o.id} selected={o.id === aktuellerOrdner.eltern_id}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+                <button type="submit">Verschieben</button>
+              </form>
+              <form method="post" onsubmit="return confirm('Ordner löschen? Das geht nur, wenn er leer ist.')">
+                <input type="hidden" name="aktion" value="ordner_loeschen" />
+                <input type="hidden" name="id" value={aktuellerOrdner.id} />
+                <button type="submit" class="gefahr">Ordner löschen</button>
+              </form>
+            </div>
+          </details>
+        )
+      }
+
+      {
+        !q && !papierkorb && unterordner.length > 0 && (
+          <ul class="unterordner">
+            {unterordner.map((o) => (
+              <li>
+                <a class="knopf" href={`/skizzen?ordner=${o.id}`}>
+                  <span aria-hidden="true">📁</span> {o.name}
+                  {anzahl[o.id] ? <span class="anzahl">{anzahl[o.id]}</span> : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        (skizzen ?? []).length === 0 ? (
+          <p class="leise">{papierkorb ? 'Der Papierkorb ist leer.' : q ? 'Keine Skizze gefunden.' : 'In diesem Ordner liegen noch keine Skizzen.'}</p>
+        ) : (
+          <ul class="skizzen">
+            {(skizzen ?? []).map((s) => (
+              <li class="karte">
+                <a class="vorschau" href={papierkorb ? undefined : `/skizzen/${s.id}`}>
+                  {s.medium_id ? <img src={vorschauUrl(s.medium_id, s.geaendert_am)} alt="" loading="lazy" /> : <span class="leise">noch ohne Bild</span>}
+                </a>
+                <h3>{papierkorb ? s.titel : <a href={`/skizzen/${s.id}`}>{s.titel}</a>}</h3>
+                <p class="hinweis">
+                  {datum(s.geaendert_am)}
+                  {(q || papierkorb) && ` · ${ortName(s.ordner_id)}`}
+                </p>
+                {papierkorb ? (
+                  <form method="post">
+                    <input type="hidden" name="aktion" value="skizze_wiederherstellen" />
+                    <input type="hidden" name="id" value={s.id} />
+                    <button type="submit">Wiederherstellen</button>
+                  </form>
+                ) : (
+                  <details>
+                    <summary>Mehr</summary>
+                    <form method="post" class="knopfleiste">
+                      <input type="hidden" name="aktion" value="skizze_verschieben" />
+                      <input type="hidden" name="id" value={s.id} />
+                      <select name="ziel" aria-label="Verschieben nach">
+                        <option value="">Oberste Ebene</option>
+                        {ordnerOptionen(ordnerListe).map((o) => (
+                          <option value={o.id} selected={o.id === s.ordner_id}>
+                            {o.label}
+                          </option>
+                        ))}
+                      </select>
+                      <button type="submit">Verschieben</button>
+                    </form>
+                    <div class="knopfleiste">
+                      <form method="post">
+                        <input type="hidden" name="aktion" value="skizze_duplizieren" />
+                        <input type="hidden" name="id" value={s.id} />
+                        <button type="submit">Kopieren</button>
+                      </form>
+                      <form method="post">
+                        <input type="hidden" name="aktion" value="skizze_loeschen" />
+                        <input type="hidden" name="id" value={s.id} />
+                        <button type="submit" class="gefahr">Löschen</button>
+                      </form>
+                    </div>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+  </div>
+</AppLayout>
+
+<style>
+  .neu input {
+    width: 16rem;
+  }
+  .skizzen-layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 50rem) {
+    .skizzen-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  .ordner-baum {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+  }
+  .ordner-baum :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding-left: 0.9rem;
+  }
+  .ordner-baum > :global(ul) {
+    padding-left: 0;
+  }
+  .ordner-baum :global(a) {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    padding: 0.2rem 0.35rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .ordner-baum :global(a[aria-current='page']) {
+    background: var(--flaeche-2);
+    font-weight: 700;
+  }
+  .papierkorb {
+    margin-top: 0.4rem;
+    color: var(--text-leise) !important;
+  }
+  .ordner-neu {
+    margin-top: 0.75rem;
+    gap: 0.4rem;
+  }
+  .skizzen-layout :global(.anzahl) {
+    margin-left: auto;
+    padding-left: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-leise);
+  }
+  .krumen {
+    margin: 0.5rem 0 0.75rem;
+  }
+  .krumen a[aria-current='page'] {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .ordner-aktionen {
+    margin-bottom: 1rem;
+  }
+  .ordner-aktionen > .knopfleiste {
+    margin-top: 0.5rem;
+  }
+  .ordner-aktionen input,
+  .ordner-aktionen select,
+  .skizzen select {
+    width: auto;
+  }
+  .unterordner {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+  }
+  .skizzen {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.75rem;
+  }
+  .skizzen .karte {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+  .skizzen h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .vorschau {
+    display: grid;
+    place-items: center;
+    height: 9rem;
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--rand);
+  }
+  .vorschau img {
+    max-width: 100%;
+    max-height: 9rem;
+    object-fit: contain;
+  }
+  .skizzen details form {
+    margin-top: 0.4rem;
+  }
+</style>

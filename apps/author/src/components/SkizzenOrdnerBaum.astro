@@ -1,0 +1,25 @@
+---
+/** Ordnerbaum der Skizzen (rekursiv), aktueller Ordner hervorgehoben */
+import type { OrdnerKnoten } from '../lib/skizzen';
+
+interface Props {
+  knoten: OrdnerKnoten[];
+  aktuell: string | null;
+  anzahl: Record<string, number>;
+}
+const { knoten, aktuell, anzahl } = Astro.props;
+---
+
+<ul>
+  {
+    knoten.map((k) => (
+      <li>
+        <a href={`/skizzen?ordner=${k.id}`} aria-current={k.id === aktuell ? 'page' : undefined}>
+          <span aria-hidden="true">📁</span> {k.name}
+          {anzahl[k.id] ? <span class="anzahl">{anzahl[k.id]}</span> : null}
+        </a>
+        {k.kinder.length > 0 && <Astro.self knoten={k.kinder} aktuell={aktuell} anzahl={anzahl} />}
+      </li>
+    ))
+  }
+</ul>

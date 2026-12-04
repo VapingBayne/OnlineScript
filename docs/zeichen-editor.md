@@ -1,6 +1,6 @@
 # Zeichen-Editor für Schemaskizzen – Anforderungen
 
-Stand: 03.12.2026 · Status: **Anforderungen festgelegt (vom Autor bestätigt)**
+Stand: 04.12.2026 · Status: **Etappe 1 (Grundgerüst) und 2 (Mechanik) umgesetzt**
 
 **Zeitpunkt:** in Phase 2 vorgezogen (Entscheidung 04.12.2026). Die erste Installation erfolgt in der
 HTL in einem gesperrten Umfeld; deren Prüfung dauert ohnehin länger, der Editor wird parallel gebaut.
@@ -69,12 +69,33 @@ keine Berechnung, kein 3D, kein Freihandzeichnen.
 - Einbindung als `abbildung`-Block über die Medienverwaltung, Alternativtext Pflicht.
 - Selbst erstellte Skizzen gelten als eigene Werke (kein Urheberrechtsproblem).
 
-## Technik (Vorschlag)
+## Umsetzung in Etappen
 
-- Svelte-Komponente in `packages/core` (Darstellung) und `apps/author` (Editor-Oberfläche).
-- Darstellung als SVG, dieselbe Zeichenfunktion für Editor, Lernseite und Druck.
-- Keine neue schwere Bibliothek; Stil aus den bestehenden SVG-Hilfen (Pfeilspitzen, Schraffur,
-  Farben) übernehmen.
+| Etappe | Inhalt | Stand |
+|---|---|---|
+| 1 | Grundgerüst: Menüpunkt „Skizzen“ mit Ordnern, Zeichenfläche, Raster, Einrasten, Auswahl, Drehen, Spiegeln, Rückgängig, Speichern als JSON + SVG-Medium | ✔ 04.12.2026 |
+| 2 | Mechanik: Körper, Lager, Kräfte, Hilfsmittel, Beschriftung | ✔ 04.12.2026 |
+| 3 | Einfache Bauteile (Welle, Bolzen, Niet, Schraube, Scheibe, Platte – Ansicht/Schnitt) | offen |
+| 4 | Elektrotechnik-Grundausstattung | offen |
+
+## Technik
+
+- **Kern** `packages/core/src/sketch/`: `schema.ts` (zod), `registry.ts` + `symbols/mechanics.ts`
+  (Symbole), `render.ts` (Skizze → SVG, auf den Inhalt zugeschnitten, weißer Hintergrund),
+  `edit.ts` (Drehen, Spiegeln, Duplizieren, Einrast-Ziele), `geometry.ts`. Tests: `sketch.test.ts`.
+- **Neues Symbol:** Eintrag in `symbols/<gebiet>.ts` (Zeichenfunktion, Griffpunkte, Anker, Felder),
+  in `SYMBOLE` aufnehmen – Formular, Prüfschema und Symbolleiste entstehen daraus.
+- **Autoren-App:** `/skizzen` (Ordner, Papierkorb), `/skizzen/[id]` (Editor,
+  `components/editor/sketch/`), Speichern über `/api/skizzen/[id]`. Das SVG erzeugt der Server aus
+  dem geprüften JSON (nie vom Browser übernommen).
+- **Datenbank:** `skizzen_ordner` (verschachtelt, nur leere Ordner löschbar) und `skizzen` (JSON,
+  Alternativtext, `medium_id`), RLS: nur der Eigentümer bearbeitet; Löschen nur als Markierung.
+- **Einbindung:** Das SVG ist ein normales Medium → im Baustein/in der Aufgabe über „Bild wählen“.
+  Ohne Beschreibung (Alternativtext) wird nur die Skizze gespeichert, noch kein Bild. Ist das Bild
+  bereits veröffentlicht, entsteht beim nächsten Speichern ein neues Medium (Änderungen gehen wieder
+  durch die Prüfung).
+- **Formelzeichen:** `F_A`, `M_b`, `F_{R0}`, griechisch mit `\sigma`, `\alpha`; einzelne Buchstaben
+  kursiv, Einheiten nach Zahlen aufrecht.
 
 ## Speicherbedarf (Schätzung)
 
