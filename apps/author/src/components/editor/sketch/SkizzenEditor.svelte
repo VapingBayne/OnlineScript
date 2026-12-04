@@ -160,7 +160,7 @@
     | { art: 'rahmen'; start: P; zusatz: boolean };
   let ziehen: Ziehen | null = null;
 
-  function svgPunkt(e: PointerEvent): P {
+  function svgPunkt(e: { clientX: number; clientY: number }): P {
     const m = svg!.getScreenCTM();
     if (!m) return [0, 0];
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
@@ -170,15 +170,114 @@
   const toleranz = () => 10 / (svg?.getScreenCTM()?.a || 1);
   const raster = () => skizze.raster;
 
+  /** Einfügepunkt: an Punkten/Kanten der Skizze, sonst am Raster (Umschalt = frei) */
+  function einfuegePunkt(p: P, frei = false): P {
+    if (frei) return p;
+    return einrasten(p, zieleSammeln(skizze.elemente, new Set()), toleranz()) ?? (rasterAn ? rasten(p, raster()) : p);
+  }
+
+  function symbolWaehlen(typ: string | null) {
+    // der Klick, den der Browser direkt nach dem Ablegen per Ziehen auslöst, ist kein Wählen
+    if (klickNachAblegen) return;
+    platzieren = typ;
+    zeichnung = null;
+  }
+
+  /* ---------------------------------------------------------------- Punkt für Punkt zeichnen */
+
+  /** Vieleck/Linienzug im Entstehen: gesetzte Punkte und Lage des Zeigers */
+  let zeichnung = $state<{ typ: string; punkte: P[]; zeiger: P | null } | null>(null);
+  const punktweise = $derived(!!platzieren && !!symbolDef(platzieren)?.punktweise);
+
+  function zeichnungsPunkt(p: P, frei: boolean): P {
+    if (frei) return p;
+    const z = zieleSammeln(skizze.elemente, new Set());
+    const bisher = zeichnung?.punkte ?? [];
+    const t = einrasten(p, { ...z, punkte: [...z.punkte, ...bisher] }, toleranz());
+    if (t) return t;
+    const letzter = bisher.at(-1);
+    if (letzter) return winkelRasten(letzter, p, 15, rasterAn ? raster() : 1);
+    return rasterAn ? rasten(p, raster()) : p;
+  }
+
+  function zeichnungAbschliessen() {
+    if (!zeichnung) return;
+    const def = symbolDef(zeichnung.typ);
+    const punkte = $state.snapshot(zeichnung.punkte) as P[];
+    zeichnung = null;
+    if (!def || punkte.length < (def.minPunkte ?? 3)) return;
+    const el = neuesElement(def.typ, [0, 0]);
+    el.punkte = punkte.map((q) => [Math.round(q[0] * 100) / 100, Math.round(q[1] * 100) / 100] as P);
+    einfuegen([el]);
+    platzieren = null;
+  }
+
+  function zeichnungKlick(p: P, frei: boolean) {
+    const q = zeichnungsPunkt(p, frei);
+    if (!zeichnung) {
+      zeichnung = { typ: platzieren!, punkte: [q], zeiger: q };
+      return;
+    }
+    const nah = (a: P) => abstand(a, q) <= toleranz();
+    const erster = zeichnung.punkte[0]!;
+    const letzter = zeichnung.punkte.at(-1)!;
+    // Startpunkt antippen schließt, derselbe Punkt nochmals (Doppelklick) beendet
+    if ((zeichnung.punkte.length >= 2 && nah(erster)) || nah(letzter)) zeichnungAbschliessen();
+    else zeichnung.punkte.push(q);
+  }
+
+  /* ---------------------------------------------------------------- Ziehen aus der Symbolleiste */
+
+  let ablegen = $state<{ typ: string; x0: number; y0: number; aktiv: boolean; client: P; pos: P | null; vorlage: SkizzenElement } | null>(
+    null,
+  );
+  let klickNachAblegen = false;
+
+  function ziehStart(typ: string, e: PointerEvent) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    ablegen = { typ, x0: e.clientX, y0: e.clientY, aktiv: false, client: [e.clientX, e.clientY], pos: null, vorlage: neuesElement(typ, [0, 0]) };
+  }
+  function ueberFlaeche(e: PointerEvent): boolean {
+    const r = huelle?.getBoundingClientRect();
+    return !!r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  }
+  function ablegenBewegt(e: PointerEvent) {
+    if (!ablegen) return;
+    if (!ablegen.aktiv && Math.hypot(e.clientX - ablegen.x0, e.clientY - ablegen.y0) < 6) return;
+    ablegen.aktiv = true;
+    ablegen.client = [e.clientX, e.clientY];
+    ablegen.pos = ueberFlaeche(e) ? einfuegePunkt(svgPunkt(e), e.shiftKey) : null;
+  }
+  function ablegenHoch(e: PointerEvent) {
+    if (!ablegen) return;
+    const a = ablegen;
+    ablegen = null;
+    if (!a.aktiv) return;
+    // click folgt im selben Ereignisdurchlauf auf pointerup → danach wieder freigeben
+    klickNachAblegen = true;
+    setTimeout(() => (klickNachAblegen = false), 0);
+    if (e.type === 'pointerup' && a.pos) {
+      einfuegen([neuesElement(a.typ, a.pos)]);
+      platzieren = null;
+      zeichnung = null;
+      svg?.focus({ preventScroll: true });
+    }
+  }
+  const geist = $derived(
+    ablegen?.aktiv && ablegen.pos ? { ...ablegen.vorlage, punkte: verschiebePunkte(ablegen.vorlage.punkte, ablegen.pos) } : null,
+  );
+
   function zeigerRunter(e: PointerEvent) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const p = svgPunkt(e);
     svg!.focus({ preventScroll: true });
 
+    if (punktweise) {
+      zeichnungKlick(p, e.shiftKey);
+      return;
+    }
     if (platzieren) {
-      const ziel = einrasten(p, zieleSammeln(skizze.elemente, new Set()), toleranz());
-      const bei = ziel ?? (rasterAn ? rasten(p, raster()) : p);
-      einfuegen([neuesElement(platzieren, bei)]);
+      einfuegen([neuesElement(platzieren, einfuegePunkt(p, e.shiftKey))]);
       platzieren = null;
       return;
     }
@@ -225,6 +324,10 @@
   }
 
   function zeigerBewegt(e: PointerEvent) {
+    if (zeichnung) {
+      zeichnung.zeiger = zeichnungsPunkt(svgPunkt(e), e.shiftKey);
+      return;
+    }
     if (!ziehen) return;
     const p = svgPunkt(e);
     const frei = e.shiftKey;
@@ -314,6 +417,14 @@
     const strg = e.ctrlKey || e.metaKey;
     const k = e.key.toLowerCase();
     let behandelt = true;
+    if (zeichnung && (k === 'enter' || k === 'backspace' || k === 'escape')) {
+      if (k === 'enter') zeichnungAbschliessen();
+      else if (k === 'escape') zeichnung = null;
+      else if (zeichnung.punkte.length > 1) zeichnung.punkte.pop();
+      else zeichnung = null;
+      e.preventDefault();
+      return;
+    }
     if (strg && k === 'z' && !e.shiftKey) rueckgaengig();
     else if (strg && (k === 'y' || (k === 'z' && e.shiftKey))) wiederholen();
     else if (strg && k === 's') void speichern();
@@ -325,6 +436,7 @@
     else if (k === 'delete' || k === 'backspace') loeschen();
     else if (k === 'escape') {
       platzieren = null;
+      zeichnung = null;
       auswahl = [];
     } else if (k === 'r') drehen(e.shiftKey ? -15 : 15);
     else if (k === 'm') spiegeln();
@@ -381,7 +493,13 @@
   const symbolName = $derived(platzieren ? symbolDef(platzieren)?.label : '');
 </script>
 
-<svelte:window onkeydown={taste} />
+<svelte:window onkeydown={taste} onpointermove={ablegenBewegt} onpointerup={ablegenHoch} onpointercancel={ablegenHoch} />
+
+{#if ablegen?.aktiv && !ablegen.pos}
+  <div class="zieh-chip" style={`left:${ablegen.client[0] + 12}px;top:${ablegen.client[1] + 12}px`} aria-hidden="true">
+    {symbolDef(ablegen.typ)?.kurz ?? symbolDef(ablegen.typ)?.label}
+  </div>
+{/if}
 
 <div class="skizzen-editor">
   <div class="kopf">
@@ -438,16 +556,19 @@
           <option value="alle">alle Symbole</option>
         </select>
       </label>
-      <SkizzenPalette aktiv={platzieren} bereich={ansicht} onwahl={(t) => (platzieren = t)} />
+      <SkizzenPalette aktiv={platzieren} bereich={ansicht} onwahl={symbolWaehlen} onziehen={ziehStart} />
     </aside>
 
     <div class="mitte">
       <!-- immer vorhanden, damit sich die Zeichenfläche beim Wählen eines Symbols nicht verschiebt -->
       <p class="hinweis-platzieren" class:aktiv={!!platzieren} aria-live="polite">
-        {#if platzieren}
+        {#if punktweise}
+          „{symbolName}“: Punkte antippen · Startpunkt schließt · Doppelklick oder Enter beendet · Rücktaste = letzter
+          Punkt weg · Esc bricht ab
+        {:else if platzieren}
           „{symbolName}“: auf die Zeichenfläche tippen, um es einzufügen (Esc bricht ab).
         {:else}
-          Symbol links wählen und auf die Fläche tippen · Elemente ziehen · Rahmen aufziehen für Mehrfachauswahl
+          Symbol auf die Fläche ziehen oder wählen und antippen · Elemente ziehen · Rahmen aufziehen für Mehrfachauswahl
         {/if}
       </p>
       <div class="huelle" bind:this={huelle}>
@@ -496,6 +617,26 @@
             {/if}
           {/each}
 
+          {#if geist}
+            <g class="geist">{@html elementSvg(geist)}</g>
+          {/if}
+
+          {#if zeichnung}
+            {@const linie = zeichnung.zeiger ? [...zeichnung.punkte, zeichnung.zeiger] : zeichnung.punkte}
+            {@const schliessbar = zeichnung.punkte.length >= 2}
+            <polyline class="gummiband" points={pts(linie)} stroke-width={1.5 / zoom} />
+            {#each zeichnung.punkte as p, i (i)}
+              <circle
+                class="zeichenpunkt"
+                class:start={i === 0 && schliessbar}
+                cx={p[0]}
+                cy={p[1]}
+                r={(i === 0 && schliessbar ? 7 : 4) / zoom}
+                stroke-width={1.5 / zoom}
+              />
+            {/each}
+          {/if}
+
           {#if rahmen}
             <rect class="rahmen" x={rahmen.x1} y={rahmen.y1} width={rahmen.x2 - rahmen.x1} height={rahmen.y2 - rahmen.y1} stroke-width={1 / zoom} />
           {/if}
@@ -535,7 +676,8 @@
       <details class="kuerzel">
         <summary>Bedienung</summary>
         <ul>
-          <li>Symbol links wählen, dann auf die Fläche tippen</li>
+          <li>Symbol aus der Leiste auf die Fläche ziehen – oder wählen und auf die Fläche tippen</li>
+          <li>Vieleck und Linienzug: Punkte nacheinander antippen, Startpunkt schließt, Doppelklick/Enter beendet</li>
           <li>Ziehen verschiebt, Griffpunkte ändern Länge und Richtung</li>
           <li>Rahmen aufziehen oder Umschalt+Klick wählt mehrere</li>
           <li>Einrasten an Punkten, Kanten, 15°-Winkeln und am Raster – mit gedrückter Umschalttaste frei</li>
@@ -669,6 +811,36 @@
     fill: #fff;
     stroke: #2b7de9;
     cursor: grab;
+  }
+  .geist {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .gummiband {
+    fill: none;
+    stroke: #2b7de9;
+    stroke-dasharray: 5 3;
+    pointer-events: none;
+  }
+  .zeichenpunkt {
+    fill: #2b7de9;
+    stroke: #fff;
+    pointer-events: none;
+  }
+  .zeichenpunkt.start {
+    fill: #fff;
+    stroke: #2b7de9;
+  }
+  .zieh-chip {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius);
+    background: var(--akzent);
+    color: #fff;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   }
   .rahmen {
     fill: rgba(43, 125, 233, 0.08);

@@ -87,6 +87,12 @@ keine Berechnung, kein 3D, kein Freihandzeichnen.
   vereinfacht –, Niet, Schraube mit Mutter, Scheibe) sind
   Ein-Punkt-Symbole mit Maßen als Feldern; Ansicht oder Schnitt über die Füllung, für Nachbarteile
   im Schnitt die Gegenschraffur („schraffiert, Gegenrichtung“), Mittellinien zuschaltbar.
+- **Einfügen:** Symbol aus der Leiste auf die Fläche ziehen (Zeiger-Ereignisse, funktioniert auch mit
+  dem Finger, solange man seitlich aus der Leiste zieht) oder wählen und antippen.
+  Symbole mit `punktweise` (Vieleck, Linienzug) zeichnet man Punkt für Punkt: Startpunkt antippen
+  schließt, Doppelklick/Enter beendet, Rücktaste nimmt den letzten Punkt zurück.
+- **Mechanik-Ergänzungen:** Körper in Kartoffelform (4 Varianten, Bezeichnung in der Mitte),
+  offener Linienzug, Koordinatensystem (Beschriftung bleibt beim Drehen aufrecht).
 - **ET-Zweipole** haben zwei Griffpunkte = Anschlüsse (Schaltzeichen in der Mitte, Zuleitungen füllen
   den Rest); Leitungen verlaufen immer rechtwinklig über einen Eckpunkt.
 - **Kern** `packages/core/src/sketch/`: `schema.ts` (zod), `registry.ts` + `symbols/mechanics.ts`,

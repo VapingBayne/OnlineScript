@@ -39,11 +39,12 @@ export const skizzeSchema = z
         return;
       }
       const soll = def.punkte;
-      if (soll === 'n' ? el.punkte.length < 3 : el.punkte.length !== soll) {
+      const min = def.minPunkte ?? 3;
+      if (soll === 'n' ? el.punkte.length < min : el.punkte.length !== soll) {
         ctx.addIssue({
           code: 'custom',
           path: ['elemente', i, 'punkte'],
-          message: `${def.label}: ${soll === 'n' ? 'mindestens 3' : soll} Punkt(e) erwartet.`,
+          message: `${def.label}: ${soll === 'n' ? `mindestens ${min}` : soll} Punkt(e) erwartet.`,
         });
       }
       const p = propsSchema(el.typ)!.safeParse(el.props);

@@ -48,13 +48,18 @@
     aendern('drehung', (e) => (e.drehung = normWinkel(v)));
   }
 
+  const minPunkte = $derived(def?.minPunkte ?? 3);
+  /** offener Linienzug: neuer Punkt hinter dem letzten; geschlossenes Vieleck: auf der letzten Kante */
+  const offen = $derived(!!def?.trefferPunkte && def.punkte === 'n');
+
   function punktHinzufuegen() {
     aendern('punkte', (e) => {
-      e.punkte.push(rundP(mitte(e.punkte.at(-1)!, e.punkte[0]!)) as P);
+      const letzter = e.punkte.at(-1)!;
+      e.punkte.push(offen ? ([letzter[0] + 40, letzter[1]] as P) : (rundP(mitte(letzter, e.punkte[0]!)) as P));
     });
   }
   function punktEntfernen() {
-    if (el.punkte.length <= 3) return;
+    if (el.punkte.length <= minPunkte) return;
     aendern('punkte', (e) => {
       e.punkte.pop();
     });
@@ -133,8 +138,8 @@
       <p class="hinweis">Winkel gegen den Uhrzeigersinn, 0° = waagrecht nach rechts.</p>
     {:else if def.punkte === 'n'}
       <div class="knopfleiste">
-        <button type="button" onclick={punktHinzufuegen}>+ Eckpunkt</button>
-        <button type="button" onclick={punktEntfernen} disabled={el.punkte.length <= 3}>− Eckpunkt</button>
+        <button type="button" onclick={punktHinzufuegen}>+ Punkt</button>
+        <button type="button" onclick={punktEntfernen} disabled={el.punkte.length <= minPunkte}>− Punkt</button>
       </div>
     {/if}
   </div>

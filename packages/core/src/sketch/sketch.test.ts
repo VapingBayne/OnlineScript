@@ -55,7 +55,7 @@ describe('Symbole', () => {
     const typen = SYMBOLE.map((s) => s.typ);
     expect(new Set(typen).size).toBe(typen.length);
     for (const s of SYMBOLE) {
-      expect(s.punkte === 'n' ? s.start.length >= 3 : s.start.length === s.punkte, s.typ).toBe(true);
+      expect(s.punkte === 'n' ? s.start.length >= (s.minPunkte ?? 3) : s.start.length === s.punkte, s.typ).toBe(true);
     }
   });
 
@@ -82,6 +82,32 @@ describe('Symbole', () => {
     // nach 90° liegt der Boden links vom Punkt
     expect(b.x1).toBeLessThan(80);
     expect(b.x2).toBeLessThanOrEqual(105);
+  });
+});
+
+describe('Grundformen und Beschriftung', () => {
+  it('Kartoffel ist eine geschlossene, glatte Kurve mit Bezeichnung in der Mitte', () => {
+    const el = neuesElement('kartoffel', [100, 100]);
+    const svg = elementSvg(el);
+    expect(svg).toMatch(/<path d="M [^"]+ C [^"]+ Z"/);
+    expect(svg).toMatch(/<text x="100" y="100"[^>]*><tspan font-style="italic">m<\/tspan>/);
+    const b = elementGrenzen(el)!;
+    expect(b.x2 - b.x1).toBeGreaterThan(90);
+    expect(b.x2 - b.x1).toBeLessThan(115);
+  });
+  it('Linienzug ist offen und braucht nur zwei Punkte', () => {
+    const el = { ...neuesElement('linienzug', [0, 0]), punkte: [[0, 0], [50, 0]] as P[] };
+    expect(skizzeSchema.safeParse({ version: 1, elemente: [el] }).success).toBe(true);
+    expect(elementSvg(el)).toContain('<polyline points="0,0 50,0"');
+    const vieleck = { ...neuesElement('polygon', [0, 0]), punkte: [[0, 0], [50, 0]] as P[] };
+    expect(skizzeSchema.safeParse({ version: 1, elemente: [vieleck] }).success).toBe(false);
+  });
+  it('Koordinatensystem: Achsen drehen mit, Beschriftung bleibt aufrecht', () => {
+    const el = { ...neuesElement('koordinatensystem', [0, 0]), drehung: 90 };
+    const svg = elementSvg(el);
+    expect(svg).toContain('rotate(90)');
+    // x-Achse zeigt nach unten → Beschriftung „x“ unterhalb, nicht gedreht
+    expect(svg).toMatch(/<text x="0" y="92"[^>]*><tspan font-style="italic">x<\/tspan>/);
   });
 });
 

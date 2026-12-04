@@ -11,8 +11,10 @@
     /** Fachgebiet, dessen Gruppen angezeigt werden (Beschriftung immer) */
     bereich: Bereich | 'alle';
     onwahl: (typ: string | null) => void;
+    /** Zeiger auf einem Symbol gedrückt – der Editor entscheidet, ob daraus Ziehen wird */
+    onziehen: (typ: string, e: PointerEvent) => void;
   }
-  let { aktiv, bereich, onwahl }: Props = $props();
+  let { aktiv, bereich, onwahl, onziehen }: Props = $props();
   const gruppen = $derived(GRUPPEN.filter((g) => bereich === 'alle' || !g.bereiche || g.bereiche.includes(bereich)));
 
   /** Vorschaubild je Symbol (ohne Beschriftung, außer beim Text) */
@@ -40,8 +42,11 @@
             type="button"
             class:aktiv={aktiv === s.def.typ}
             aria-pressed={aktiv === s.def.typ}
-            title={`${s.def.label} – auf die Zeichenfläche tippen, um es einzufügen`}
+            title={s.def.punktweise
+              ? `${s.def.label} – wählen und Punkt für Punkt zeichnen, oder auf die Zeichenfläche ziehen`
+              : `${s.def.label} – auf die Zeichenfläche ziehen oder wählen und auf die Fläche tippen`}
             onclick={() => onwahl(aktiv === s.def.typ ? null : s.def.typ)}
+            onpointerdown={(e) => onziehen(s.def.typ, e)}
           >
             <svg viewBox={s.viewBox} width="34" height="22" aria-hidden="true" font-family="Arial, Helvetica, sans-serif" font-size="15">
               {@html s.svg}
@@ -80,6 +85,11 @@
     font-size: 0.66rem;
     line-height: 1.05;
     min-width: 0;
+    cursor: grab;
+    /* waagrechtes Ziehen gehört dem Editor (Drag & Drop), senkrecht scrollt die Leiste */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
   }
   button span {
     max-width: 100%;

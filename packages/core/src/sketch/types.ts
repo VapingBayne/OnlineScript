@@ -65,6 +65,10 @@ export interface SymbolDef {
   gruppe: Gruppe;
   /** Anzahl der Griffpunkte; 'n' = beliebig viele (Polygon) */
   punkte: number | 'n';
+  /** bei punkte 'n': Mindestanzahl (Standard 3) */
+  minPunkte?: number;
+  /** bei punkte 'n': im Editor Punkt für Punkt zeichnen (antippen, Startpunkt schließt, Doppelklick beendet) */
+  punktweise?: boolean;
   /** Punkte beim Einfügen, relativ zum Einfügepunkt */
   start: P[];
   felder: readonly Feld[];

@@ -247,11 +247,86 @@ const polygon: SymbolDef = {
     [20, -30],
     [-30, -30],
   ],
+  punktweise: true,
   felder: [fFuellung('grau')],
   zeichnen: (k) => `<polygon points="${pts(k.punkte)}" fill="${fuellung(k.props.fuellung)}" ${KONTUR}/>`,
   anker: (k) => [...k.punkte, ...mittenAus(k.punkte)],
   kanten: (k) => kantenAus(k.punkte),
   grenzen: (k) => boxAus(k.punkte, 1),
+};
+
+/* „Kartoffel“: unregelmäßige, glatte Form für einen beliebigen Körper (Masse) */
+
+/** Radiusfaktoren der 8 Stützpunkte je Variante */
+const KARTOFFEL: Record<string, number[]> = {
+  '1': [0.8, 1.02, 1, 1.05, 1, 1.02, 0.94, 1.04],
+  '2': [0.95, 1, 0.8, 0.93, 0.88, 1, 0.84, 0.9],
+  '3': [1, 0.78, 1, 0.9, 0.82, 0.97, 0.88, 0.94],
+  '4': [1, 0.93, 0.85, 0.93, 1, 1, 1, 1],
+};
+
+/** geschlossene, glatte Kurve durch die Stützpunkte (Catmull-Rom → kubische Bézier) */
+function kartoffelGeo(k: Kontext) {
+  const f = KARTOFFEL[txt(k, 'form')] ?? KARTOFFEL['1']!;
+  const a = zahl(k, 'breite') / 2;
+  const b = zahl(k, 'hoehe') / 2;
+  const p: P[] = f.map((r, i) => {
+    const w = (i / f.length) * 2 * Math.PI - Math.PI / 2;
+    return [Math.cos(w) * a * r, Math.sin(w) * b * r];
+  });
+  const m = p.length;
+  const steuer: P[] = [];
+  let d = `M ${pt(p[0]!)}`;
+  for (let i = 0; i < m; i++) {
+    const p0 = p[(i + m - 1) % m]!;
+    const p1 = p[i]!;
+    const p2 = p[(i + 1) % m]!;
+    const p3 = p[(i + 2) % m]!;
+    const c1 = add(p1, mul(sub(p2, p0), 1 / 6));
+    const c2 = sub(p2, mul(sub(p3, p1), 1 / 6));
+    steuer.push(c1, c2);
+    d += ` C ${pt(c1)} ${pt(c2)} ${pt(p2)}`;
+  }
+  return { p, d: `${d} Z`, box: boxAus([...p, ...steuer], 1) };
+}
+
+function kartoffelText(k: Kontext) {
+  const t = txt(k, 'name');
+  const at = k.abs([0, 0]);
+  const o: TextOptionen = { anker: 'middle', mittig: true };
+  return { svg: textSvg(at, t, o), box: t.trim() ? textBox(at, t, o) : null };
+}
+
+const kartoffel: SymbolDef = {
+  typ: 'kartoffel',
+  label: 'Körper (Kartoffelform)',
+  kurz: 'Kartoffel',
+  gruppe: 'koerper',
+  punkte: 1,
+  start: [[0, 0]],
+  felder: [
+    fName('m'),
+    { art: 'zahl', name: 'breite', label: 'Breite', min: 10, max: 1000, schritt: 2, standard: 100, einheit: 'px' },
+    { art: 'zahl', name: 'hoehe', label: 'Höhe', min: 10, max: 1000, schritt: 2, standard: 70, einheit: 'px' },
+    {
+      art: 'auswahl',
+      name: 'form',
+      label: 'Form',
+      optionen: [
+        ['1', 'Variante 1'],
+        ['2', 'Variante 2'],
+        ['3', 'Variante 3'],
+        ['4', 'Variante 4 (eiförmig)'],
+      ],
+      standard: '1',
+    },
+    fFuellung('grau'),
+  ],
+  zeichnen: (k) => `<path d="${kartoffelGeo(k).d}" fill="${fuellung(k.props.fuellung)}" ${KONTUR}/>`,
+  text: (k) => kartoffelText(k).svg,
+  textGrenzen: (k) => kartoffelText(k).box,
+  anker: (k) => [[0, 0], ...kartoffelGeo(k).p],
+  grenzen: (k) => kartoffelGeo(k).box,
 };
 
 /* ---------------------------------------------------------------- Lager */
@@ -744,6 +819,47 @@ function linienSymbol(typ: string, label: string, stil: string, staerke: string,
   };
 }
 
+/** offener Linienzug mit beliebig vielen Punkten (Punkt für Punkt gezeichnet) */
+const linienzug: SymbolDef = {
+  typ: 'linienzug',
+  label: 'Linienzug',
+  gruppe: 'hilfsmittel',
+  punkte: 'n',
+  minPunkte: 2,
+  punktweise: true,
+  start: [
+    [-60, 20],
+    [0, -20],
+    [60, 20],
+  ],
+  felder: linienSymbol('', '', 'voll', 'mittel', 'schwarz', []).felder,
+  zeichnen: (k) => {
+    const p = [...k.punkte];
+    const fh = farbe(k.props.farbe, 'schwarz');
+    const breite = STAERKEN[txt(k, 'staerke') as keyof typeof STAERKEN] ?? 1.6;
+    const strich = STRICHE[txt(k, 'stil') as keyof typeof STRICHE] ?? '';
+    const art = txt(k, 'pfeil');
+    const kopf = 8 + breite * 2;
+    const m = p.length;
+    let spitzen = '';
+    if (art !== 'keine' && m >= 2) {
+      const [a, b] = [p[m - 2]!, p[m - 1]!];
+      spitzen += spitze(a, b, fh, kopf);
+      p[m - 1] = sub(b, mul(einheit(sub(b, a)), kopf * 0.7));
+    }
+    if (art === 'beide' && m >= 2) {
+      const [a, b] = [k.punkte[1]!, k.punkte[0]!];
+      spitzen += spitze(a, b, fh, kopf);
+      p[0] = sub(b, mul(einheit(sub(b, a)), kopf * 0.7));
+    }
+    return `<polyline points="${pts(p)}" ${strichAttr(fh, breite, strich)} stroke-linejoin="round"/>` + spitzen;
+  },
+  trefferPunkte: (k) => k.punkte,
+  anker: (k) => k.punkte,
+  kanten: (k) => k.punkte.slice(1).map((b, i): [P, P] => [k.punkte[i]!, b]),
+  grenzen: (k) => boxAus(k.punkte, 5),
+};
+
 const LAGEN: Record<string, P> = {
   o: [0, -1],
   ro: [1, -1],
@@ -862,6 +978,72 @@ const text: SymbolDef = {
   grenzen: (k) => textBox([0, 0], txt(k, 'text') || ' ', textOptionen(k)),
 };
 
+/* Koordinatensystem: Achsen mit Pfeil, Beschriftung bleibt beim Drehen aufrecht */
+
+function koordinatenText(k: Kontext) {
+  const lx = zahl(k, 'laengeX');
+  const ly = zahl(k, 'laengeY');
+  const fh = farbe(k.props.farbe, 'schwarz');
+  const teile: [P, string, TextOptionen['anker']][] = [
+    [[lx + 12, 0], txt(k, 'x'), 'middle'],
+    [[0, -ly - 12], txt(k, 'y'), 'middle'],
+    [[-9, 12], txt(k, 'ursprung'), 'middle'],
+  ];
+  let svg = '';
+  let box: Box | null = null;
+  for (const [lokal, t, anker] of teile) {
+    if (!t.trim()) continue;
+    const at = k.abs(lokal);
+    const o: TextOptionen = { anker, mittig: true, farbe: fh };
+    svg += textSvg(at, t, o);
+    const b = textBox(at, t, o);
+    box = box ? { x1: Math.min(box.x1, b.x1), y1: Math.min(box.y1, b.y1), x2: Math.max(box.x2, b.x2), y2: Math.max(box.y2, b.y2) } : b;
+  }
+  return { svg, box };
+}
+
+const koordinatensystem: SymbolDef = {
+  typ: 'koordinatensystem',
+  label: 'Koordinatensystem',
+  kurz: 'x-y-System',
+  gruppe: 'beschriftung',
+  punkte: 1,
+  start: [[0, 0]],
+  felder: [
+    { art: 'text', name: 'x', label: 'Beschriftung waagrechte Achse', standard: 'x' },
+    { art: 'text', name: 'y', label: 'Beschriftung senkrechte Achse', standard: 'y' },
+    { art: 'text', name: 'ursprung', label: 'Ursprung (leer = keine)', standard: '' },
+    { art: 'zahl', name: 'laengeX', label: 'Länge waagrechte Achse', min: 20, max: 1000, schritt: 10, standard: 80, einheit: 'px' },
+    { art: 'zahl', name: 'laengeY', label: 'Länge senkrechte Achse', min: 20, max: 1000, schritt: 10, standard: 80, einheit: 'px' },
+    { art: 'schalter', name: 'negativ', label: 'Achsen auch in negative Richtung', standard: false },
+    fFarbe('schwarz'),
+  ],
+  zeichnen: (k) => {
+    const lx = zahl(k, 'laengeX');
+    const ly = zahl(k, 'laengeY');
+    const fh = farbe(k.props.farbe, 'schwarz');
+    const neg = ja(k, 'negativ');
+    return (
+      pfeil([neg ? -lx * 0.4 : 0, 0], [lx, 0], fh, 1.3, 10) +
+      pfeil([0, neg ? ly * 0.4 : 0], [0, -ly], fh, 1.3, 10) +
+      `<circle cx="0" cy="0" r="2" fill="${fh}"/>`
+    );
+  },
+  text: (k) => koordinatenText(k).svg,
+  textGrenzen: (k) => koordinatenText(k).box,
+  anker: (k) => [
+    [0, 0],
+    [zahl(k, 'laengeX'), 0],
+    [0, -zahl(k, 'laengeY')],
+  ],
+  grenzen: (k) => {
+    const lx = zahl(k, 'laengeX');
+    const ly = zahl(k, 'laengeY');
+    const neg = ja(k, 'negativ');
+    return { x1: neg ? -lx * 0.4 - 1 : -4, y1: -ly - 1, x2: lx + 1, y2: neg ? ly * 0.4 + 1 : 4 };
+  },
+};
+
 function hinweisText(k: Kontext) {
   const [a, b] = zwei(k);
   const o: TextOptionen = { anker: b[0] >= a[0] ? 'start' : 'end', mittig: true };
@@ -917,6 +1099,7 @@ export const MECHANIK: SymbolDef[] = [
   rechteckSymbol('rechteck', 'Rechteck', 100, 60, 'keine'),
   kreis,
   polygon,
+  kartoffel,
   festlager,
   loslager,
   einspannung,
@@ -948,6 +1131,8 @@ export const MECHANIK: SymbolDef[] = [
     [-80, 0],
     [80, 0],
   ]),
+  linienzug,
   text,
   hinweislinie,
+  koordinatensystem,
 ];
