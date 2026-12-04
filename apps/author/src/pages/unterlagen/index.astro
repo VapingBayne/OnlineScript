@@ -82,18 +82,34 @@ const filterOptionen = [
 <AppLayout titel="Unterlagen">
   <h1>Unterlagen</h1>
   <p class="leise">
-    PDFs von Kolleg:innen, die als Bausteine aufbereitet werden. Die Dateien bleiben privat. Am Entwicklungsrechner holt
-    <code>npm run unterlagen:holen</code> offene Unterlagen ab, danach werden sie aufbereitet und als
+    PDFs von Kolleg:innen, die als Bausteine aufbereitet werden. Die Dateien bleiben privat. Am Entwicklungsrechner holt{' '}
+    <code>npm run unterlagen:holen</code> offene Unterlagen ab, danach werden sie aufbereitet und als{' '}
     <strong>Entwurf</strong> importiert, Eigentümer:in ist die Urheberin / der Urheber. Eingereicht und freigegeben wird
     wie bei jedem Baustein.
   </p>
   {meldung && <p class={`meldung ${meldung.art}`} role={meldung.art === 'fehler' ? 'alert' : undefined}>{meldung.text}</p>}
 
-  <details open={(unterlagen ?? []).length === 0}>
-    <summary><strong>PDF hochladen</strong></summary>
+  <section class="hochladen" aria-labelledby="hochladen-titel">
+    <h2 id="hochladen-titel">PDF hochladen</h2>
     <form method="post" enctype="multipart/form-data" class="formular">
       <input type="hidden" name="aktion" value="hochladen" />
-      <label>PDF (max. 50 MB) <input type="file" name="datei" required accept="application/pdf,.pdf" /></label>
+      <div class="ablage" data-ablage>
+        <input id="unterlage-datei" type="file" name="datei" required accept="application/pdf,.pdf" aria-describedby="ablage-hinweis" />
+        <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+          <path
+            d="M7 3h7l5 5v13H7zM14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <label for="unterlage-datei" class="ablage-text" data-ablage-text>
+          <strong>PDF auswählen</strong> oder hierher ziehen
+        </label>
+        <span id="ablage-hinweis" class="hinweis" data-ablage-info>Nur PDF, höchstens 50 MB</span>
+      </div>
       <label>Titel <input type="text" name="titel" required minlength="2" placeholder="z. B. Skript Fertigungstechnik 2. Jahrgang" /></label>
       <label>
         Fach
@@ -139,7 +155,7 @@ const filterOptionen = [
       </label>
       <div><button type="submit" class="primaer">Hochladen</button></div>
     </form>
-  </details>
+  </section>
 
   <form class="filter" method="get">
     <label>
@@ -201,9 +217,102 @@ const filterOptionen = [
   }
 </AppLayout>
 
+<script>
+  // Ablagefläche: gewählte Datei anzeigen, beim Darüberziehen hervorheben, Titel vorschlagen
+  for (const ablage of document.querySelectorAll<HTMLElement>('[data-ablage]')) {
+    const eingabe = ablage.querySelector<HTMLInputElement>('input[type=file]')!;
+    const text = ablage.querySelector<HTMLElement>('[data-ablage-text]')!;
+    const info = ablage.querySelector<HTMLElement>('[data-ablage-info]')!;
+    const titel = ablage.closest('form')?.querySelector<HTMLInputElement>('input[name=titel]');
+    const mb = new Intl.NumberFormat('de-AT', { maximumFractionDigits: 1 });
+    const anzeigen = () => {
+      const datei = eingabe.files?.[0];
+      ablage.classList.toggle('gewaehlt', !!datei);
+      if (!datei) return;
+      text.innerHTML = '';
+      const name = document.createElement('strong');
+      name.textContent = datei.name;
+      text.append(name);
+      const zuGross = datei.size > 50 * 1024 * 1024;
+      const groesse = datei.size < 1024 * 1024 ? `${mb.format(datei.size / 1024)} KB` : `${mb.format(datei.size / 1024 / 1024)} MB`;
+      info.textContent = `${groesse}${zuGross ? ' – zu groß (höchstens 50 MB)' : ' · andere Datei: erneut klicken oder ziehen'}`;
+      ablage.classList.toggle('fehler', zuGross);
+      if (titel && !titel.value.trim()) titel.value = datei.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+    };
+    eingabe.addEventListener('change', anzeigen);
+    for (const art of ['dragenter', 'dragover']) eingabe.addEventListener(art, () => ablage.classList.add('ziehen'));
+    for (const art of ['dragleave', 'drop']) eingabe.addEventListener(art, () => ablage.classList.remove('ziehen'));
+  }
+</script>
+
 <style>
-  details {
-    margin: 1rem 0 1.5rem;
+  .hochladen {
+    max-width: 40rem;
+    margin: 1rem 0 2rem;
+    padding: 1rem 1.25rem 1.25rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+  }
+  .hochladen h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+  }
+  .ablage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.3rem;
+    padding: 1.25rem 1rem;
+    border: 2px dashed var(--rand);
+    border-radius: var(--radius);
+    background: var(--hintergrund);
+    color: var(--text-leise);
+    text-align: center;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease;
+  }
+  /* das echte Dateifeld liegt unsichtbar über der ganzen Fläche: Klick und Ablegen gehen direkt dorthin */
+  .ablage input[type='file'] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .ablage:hover,
+  .ablage.ziehen {
+    border-color: var(--akzent);
+    color: var(--text);
+  }
+  .ablage.ziehen {
+    background: var(--hinweis-flaeche);
+  }
+  .ablage:focus-within {
+    outline: 3px solid var(--akzent);
+    outline-offset: 2px;
+  }
+  .ablage.gewaehlt {
+    border-style: solid;
+    border-color: var(--erfolg);
+    color: var(--text);
+  }
+  .ablage.fehler {
+    border-color: var(--fehler);
+  }
+  .ablage-text {
+    display: block;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .ablage-text strong {
+    color: var(--link);
+    word-break: break-all;
+  }
+  .ablage.gewaehlt .ablage-text strong {
+    color: var(--text);
   }
   .wechsel {
     display: flex;
