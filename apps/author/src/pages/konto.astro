@@ -1,5 +1,6 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
+import { ladeStammdaten } from '../lib/stammdaten';
 
 const { profil, benutzer, db } = Astro.locals;
 let fehler = '';
@@ -7,17 +8,29 @@ let gespeichert = false;
 
 if (Astro.request.method === 'POST' && profil) {
   const form = await Astro.request.formData();
-  const anzeigename = String(form.get('anzeigename') ?? '').trim();
-  if (anzeigename.length < 2 || anzeigename.length > 80) fehler = 'Der Name braucht 2 bis 80 Zeichen.';
-  else {
-    const { error } = await db.from('profile').update({ anzeigename }).eq('id', profil.id);
+  if (form.get('aktion') === 'schultypen') {
+    // Schultypen, an denen die Lehrkraft unterrichtet → grenzt Fächer und Schultypen in Formularen ein
+    const schultypen = form.getAll('schultypen').map(String);
+    const { error } = await db.from('profile').update({ schultypen }).eq('id', profil.id);
     if (error) fehler = error.message;
     else {
-      profil.anzeigename = anzeigename;
+      profil.schultypen = schultypen;
       gespeichert = true;
+    }
+  } else {
+    const anzeigename = String(form.get('anzeigename') ?? '').trim();
+    if (anzeigename.length < 2 || anzeigename.length > 80) fehler = 'Der Name braucht 2 bis 80 Zeichen.';
+    else {
+      const { error } = await db.from('profile').update({ anzeigename }).eq('id', profil.id);
+      if (error) fehler = error.message;
+      else {
+        profil.anzeigename = anzeigename;
+        gespeichert = true;
+      }
     }
   }
 }
+const stammdaten = await ladeStammdaten(db);
 const hinweis = Astro.url.searchParams.get('hinweis');
 const rollen = { admin: 'Admin', autor: 'Autor/in', nutzer: 'noch nicht freigeschaltet' };
 ---
@@ -42,5 +55,44 @@ const rollen = { admin: 'Admin', autor: 'Autor/in', nutzer: 'noch nicht freigesc
     </label>
     <div><button type="submit">Name speichern</button></div>
   </form>
+
+  <h2>Ich unterrichte an</h2>
+  <form method="post" class="formular">
+    <input type="hidden" name="aktion" value="schultypen" />
+    <fieldset class="feld">
+      <legend class="visually-hidden">Schultypen, an denen ich unterrichte</legend>
+      <div class="auswahl">
+        {
+          stammdaten.schultypen.map((s) => (
+            <label class="checkbox">
+              <input type="checkbox" name="schultypen" value={s.slug} checked={profil?.schultypen.includes(s.slug)} />
+              {s.titel}
+            </label>
+          ))
+        }
+      </div>
+      <span class="hinweis">
+        Beim Anlegen von Bausteinen und Aufgaben werden nur Fächer und Schultypen angeboten, die dazu passen. Die übrigen
+        bleiben über „alle Fächer anzeigen“ bzw. „weitere Schultypen“ erreichbar. Nichts angehakt = alles anzeigen.
+      </span>
+    </fieldset>
+    <div><button type="submit">Schultypen speichern</button></div>
+  </form>
+
   <p><a href="/passwort-neu">Passwort ändern</a></p>
 </AppLayout>
+
+<style>
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .auswahl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-weight: 400;
+  }
+</style>

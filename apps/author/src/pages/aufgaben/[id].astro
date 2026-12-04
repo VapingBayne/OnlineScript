@@ -10,6 +10,7 @@ import { ladeMedienListe } from '../../lib/bausteine';
 import { medienUrl } from '../../lib/medien';
 import { datum, kommaListe, type Status } from '../../lib/anzeige';
 import { ladeStammdaten } from '../../lib/stammdaten';
+import FachAuswahl from '../../components/FachAuswahl.astro';
 import { istAdmin } from '../../lib/auth';
 
 const { db, profil } = Astro.locals;
@@ -142,10 +143,7 @@ const titel = inhalt.titel || a.slug;
           <div class="formular">
             <label>
               Fach
-              <select name="fach">
-                <option value="">– bitte wählen –</option>
-                {stammdaten.faecher.map((f) => <option value={f.slug} selected={f.slug === a.fach}>{f.titel}</option>)}
-              </select>
+              <FachAuswahl stammdaten={stammdaten} gewaehlt={a.fach} leer="– bitte wählen –" />
             </label>
             <label>
               Schwierigkeit

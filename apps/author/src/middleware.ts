@@ -23,7 +23,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     ctx.locals.benutzer = { id: data.user.id, email: data.user.email ?? '' };
     const { data: profil } = await db
       .from('profile')
-      .select('id, anzeigename, rolle, bedingungen_version')
+      .select('id, anzeigename, rolle, bedingungen_version, schultypen')
       .eq('id', data.user.id)
       .single();
     ctx.locals.profil = (profil as Profil | null) ?? null;

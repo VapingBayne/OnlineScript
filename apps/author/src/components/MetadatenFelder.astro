@@ -11,6 +11,11 @@ interface Props {
   quelle: string | null;
 }
 const { stammdaten, schulstufen, schultypen, schlagworte, lehrplanbezug, quelle } = Astro.props;
+
+// Eigene Schultypen (Konto) und bereits gewählte zuerst, übrige eingeklappt
+const meine = Astro.locals.profil?.schultypen ?? [];
+const sichtbar = stammdaten.schultypen.filter((s) => meine.length === 0 || meine.includes(s.slug) || schultypen.includes(s.slug));
+const weitere = stammdaten.schultypen.filter((s) => !sichtbar.includes(s));
 ---
 
 <div class="feld">
@@ -31,7 +36,7 @@ const { stammdaten, schulstufen, schultypen, schlagworte, lehrplanbezug, quelle 
   Schultypen
   <div class="auswahl">
     {
-      stammdaten.schultypen.map((s) => (
+      sichtbar.map((s) => (
         <label class="checkbox">
           <input type="checkbox" name="schultypen" value={s.slug} checked={schultypen.includes(s.slug)} />
           {s.titel}
@@ -39,6 +44,21 @@ const { stammdaten, schulstufen, schultypen, schlagworte, lehrplanbezug, quelle 
       ))
     }
   </div>
+  {
+    weitere.length > 0 && (
+      <details class="weitere">
+        <summary>weitere Schultypen ({weitere.length})</summary>
+        <div class="auswahl">
+          {weitere.map((s) => (
+            <label class="checkbox">
+              <input type="checkbox" name="schultypen" value={s.slug} />
+              {s.titel}
+            </label>
+          ))}
+        </div>
+      </details>
+    )
+  }
 </div>
 <label>
   Schlagworte (durch Komma getrennt)
@@ -59,5 +79,12 @@ const { stammdaten, schulstufen, schultypen, schlagworte, lehrplanbezug, quelle 
     flex-wrap: wrap;
     gap: 0.25rem 1rem;
     font-weight: 400;
+  }
+
+  .weitere summary {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--text-leise);
+    cursor: pointer;
   }
 </style>

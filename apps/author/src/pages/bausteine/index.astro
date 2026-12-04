@@ -4,6 +4,7 @@ import AppLayout from '../../layouts/AppLayout.astro';
 import StatusMarke from '../../components/StatusMarke.astro';
 import { datum, type Status } from '../../lib/anzeige';
 import { SCHULSTUFEN, ladeStammdaten } from '../../lib/stammdaten';
+import FachAuswahl from '../../components/FachAuswahl.astro';
 
 const { db, profil } = Astro.locals;
 const p = Astro.url.searchParams;
@@ -59,10 +60,7 @@ const seitenLink = (n: number) => {
     <label>Suche <input type="search" name="q" value={q} placeholder="Titel oder Schlagwort" /></label>
     <label
       >Fach
-      <select name="fach">
-        <option value="">alle</option>
-        {stammdaten.faecher.map((f) => <option value={f.slug} selected={f.slug === fach}>{f.titel}</option>)}
-      </select>
+      <FachAuswahl stammdaten={stammdaten} gewaehlt={fach} leer="alle" />
     </label>
     <label
       >Schulstufe

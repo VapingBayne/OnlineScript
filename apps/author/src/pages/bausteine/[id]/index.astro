@@ -8,6 +8,7 @@ import BausteinEditor from '../../../components/editor/BausteinEditor.svelte';
 import { ladeBaustein, ladeMedienListe, maengel } from '../../../lib/bausteine';
 import { datum, kommaListe, zeilen, zuSlug, type Status } from '../../../lib/anzeige';
 import { SCHULSTUFEN, ladeStammdaten } from '../../../lib/stammdaten';
+import FachAuswahl from '../../../components/FachAuswahl.astro';
 import { istAdmin } from '../../../lib/auth';
 import type { EditorBlock, EditorQuiz } from '../../../components/editor/typen';
 
@@ -224,14 +225,7 @@ const tabs = [
             </label>
             <label>
               Fach
-              <select name="fach">
-                <option value="">– bitte wählen –</option>
-                {stammdaten.faecher.map((f) => (
-                  <option value={f.slug} selected={f.slug === b.fach}>
-                    {f.titel}
-                  </option>
-                ))}
-              </select>
+              <FachAuswahl stammdaten={stammdaten} gewaehlt={b.fach} leer="– bitte wählen –" />
             </label>
             <label>
               Lernziele (eines pro Zeile)

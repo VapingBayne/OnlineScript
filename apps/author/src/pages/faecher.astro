@@ -1,0 +1,258 @@
+---
+/**
+ * Fächer verwalten (nur Admin): anlegen, ändern, ausblenden, löschen (nur unbenutzte).
+ * Je Fach die Schultypen, in denen es vorkommt – danach richtet sich die Fachauswahl in den
+ * Formularen (eingegrenzt auf die Schultypen der Lehrkraft, siehe Konto).
+ * Fächer sind Metadaten; was auf der Lernseite erscheint, bestimmen die offiziellen Kurse.
+ */
+import AppLayout from '../layouts/AppLayout.astro';
+import { zuSlug } from '../lib/anzeige';
+import { istAdmin } from '../lib/auth';
+import { ladeStammdaten } from '../lib/stammdaten';
+
+const { db, profil } = Astro.locals;
+if (!istAdmin(profil)) return Astro.redirect('/');
+
+const FARBE = /^#[0-9a-fA-F]{6}$/;
+let meldung: { art: 'erfolg' | 'fehler'; text: string } | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const aktion = String(form.get('aktion'));
+  const slug = String(form.get('slug') ?? '');
+  const werte = () => {
+    const farbe = String(form.get('farbe') ?? '');
+    return {
+      titel: String(form.get('titel') ?? '').trim(),
+      beschreibung: String(form.get('beschreibung') ?? '').trim() || null,
+      farbe: FARBE.test(farbe) ? farbe : null,
+      reihenfolge: Number(form.get('reihenfolge')) || 0,
+      schultypen: form.getAll('schultypen').map(String),
+      aktiv: form.get('aktiv') === 'on',
+    };
+  };
+
+  if (aktion === 'neu') {
+    const w = werte();
+    const neuerSlug = zuSlug(String(form.get('neuer_slug') ?? '') || w.titel);
+    if (w.titel.length < 2) meldung = { art: 'fehler', text: 'Bitte einen Namen angeben.' };
+    else if (!neuerSlug) meldung = { art: 'fehler', text: 'Der Name braucht Buchstaben oder Ziffern.' };
+    else {
+      const { error } = await db.from('faecher').insert({ ...w, aktiv: true, slug: neuerSlug });
+      meldung = error
+        ? { art: 'fehler', text: error.code === '23505' ? `Das Fach „${neuerSlug}“ gibt es schon.` : error.message }
+        : { art: 'erfolg', text: `Fach „${w.titel}“ angelegt.` };
+    }
+  } else if (aktion === 'aendern') {
+    const w = werte();
+    if (w.titel.length < 2) meldung = { art: 'fehler', text: 'Bitte einen Namen angeben.' };
+    else {
+      const { error } = await db.from('faecher').update(w).eq('slug', slug);
+      meldung = error ? { art: 'fehler', text: error.message } : { art: 'erfolg', text: `Fach „${w.titel}“ gespeichert.` };
+    }
+  } else if (aktion === 'loeschen') {
+    const { error } = await db.from('faecher').delete().eq('slug', slug);
+    meldung = error
+      ? {
+          art: 'fehler',
+          text:
+            error.code === '23503'
+              ? 'Das Fach wird von Bausteinen, Aufgaben oder Kursen verwendet und kann nicht gelöscht werden. Stattdessen „in Auswahllisten anbieten“ abhaken.'
+              : error.message,
+        }
+      : { art: 'erfolg', text: 'Fach gelöscht.' };
+  }
+}
+
+const stammdaten = await ladeStammdaten(db);
+const { data: faecher } = await db.from('faecher').select('*').order('reihenfolge').order('titel');
+const typTitel = new Map(stammdaten.schultypen.map((s) => [s.slug, s.titel]));
+const naechsteReihenfolge = Math.max(0, ...(faecher ?? []).map((f) => f.reihenfolge)) + 1;
+---
+
+<AppLayout titel="Fächer">
+  <h1>Fächer</h1>
+  <p class="leise">
+    Fächer ordnen Bausteine, Aufgaben und Kurse ein. Die Schultypen eines Fachs bestimmen, wem es beim Anlegen angeboten
+    wird: Lehrkräfte sehen nur Fächer, die zu ihren Schultypen (Konto → „Ich unterrichte an“) passen. Ohne Schultypen
+    passt ein Fach überall. Auf der Lernseite erscheinen nicht die Fächer, sondern die
+    <a href="/kurse">offiziellen Kurse</a>.
+  </p>
+  {meldung && <p class={`meldung ${meldung.art}`} role={meldung.art === 'fehler' ? 'alert' : undefined}>{meldung.text}</p>}
+
+  <ul class="liste">
+    {
+      (faecher ?? []).map((f) => (
+        <li class:list={{ aus: !f.aktiv }}>
+          <details>
+            <summary>
+              <span class="farbe" style={`background: ${f.farbe ?? 'transparent'}`} aria-hidden="true" />
+              <strong>{f.titel}</strong>
+              <span class="leise">
+                {f.schultypen.length ? f.schultypen.map((s) => typTitel.get(s) ?? s).join(', ') : 'alle Schultypen'}
+                {!f.aktiv && ' · ausgeblendet'}
+              </span>
+            </summary>
+            <form method="post" class="formular">
+              <input type="hidden" name="aktion" value="aendern" />
+              <input type="hidden" name="slug" value={f.slug} />
+              <p class="leise">Kurzname: <code>{f.slug}</code></p>
+              <label>
+                Name
+                <input type="text" name="titel" value={f.titel} required minlength="2" />
+              </label>
+              <label>
+                Beschreibung (optional)
+                <input type="text" name="beschreibung" value={f.beschreibung ?? ''} />
+              </label>
+              <div class="zeile">
+                <label>
+                  Farbe
+                  <input type="color" name="farbe" value={f.farbe ?? '#1d4ed8'} />
+                </label>
+                <label>
+                  Reihenfolge
+                  <input type="number" name="reihenfolge" value={f.reihenfolge} min="0" step="1" />
+                </label>
+              </div>
+              <fieldset class="feld">
+                <legend>Schultypen (leer = alle)</legend>
+                <div class="auswahl">
+                  {stammdaten.schultypen.map((s) => (
+                    <label class="checkbox">
+                      <input type="checkbox" name="schultypen" value={s.slug} checked={f.schultypen.includes(s.slug)} />
+                      {s.titel}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <label class="checkbox">
+                <input type="checkbox" name="aktiv" checked={f.aktiv} />
+                in Auswahllisten anbieten
+              </label>
+              <div class="knoepfe">
+                <button type="submit" class="primaer">Speichern</button>
+              </div>
+            </form>
+            <form method="post" class="loeschen">
+              <input type="hidden" name="aktion" value="loeschen" />
+              <input type="hidden" name="slug" value={f.slug} />
+              <button type="submit" onclick={`return confirm('Fach „${f.titel.replace(/'/g, '’')}“ wirklich löschen?')`}>
+                Löschen
+              </button>
+            </form>
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Neues Fach</h2>
+  <form method="post" class="formular">
+    <input type="hidden" name="aktion" value="neu" />
+    <label>
+      Name
+      <input type="text" name="titel" required minlength="2" placeholder="z. B. Robotik" />
+    </label>
+    <label>
+      Kurzname (optional)
+      <input type="text" name="neuer_slug" pattern="[a-z0-9\-]*" placeholder="wird aus dem Namen gebildet" />
+      <span class="hinweis">Kleinbuchstaben, Ziffern, Bindestriche – kann später nicht mehr geändert werden.</span>
+    </label>
+    <label>
+      Beschreibung (optional)
+      <input type="text" name="beschreibung" />
+    </label>
+    <div class="zeile">
+      <label>
+        Farbe
+        <input type="color" name="farbe" value="#1d4ed8" />
+      </label>
+      <label>
+        Reihenfolge
+        <input type="number" name="reihenfolge" value={naechsteReihenfolge} min="0" step="1" />
+      </label>
+    </div>
+    <fieldset class="feld">
+      <legend>Schultypen (leer = alle)</legend>
+      <div class="auswahl">
+        {
+          stammdaten.schultypen.map((s) => (
+            <label class="checkbox">
+              <input type="checkbox" name="schultypen" value={s.slug} />
+              {s.titel}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <div><button type="submit" class="primaer">Fach anlegen</button></div>
+  </form>
+</AppLayout>
+
+<style>
+  .liste {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 2rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .liste > li {
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+    padding: 0.5rem 0.9rem;
+  }
+
+  .liste > li.aus {
+    opacity: 0.7;
+  }
+
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.75rem;
+    cursor: pointer;
+  }
+
+  .farbe {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 1px solid var(--rand);
+  }
+
+  details[open] > summary {
+    margin-bottom: 0.75rem;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  .auswahl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-weight: 400;
+  }
+
+  .zeile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .loeschen {
+    margin-top: 0.5rem;
+  }
+</style>

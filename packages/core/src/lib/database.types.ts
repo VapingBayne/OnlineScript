@@ -214,14 +214,14 @@ isOneToOne: false
                   ]
                 },"faecher": {
                   Row: {
-                    "beschreibung": string | null,"farbe": string | null,"reihenfolge": number,"slug": string,"titel": string
+                    "aktiv": boolean,"beschreibung": string | null,"farbe": string | null,"reihenfolge": number,"schultypen": (string)[],"slug": string,"titel": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "beschreibung"?: string | null,"farbe"?: string | null,"reihenfolge"?: number,"slug": string,"titel": string
+                    "aktiv"?: boolean,"beschreibung"?: string | null,"farbe"?: string | null,"reihenfolge"?: number,"schultypen"?: (string)[],"slug": string,"titel": string
                   }
                   Update: {
-                    "beschreibung"?: string | null,"farbe"?: string | null,"reihenfolge"?: number,"slug"?: string,"titel"?: string
+                    "aktiv"?: boolean,"beschreibung"?: string | null,"farbe"?: string | null,"reihenfolge"?: number,"schultypen"?: (string)[],"slug"?: string,"titel"?: string
                   }
                   Relationships: [
                     
@@ -340,14 +340,14 @@ isOneToOne: false
                   ]
                 },"profile": {
                   Row: {
-                    "anzeigename": string,"bedingungen_akzeptiert_am": string | null,"bedingungen_version": string | null,"erstellt_am": string,"geaendert_am": string,"id": string,"rolle": Database["public"]['Enums']["rolle_global"]
+                    "anzeigename": string,"bedingungen_akzeptiert_am": string | null,"bedingungen_version": string | null,"erstellt_am": string,"geaendert_am": string,"id": string,"rolle": Database["public"]['Enums']["rolle_global"],"schultypen": (string)[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "anzeigename": string,"bedingungen_akzeptiert_am"?: string | null,"bedingungen_version"?: string | null,"erstellt_am"?: string,"geaendert_am"?: string,"id": string,"rolle"?: Database["public"]['Enums']["rolle_global"]
+                    "anzeigename": string,"bedingungen_akzeptiert_am"?: string | null,"bedingungen_version"?: string | null,"erstellt_am"?: string,"geaendert_am"?: string,"id": string,"rolle"?: Database["public"]['Enums']["rolle_global"],"schultypen"?: (string)[]
                   }
                   Update: {
-                    "anzeigename"?: string,"bedingungen_akzeptiert_am"?: string | null,"bedingungen_version"?: string | null,"erstellt_am"?: string,"geaendert_am"?: string,"id"?: string,"rolle"?: Database["public"]['Enums']["rolle_global"]
+                    "anzeigename"?: string,"bedingungen_akzeptiert_am"?: string | null,"bedingungen_version"?: string | null,"erstellt_am"?: string,"geaendert_am"?: string,"id"?: string,"rolle"?: Database["public"]['Enums']["rolle_global"],"schultypen"?: (string)[]
                   }
                   Relationships: [
                     

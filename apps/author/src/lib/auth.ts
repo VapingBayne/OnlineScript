@@ -7,6 +7,8 @@ export interface Profil {
   anzeigename: string;
   rolle: Rolle;
   bedingungen_version: string | null;
+  /** Schultypen, an denen die Lehrkraft unterrichtet (grenzt Auswahllisten ein; leer = alle) */
+  schultypen: string[];
 }
 
 /** aktuelle Fassung der Nutzungsbedingungen für Autoren (bei Änderung erhöhen → erneute Zustimmung) */

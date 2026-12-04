@@ -1,0 +1,56 @@
+---
+/**
+ * Auswahlliste für das Fach, eingegrenzt auf die Schultypen der Lehrkraft (Konto → „Ich unterrichte an“).
+ * Übrige Fächer stehen in der Gruppe „Weitere Fächer“; mit JavaScript ist diese Gruppe zunächst
+ * ausgeblendet und lässt sich über den Eintrag „alle Fächer anzeigen …“ einblenden.
+ * Gibt nur das <select> aus, die Beschriftung (<label>) bleibt bei der Seite.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { teileFaecher, type Stammdaten } from '../lib/stammdaten';
+
+interface Props extends Omit<HTMLAttributes<'select'>, 'name'> {
+  stammdaten: Stammdaten;
+  gewaehlt?: string | null;
+  /** Text der leeren Auswahl, z. B. „– bitte wählen –“ oder „alle“ */
+  leer: string;
+  name?: string;
+}
+
+const { stammdaten, gewaehlt, leer, name = 'fach', ...rest } = Astro.props;
+const meineSchultypen = Astro.locals.profil?.schultypen ?? [];
+const { passend, weitere } = teileFaecher(stammdaten.faecher, meineSchultypen, gewaehlt);
+---
+
+<select name={name} data-fachauswahl {...rest}>
+  <option value="">{leer}</option>
+  {passend.map((f) => <option value={f.slug} selected={f.slug === gewaehlt}>{f.titel}{!f.aktiv && ' (ausgeblendet)'}</option>)}
+  {
+    weitere.length > 0 && (
+      <optgroup label="Weitere Fächer" data-weitere>
+        {weitere.map((f) => <option value={f.slug}>{f.titel}</option>)}
+      </optgroup>
+    )
+  }
+</select>
+
+<script>
+  const ALLE = '__alle-faecher__';
+  for (const auswahl of document.querySelectorAll<HTMLSelectElement>('select[data-fachauswahl]')) {
+    const gruppe = auswahl.querySelector<HTMLOptGroupElement>('optgroup[data-weitere]');
+    if (!gruppe) continue;
+    gruppe.remove();
+    const einblenden = new Option(`alle Fächer anzeigen (${gruppe.children.length} weitere) …`, ALLE);
+    auswahl.append(einblenden);
+    let vorher = auswahl.value;
+    auswahl.addEventListener('change', () => {
+      if (auswahl.value !== ALLE) {
+        vorher = auswahl.value;
+        return;
+      }
+      einblenden.remove();
+      auswahl.append(gruppe);
+      auswahl.value = vorher;
+      auswahl.focus();
+    });
+  }
+</script>

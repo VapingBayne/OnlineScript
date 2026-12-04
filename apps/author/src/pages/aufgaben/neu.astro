@@ -3,6 +3,7 @@
 import AppLayout from '../../layouts/AppLayout.astro';
 import { zuSlug } from '../../lib/anzeige';
 import { ladeStammdaten } from '../../lib/stammdaten';
+import FachAuswahl from '../../components/FachAuswahl.astro';
 
 const { db, profil } = Astro.locals;
 const stammdaten = await ladeStammdaten(db);
@@ -71,10 +72,7 @@ if (Astro.request.method === 'POST') {
     <label>Titel <input type="text" name="titel" required minlength="2" value={werte.titel} autofocus /></label>
     <label
       >Fach
-      <select name="fach" required>
-        <option value="">– bitte wählen –</option>
-        {stammdaten.faecher.map((f) => <option value={f.slug} selected={f.slug === werte.fach}>{f.titel}</option>)}
-      </select>
+      <FachAuswahl stammdaten={stammdaten} gewaehlt={werte.fach} leer="– bitte wählen –" required />
     </label>
     <label
       >Schwierigkeit

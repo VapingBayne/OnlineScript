@@ -3,6 +3,7 @@
 import AppLayout from '../../layouts/AppLayout.astro';
 import { zuSlug } from '../../lib/anzeige';
 import { ladeStammdaten } from '../../lib/stammdaten';
+import FachAuswahl from '../../components/FachAuswahl.astro';
 
 const { db, profil } = Astro.locals;
 const stammdaten = await ladeStammdaten(db);
@@ -70,10 +71,7 @@ const abschnitte = (k: { kurs_abschnitte: unknown }) => (k.kurs_abschnitte as { 
       <label>Beschreibung (optional) <textarea name="beschreibung" rows="2"></textarea></label>
       <label
         >Fach
-        <select name="fach">
-          <option value="">–</option>
-          {stammdaten.faecher.map((f) => <option value={f.slug}>{f.titel}</option>)}
-        </select>
+        <FachAuswahl stammdaten={stammdaten} leer="–" />
       </label>
       <div><button type="submit" class="primaer">Kurs anlegen</button></div>
     </form>

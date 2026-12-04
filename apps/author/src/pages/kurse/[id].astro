@@ -12,9 +12,12 @@ import { neubauAnstossen } from '../../lib/freigabe';
 
 const { db, profil } = Astro.locals;
 const id = Astro.params.id!;
+
+/** Pfade der Lernseite, die kein Kurs (= Fach-URL) belegen darf */
+const RESERVIERTE_SLUGS = new Set(['suche', 'pagefind', 'medien', 'bilder', 'bilder-pruefen', '_astro']);
 let meldung: { art: 'erfolg' | 'fehler' | 'info'; text: string } | null = null;
 
-const { data: kurs } = await db.from('kurse').select('id, titel, beschreibung, offiziell, sichtbarkeit, eigentuemer_id, slug').eq('id', id).maybeSingle();
+const { data: kurs } = await db.from('kurse').select('id, titel, beschreibung, offiziell, sichtbarkeit, eigentuemer_id, slug, fach, farbe').eq('id', id).maybeSingle();
 if (!kurs) return new Response('Kurs nicht gefunden', { status: 404 });
 const darf = kurs.eigentuemer_id === profil!.id || istAdmin(profil);
 
@@ -53,6 +56,29 @@ if (Astro.request.method === 'POST' && darf) {
     if (!error) await neuNummerieren(db, 'kurs_eintraege', ['abschnitt_id', abschnitt], ['abschnitt_id', 'baustein_id']);
   } else if (aktion === 'neubau' && istAdmin(profil)) {
     meldung = { art: 'info', text: await neubauAnstossen(`Kurs „${kurs.titel}“ geändert`) };
+  } else if (aktion === 'offiziell-setzen' && istAdmin(profil)) {
+    // Offizielle Kurse erscheinen auf der Lernseite als Fach unter /<slug>/
+    if (RESERVIERTE_SLUGS.has(kurs.slug)) {
+      fehler = `Der Kurzname „${kurs.slug}“ ist auf der Lernseite schon vergeben. Bitte den Kurs zuerst umbenennen.`;
+    } else {
+      const { data: letzte } = await db.from('kurse').select('reihenfolge').eq('offiziell', true).order('reihenfolge', { ascending: false }).limit(1);
+      let farbe = kurs.farbe;
+      if (!farbe && kurs.fach) farbe = (await db.from('faecher').select('farbe').eq('slug', kurs.fach).maybeSingle()).data?.farbe ?? null;
+      const { error } = await db
+        .from('kurse')
+        .update({ offiziell: true, status: 'freigegeben', farbe, reihenfolge: (letzte?.[0]?.reihenfolge ?? 0) + 1 })
+        .eq('id', id);
+      fehler = error?.message ?? null;
+      if (!error) meldung = { art: 'erfolg', text: `„${kurs.titel}“ ist jetzt ein offizieller Kurs. ${await neubauAnstossen(`Kurs „${kurs.titel}“ offiziell`)}` };
+    }
+  } else if (aktion === 'offiziell-aufheben' && istAdmin(profil)) {
+    const { error } = await db.from('kurse').update({ offiziell: false }).eq('id', id);
+    fehler = error?.message ?? null;
+    if (!error) meldung = { art: 'erfolg', text: `„${kurs.titel}“ ist kein offizieller Kurs mehr. ${await neubauAnstossen(`Kurs „${kurs.titel}“ nicht mehr offiziell`)}` };
+  }
+  if (meldung?.art === 'erfolg') {
+    const { data: neu } = await db.from('kurse').select('offiziell').eq('id', id).single();
+    if (neu) kurs.offiziell = neu.offiziell;
   }
   if (fehler) meldung = { art: 'fehler', text: fehler };
   else if (!meldung) {
@@ -84,11 +110,24 @@ const { data: treffer } = suche
       <p class="leise">{kurs.offiziell ? 'offizieller Kurs (Lernseite)' : `eigener Kurs · ${kurs.sichtbarkeit}`}</p>
     </div>
     {
-      kurs.offiziell && istAdmin(profil) && (
-        <form method="post">
-          <input type="hidden" name="aktion" value="neubau" />
-          <button type="submit">Lernseite neu bauen</button>
-        </form>
+      istAdmin(profil) && (
+        <div class="admin-aktionen">
+          {kurs.offiziell && (
+            <form method="post">
+              <input type="hidden" name="aktion" value="neubau" />
+              <button type="submit">Lernseite neu bauen</button>
+            </form>
+          )}
+          <form method="post">
+            <input type="hidden" name="aktion" value={kurs.offiziell ? 'offiziell-aufheben' : 'offiziell-setzen'} />
+            <button
+              type="submit"
+              title={kurs.offiziell ? 'Kurs von der Lernseite nehmen' : 'Kurs als Fach auf der Lernseite veröffentlichen'}
+            >
+              {kurs.offiziell ? 'Nicht mehr offiziell' : 'Als offiziellen Kurs festlegen'}
+            </button>
+          </form>
+        </div>
       )
     }
   </div>
@@ -188,6 +227,12 @@ const { data: treffer } = suche
 </AppLayout>
 
 <style>
+  .admin-aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
   .abschnitt {
     border: 1px solid var(--rand);
     border-radius: var(--radius);
