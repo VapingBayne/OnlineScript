@@ -17,8 +17,12 @@ export interface SkizzenElement {
   props: Props;
 }
 
+/** Fachgebiet der Skizze: bestimmt, welche Symbole die Leiste zuerst anbietet */
+export type Bereich = 'mechanik' | 'elektrotechnik';
+
 export interface Skizze {
   version: 1;
+  bereich: Bereich;
   /** Größe der Zeichenfläche im Editor (das SVG wird auf den Inhalt zugeschnitten) */
   breite: number;
   hoehe: number;
@@ -32,7 +36,16 @@ export type Feld =
   | { art: 'text'; name: string; label: string; standard: string; hilfe?: string }
   | { art: 'schalter'; name: string; label: string; standard: boolean };
 
-export type Gruppe = 'koerper' | 'lager' | 'kraefte' | 'hilfsmittel' | 'beschriftung';
+export type Gruppe =
+  | 'koerper'
+  | 'lager'
+  | 'kraefte'
+  | 'hilfsmittel'
+  | 'et-bauteile'
+  | 'et-quellen'
+  | 'et-leitungen'
+  | 'et-mess'
+  | 'beschriftung';
 
 /** Zeichenkontext: Punkte und Eigenschaften (mit Standardwerten ergänzt) */
 export interface Kontext {
@@ -45,6 +58,8 @@ export interface Kontext {
 export interface SymbolDef {
   typ: string;
   label: string;
+  /** kürzerer Name für die Symbolleiste (Standard: label) */
+  kurz?: string;
   gruppe: Gruppe;
   /** Anzahl der Griffpunkte; 'n' = beliebig viele (Polygon) */
   punkte: number | 'n';
@@ -53,6 +68,10 @@ export interface SymbolDef {
   felder: readonly Feld[];
   /** Spiegeln erlaubt (nicht bei Texten); Standard: ja */
   spiegelbar?: boolean;
+  /** Griffpunkte beim Ziehen auf 15°-Winkel einrasten (nicht bei rechtwinkligen Leitungen); Standard: ja */
+  winkelRasten?: boolean;
+  /** Linienzug für die Trefferfläche im Editor (Standard: die Griffpunkte) */
+  trefferPunkte?: (k: Kontext) => P[];
   /**
    * SVG-Fragment. Symbole mit einem Punkt zeichnen lokal (Ursprung = Bezugspunkt, vor Drehung
    * und Spiegelung); alle anderen in absoluten Koordinaten.

@@ -21,6 +21,8 @@ export const elementSchema = z.object({
 export const skizzeSchema = z
   .object({
     version: z.literal(1),
+    // ältere Skizzen ohne Angabe sind Mechanik-Skizzen
+    bereich: z.enum(['mechanik', 'elektrotechnik']).default('mechanik'),
     breite: z.number().int().min(200).max(4000).default(800),
     hoehe: z.number().int().min(150).max(4000).default(500),
     raster: z.number().int().min(5).max(50).default(10),
@@ -53,7 +55,7 @@ export const skizzeSchema = z
     });
   });
 
-export const LEERE_SKIZZE: Skizze = { version: 1, breite: 800, hoehe: 500, raster: 10, elemente: [] };
+export const LEERE_SKIZZE: Skizze = { version: 1, bereich: 'mechanik', breite: 800, hoehe: 500, raster: 10, elemente: [] };
 
 /** geprüfte Skizze mit vollständigen Eigenschaften (Standardwerte ergänzt) */
 export function normalisieren(s: z.infer<typeof skizzeSchema>): Skizze {

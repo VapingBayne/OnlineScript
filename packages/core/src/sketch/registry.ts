@@ -7,19 +7,30 @@
  */
 import { z } from 'astro/zod';
 import { MECHANIK } from './symbols/mechanics';
-import type { Feld, Gruppe, Props, SymbolDef, Wert } from './types';
+import { ELEKTROTECHNIK } from './symbols/electrical';
+import type { Bereich, Feld, Gruppe, Props, SymbolDef, Wert } from './types';
 
-export const SYMBOLE: readonly SymbolDef[] = [...MECHANIK];
+export const SYMBOLE: readonly SymbolDef[] = [...MECHANIK, ...ELEKTROTECHNIK];
 
 const NACH_TYP = new Map(SYMBOLE.map((s) => [s.typ, s]));
 
 export const symbolDef = (typ: string): SymbolDef | undefined => NACH_TYP.get(typ);
 
-export const GRUPPEN: readonly { id: Gruppe; label: string }[] = [
-  { id: 'koerper', label: 'Körper' },
-  { id: 'lager', label: 'Lager' },
-  { id: 'kraefte', label: 'Kräfte' },
-  { id: 'hilfsmittel', label: 'Hilfsmittel' },
+export const BEREICHE: readonly { id: Bereich; label: string }[] = [
+  { id: 'mechanik', label: 'Mechanik' },
+  { id: 'elektrotechnik', label: 'Elektrotechnik' },
+];
+
+/** Gruppen der Symbolleiste; ohne Bereich = in allen Fachgebieten angeboten */
+export const GRUPPEN: readonly { id: Gruppe; label: string; bereich?: Bereich }[] = [
+  { id: 'koerper', label: 'Körper', bereich: 'mechanik' },
+  { id: 'lager', label: 'Lager', bereich: 'mechanik' },
+  { id: 'kraefte', label: 'Kräfte', bereich: 'mechanik' },
+  { id: 'hilfsmittel', label: 'Hilfsmittel', bereich: 'mechanik' },
+  { id: 'et-bauteile', label: 'Bauelemente', bereich: 'elektrotechnik' },
+  { id: 'et-quellen', label: 'Quellen', bereich: 'elektrotechnik' },
+  { id: 'et-leitungen', label: 'Leitungen', bereich: 'elektrotechnik' },
+  { id: 'et-mess', label: 'Messen, Zählpfeile', bereich: 'elektrotechnik' },
   { id: 'beschriftung', label: 'Beschriftung' },
 ];
 

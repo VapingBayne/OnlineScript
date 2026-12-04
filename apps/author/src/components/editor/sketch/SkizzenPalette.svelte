@@ -4,11 +4,16 @@
   import { elementGrenzen, elementSvg } from '@core/sketch/render';
   import { neuesElement } from '@core/sketch/edit';
 
+  import type { Bereich } from '@core/sketch/types';
+
   interface Props {
     aktiv: string | null;
+    /** Fachgebiet, dessen Gruppen angezeigt werden (Beschriftung immer) */
+    bereich: Bereich | 'alle';
     onwahl: (typ: string | null) => void;
   }
-  let { aktiv, onwahl }: Props = $props();
+  let { aktiv, bereich, onwahl }: Props = $props();
+  const gruppen = $derived(GRUPPEN.filter((g) => bereich === 'alle' || !g.bereich || g.bereich === bereich));
 
   /** Vorschaubild je Symbol (ohne Beschriftung, außer beim Text) */
   const symbole = SYMBOLE.map((def) => {
@@ -25,7 +30,7 @@
 </script>
 
 <div class="palette" role="toolbar" aria-label="Symbole" aria-orientation="vertical">
-  {#each GRUPPEN as g (g.id)}
+  {#each gruppen as g (g.id)}
     {@const liste = symbole.filter((s) => s.def.gruppe === g.id)}
     {#if liste.length > 0}
       <h3>{g.label}</h3>
@@ -41,7 +46,7 @@
             <svg viewBox={s.viewBox} width="34" height="22" aria-hidden="true" font-family="Arial, Helvetica, sans-serif" font-size="15">
               {@html s.svg}
             </svg>
-            <span>{s.def.label}</span>
+            <span>{s.def.kurz ?? s.def.label}</span>
           </button>
         {/each}
       </div>

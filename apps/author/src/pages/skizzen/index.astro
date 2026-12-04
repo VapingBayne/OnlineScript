@@ -42,9 +42,10 @@ if (Astro.request.method === 'POST') {
   switch (aktion) {
     case 'skizze_neu': {
       const titel = String(form.get('titel') ?? '').trim() || 'Neue Skizze';
+      const bereich = form.get('bereich') === 'elektrotechnik' ? 'elektrotechnik' : 'mechanik';
       const { data, error } = await db
         .from('skizzen')
-        .insert({ eigentuemer_id: profil!.id, ordner_id: ziel(form.get('ordner')), titel: titel.slice(0, 120), daten: LEERE_SKIZZE as unknown as NonNullable<Json> })
+        .insert({ eigentuemer_id: profil!.id, ordner_id: ziel(form.get('ordner')), titel: titel.slice(0, 120), daten: { ...LEERE_SKIZZE, bereich } as unknown as NonNullable<Json> })
         .select('id')
         .single();
       if (data) return Astro.redirect(`/skizzen/${data.id}`);
@@ -151,7 +152,7 @@ const aktuellerOrdner = pfad.at(-1) ?? null;
 
 let abfrage = db
   .from('skizzen')
-  .select('id, titel, ordner_id, medium_id, geaendert_am, geloescht_am')
+  .select('id, titel, ordner_id, medium_id, geaendert_am, geloescht_am, bereich:daten->>bereich')
   .eq('eigentuemer_id', profil!.id)
   .order('geaendert_am', { ascending: false })
   .limit(300);
@@ -176,12 +177,40 @@ const ortName = (id: string | null) => (id ? ordnerListe.find((o) => o.id === id
     <h1>Skizzen</h1>
     {
       !papierkorb && (
-        <form method="post" class="knopfleiste neu">
-          <input type="hidden" name="aktion" value="skizze_neu" />
-          <input type="hidden" name="ordner" value={ordnerId ?? ''} />
-          <input type="text" name="titel" placeholder="Titel der neuen Skizze" aria-label="Titel der neuen Skizze" maxlength="120" />
-          <button type="submit" class="primaer">+ Neue Skizze</button>
-        </form>
+        <>
+          <button type="button" class="primaer" popovertarget="neue-skizze">+ Neue Skizze</button>
+          <div id="neue-skizze" popover class="neu-dialog">
+            <form method="post" class="formular">
+              <h2>Neue Skizze{aktuellerOrdner ? ` in „${aktuellerOrdner.name}“` : ''}</h2>
+              <input type="hidden" name="aktion" value="skizze_neu" />
+              <input type="hidden" name="ordner" value={ordnerId ?? ''} />
+              <fieldset class="bereiche">
+                <legend>Welcher Editor?</legend>
+                <label class="bereich">
+                  <input type="radio" name="bereich" value="mechanik" checked />
+                  <span class="bild" aria-hidden="true">⚙</span>
+                  <strong>Mechanik</strong>
+                  <span class="hinweis">Lageskizzen, Freikörperbilder, Kräfte, Lager, Maße</span>
+                </label>
+                <label class="bereich">
+                  <input type="radio" name="bereich" value="elektrotechnik" />
+                  <span class="bild" aria-hidden="true">⚡</span>
+                  <strong>Elektrotechnik</strong>
+                  <span class="hinweis">Schaltungen, Bauelemente, Quellen, Zählpfeile</span>
+                </label>
+              </fieldset>
+              <label>
+                Titel
+                <input type="text" name="titel" placeholder="z. B. Einfeldträger mit Einzellast" maxlength="120" autofocus />
+              </label>
+              <p class="hinweis">Im Editor lassen sich jederzeit auch die Symbole des anderen Fachgebiets einblenden.</p>
+              <div class="knopfleiste">
+                <button type="submit" class="primaer">Anlegen</button>
+                <button type="button" popovertarget="neue-skizze" popovertargetaction="hide">Abbrechen</button>
+              </div>
+            </form>
+          </div>
+        </>
       )
     }
   </div>
@@ -298,7 +327,7 @@ const ortName = (id: string | null) => (id ? ordnerListe.find((o) => o.id === id
                 </a>
                 <h3>{papierkorb ? s.titel : <a href={`/skizzen/${s.id}`}>{s.titel}</a>}</h3>
                 <p class="hinweis">
-                  {datum(s.geaendert_am)}
+                  {s.bereich === 'elektrotechnik' ? 'Elektrotechnik' : 'Mechanik'} · {datum(s.geaendert_am)}
                   {(q || papierkorb) && ` · ${ortName(s.ordner_id)}`}
                 </p>
                 {papierkorb ? (
@@ -347,8 +376,53 @@ const ortName = (id: string | null) => (id ? ordnerListe.find((o) => o.id === id
 </AppLayout>
 
 <style>
-  .neu input {
-    width: 16rem;
+  .neu-dialog {
+    width: min(34rem, calc(100vw - 2rem));
+    padding: 1.25rem;
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--hintergrund);
+    color: var(--text);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  }
+  .neu-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+  }
+  .neu-dialog h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .bereiche {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .bereich {
+    display: grid !important;
+    justify-items: center;
+    text-align: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0.5rem;
+    border: 2px solid var(--rand);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .bereich:has(input:checked) {
+    border-color: var(--akzent);
+    background: var(--flaeche-2);
+  }
+  .bereich input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .bereich:has(input:focus-visible) {
+    outline: 3px solid var(--akzent);
+    outline-offset: 2px;
+  }
+  .bereich .bild {
+    font-size: 2rem;
+    line-height: 1;
   }
   .skizzen-layout {
     display: grid;

@@ -85,6 +85,27 @@ describe('Symbole', () => {
   });
 });
 
+describe('Elektrotechnik', () => {
+  it('Leitungen verlaufen rechtwinklig über einen Eckpunkt', () => {
+    const el = { ...neuesElement('leitung', [0, 0]), punkte: [[0, 0], [100, 50]] as P[] };
+    expect(elementSvg(el)).toContain('points="0,0 100,0 100,50"');
+    expect(elementSvg({ ...el, props: { zuerst: 'senkrecht' } })).toContain('points="0,0 0,50 100,50"');
+    expect(elementAnker(el)).toContainEqual([100, 0]);
+  });
+  it('Zweipole: Anschlüsse sind die Griffpunkte, Wert erscheint in der Beschriftung', () => {
+    const el = neuesElement('widerstand', [100, 100]);
+    el.props = { ...el.props, wert: '100 \\Omega' };
+    expect(elementAnker(el)).toEqual([[60, 100], [140, 100], [100, 100]]);
+    expect(elementSvg(el)).toContain('100 Ω');
+  });
+  it('Messgeräte zeigen den Buchstaben aufrecht, auch senkrecht eingebaut', () => {
+    const el = { ...neuesElement('voltmeter', [0, 0]), punkte: [[0, 0], [0, 80]] as P[] };
+    const svg = elementSvg(el);
+    expect(svg).toContain('rotate(90)');
+    expect(svg).toMatch(/<text x="0" y="40"[^>]*>V<\/text>/);
+  });
+});
+
 describe('Schema', () => {
   const kraft: SkizzenElement = { id: 'e1', typ: 'kraft', punkte: [[0, 0], [0, 50]], drehung: 0, spiegeln: false, props: { name: 'F_A' } };
 
@@ -107,6 +128,10 @@ describe('Schema', () => {
   it('meldet ungültige Eigenschaften', () => {
     const r = skizzeSchema.safeParse({ version: 1, elemente: [{ ...kraft, props: { farbe: 'lila' } }] });
     expect(r.success).toBe(false);
+  });
+  it('ältere Skizzen ohne Fachgebiet gelten als Mechanik', () => {
+    expect(skizzeLesen({ version: 1, elemente: [] }).bereich).toBe('mechanik');
+    expect(skizzeLesen({ version: 1, bereich: 'elektrotechnik', elemente: [] }).bereich).toBe('elektrotechnik');
   });
   it('liefert bei kaputten Daten eine leere Skizze', () => {
     expect(skizzeLesen({ foo: 1 }).elemente).toEqual([]);

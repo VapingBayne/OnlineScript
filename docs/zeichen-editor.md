@@ -1,6 +1,6 @@
 # Zeichen-Editor für Schemaskizzen – Anforderungen
 
-Stand: 04.12.2026 · Status: **Etappe 1 (Grundgerüst) und 2 (Mechanik) umgesetzt**
+Stand: 04.12.2026 · Status: **Etappen 1 (Grundgerüst), 2 (Mechanik) und 4 (Elektrotechnik) umgesetzt**
 
 **Zeitpunkt:** in Phase 2 vorgezogen (Entscheidung 04.12.2026). Die erste Installation erfolgt in der
 HTL in einem gesperrten Umfeld; deren Prüfung dauert ohnehin länger, der Editor wird parallel gebaut.
@@ -76,11 +76,17 @@ keine Berechnung, kein 3D, kein Freihandzeichnen.
 | 1 | Grundgerüst: Menüpunkt „Skizzen“ mit Ordnern, Zeichenfläche, Raster, Einrasten, Auswahl, Drehen, Spiegeln, Rückgängig, Speichern als JSON + SVG-Medium | ✔ 04.12.2026 |
 | 2 | Mechanik: Körper, Lager, Kräfte, Hilfsmittel, Beschriftung | ✔ 04.12.2026 |
 | 3 | Einfache Bauteile (Welle, Bolzen, Niet, Schraube, Scheibe, Platte – Ansicht/Schnitt) | offen |
-| 4 | Elektrotechnik-Grundausstattung | offen |
+| 4 | Elektrotechnik-Grundausstattung (Zweipole, Quellen, rechtwinklige Leitungen, Knoten, Kreuzung, Messgeräte, Zählpfeile) | ✔ 04.12.2026 |
 
 ## Technik
 
-- **Kern** `packages/core/src/sketch/`: `schema.ts` (zod), `registry.ts` + `symbols/mechanics.ts`
+- **Ein Editor für beide Fachgebiete:** Beim Anlegen wählt man Mechanik oder Elektrotechnik
+  (`skizze.bereich`); die Symbolleiste zeigt dann nur dessen Gruppen, umschaltbar auf „alle Symbole“.
+  Gleiche Bedienung, gemischte Skizzen möglich.
+- **ET-Zweipole** haben zwei Griffpunkte = Anschlüsse (Schaltzeichen in der Mitte, Zuleitungen füllen
+  den Rest); Leitungen verlaufen immer rechtwinklig über einen Eckpunkt.
+- **Kern** `packages/core/src/sketch/`: `schema.ts` (zod), `registry.ts` + `symbols/mechanics.ts`,
+  `symbols/electrical.ts`
   (Symbole), `render.ts` (Skizze → SVG, auf den Inhalt zugeschnitten, weißer Hintergrund),
   `edit.ts` (Drehen, Spiegeln, Duplizieren, Einrast-Ziele), `geometry.ts`. Tests: `sketch.test.ts`.
 - **Neues Symbol:** Eintrag in `symbols/<gebiet>.ts` (Zeichenfunktion, Griffpunkte, Anker, Felder),

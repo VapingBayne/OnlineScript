@@ -7,8 +7,8 @@
    * ziehen, Rahmen aufziehen. Einrasten an Punkten, Kanten und Raster; Umschalttaste = frei.
    */
   import { onMount } from 'svelte';
-  import { symbolDef } from '@core/sketch/registry';
-  import { elementAnker, elementGrenzen, elementSvg } from '@core/sketch/render';
+  import { BEREICHE, symbolDef } from '@core/sketch/registry';
+  import { elementAnker, elementGrenzen, elementSvg, kontext } from '@core/sketch/render';
   import { DEFS, SCHRIFT, SCHRIFTGROESSE, pts } from '@core/sketch/svg-parts';
   import {
     drehenElemente,
@@ -20,7 +20,7 @@
     zieleSammeln,
   } from '@core/sketch/edit';
   import { abstand, add, einrasten, rasten, sub, winkelRasten, type Box, type P, type Ziele } from '@core/sketch/geometry';
-  import type { Skizze, SkizzenElement } from '@core/sketch/types';
+  import type { Bereich, Skizze, SkizzenElement } from '@core/sketch/types';
   import SkizzenPalette from './SkizzenPalette.svelte';
   import SkizzenEigenschaften from './SkizzenEigenschaften.svelte';
 
@@ -40,6 +40,15 @@
   let mediumId = $state<string | null>(mediumStart);
 
   let auswahl = $state<string[]>([]);
+  /** angezeigte Symbole: Fachgebiet der Skizze oder alle */
+  let ansicht = $state<Bereich | 'alle'>(skizze.bereich);
+  function ansichtWaehlen(wert: Bereich | 'alle') {
+    ansicht = wert;
+    if (wert !== 'alle' && wert !== skizze.bereich) {
+      skizze.bereich = wert;
+      geaendert = true;
+    }
+  }
   let platzieren = $state<string | null>(null);
   let rasterAn = $state(true);
   let zoom = $state(1);
@@ -264,7 +273,7 @@
     let q: P = p;
     const t = frei ? null : einrasten(p, ziehen.ziele, toleranz());
     if (t) q = t;
-    else if (!frei && el.punkte.length === 2) q = winkelRasten(ziehen.ursprung[1 - ziehen.index]!, p, 15, rasterAn ? raster() : 1);
+    else if (!frei && el.punkte.length === 2 && symbolDef(el.typ)?.winkelRasten !== false) q = winkelRasten(ziehen.ursprung[1 - ziehen.index]!, p, 15, rasterAn ? raster() : 1);
     else if (rasterAn) q = rasten(p, raster());
     el.punkte[ziehen.index] = [Math.round(q[0] * 100) / 100, Math.round(q[1] * 100) / 100];
   }
@@ -286,7 +295,8 @@
       const b = elementGrenzen(el);
       return b ? `<rect x="${b.x1}" y="${b.y1}" width="${b.x2 - b.x1}" height="${b.y2 - b.y1}" fill="#000" fill-opacity="0"/>` : '';
     }
-    const punkte = def.punkte === 'n' ? [...el.punkte, el.punkte[0]!] : el.punkte;
+    const k = kontext(el, def);
+    const punkte = def.trefferPunkte ? def.trefferPunkte(k) : def.punkte === 'n' ? [...el.punkte, el.punkte[0]!] : el.punkte;
     return `<polyline points="${pts(punkte)}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="${16 / zoom}" stroke-linejoin="round"/>`;
   }
 
@@ -421,7 +431,14 @@
 
   <div class="arbeitsbereich">
     <aside class="links">
-      <SkizzenPalette aktiv={platzieren} onwahl={(t) => (platzieren = t)} />
+      <label class="ansicht">
+        Symbole
+        <select value={ansicht} onchange={(e) => ansichtWaehlen(e.currentTarget.value as Bereich | 'alle')}>
+          {#each BEREICHE as b (b.id)}<option value={b.id}>{b.label}</option>{/each}
+          <option value="alle">alle Symbole</option>
+        </select>
+      </label>
+      <SkizzenPalette aktiv={platzieren} bereich={ansicht} onwahl={(t) => (platzieren = t)} />
     </aside>
 
     <div class="mitte">
@@ -658,6 +675,16 @@
     stroke: #2b7de9;
     stroke-dasharray: 3 2;
     pointer-events: none;
+  }
+  .ansicht {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .ansicht select {
+    padding: 0.25rem 0.4rem;
   }
   .hinweis-platzieren {
     margin: 0 0 0.4rem;
