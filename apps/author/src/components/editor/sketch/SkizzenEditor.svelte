@@ -581,7 +581,7 @@
   }
   .arbeitsbereich {
     display: grid;
-    grid-template-columns: 10.5rem minmax(0, 1fr) 16rem;
+    grid-template-columns: 13.5rem minmax(0, 1fr) 16rem;
     gap: 0.75rem;
     align-items: start;
   }

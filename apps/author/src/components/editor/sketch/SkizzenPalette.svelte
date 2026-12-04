@@ -38,7 +38,7 @@
             title={`${s.def.label} – auf die Zeichenfläche tippen, um es einzufügen`}
             onclick={() => onwahl(aktiv === s.def.typ ? null : s.def.typ)}
           >
-            <svg viewBox={s.viewBox} width="44" height="30" aria-hidden="true" font-family="Arial, Helvetica, sans-serif" font-size="15">
+            <svg viewBox={s.viewBox} width="34" height="22" aria-hidden="true" font-family="Arial, Helvetica, sans-serif" font-size="15">
               {@html s.svg}
             </svg>
             <span>{s.def.label}</span>
@@ -56,24 +56,31 @@
     align-content: start;
   }
   h3 {
-    margin: 0.5rem 0 0.1rem;
-    font-size: 0.8rem;
+    margin: 0.35rem 0 0.1rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-leise);
   }
   .raster {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.2rem;
   }
   button {
     display: grid;
     justify-items: center;
     gap: 0.1rem;
-    padding: 0.3rem 0.2rem;
-    font-size: 0.75rem;
-    line-height: 1.1;
+    padding: 0.2rem 0.1rem;
+    font-size: 0.66rem;
+    line-height: 1.05;
+    min-width: 0;
+  }
+  button span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   button svg {
     background: #fff;
